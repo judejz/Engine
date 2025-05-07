@@ -36,24 +36,23 @@ class ObjectOperator;
 
 class FilterHelper {
 public:
-    template <typename T>
-    static bool IgnoreKeyByFilter(T &desc, uint32_t filter)
-    {
-        if (filter == NATIVE_DEFAULT) {
-            return false;
-        }
-        if ((filter & NATIVE_WRITABLE) && !desc.IsWritable()) {
-            return true;
-        }
-        if ((filter & NATIVE_ENUMERABLE) && !desc.IsEnumerable()) {
-            return true;
-        }
-        if ((filter & NATIVE_CONFIGURABLE) && !desc.IsConfigurable()) {
-            return true;
-        }
-        return false;
+  template <typename T>
+  static bool IgnoreKeyByFilter(T &desc, uint32_t filter) {
+    if (filter == NATIVE_DEFAULT) {
+      return false;
     }
+    if ((filter & NATIVE_WRITABLE) && !desc.IsWritable()) {
+      return true;
+    }
+    if ((filter & NATIVE_ENUMERABLE) && !desc.IsEnumerable()) {
+      return true;
+    }
+    if ((filter & NATIVE_CONFIGURABLE) && !desc.IsConfigurable()) {
+      return true;
+    }
+    return false;
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_GENERATOR_HELPER_H
+#endif // ECMASCRIPT_GENERATOR_HELPER_H

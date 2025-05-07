@@ -18,16 +18,14 @@
 #include "ecmascript/pgo_profiler/pgo_profiler.h"
 
 namespace panda::ecmascript {
-CompilationEnv::CompilationEnv(EcmaVM *vm) : vm_(vm), thread_(vm_->GetJSThread()),
-    ptManager_(nullptr) { }
+CompilationEnv::CompilationEnv(EcmaVM *vm)
+    : vm_(vm), thread_(vm_->GetJSThread()), ptManager_(nullptr) {}
 
-NativeAreaAllocator *CompilationEnv::GetNativeAreaAllocator() const
-{
-    return vm_->GetNativeAreaAllocator();
+NativeAreaAllocator *CompilationEnv::GetNativeAreaAllocator() const {
+  return vm_->GetNativeAreaAllocator();
 }
 
-std::shared_ptr<pgo::PGOProfiler> CompilationEnv::GetPGOProfiler() const
-{
-    return vm_->GetPGOProfiler();
+std::shared_ptr<pgo::PGOProfiler> CompilationEnv::GetPGOProfiler() const {
+  return vm_->GetPGOProfiler();
 }
 } // namespace panda::ecmascript

@@ -23,17 +23,17 @@ namespace OHOS {
 namespace Media {
 class FileSystem {
 public:
-    static bool IsRegularFile(const std::string& path);
-    static bool IsFdValid(int32_t fd, struct stat& s);
-    static bool IsRegularFile(int32_t fd);
-    static bool IsSocketFile(int32_t fd);
-    static bool IsSeekable(int32_t fd);
-    static bool IsDirectory(const std::string& path);
-    static bool IsExists(const std::string& path);
-    static bool MakeDir(const std::string& path);
-    static bool MakeMultipleDir(const std::string& path);
-    static void RemoveFilesInDir(const std::string& path);
-    static void ClearFileContent(const std::string& fullPath);
+  static bool IsRegularFile(const std::string &path);
+  static bool IsFdValid(int32_t fd, struct stat &s);
+  static bool IsRegularFile(int32_t fd);
+  static bool IsSocketFile(int32_t fd);
+  static bool IsSeekable(int32_t fd);
+  static bool IsDirectory(const std::string &path);
+  static bool IsExists(const std::string &path);
+  static bool MakeDir(const std::string &path);
+  static bool MakeMultipleDir(const std::string &path);
+  static void RemoveFilesInDir(const std::string &path);
+  static void ClearFileContent(const std::string &fullPath);
 };
 } // namespace Media
 } // namespace OHOS

@@ -16,14 +16,14 @@
 #ifndef SCREENCAPTUREFILEFORMATFILENDK_FUZZER
 #define SCREENCAPTUREFILEFORMATFILENDK_FUZZER
 
+#include "test_ndk_screen_capture.h"
+#include <climits>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <securec.h>
 #include <unistd.h>
-#include <cstdint>
-#include <climits>
-#include <cstdio>
-#include <cstdlib>
-#include "test_ndk_screen_capture.h"
 
 #define FUZZ_PROJECT_NAME "screencapturefileformatfile_ndk_fuzzer"
 
@@ -31,11 +31,11 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureFileFormatFileNdkFuzzer : public TestNdkScreenCapture {
 public:
-    ScreenCaptureFileFormatFileNdkFuzzer();
-    ~ScreenCaptureFileFormatFileNdkFuzzer();
-    bool FuzzScreenCaptureFileFormatFileNdk(uint8_t *data, size_t size);
-    OH_AVScreenCapture* screenCapture = nullptr;
-    std::shared_ptr<TestScreenCaptureNdkCallback> screenCaptureCb = nullptr;
+  ScreenCaptureFileFormatFileNdkFuzzer();
+  ~ScreenCaptureFileFormatFileNdkFuzzer();
+  bool FuzzScreenCaptureFileFormatFileNdk(uint8_t *data, size_t size);
+  OH_AVScreenCapture *screenCapture = nullptr;
+  std::shared_ptr<TestScreenCaptureNdkCallback> screenCaptureCb = nullptr;
 };
 } // namespace Media
 bool FuzzTestScreenCaptureFileFormatFileNdk(uint8_t *data, size_t size);

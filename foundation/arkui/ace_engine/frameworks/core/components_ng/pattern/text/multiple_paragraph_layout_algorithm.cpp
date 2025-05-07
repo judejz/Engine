@@ -18,8 +18,8 @@
 #include "text_layout_adapter.h"
 
 #include "base/geometry/dimension.h"
-#include "base/log/ace_performance_monitor.h"
 #include "base/i18n/localization.h"
+#include "base/log/ace_performance_monitor.h"
 #include "base/utils/utils.h"
 #include "core/common/font_manager.h"
 #include "core/components/common/properties/alignment.h"
@@ -346,8 +346,7 @@ ParagraphStyle MultipleParagraphLayoutAlgorithm::GetParagraphStyle(
         .ellipsisMode = textStyle.GetEllipsisMode(),
         .lineBreakStrategy = textStyle.GetLineBreakStrategy(),
         .textOverflow = textStyle.GetTextOverflow(),
-        .indent = textStyle.GetTextIndent()
-        };
+        .indent = textStyle.GetTextIndent() };
 }
 
 TextDirection MultipleParagraphLayoutAlgorithm::GetTextDirection(
@@ -405,8 +404,8 @@ bool MultipleParagraphLayoutAlgorithm::ParagraphReLayout(const LayoutConstraintF
     return true;
 }
 
-bool MultipleParagraphLayoutAlgorithm::UpdateParagraphBySpan(LayoutWrapper* layoutWrapper,
-    ParagraphStyle paraStyle, double maxWidth, const TextStyle& textStyle)
+bool MultipleParagraphLayoutAlgorithm::UpdateParagraphBySpan(
+    LayoutWrapper* layoutWrapper, ParagraphStyle paraStyle, double maxWidth, const TextStyle& textStyle)
 {
     CHECK_NULL_RETURN(layoutWrapper, false);
     auto layoutProperty = layoutWrapper->GetLayoutProperty();
@@ -436,8 +435,8 @@ bool MultipleParagraphLayoutAlgorithm::UpdateParagraphBySpan(LayoutWrapper* layo
         if (paraStyleSpanItem) {
             GetSpanParagraphStyle(paraStyleSpanItem->textLineStyle, spanParagraphStyle);
             if (paraStyleSpanItem->fontStyle->HasFontSize()) {
-                spanParagraphStyle.fontSize = paraStyleSpanItem->fontStyle->GetFontSizeValue().
-                    ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+                spanParagraphStyle.fontSize = paraStyleSpanItem->fontStyle->GetFontSizeValue().ConvertToPxDistribute(
+                    textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
             }
         }
         if (paraStyle.maxLines != UINT32_MAX && !spanStringHasMaxLines_ && isSpanStringMode_) {
@@ -556,8 +555,8 @@ void MultipleParagraphLayoutAlgorithm::AddImageToParagraph(RefPtr<ImageSpanItem>
         imageSpanItem->placeholderIndex =
             imageSpanItem->UpdateParagraph(frameNode, paragraph, isSpanStringMode_, placeholderStyle);
     } else {
-        placeholderStyle.baselineOffset = baselineOffset.ConvertToPxDistribute(
-            textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+        placeholderStyle.baselineOffset =
+            baselineOffset.ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
         imageSpanItem->placeholderIndex =
             imageSpanItem->UpdateParagraph(frameNode, paragraph, isSpanStringMode_, placeholderStyle);
     }

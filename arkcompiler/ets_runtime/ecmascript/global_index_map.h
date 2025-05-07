@@ -16,31 +16,37 @@
 #ifndef ECMASCRIPT_GLOBAL_INDEX_MAP_H
 #define ECMASCRIPT_GLOBAL_INDEX_MAP_H
 
-#include "utils/bit_field.h"
 #include "ecmascript/global_index.h"
 #include "ecmascript/tagged_dictionary.h"
+#include "utils/bit_field.h"
 
 namespace panda::ecmascript {
 // HeapObject's Pointer To IndexHashmap
 class GlobalIndexMap {
 public:
-    static void Initialize(const JSThread *thread,
-                           JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
-    static void InitGlobalIndexMap(const JSThread *thread,
-                                   JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
-    static void InitGlobalConst(const JSThread *thread,
-                                JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
-    static void InitGlobalEnv(const JSThread *thread,
-                              JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
-    static void InitBuiltinEntries(const JSThread *thread,
-                                   JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
-    static void FindGlobalIndex(JSHandle<PointerToIndexDictionary> globalIndexMap,
-                                JSTaggedValue obj, GlobalIndex *globalIndex);
-    static inline JSHandle<PointerToIndexDictionary> GetGlobalIndexMap(EcmaContext *context)
-    {
-        return JSHandle<PointerToIndexDictionary>(reinterpret_cast<uintptr_t>(&context->pointerToIndexDictionary_));
-    }
+  static void
+  Initialize(const JSThread *thread,
+             JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
+  static void
+  InitGlobalIndexMap(const JSThread *thread,
+                     JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
+  static void
+  InitGlobalConst(const JSThread *thread,
+                  JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
+  static void
+  InitGlobalEnv(const JSThread *thread,
+                JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
+  static void
+  InitBuiltinEntries(const JSThread *thread,
+                     JSMutableHandle<PointerToIndexDictionary> globalIndexMap);
+  static void FindGlobalIndex(JSHandle<PointerToIndexDictionary> globalIndexMap,
+                              JSTaggedValue obj, GlobalIndex *globalIndex);
+  static inline JSHandle<PointerToIndexDictionary>
+  GetGlobalIndexMap(EcmaContext *context) {
+    return JSHandle<PointerToIndexDictionary>(
+        reinterpret_cast<uintptr_t>(&context->pointerToIndexDictionary_));
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_GLOBAL_INDEX_MAP_H
+#endif // ECMASCRIPT_GLOBAL_INDEX_MAP_H

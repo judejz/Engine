@@ -14,15 +14,15 @@
  */
 
 #include "me_function.h"
-#include <iostream>
-#include <functional>
-#include "ssa_mir_nodes.h"
-#include "me_cfg.h"
-#include "mir_lower.h"
-#include "mir_builder.h"
 #include "constantfold.h"
+#include "me_cfg.h"
 #include "me_irmap.h"
 #include "me_ssa_update.h"
+#include "mir_builder.h"
+#include "mir_lower.h"
+#include "ssa_mir_nodes.h"
+#include <functional>
+#include <iostream>
 
 namespace maple {
 #if DEBUG
@@ -31,43 +31,39 @@ MeFunction *globalFunc = nullptr;
 MeIRMap *globalIRMap = nullptr;
 SSATab *globalSSATab = nullptr;
 #endif
-void MeFunction::PartialInit()
-{
-    theCFG = nullptr;
-    irmap = nullptr;
-    regNum = 0;
-    hasEH = false;
-    ConstantFold cf(mirModule);
-    (void)cf.Simplify(mirFunc->GetBody());
+void MeFunction::PartialInit() {
+  theCFG = nullptr;
+  irmap = nullptr;
+  regNum = 0;
+  hasEH = false;
+  ConstantFold cf(mirModule);
+  (void)cf.Simplify(mirFunc->GetBody());
 }
 
-void MeFunction::Release()
-{
-    ReleaseVersMemory();
-    if (preMeMp) {
-        memPoolCtrler.DeleteMemPool(preMeMp);
-    }
-    preMeMp = nullptr;
+void MeFunction::Release() {
+  ReleaseVersMemory();
+  if (preMeMp) {
+    memPoolCtrler.DeleteMemPool(preMeMp);
+  }
+  preMeMp = nullptr;
 }
 
-void MeFunction::Verify() const
-{
-    CHECK_FATAL(theCFG != nullptr, "theCFG is null");
-    theCFG->Verify();
-    theCFG->VerifyLabels();
+void MeFunction::Verify() const {
+  CHECK_FATAL(theCFG != nullptr, "theCFG is null");
+  theCFG->Verify();
+  theCFG->VerifyLabels();
 }
 
 /* create label for bb */
-LabelIdx MeFunction::GetOrCreateBBLabel(BB &bb)
-{
-    LabelIdx label = bb.GetBBLabel();
-    if (label != 0) {
-        return label;
-    }
-    label = mirModule.CurFunction()->GetLabelTab()->CreateLabelWithPrefix('m');
-    mirModule.CurFunction()->GetLabelTab()->AddToStringLabelMap(label);
-    bb.SetBBLabel(label);
-    theCFG->SetLabelBBAt(label, &bb);
+LabelIdx MeFunction::GetOrCreateBBLabel(BB &bb) {
+  LabelIdx label = bb.GetBBLabel();
+  if (label != 0) {
     return label;
+  }
+  label = mirModule.CurFunction()->GetLabelTab()->CreateLabelWithPrefix('m');
+  mirModule.CurFunction()->GetLabelTab()->AddToStringLabelMap(label);
+  bb.SetBBLabel(label);
+  theCFG->SetLabelBBAt(label, &bb);
+  return label;
 }
-}  // namespace maple
+} // namespace maple

@@ -218,9 +218,7 @@ void CardFrontendDeclarative::SetColorMode(ColorMode colorMode)
         TaskExecutor::TaskType::JS, "ArkUICardFrontendSetColorMode");
 }
 
-void CardFrontendDeclarative::RebuildAllPages()
-{
-}
+void CardFrontendDeclarative::RebuildAllPages() {}
 
 void CardFrontendDeclarative::OnSurfaceChanged(int32_t width, int32_t height)
 {

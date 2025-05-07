@@ -35,8 +35,7 @@
 using namespace testing::ext;
 
 namespace panda::pandasm {
-class AssemblyEmitterTest : public testing::Test {
-};
+class AssemblyEmitterTest : public testing::Test {};
 
 static const uint8_t *GetTypeDescriptor(const std::string &name, std::string *storage)
 {
@@ -624,8 +623,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_008, TestSize.Level1)
     double f_f64 = 2.0;
 
     std::vector<FieldData> data {
-        {"f_u1", panda_file::Type::TypeId::U1, f_u1}, {"f_i8", panda_file::Type::TypeId::I8, f_i8},
-        {"f_u8", panda_file::Type::TypeId::U8, f_u8}, {"f_i16", panda_file::Type::TypeId::I16, f_i16},
+        {"f_u1", panda_file::Type::TypeId::U1, f_u1},    {"f_i8", panda_file::Type::TypeId::I8, f_i8},
+        {"f_u8", panda_file::Type::TypeId::U8, f_u8},    {"f_i16", panda_file::Type::TypeId::I16, f_i16},
         {"f_u16", panda_file::Type::TypeId::U16, f_u16}, {"f_i32", panda_file::Type::TypeId::I32, f_i32},
         {"f_u32", panda_file::Type::TypeId::U32, f_u32}, {"f_i64", panda_file::Type::TypeId::I64, f_i64},
         {"f_u64", panda_file::Type::TypeId::U64, f_u64}, {"f_f32", panda_file::Type::TypeId::F32, f_f32},
@@ -860,7 +859,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_011, TestSize.Level1)
     std::vector<Program *> progs;
     progs.push_back(&res1.Value());
     progs.push_back(&res2.Value());
-    const std::string filename = "source.pa";;
+    const std::string filename = "source.pa";
+    ;
     auto pf = AsmEmitter::EmitPrograms(filename, progs, false);
     EXPECT_TRUE(pf);
 }
@@ -1005,7 +1005,6 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_015, TestSize.Level1)
     AnnotationElement anno_element("_TypeOfInstruction", std::make_unique<ArrayValue>(array_value));
     AnnotationData annotation("_ESSlotNumberAnnotation");
     annotation.AddElement(std::move(anno_element));
-
 
     ScalarValue insn_order_anno(ScalarValue::Create<panda::pandasm::Value::Type::ANNOTATION>(annotation));
 
@@ -1181,7 +1180,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_020, TestSize.Level1)
     std::vector<Program *> progs;
     progs.push_back(&res1.Value());
     progs.push_back(&res2.Value());
-    const std::string filename = "source.pa";;
+    const std::string filename = "source.pa";
+    ;
     auto success = AsmEmitter::EmitPrograms(filename, progs, true);
     EXPECT_TRUE(success);
 }
@@ -1246,9 +1246,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_021, TestSize.Level1)
 
         EXPECT_FALSE(cda.GetSourceLang());
 
-        cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-            EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16);
-        });
+        cda.EnumerateMethods(
+            [&](panda_file::MethodDataAccessor &mda) { EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16); });
     }
 }
 
@@ -1311,9 +1310,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_022, TestSize.Level1)
 
         EXPECT_FALSE(cda.GetSourceLang());
 
-        cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-            EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16);
-        });
+        cda.EnumerateMethods(
+            [&](panda_file::MethodDataAccessor &mda) { EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16); });
     }
 }
 
@@ -1369,9 +1367,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_023, TestSize.Level1)
 
         EXPECT_FALSE(cda.GetSourceLang());
 
-        cda.EnumerateMethods([&](panda_file::MethodDataAccessor &mda) {
-            EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16);
-        });
+        cda.EnumerateMethods(
+            [&](panda_file::MethodDataAccessor &mda) { EXPECT_EQ(mda.GetProtoIdx(), panda_file::INVALID_INDEX_16); });
     }
 }
 
@@ -1404,7 +1401,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_024, TestSize.Level1)
     std::vector<Program *> progs;
     progs.push_back(&res1.Value());
     progs.push_back(&res2.Value());
-    const std::string filename = "source.pa";;
+    const std::string filename = "source.pa";
+    ;
     auto pf = AsmEmitter::EmitPrograms(filename, progs, false);
     EXPECT_TRUE(pf);
 }
@@ -1438,7 +1436,8 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_025, TestSize.Level1)
     std::vector<Program *> progs;
     progs.push_back(&res1.Value());
     progs.push_back(&res2.Value());
-    const std::string filename = "source.pa";;
+    const std::string filename = "source.pa";
+    ;
     auto pf = AsmEmitter::EmitPrograms(filename, progs, false);
     EXPECT_FALSE(pf);
     EXPECT_EQ(AsmEmitter::GetLastError(), "Field {Rec.rec} has different value.");
@@ -1473,8 +1472,9 @@ HWTEST_F(AssemblyEmitterTest, assembly_emitter_test_026, TestSize.Level1)
     std::vector<Program *> progs;
     progs.push_back(&res1.Value());
     progs.push_back(&res2.Value());
-    const std::string filename = "source.pa";;
+    const std::string filename = "source.pa";
+    ;
     auto pf = AsmEmitter::EmitPrograms(filename, progs, false);
     EXPECT_TRUE(pf);
 }
-}
+}  // namespace panda::pandasm

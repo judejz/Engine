@@ -535,7 +535,9 @@ private:
 class AnnotationElement {
 public:
     AnnotationElement(const std::string_view &name, std::unique_ptr<Value> value)
-        : name_(name), value_(std::move(value)) {}
+        : name_(name), value_(std::move(value))
+    {
+    }
 
     AnnotationElement(const AnnotationElement &ann_elem);
     AnnotationElement &operator=(const AnnotationElement &ann_elem);

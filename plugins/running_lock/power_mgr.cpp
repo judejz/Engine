@@ -35,7 +35,7 @@ std::shared_ptr<PowerMgr> PowerMgr::GetInstance()
     return instance_;
 }
 
-std::shared_ptr<RunningLock> PowerMgr::CreateRunningLock(const std::string &name, RunningLockType type)
+std::shared_ptr<RunningLock> PowerMgr::CreateRunningLock(const std::string& name, RunningLockType type)
 {
     uint32_t nameLen = (name.size() > MAX_NAME_LEN) ? MAX_NAME_LEN : name.size();
     std::shared_ptr<RunningLock> runningLock = RunningLock::Create(name.substr(0, nameLen), type);
@@ -46,4 +46,4 @@ std::shared_ptr<RunningLock> PowerMgr::CreateRunningLock(const std::string &name
     LOGI("name: %{public}s, type = %{public}d", name.c_str(), type);
     return runningLock;
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

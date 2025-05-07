@@ -22,8 +22,8 @@
 typedef struct HcfIvParamsSpec HcfIvParamsSpec;
 
 struct HcfIvParamsSpec {
-    HcfParamsSpec base;
-    HcfBlob iv;
+  HcfParamsSpec base;
+  HcfBlob iv;
 };
 
 #endif // HCF_DETAILED_IV_PARAMS_H

@@ -16,39 +16,40 @@
 #ifndef ECMASCRIPT_JS_REGEXP_ITERATOR_H
 #define ECMASCRIPT_JS_REGEXP_ITERATOR_H
 
-#include "ecmascript/js_object.h"
 #include "ecmascript/js_iterator.h"
+#include "ecmascript/js_object.h"
 
 namespace panda::ecmascript {
 class JSRegExpIterator : public JSObject {
 public:
-    CAST_CHECK(JSRegExpIterator, IsJSRegExpIterator);
+  CAST_CHECK(JSRegExpIterator, IsJSRegExpIterator);
 
-    // 22.2.7.1 CreateRegExpStringIterator ( R, S, global, fullUnicode )
-    static JSHandle<JSTaggedValue> CreateRegExpStringIterator(JSThread *thread, const JSHandle<JSTaggedValue> &matcher,
-                                                              const JSHandle<EcmaString> &inputStr, bool global,
-                                                              bool fullUnicode);
+  // 22.2.7.1 CreateRegExpStringIterator ( R, S, global, fullUnicode )
+  static JSHandle<JSTaggedValue> CreateRegExpStringIterator(
+      JSThread *thread, const JSHandle<JSTaggedValue> &matcher,
+      const JSHandle<EcmaString> &inputStr, bool global, bool fullUnicode);
 
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static constexpr size_t ITERATING_REGEXP_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratingRegExp, ITERATING_REGEXP_OFFSET, ITERATED_STRING_OFFSET);
-    ACCESSORS(IteratedString, ITERATED_STRING_OFFSET, BIT_FIELD_OFFSET);
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATING_REGEXP_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratingRegExp, ITERATING_REGEXP_OFFSET, ITERATED_STRING_OFFSET);
+  ACCESSORS(IteratedString, ITERATED_STRING_OFFSET, BIT_FIELD_OFFSET);
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t REGEXP_GLOBAL_BITS = 1;
-    static constexpr size_t REGEXP_UNICODE_BITS = 1;
-    static constexpr size_t REGEXP_DONE_BITS = 1;
-    FIRST_BIT_FIELD(BitField, Global, bool, REGEXP_GLOBAL_BITS)
-    NEXT_BIT_FIELD(BitField, Unicode, bool, REGEXP_UNICODE_BITS, Global)
-    NEXT_BIT_FIELD(BitField, Done, bool, REGEXP_DONE_BITS, Unicode)
+  // define BitField
+  static constexpr size_t REGEXP_GLOBAL_BITS = 1;
+  static constexpr size_t REGEXP_UNICODE_BITS = 1;
+  static constexpr size_t REGEXP_DONE_BITS = 1;
+  FIRST_BIT_FIELD(BitField, Global, bool, REGEXP_GLOBAL_BITS)
+  NEXT_BIT_FIELD(BitField, Unicode, bool, REGEXP_UNICODE_BITS, Global)
+  NEXT_BIT_FIELD(BitField, Done, bool, REGEXP_DONE_BITS, Unicode)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATING_REGEXP_OFFSET, BIT_FIELD_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATING_REGEXP_OFFSET,
+                                  BIT_FIELD_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_REGEXP_ITERATOR_H
+#endif // ECMASCRIPT_JS_REGEXP_ITERATOR_H

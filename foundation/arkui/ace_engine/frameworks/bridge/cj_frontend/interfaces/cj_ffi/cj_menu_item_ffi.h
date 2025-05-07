@@ -20,9 +20,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void(*builder)());
-CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByOption(const char* startIcon,
-    const char* content, const char* endIcon, const char* labelInfo, void(*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByBuilder(void (*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkMenuItemCreateByOption(
+    const char* startIcon, const char* content, const char* endIcon, const char* labelInfo, void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemIsSelected(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemSelectIconByBool(bool value);
 CJ_EXPORT void FfiOHOSAceFrameworkMenuItemSelectIconByResource(const char* value);

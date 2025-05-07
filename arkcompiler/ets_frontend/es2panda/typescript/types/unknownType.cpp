@@ -17,32 +17,26 @@
 
 namespace panda::es2panda::checker {
 
-void UnknownType::ToString(std::stringstream &ss) const
-{
-    ss << "unknown";
-}
+void UnknownType::ToString(std::stringstream &ss) const { ss << "unknown"; }
 
-TypeFacts UnknownType::GetTypeFacts() const
-{
-    return TypeFacts::ALL;
-}
+TypeFacts UnknownType::GetTypeFacts() const { return TypeFacts::ALL; }
 
-void UnknownType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsUnknownType()) {
-        relation->Result(true);
-    }
-}
-
-void UnknownType::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source)
-{
+void UnknownType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsUnknownType()) {
     relation->Result(true);
+  }
 }
 
-Type *UnknownType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                               [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+void UnknownType::AssignmentTarget([[maybe_unused]] TypeRelation *relation,
+                                   [[maybe_unused]] Type *source) {
+  relation->Result(true);
 }
 
-}  // namespace panda::es2panda::checker
+Type *
+UnknownType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                         [[maybe_unused]] TypeRelation *relation,
+                         [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
+}
+
+} // namespace panda::es2panda::checker

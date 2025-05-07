@@ -14,39 +14,40 @@
  */
 #ifndef UDMF_UTD_TYPE
 #define UDMF_UTD_TYPE
-#include <string>
-#include <set>
-#include <vector>
 #include "error_code.h"
+#include <set>
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace UDMF {
 struct TypeDescriptorCfg;
-using CustomUtdCfgs = std::pair<std::vector<TypeDescriptorCfg>, std::vector<TypeDescriptorCfg>>;
+using CustomUtdCfgs =
+    std::pair<std::vector<TypeDescriptorCfg>, std::vector<TypeDescriptorCfg>>;
 struct TypeDescriptorCfg {
-    std::string typeId;
-    std::vector<std::string> belongingToTypes;
-    std::vector<std::string> filenameExtensions;
-    std::vector<std::string> mimeTypes;
-    std::string description;
-    std::string referenceURL;
-    std::string iconFile;
-    std::string ownerBundle;
-    std::set<std::string> installerBundles;
+  std::string typeId;
+  std::vector<std::string> belongingToTypes;
+  std::vector<std::string> filenameExtensions;
+  std::vector<std::string> mimeTypes;
+  std::string description;
+  std::string referenceURL;
+  std::string iconFile;
+  std::string ownerBundle;
+  std::set<std::string> installerBundles;
 
-    bool operator==(const TypeDescriptorCfg &typeDescriptor) const
-    {
-        return typeDescriptor.typeId == typeId;
-    }
+  bool operator==(const TypeDescriptorCfg &typeDescriptor) const {
+    return typeDescriptor.typeId == typeId;
+  }
 };
 
 // UTD data category
-constexpr const char* UTD_CUSTOM_DECLAEEARION = "UniformDataTypeDeclarations";
-constexpr const char* UTD_CUSTOM_REFERENCE = "ReferenceUniformDataTypeDeclarations";
+constexpr const char *UTD_CUSTOM_DECLAEEARION = "UniformDataTypeDeclarations";
+constexpr const char *UTD_CUSTOM_REFERENCE =
+    "ReferenceUniformDataTypeDeclarations";
 
-constexpr const char* UTD_CUSTOM = "CustomUTDs";
+constexpr const char *UTD_CUSTOM = "CustomUTDs";
 
-constexpr const char* DEFAULT_TYPE_ID = "#default";
+constexpr const char *DEFAULT_TYPE_ID = "#default";
 
 constexpr const int32_t DEFAULT_USER_ID = 100;
 } // namespace UDMF

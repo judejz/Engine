@@ -19,13 +19,12 @@
 
 namespace maplebe {
 using namespace maple;
-bool CgMoveRegArgs::PhaseRun(maplebe::CGFunc &f)
-{
-    MemPool *memPool = GetPhaseMemPool();
-    MoveRegArgs *movRegArgs = nullptr;
-    movRegArgs = f.GetCG()->CreateMoveRegArgs(*memPool, f);
-    movRegArgs->Run();
-    return true;
+bool CgMoveRegArgs::PhaseRun(maplebe::CGFunc &f) {
+  MemPool *memPool = GetPhaseMemPool();
+  MoveRegArgs *movRegArgs = nullptr;
+  movRegArgs = f.GetCG()->CreateMoveRegArgs(*memPool, f);
+  movRegArgs->Run();
+  return true;
 }
 
 } /* namespace maplebe */

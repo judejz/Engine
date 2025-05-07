@@ -22,14 +22,14 @@
 namespace panda::ecmascript::containers {
 class ContainersQueue : public base::BuiltinsBase {
 public:
-    static JSTaggedValue QueueConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue QueueConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Pop(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Pop(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetSize(EcmaRuntimeCallInfo *argv);
 };
 } // namespace panda::ecmascript::containers
 #endif // ECMASCRIPT_CONTAINERS_CONTAINERS_QUEUE_H

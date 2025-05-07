@@ -14,33 +14,31 @@
  */
 
 #include "booleanrefnewbool_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/ecma_string-inl.h"
+#include "ecmascript/napi/include/jsnapi.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void BooleanRefNewBoolFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        bool input = true;
-        if (size == 0 || data == nullptr) {
-            input = false;
-        }
-        [[maybe_unused]] Local<BooleanRef> ref = BooleanRef::New(vm, input);
-        JSNApi::DestroyJSVM(vm);
-    }
+void BooleanRefNewBoolFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  bool input = true;
+  if (size == 0 || data == nullptr) {
+    input = false;
+  }
+  [[maybe_unused]] Local<BooleanRef> ref = BooleanRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BooleanRefNewBoolFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BooleanRefNewBoolFuzzTest(data, size);
+  return 0;
 }

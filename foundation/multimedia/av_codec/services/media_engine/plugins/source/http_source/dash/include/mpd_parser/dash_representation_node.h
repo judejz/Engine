@@ -16,8 +16,8 @@
 #ifndef DASH_REPRESENTATION_NODE_H
 #define DASH_REPRESENTATION_NODE_H
 
-#include "i_dash_mpd_node.h"
 #include "dash_com_attrs_elements.h"
+#include "i_dash_mpd_node.h"
 
 namespace OHOS {
 namespace Media {
@@ -26,26 +26,34 @@ namespace HttpPlugin {
 
 class DashRepresentationNode : public IDashMpdNode {
 public:
-    DashRepresentationNode();
-    ~DashRepresentationNode() override;
+  DashRepresentationNode();
+  ~DashRepresentationNode() override;
 
-    void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+  void ParseNode(std::shared_ptr<XmlParser> xmlParser,
+                 std::shared_ptr<XmlElement> rootElement) override;
+  void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
+  void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
+  void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
+  void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
+  void GetAttr(const std::string &attrName, double &dAttrVal) override;
 
 private:
-    static constexpr int32_t DASH_REPRESENTATION_ATTR_NUM = 7;
-    static constexpr const char *representationAttrs_[DASH_REPRESENTATION_ATTR_NUM] = {
-        "id", "bandwidth", "qualityRanking", "dependencyId", "mediaStreamStructureId", "volumeAdjust_", "cuvvVersion"};
+  static constexpr int32_t DASH_REPRESENTATION_ATTR_NUM = 7;
+  static constexpr const char
+      *representationAttrs_[DASH_REPRESENTATION_ATTR_NUM] = {
+          "id",
+          "bandwidth",
+          "qualityRanking",
+          "dependencyId",
+          "mediaStreamStructureId",
+          "volumeAdjust_",
+          "cuvvVersion"};
 
-    NodeAttr representationAttr_[DASH_REPRESENTATION_ATTR_NUM];
-    DashComAttrsElements comAttrsElements_;
+  NodeAttr representationAttr_[DASH_REPRESENTATION_ATTR_NUM];
+  DashComAttrsElements comAttrsElements_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_REPRESENTATION_NODE_H

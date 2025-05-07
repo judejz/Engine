@@ -15,10 +15,11 @@
 
 #include "core/components/checkable/rosen_render_radio.h"
 
+#include "render_service_client/core/ui/rs_node.h"
+
 #include "core/components/checkable/checkable_component.h"
 #include "core/components/common/painter/rosen_universal_painter.h"
 #include "core/pipeline/base/rosen_render_context.h"
-#include "render_service_client/core/ui/rs_node.h"
 
 namespace OHOS::Ace {
 
@@ -129,8 +130,8 @@ void RosenRenderRadio::Paint(RenderContext& context, const Offset& offset)
             if (!NearZero(pointScale_) && !NearEqual(pointScale_, 1.0)) {
                 brush.SetColor(shadowColor_);
                 canvas->AttachBrush(brush);
-                canvas->DrawCircle(RSPoint(centerX, centerY),
-                    outCircleRadius_ * pointScale_ + NormalizeToPx(shadowWidth_));
+                canvas->DrawCircle(
+                    RSPoint(centerX, centerY), outCircleRadius_ * pointScale_ + NormalizeToPx(shadowWidth_));
                 canvas->DetachBrush();
             }
 
@@ -203,8 +204,7 @@ void RosenRenderRadio::DrawFocusBorder(RenderContext& context, const Offset& off
     pen.SetColor(FOCUS_BORDER_COLOR);
     pen.SetWidth(NormalizeToPx(FOCUS_BORDER_WIDTH));
     pen.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
+    RSRoundRect rRect(RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
     rRect.Offset(offset.GetX() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF),
         offset.GetY() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF));
     canvas->AttachPen(pen);
@@ -224,8 +224,9 @@ void RosenRenderRadio::DrawTouchBoard(const Offset& offset, RenderContext& conte
     if (pipelineContext) {
         dipScale = pipelineContext->GetDipScale();
     }
-    RosenUniversalPainter::DrawRRectBackground(canvas, RRect::MakeRRect(Rect(offset.GetX(), offset.GetY(),
-        width_, height_), Radius(height_ * HALF)), PRESS_COLOR, dipScale);
+    RosenUniversalPainter::DrawRRectBackground(canvas,
+        RRect::MakeRRect(Rect(offset.GetX(), offset.GetY(), width_, height_), Radius(height_ * HALF)), PRESS_COLOR,
+        dipScale);
 }
 
 void RosenRenderRadio::DrawHoverBoard(const Offset& offset, RenderContext& context)

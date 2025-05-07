@@ -21,157 +21,149 @@
 #include "ecmascript/taskpool/taskpool.h"
 
 namespace panda::ecmascript {
-SharedConcurrentSweeper::SharedConcurrentSweeper(SharedHeap *heap, EnableConcurrentSweepType type)
-    : sHeap_(heap),
-      enableType_(type)
-{
-}
+SharedConcurrentSweeper::SharedConcurrentSweeper(SharedHeap *heap,
+                                                 EnableConcurrentSweepType type)
+    : sHeap_(heap), enableType_(type) {}
 
-void SharedConcurrentSweeper::PostTask(bool isFullGC)
-{
-    auto tid = DaemonThread::GetInstance()->GetThreadId();
-    if (ConcurrentSweepEnabled()) {
-        if (!isFullGC) {
-            Taskpool::GetCurrentTaskpool()->PostTask(
-                std::make_unique<SweeperTask>(tid, this, SHARED_OLD_SPACE));
-        }
-        Taskpool::GetCurrentTaskpool()->PostTask(
-            std::make_unique<SweeperTask>(tid, this, SHARED_NON_MOVABLE));
+void SharedConcurrentSweeper::PostTask(bool isFullGC) {
+  auto tid = DaemonThread::GetInstance()->GetThreadId();
+  if (ConcurrentSweepEnabled()) {
+    if (!isFullGC) {
+      Taskpool::GetCurrentTaskpool()->PostTask(
+          std::make_unique<SweeperTask>(tid, this, SHARED_OLD_SPACE));
     }
+    Taskpool::GetCurrentTaskpool()->PostTask(
+        std::make_unique<SweeperTask>(tid, this, SHARED_NON_MOVABLE));
+  }
 }
 
-void SharedConcurrentSweeper::Sweep(bool isFullGC)
-{
-    isFullGC_ = isFullGC;
-    if (ConcurrentSweepEnabled()) {
-        // Add all region to region list. Ensure all task finish
-        if (!isFullGC_) {
-            sHeap_->GetOldSpace()->PrepareSweeping();
-            for (int spaceIndex = 0; spaceIndex < SHARED_SWEEPING_SPACE_NUM; spaceIndex++) {
-                remainingTaskNum_[spaceIndex] = SHARED_SWEEPING_SPACE_NUM;
-            }
-        } else {
-            remainingTaskNum_[0] = 0;  // No need sweep shared old space in FullGC.
-            remainingTaskNum_[1] = 1;  // Need sweep nonmovable space in FullGC.
-        }
-        sHeap_->GetNonMovableSpace()->PrepareSweeping();
-        // Prepare
-        isSweeping_ = true;
+void SharedConcurrentSweeper::Sweep(bool isFullGC) {
+  isFullGC_ = isFullGC;
+  if (ConcurrentSweepEnabled()) {
+    // Add all region to region list. Ensure all task finish
+    if (!isFullGC_) {
+      sHeap_->GetOldSpace()->PrepareSweeping();
+      for (int spaceIndex = 0; spaceIndex < SHARED_SWEEPING_SPACE_NUM;
+           spaceIndex++) {
+        remainingTaskNum_[spaceIndex] = SHARED_SWEEPING_SPACE_NUM;
+      }
     } else {
-        if (!isFullGC_) {
-            sHeap_->GetOldSpace()->Sweep();
-        }
-        sHeap_->GetNonMovableSpace()->Sweep();
+      remainingTaskNum_[0] = 0; // No need sweep shared old space in FullGC.
+      remainingTaskNum_[1] = 1; // Need sweep nonmovable space in FullGC.
     }
-    sHeap_->GetHugeObjectSpace()->Sweep();
+    sHeap_->GetNonMovableSpace()->PrepareSweeping();
+    // Prepare
+    isSweeping_ = true;
+  } else {
+    if (!isFullGC_) {
+      sHeap_->GetOldSpace()->Sweep();
+    }
+    sHeap_->GetNonMovableSpace()->Sweep();
+  }
+  sHeap_->GetHugeObjectSpace()->Sweep();
 }
 
-void SharedConcurrentSweeper::AsyncSweepSpace(MemSpaceType type, bool isMain)
-{
-    auto space = sHeap_->GetSpaceWithType(type);
-    space->AsyncSweep(isMain);
-    int spaceIndex = type - SHARED_SWEEPING_SPACE_BEGIN;
-    LockHolder holder(mutexs_[spaceIndex]);
-    if (--remainingTaskNum_[spaceIndex] == 0) {
-        cvs_[spaceIndex].SignalAll();
-    }
+void SharedConcurrentSweeper::AsyncSweepSpace(MemSpaceType type, bool isMain) {
+  auto space = sHeap_->GetSpaceWithType(type);
+  space->AsyncSweep(isMain);
+  int spaceIndex = type - SHARED_SWEEPING_SPACE_BEGIN;
+  LockHolder holder(mutexs_[spaceIndex]);
+  if (--remainingTaskNum_[spaceIndex] == 0) {
+    cvs_[spaceIndex].SignalAll();
+  }
 }
 
-void SharedConcurrentSweeper::WaitAllTaskFinished()
-{
-    if (!isSweeping_) {
-        return;
+void SharedConcurrentSweeper::WaitAllTaskFinished() {
+  if (!isSweeping_) {
+    return;
+  }
+  int spaceIndex = isFullGC_ ? 1 : 0;
+  for (; spaceIndex < SHARED_SWEEPING_SPACE_NUM; spaceIndex++) {
+    if (remainingTaskNum_[spaceIndex] > 0) {
+      LockHolder holder(mutexs_[spaceIndex]);
+      while (remainingTaskNum_[spaceIndex] > 0) {
+        cvs_[spaceIndex].Wait(&mutexs_[spaceIndex]);
+      }
     }
-    int spaceIndex = isFullGC_ ? 1 : 0;
-    for (; spaceIndex < SHARED_SWEEPING_SPACE_NUM; spaceIndex++) {
-        if (remainingTaskNum_[spaceIndex] > 0) {
-            LockHolder holder(mutexs_[spaceIndex]);
-            while (remainingTaskNum_[spaceIndex] > 0) {
-                cvs_[spaceIndex].Wait(&mutexs_[spaceIndex]);
-            }
-        }
-    }
+  }
 }
 
 // call in suspendAll thread.
-void SharedConcurrentSweeper::EnsureAllTaskFinished()
-{
-    if (!isSweeping_) {
-        return;
-    }
-    int spaceIndex = isFullGC_ ? 1 : 0;
-    for (; spaceIndex < SHARED_SWEEPING_SPACE_NUM; spaceIndex++) {
-        int type = spaceIndex + SHARED_SWEEPING_SPACE_BEGIN;
-        WaitingTaskFinish(static_cast<MemSpaceType>(type));
-    }
-    isSweeping_ = false;
-    if (IsRequestDisabled()) {
-        enableType_ = EnableConcurrentSweepType::DISABLE;
-    }
+void SharedConcurrentSweeper::EnsureAllTaskFinished() {
+  if (!isSweeping_) {
+    return;
+  }
+  int spaceIndex = isFullGC_ ? 1 : 0;
+  for (; spaceIndex < SHARED_SWEEPING_SPACE_NUM; spaceIndex++) {
+    int type = spaceIndex + SHARED_SWEEPING_SPACE_BEGIN;
+    WaitingTaskFinish(static_cast<MemSpaceType>(type));
+  }
+  isSweeping_ = false;
+  if (IsRequestDisabled()) {
+    enableType_ = EnableConcurrentSweepType::DISABLE;
+  }
 }
 
 // call in mutator thread
-void SharedConcurrentSweeper::EnsureTaskFinished(MemSpaceType type)
-{
-    if (!isSweeping_) {
-        return;
-    }
-    WaitingTaskFinish(type);
+void SharedConcurrentSweeper::EnsureTaskFinished(MemSpaceType type) {
+  if (!isSweeping_) {
+    return;
+  }
+  WaitingTaskFinish(type);
 }
 
-void SharedConcurrentSweeper::WaitingTaskFinish(MemSpaceType type)
-{
-    int spaceIndex = type - SHARED_SWEEPING_SPACE_BEGIN;
-    if (remainingTaskNum_[spaceIndex] > 0) {
-        {
-            LockHolder holder(mutexs_[spaceIndex]);
-            remainingTaskNum_[spaceIndex]++;
-        }
-        AsyncSweepSpace(type, true);
-        LockHolder holder(mutexs_[spaceIndex]);
-        while (remainingTaskNum_[spaceIndex] > 0) {
-            cvs_[spaceIndex].Wait(&mutexs_[spaceIndex]);
-        }
+void SharedConcurrentSweeper::WaitingTaskFinish(MemSpaceType type) {
+  int spaceIndex = type - SHARED_SWEEPING_SPACE_BEGIN;
+  if (remainingTaskNum_[spaceIndex] > 0) {
+    {
+      LockHolder holder(mutexs_[spaceIndex]);
+      remainingTaskNum_[spaceIndex]++;
     }
-    SharedSparseSpace *space = sHeap_->GetSpaceWithType(type);
-    space->FinishFillSweptRegion();
+    AsyncSweepSpace(type, true);
+    LockHolder holder(mutexs_[spaceIndex]);
+    while (remainingTaskNum_[spaceIndex] > 0) {
+      cvs_[spaceIndex].Wait(&mutexs_[spaceIndex]);
+    }
+  }
+  SharedSparseSpace *space = sHeap_->GetSpaceWithType(type);
+  space->FinishFillSweptRegion();
 }
 
-void SharedConcurrentSweeper::TryFillSweptRegion()
-{
-    if (!isFullGC_) {
-        sHeap_->GetOldSpace()->TryFillSweptRegion();
-    }
-    sHeap_->GetNonMovableSpace()->TryFillSweptRegion();
+void SharedConcurrentSweeper::TryFillSweptRegion() {
+  if (!isFullGC_) {
+    sHeap_->GetOldSpace()->TryFillSweptRegion();
+  }
+  sHeap_->GetNonMovableSpace()->TryFillSweptRegion();
 }
 
-bool SharedConcurrentSweeper::SweeperTask::Run([[maybe_unused]] uint32_t threadIndex)
-{
-    if (type_ == SHARED_NON_MOVABLE) {
-        sweeper_->AsyncSweepSpace(SHARED_NON_MOVABLE, false);
-        if (!sweeper_->isFullGC_) {
-            sweeper_->AsyncSweepSpace(SHARED_OLD_SPACE, false);
-        }
-    } else {
-        ASSERT(type_ == SHARED_OLD_SPACE);
-        if (!sweeper_->isFullGC_) {
-            sweeper_->AsyncSweepSpace(SHARED_OLD_SPACE, false);
-        }
-        sweeper_->AsyncSweepSpace(SHARED_NON_MOVABLE, false);
+bool SharedConcurrentSweeper::SweeperTask::Run(
+    [[maybe_unused]] uint32_t threadIndex) {
+  if (type_ == SHARED_NON_MOVABLE) {
+    sweeper_->AsyncSweepSpace(SHARED_NON_MOVABLE, false);
+    if (!sweeper_->isFullGC_) {
+      sweeper_->AsyncSweepSpace(SHARED_OLD_SPACE, false);
     }
-    
-    return true;
+  } else {
+    ASSERT(type_ == SHARED_OLD_SPACE);
+    if (!sweeper_->isFullGC_) {
+      sweeper_->AsyncSweepSpace(SHARED_OLD_SPACE, false);
+    }
+    sweeper_->AsyncSweepSpace(SHARED_NON_MOVABLE, false);
+  }
+
+  return true;
 }
 
-void SharedConcurrentSweeper::EnableConcurrentSweep(EnableConcurrentSweepType type)
-{
-    if (IsConfigDisabled()) {
-        return;
-    }
-    if (ConcurrentSweepEnabled() && isSweeping_ && type == EnableConcurrentSweepType::DISABLE) {
-        enableType_ = EnableConcurrentSweepType::REQUEST_DISABLE;
-    } else {
-        enableType_ = type;
-    }
+void SharedConcurrentSweeper::EnableConcurrentSweep(
+    EnableConcurrentSweepType type) {
+  if (IsConfigDisabled()) {
+    return;
+  }
+  if (ConcurrentSweepEnabled() && isSweeping_ &&
+      type == EnableConcurrentSweepType::DISABLE) {
+    enableType_ = EnableConcurrentSweepType::REQUEST_DISABLE;
+  } else {
+    enableType_ = type;
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

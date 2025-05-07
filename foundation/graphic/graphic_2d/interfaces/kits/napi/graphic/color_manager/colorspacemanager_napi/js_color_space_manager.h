@@ -30,6 +30,7 @@ public:
     static void Finalizer(napi_env env, void* data, void* hint);
     static napi_value CreateColorSpace(napi_env env, napi_callback_info info);
     static bool ParseColorSpacePrimaries(napi_env env, napi_value jsObject, ColorSpacePrimaries& primaries);
+
 private:
     napi_value OnCreateColorSpace(napi_env env, napi_callback_info info);
 };

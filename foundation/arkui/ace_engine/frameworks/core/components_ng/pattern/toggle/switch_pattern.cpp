@@ -508,12 +508,10 @@ void SwitchPattern::HandleDragEnd()
 {
     auto mainSize = GetSwitchWidth();
     auto contentOffset = GetSwitchContentOffsetX();
-    if ((direction_ == TextDirection::RTL &&
-        ((isOn_.value() && dragOffsetX_ - contentOffset > mainSize / 2) ||
-        (!isOn_.value() && dragOffsetX_ - contentOffset <= mainSize / 2))) ||
-        (direction_ != TextDirection::RTL &&
-        ((isOn_.value() && dragOffsetX_ - contentOffset < mainSize / 2) ||
-        (!isOn_.value() && dragOffsetX_ - contentOffset >= mainSize / 2)))) {
+    if ((direction_ == TextDirection::RTL && ((isOn_.value() && dragOffsetX_ - contentOffset > mainSize / 2) ||
+                                                 (!isOn_.value() && dragOffsetX_ - contentOffset <= mainSize / 2))) ||
+        (direction_ != TextDirection::RTL && ((isOn_.value() && dragOffsetX_ - contentOffset < mainSize / 2) ||
+                                                 (!isOn_.value() && dragOffsetX_ - contentOffset >= mainSize / 2)))) {
         OnClick();
     }
     isDragEvent_ = false;

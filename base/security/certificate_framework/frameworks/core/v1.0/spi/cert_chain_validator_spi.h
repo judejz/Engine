@@ -23,8 +23,9 @@
 typedef struct HcfCertChainValidatorSpi HcfCertChainValidatorSpi;
 
 struct HcfCertChainValidatorSpi {
-    CfObjectBase base;
-    CfResult (*engineValidate)(HcfCertChainValidatorSpi *self, const CfArray *certsList);
+  CfObjectBase base;
+  CfResult (*engineValidate)(HcfCertChainValidatorSpi *self,
+                             const CfArray *certsList);
 };
 
 #endif // CF_CERT_CHAIN_VALIDATOR_SPI_H

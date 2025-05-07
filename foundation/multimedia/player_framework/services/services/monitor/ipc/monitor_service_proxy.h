@@ -20,18 +20,19 @@
 
 namespace OHOS {
 namespace Media {
-class MonitorServiceProxy : public IRemoteProxy<IStandardMonitorService>, public NoCopyable {
+class MonitorServiceProxy : public IRemoteProxy<IStandardMonitorService>,
+                            public NoCopyable {
 public:
-    explicit MonitorServiceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MonitorServiceProxy();
+  explicit MonitorServiceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MonitorServiceProxy();
 
-    int32_t Click() override;
-    int32_t EnableMonitor() override;
-    int32_t DisableMonitor() override;
+  int32_t Click() override;
+  int32_t EnableMonitor() override;
+  int32_t DisableMonitor() override;
 
 private:
-    int32_t SendIpc(uint32_t code);
-    static inline BrokerDelegator<MonitorServiceProxy> delegator_;
+  int32_t SendIpc(uint32_t code);
+  static inline BrokerDelegator<MonitorServiceProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

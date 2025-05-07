@@ -22,18 +22,18 @@
 namespace OHOS {
 namespace Media {
 enum class VibrationType {
-    VIBRATION_RINGTONE = 0,
-    VIBRATION_SYSTEM_TONE,
+  VIBRATION_RINGTONE = 0,
+  VIBRATION_SYSTEM_TONE,
 };
 
 class SystemSoundVibrator {
 public:
-    static int32_t StartVibrator(VibrationType type);
-    static int32_t StartVibratorForSystemTone(const std::string &hapticUri);
-    static int32_t StopVibrator();
+  static int32_t StartVibrator(VibrationType type);
+  static int32_t StartVibratorForSystemTone(const std::string &hapticUri);
+  static int32_t StopVibrator();
 
 private:
-    static int32_t ExtractFd(const std::string& hapticsUri);
+  static int32_t ExtractFd(const std::string &hapticsUri);
 };
 } // namespace Media
 } // namespace OHOS

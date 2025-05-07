@@ -18,88 +18,110 @@
 
 #include <string>
 
-#include "kvdb_properties.h"
 #include "generic_kvdb.h"
+#include "kvdb_properties.h"
 
 namespace DistributedDB {
 class DatabaseOper {
 public:
-    virtual ~DatabaseOper() {};
+  virtual ~DatabaseOper(){};
 
-    virtual int Rekey(const CipherPassword &passwd) = 0;
+  virtual int Rekey(const CipherPassword &passwd) = 0;
 
-    virtual int Import(const std::string &filePath, const CipherPassword &passwd) = 0;
+  virtual int Import(const std::string &filePath,
+                     const CipherPassword &passwd) = 0;
 
-    virtual int Export(const std::string &filePath, const CipherPassword &passwd) const = 0;
+  virtual int Export(const std::string &filePath,
+                     const CipherPassword &passwd) const = 0;
 
-    void SetLocalDevId(const std::string &deviceId);
+  void SetLocalDevId(const std::string &deviceId);
 
-    int RekeyRecover(const KvDBProperties &property);
+  int RekeyRecover(const KvDBProperties &property);
 
-    int ClearImportTempFile(const KvDBProperties &property) const;
+  int ClearImportTempFile(const KvDBProperties &property) const;
 
-    int ClearExportedTempFiles(const KvDBProperties &property) const;
+  int ClearExportedTempFiles(const KvDBProperties &property) const;
 
 protected:
-    int ExecuteRekey(const CipherPassword &passwd, const KvDBProperties &property);
+  int ExecuteRekey(const CipherPassword &passwd,
+                   const KvDBProperties &property);
 
-    virtual bool RekeyPreHandle(const CipherPassword &passwd, int &errCode) = 0;
+  virtual bool RekeyPreHandle(const CipherPassword &passwd, int &errCode) = 0;
 
-    virtual int BackupDb(const CipherPassword &passwd) const = 0;
+  virtual int BackupDb(const CipherPassword &passwd) const = 0;
 
-    virtual int CloseStorages() = 0;
+  virtual int CloseStorages() = 0;
 
-    virtual int RekeyPostHandle(const CipherPassword &passwd) = 0;
+  virtual int RekeyPostHandle(const CipherPassword &passwd) = 0;
 
-    int GetCtrlFilePrefix(const KvDBProperties &property, std::string &filePrefix) const;
+  int GetCtrlFilePrefix(const KvDBProperties &property,
+                        std::string &filePrefix) const;
 
-    virtual int ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-        const std::string &dbDir) const = 0;
+  virtual int ExportAllDatabases(const std::string &currentDir,
+                                 const CipherPassword &passwd,
+                                 const std::string &dbDir) const = 0;
 
-    static int RemoveFile(const std::string &fileName);
+  static int RemoveFile(const std::string &fileName);
 
-    // import begin
-    int ExecuteImport(const std::string &filePath, const CipherPassword &passwd, const KvDBProperties &property) const;
+  // import begin
+  int ExecuteImport(const std::string &filePath, const CipherPassword &passwd,
+                    const KvDBProperties &property) const;
 
-    virtual int BackupCurrentDatabase(const ImportFileInfo &info) const = 0;
+  virtual int BackupCurrentDatabase(const ImportFileInfo &info) const = 0;
 
-    virtual int ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const = 0;
+  virtual int ImportUnpackedDatabase(const ImportFileInfo &info,
+                                     const CipherPassword &srcPasswd) const = 0;
 
-    virtual int ImportPostHandle() const = 0;
+  virtual int ImportPostHandle() const = 0;
 
-    // export begin
-    int ExecuteExport(const std::string &filePath, const CipherPassword &passwd, const KvDBProperties &property) const;
+  // export begin
+  int ExecuteExport(const std::string &filePath, const CipherPassword &passwd,
+                    const KvDBProperties &property) const;
 
 private:
-    int CreateStatusCtrlFile(const KvDBProperties &property, std::string &orgCtrlFile, std::string &newCtrlFile);
+  int CreateStatusCtrlFile(const KvDBProperties &property,
+                           std::string &orgCtrlFile, std::string &newCtrlFile);
 
-    static int RenameStatusCtrlFile(const std::string &orgCtrlFile, const std::string &newCtrlFile);
+  static int RenameStatusCtrlFile(const std::string &orgCtrlFile,
+                                  const std::string &newCtrlFile);
 
-    int RecoverPrehandle(int dbType, const std::string &dir, const std::string &fileName);
+  int RecoverPrehandle(int dbType, const std::string &dir,
+                       const std::string &fileName);
 
-    int RemoveDbDir(const std::string &dir, int dbType, bool isNeedDelDir = true);
+  int RemoveDbDir(const std::string &dir, int dbType, bool isNeedDelDir = true);
 
-    static int GetWorkDir(const KvDBProperties &property, std::string &workDir);
+  static int GetWorkDir(const KvDBProperties &property, std::string &workDir);
 
-    int RemoveDbFiles(const std::string &dir, const std::vector<std::string> &dbNameList, bool isNeedDelDir = true);
+  int RemoveDbFiles(const std::string &dir,
+                    const std::vector<std::string> &dbNameList,
+                    bool isNeedDelDir = true);
 
-    static void InitImportFileInfo(ImportFileInfo &info, const KvDBProperties &property);
+  static void InitImportFileInfo(ImportFileInfo &info,
+                                 const KvDBProperties &property);
 
-    int UnpackAndCheckImportedFile(const std::string &srcFile, const ImportFileInfo &info,
-        const KvDBProperties &property) const;
+  int UnpackAndCheckImportedFile(const std::string &srcFile,
+                                 const ImportFileInfo &info,
+                                 const KvDBProperties &property) const;
 
-    int RecoverImportedBackFiles(const std::string &dir, const std::string &fileName, int dbType) const;
+  int RecoverImportedBackFiles(const std::string &dir,
+                               const std::string &fileName, int dbType) const;
 
-    int RemoveImportedBackFiles(const std::string &backupDir, const std::string &ctrlFileName, int dbType) const;
+  int RemoveImportedBackFiles(const std::string &backupDir,
+                              const std::string &ctrlFileName,
+                              int dbType) const;
 
-    int PackExportedDatabase(const std::string &fileDir, const std::string &packedFile,
-        const KvDBProperties &property) const;
+  int PackExportedDatabase(const std::string &fileDir,
+                           const std::string &packedFile,
+                           const KvDBProperties &property) const;
 
-    int CheckSecurityOption(const std::string &filePath, const KvDBProperties &property) const;
+  int CheckSecurityOption(const std::string &filePath,
+                          const KvDBProperties &property) const;
 
-    int CreateBackupDirForExport(const KvDBProperties &property, std::string &currentDir, std::string &backupDir) const;
+  int CreateBackupDirForExport(const KvDBProperties &property,
+                               std::string &currentDir,
+                               std::string &backupDir) const;
 
-    std::string deviceId_;
+  std::string deviceId_;
 };
 } // namespace DistributedDB
 

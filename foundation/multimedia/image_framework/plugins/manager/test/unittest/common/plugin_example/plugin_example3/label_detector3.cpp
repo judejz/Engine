@@ -28,26 +28,18 @@ namespace PluginExample {
 using std::string;
 const string LabelDetector3::RESULT_STR = "LabelDetector3";
 
-LabelDetector3::LabelDetector3()
-{
-    IMAGE_LOGD("call LabelDetector3().");
+LabelDetector3::LabelDetector3() { IMAGE_LOGD("call LabelDetector3()."); }
+
+LabelDetector3::~LabelDetector3() { IMAGE_LOGD("call ~LabelDetector3()."); }
+
+bool LabelDetector3::Prepare() {
+  IMAGE_LOGD("call Prepare().");
+  return true;
 }
 
-LabelDetector3::~LabelDetector3()
-{
-    IMAGE_LOGD("call ~LabelDetector3().");
-}
-
-bool LabelDetector3::Prepare()
-{
-    IMAGE_LOGD("call Prepare().");
-    return true;
-}
-
-string LabelDetector3::Process()
-{
-    IMAGE_LOGD("call Process().");
-    return RESULT_STR;
+string LabelDetector3::Process() {
+  IMAGE_LOGD("call Process().");
+  return RESULT_STR;
 }
 } // namespace PluginExample
 } // namespace OHOS

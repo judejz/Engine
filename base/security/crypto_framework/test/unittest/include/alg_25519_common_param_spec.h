@@ -16,32 +16,46 @@
 #ifndef ALG_25519_COMMON_PARAM_SPEC_H
 #define ALG_25519_COMMON_PARAM_SPEC_H
 
-#include <stdint.h>
 #include "asy_key_generator.h"
 #include "detailed_alg_25519_key_params.h"
 #include "result.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult ConstructAlg25519KeyPairParamsSpec(const char *algoName, bool choose, HcfAsyKeyParamsSpec **spec);
-HcfResult ConstructAlg25519PubKeyParamsSpec(const char *algoName, bool choose, HcfAsyKeyParamsSpec **spec);
-HcfResult ConstructAlg25519PriKeyParamsSpec(const char *algoName, bool choose, HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructAlg25519KeyPairParamsSpec(const char *algoName, bool choose,
+                                             HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructAlg25519PubKeyParamsSpec(const char *algoName, bool choose,
+                                            HcfAsyKeyParamsSpec **spec);
+HcfResult ConstructAlg25519PriKeyParamsSpec(const char *algoName, bool choose,
+                                            HcfAsyKeyParamsSpec **spec);
 
-HcfResult TestHcfAsyKeyGeneratorCreate(const char *algName, HcfAsyKeyGenerator **generator);
-HcfResult TestGenerateKeyPair(HcfAsyKeyGenerator *generator, HcfKeyPair **keyPair);
-HcfResult TestKeyGeneratorAndGenerateKeyPair(const char *algName, HcfAsyKeyGenerator **generator, HcfKeyPair **keyPair);
-HcfResult TestGenerateConvertKey(HcfAsyKeyGenerator *generator, HcfBlob *pubKeyBlob, HcfBlob *priKeyBlob,
-    HcfKeyPair **keyPair);
-HcfResult TestGenerateKeyPairAndConvertKey(const char *algName, HcfAsyKeyGenerator **generator, HcfBlob *pubKeyBlob,
-    HcfBlob *priKeyBlob, HcfKeyPair **keyPair);
-HcfResult TestCreateKeyPairParamsSpecAndGeneratorBySpec(const char *algName, bool choose,
-    HcfAsyKeyParamsSpec **paramSpec, HcfAsyKeyGeneratorBySpec **generator);
-HcfResult TestCreatePubKeyParamsSpecAndGeneratorBySpec(const char *algName, bool choose,
-    HcfAsyKeyParamsSpec **paramSpec, HcfAsyKeyGeneratorBySpec **generator);
-HcfResult TestCreatePriKeyParamsSpecAndGeneratorBySpec(const char *algName, bool choose,
-    HcfAsyKeyParamsSpec **paramSpec, HcfAsyKeyGeneratorBySpec **generator);
+HcfResult TestHcfAsyKeyGeneratorCreate(const char *algName,
+                                       HcfAsyKeyGenerator **generator);
+HcfResult TestGenerateKeyPair(HcfAsyKeyGenerator *generator,
+                              HcfKeyPair **keyPair);
+HcfResult TestKeyGeneratorAndGenerateKeyPair(const char *algName,
+                                             HcfAsyKeyGenerator **generator,
+                                             HcfKeyPair **keyPair);
+HcfResult TestGenerateConvertKey(HcfAsyKeyGenerator *generator,
+                                 HcfBlob *pubKeyBlob, HcfBlob *priKeyBlob,
+                                 HcfKeyPair **keyPair);
+HcfResult TestGenerateKeyPairAndConvertKey(const char *algName,
+                                           HcfAsyKeyGenerator **generator,
+                                           HcfBlob *pubKeyBlob,
+                                           HcfBlob *priKeyBlob,
+                                           HcfKeyPair **keyPair);
+HcfResult TestCreateKeyPairParamsSpecAndGeneratorBySpec(
+    const char *algName, bool choose, HcfAsyKeyParamsSpec **paramSpec,
+    HcfAsyKeyGeneratorBySpec **generator);
+HcfResult TestCreatePubKeyParamsSpecAndGeneratorBySpec(
+    const char *algName, bool choose, HcfAsyKeyParamsSpec **paramSpec,
+    HcfAsyKeyGeneratorBySpec **generator);
+HcfResult TestCreatePriKeyParamsSpecAndGeneratorBySpec(
+    const char *algName, bool choose, HcfAsyKeyParamsSpec **paramSpec,
+    HcfAsyKeyGeneratorBySpec **generator);
 
 #ifdef __cplusplus
 }

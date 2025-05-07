@@ -14,8 +14,8 @@
  */
 
 #include "backendnativecalling_fuzzer.h"
-#include "ecmascript/napi/include/jsnapi.h"
 #include "agent/debugger_impl.h"
+#include "ecmascript/napi/include/jsnapi.h"
 #include "tooling/backend/js_pt_hooks.h"
 
 using namespace panda;
@@ -25,43 +25,42 @@ using namespace panda::ecmascript::tooling;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-    void BackendNativeCallingFuzzTest(const uint8_t* data, size_t size)
-    {
-        int32_t input = 0;
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        {
-            if (size <= 0) {
-                return;
-            }
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-            const int32_t MaxMemory = 1073741824;
-            if (input > MaxMemory) {
-                input = MaxMemory;
-            }
-            using JSPtLocation = tooling::JSPtLocation;
-            EntityId methodId(input);
-            uint32_t bytecodeOffset = 0;
-            auto debugger = std::make_unique<DebuggerImpl>(vm, nullptr, nullptr);
-            std::unique_ptr<JSPtHooks> jspthooks = std::make_unique<JSPtHooks>(debugger.get());
-            JSPtLocation ptLocation1(nullptr, methodId, bytecodeOffset);
-            jspthooks->NativeCalling(nullptr);
-        }
-        JSNApi::DestroyJSVM(vm);
+void BackendNativeCallingFuzzTest(const uint8_t *data, size_t size) {
+  int32_t input = 0;
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  {
+    if (size <= 0) {
+      return;
     }
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+    const int32_t MaxMemory = 1073741824;
+    if (input > MaxMemory) {
+      input = MaxMemory;
+    }
+    using JSPtLocation = tooling::JSPtLocation;
+    EntityId methodId(input);
+    uint32_t bytecodeOffset = 0;
+    auto debugger = std::make_unique<DebuggerImpl>(vm, nullptr, nullptr);
+    std::unique_ptr<JSPtHooks> jspthooks =
+        std::make_unique<JSPtHooks>(debugger.get());
+    JSPtLocation ptLocation1(nullptr, methodId, bytecodeOffset);
+    jspthooks->NativeCalling(nullptr);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BackendNativeCallingFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BackendNativeCallingFuzzTest(data, size);
+  return 0;
 }

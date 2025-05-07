@@ -24,66 +24,54 @@ namespace NetStack {
 namespace TlsSocket {
 SecureData::SecureData() : data_(std::make_unique<char[]>(0)) {}
 
-SecureData::~SecureData()
-{
-    if (memset_s(data_.get(), length_, 0, length_) != EOK) {
-        NETSTACK_LOGE("memcpy_s failed!");
-    }
+SecureData::~SecureData() {
+  if (memset_s(data_.get(), length_, 0, length_) != EOK) {
+    NETSTACK_LOGE("memcpy_s failed!");
+  }
 }
 
 SecureData::SecureData(const std::string &secureData)
-    : length_(secureData.length()), data_(std::make_unique<char[]>(length_ + 1))
-{
-    if (length_ == 0) {
-        return;
+    : length_(secureData.length()),
+      data_(std::make_unique<char[]>(length_ + 1)) {
+  if (length_ == 0) {
+    return;
+  }
+  data_.get()[length_] = 0;
+  if (memcpy_s(data_.get(), length_, secureData.c_str(), length_) != EOK) {
+    NETSTACK_LOGE("memcpy_s failed!");
+    return;
+  }
+}
+
+SecureData::SecureData(const uint8_t *secureData, size_t length) {
+  data_ = std::make_unique<char[]>(length + 1);
+  length_ = length;
+  data_.get()[length_] = 0;
+  if (memcpy_s(data_.get(), length_, secureData, length_) != EOK) {
+    NETSTACK_LOGE("memcpy_s failed!");
+  }
+}
+
+SecureData::SecureData(const SecureData &secureData) { *this = secureData; }
+
+SecureData &SecureData::operator=(const SecureData &secureData) {
+  if (this != &secureData) {
+    if (secureData.Length() == 0) {
+      return *this;
     }
+    length_ = secureData.Length();
+    data_ = std::make_unique<char[]>(length_ + 1);
     data_.get()[length_] = 0;
-    if (memcpy_s(data_.get(), length_, secureData.c_str(), length_) != EOK) {
-        NETSTACK_LOGE("memcpy_s failed!");
-        return;
+    if (memcpy_s(data_.get(), length_, secureData.Data(), length_) != EOK) {
+      NETSTACK_LOGE("memcpy_s failed!");
     }
+  }
+  return *this;
 }
 
-SecureData::SecureData(const uint8_t *secureData, size_t length)
-{
-    data_ = std::make_unique<char[]>(length + 1);
-    length_ = length;
-    data_.get()[length_] = 0;
-    if (memcpy_s(data_.get(), length_, secureData, length_) != EOK) {
-        NETSTACK_LOGE("memcpy_s failed!");
-    }
-}
+const char *SecureData::Data() const { return data_.get(); }
 
-SecureData::SecureData(const SecureData &secureData)
-{
-    *this = secureData;
-}
-
-SecureData &SecureData::operator=(const SecureData &secureData)
-{
-    if (this != &secureData) {
-        if (secureData.Length() == 0) {
-            return *this;
-        }
-        length_ = secureData.Length();
-        data_ = std::make_unique<char[]>(length_ + 1);
-        data_.get()[length_] = 0;
-        if (memcpy_s(data_.get(), length_, secureData.Data(), length_) != EOK) {
-            NETSTACK_LOGE("memcpy_s failed!");
-        }
-    }
-    return *this;
-}
-
-const char *SecureData::Data() const
-{
-    return data_.get();
-}
-
-size_t SecureData::Length() const
-{
-    return length_;
-}
+size_t SecureData::Length() const { return length_; }
 } // namespace TlsSocket
 } // namespace NetStack
 } // namespace OHOS

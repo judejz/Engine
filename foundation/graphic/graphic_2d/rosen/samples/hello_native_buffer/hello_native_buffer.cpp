@@ -13,38 +13,35 @@
  * limitations under the License.
  */
 
-#include "native_buffer.h"
-
 #include <cstddef>
 #include <iostream>
 #include <ostream>
 #include <thread>
 #include <unistd.h>
 
-#include "surface_buffer_impl.h"
 #include "buffer_log.h"
+#include "native_buffer.h"
+#include "surface_buffer_impl.h"
 
 using namespace OHOS;
 
 namespace {
-#define LOGI(fmt, ...) ::OHOS::HiviewDFX::HiLog::Info(            \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloNativeBuffer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGI(fmt, ...)                                                                                 \
+    ::OHOS::HiviewDFX::HiLog::Info(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
+        "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
-#define LOGE(fmt, ...) ::OHOS::HiviewDFX::HiLog::Error(           \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloNativeBuffer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGE(fmt, ...)                                                                                  \
+    ::OHOS::HiviewDFX::HiLog::Error(::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloNativeBuffer" }, \
+        "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 constexpr uint32_t HARDWARE_BUFFER_REFERENCE_TWICE = 2;
 
-OH_NativeBuffer_Config config {
-    .width = 0x100,
+OH_NativeBuffer_Config config { .width = 0x100,
     .height = 0x100,
     .format = GRAPHIC_PIXEL_FMT_RGBA_8888,
-    .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA
-};
+    .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA };
 
-void CompareOH_NativeBufferConfig(const OH_NativeBuffer_Config &config, const OH_NativeBuffer_Config &checkConfig)
+void CompareOH_NativeBufferConfig(const OH_NativeBuffer_Config& config, const OH_NativeBuffer_Config& checkConfig)
 {
     if (config.width != checkConfig.width) {
         LOGE("OH_NativeBufferConfig width different");
@@ -60,9 +57,9 @@ void CompareOH_NativeBufferConfig(const OH_NativeBuffer_Config &config, const OH
     }
 }
 
-}
+} // namespace
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     LOGI("sample start");
     OH_NativeBuffer* buffer = OH_NativeBuffer_Alloc(&config);
@@ -80,7 +77,7 @@ int32_t main(int32_t argc, const char *argv[])
     CompareOH_NativeBufferConfig(config, checkConfig);
 
     uint32_t hwBufferID = OH_NativeBuffer_GetSeqNum(buffer);
-    OHOS::SurfaceBuffer *sfBuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
+    OHOS::SurfaceBuffer* sfBuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
     uint32_t sfBufferID = sfBuffer->GetSeqNum();
     if (hwBufferID != sfBufferID) {
         LOGE("NativeBufferGetSeqNum occured error");
@@ -90,13 +87,13 @@ int32_t main(int32_t argc, const char *argv[])
         LOGE("NativeBufferReference occured error");
     }
 
-    void *virAddr = nullptr;
+    void* virAddr = nullptr;
     ret = OH_NativeBuffer_Map(buffer, &virAddr);
     if (ret != OHOS::GSERROR_OK) {
         LOGE("NativeBufferMap failed");
     }
 
-    void *sfVirAddr = sfBuffer->GetVirAddr();
+    void* sfVirAddr = sfBuffer->GetVirAddr();
     if (sfVirAddr != virAddr) {
         LOGE("NativeBufferMap occured error");
     }

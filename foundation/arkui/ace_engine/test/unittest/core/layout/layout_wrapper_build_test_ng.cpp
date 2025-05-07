@@ -21,13 +21,14 @@
 #define protected public
 #define private public
 
+#include "test/unittest/core/syntax/mock_lazy_for_each_builder.h"
+
 #include "base/utils/utils.h"
 #include "core/components_ng/layout/layout_wrapper_builder.h"
 #include "core/components_ng/layout/layout_wrapper_node.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/syntax/lazy_for_each_model.h"
 #include "core/components_ng/syntax/lazy_layout_wrapper_builder.h"
-#include "test/unittest/core/syntax/mock_lazy_for_each_builder.h"
 #undef private
 #undef protected
 

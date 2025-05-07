@@ -21,40 +21,39 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void LocalOperatorOneFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<IntegerRef> intValue = IntegerRef::New(vm, (int)size);
-    intValue.operator->();
-    JSNApi::DestroyJSVM(vm);
+void LocalOperatorOneFuzzTest([[maybe_unused]] const uint8_t *data,
+                              size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<IntegerRef> intValue = IntegerRef::New(vm, (int)size);
+  intValue.operator->();
+  JSNApi::DestroyJSVM(vm);
 }
 
-void LocalOperatorTowFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<IntegerRef> intValue = IntegerRef::New(vm, (int)size);
-    intValue.operator*();
-    JSNApi::DestroyJSVM(vm);
+void LocalOperatorTowFuzzTest([[maybe_unused]] const uint8_t *data,
+                              size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<IntegerRef> intValue = IntegerRef::New(vm, (int)size);
+  intValue.operator*();
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::LocalOperatorOneFuzzTest(data, size);
-    OHOS::LocalOperatorTowFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::LocalOperatorOneFuzzTest(data, size);
+  OHOS::LocalOperatorTowFuzzTest(data, size);
+  return 0;
 }

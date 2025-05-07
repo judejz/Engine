@@ -13,15 +13,15 @@
  * limitations under the License.
  */
 
-
 #ifndef VSYNC_VSYNC_CONTROLLER_H
 #define VSYNC_VSYNC_CONTROLLER_H
 
 #include <cstdint>
-#include <refbase.h>
 #include <mutex>
-#include "vsync_generator.h"
+#include <refbase.h>
+
 #include "graphic_common.h"
+#include "vsync_generator.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -32,26 +32,25 @@ public:
         virtual void OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode) = 0;
         virtual ~Callback() = default;
         /* std::pair<id, refresh rate> */
-        virtual void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates) = 0;
+        virtual void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates) = 0;
     };
 
-    VSyncController(const sptr<VSyncGenerator> &geng, int64_t offset);
+    VSyncController(const sptr<VSyncGenerator>& geng, int64_t offset);
     ~VSyncController();
 
     // nocopyable
-    VSyncController(const VSyncController &) = delete;
-    VSyncController &operator=(const VSyncController &) = delete;
+    VSyncController(const VSyncController&) = delete;
+    VSyncController& operator=(const VSyncController&) = delete;
 
     VsyncError SetEnable(bool enable, bool& isGeneratorEnable);
     VsyncError SetCallback(Callback* cb);
     VsyncError SetPhaseOffset(int64_t offset);
 
 private:
-
     void OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode);
     void OnPhaseOffsetChanged(int64_t phaseOffset);
     /* std::pair<id, refresh rate> */
-    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates);
+    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates);
     wptr<VSyncGenerator> generator_;
     std::mutex callbackMutex_;
     Callback* callback_;

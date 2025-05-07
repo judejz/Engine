@@ -26,98 +26,69 @@ using MemDefUseSet = MapleUnorderedSet<OStIdx>;
 
 class MemDefUse {
 public:
-    explicit MemDefUse(MapleAllocator &allocator) : defSet(allocator.Adapter()), useSet(allocator.Adapter()) {}
-    ~MemDefUse();
+  explicit MemDefUse(MapleAllocator &allocator)
+      : defSet(allocator.Adapter()), useSet(allocator.Adapter()) {}
+  ~MemDefUse();
 
-    const MemDefUseSet &GetDefSet() const
-    {
-        return defSet;
-    }
+  const MemDefUseSet &GetDefSet() const { return defSet; }
 
-    MemDefUseSet &GetDefSet()
-    {
-        return defSet;
-    }
+  MemDefUseSet &GetDefSet() { return defSet; }
 
-    const MemDefUseSet &GetUseSet() const
-    {
-        return useSet;
-    }
+  const MemDefUseSet &GetUseSet() const { return useSet; }
 
-    MemDefUseSet &GetUseSet()
-    {
-        return useSet;
-    }
+  MemDefUseSet &GetUseSet() { return useSet; }
 
-    void SetIndependent()
-    {
-        isIndependent = true;
-    }
+  void SetIndependent() { isIndependent = true; }
 
-    bool IsIndependent() const
-    {
-        return isIndependent;
-    }
+  bool IsIndependent() const { return isIndependent; }
 
-    void MergeOthers(MemDefUse &rhs)
-    {
-        if (this == &rhs) {
-            return;
-        }
-        defSet.insert(rhs.defSet.begin(), rhs.defSet.end());
-        useSet.insert(rhs.useSet.begin(), rhs.useSet.end());
-        isIndependent = rhs.isIndependent || isIndependent;
+  void MergeOthers(MemDefUse &rhs) {
+    if (this == &rhs) {
+      return;
     }
+    defSet.insert(rhs.defSet.begin(), rhs.defSet.end());
+    useSet.insert(rhs.useSet.begin(), rhs.useSet.end());
+    isIndependent = rhs.isIndependent || isIndependent;
+  }
 
 private:
-    MemDefUseSet defSet;
-    MemDefUseSet useSet;
-    // The field is set TRUE to indicate that the callee-save and callee-reload instructions do not
-    // conflict with any other memory access instructions.
-    bool isIndependent = false;
+  MemDefUseSet defSet;
+  MemDefUseSet useSet;
+  // The field is set TRUE to indicate that the callee-save and callee-reload
+  // instructions do not conflict with any other memory access instructions.
+  bool isIndependent = false;
 };
 
 using MemDefUsePart = MapleUnorderedMap<BaseNode *, MemDefUse *>;
 using OstTable = MapleVector<OriginalSt>;
 class MemReferenceTable {
 public:
-    MemReferenceTable(MapleAllocator &allocator, MIRFunction &func)
-        : allocator(allocator), func(func), ostTable(allocator.Adapter()), memDefUsePart(allocator.Adapter())
-    {
-    }
-    ~MemReferenceTable() {}
+  MemReferenceTable(MapleAllocator &allocator, MIRFunction &func)
+      : allocator(allocator), func(func), ostTable(allocator.Adapter()),
+        memDefUsePart(allocator.Adapter()) {}
+  ~MemReferenceTable() {}
 
-    MIRFunction &GetFunction()
-    {
-        return func;
-    }
+  MIRFunction &GetFunction() { return func; }
 
-    MemDefUsePart &GetMemDefUsePart()
-    {
-        return memDefUsePart;
-    }
+  MemDefUsePart &GetMemDefUsePart() { return memDefUsePart; }
 
-    OstTable &GetOstTable()
-    {
-        return ostTable;
-    }
+  OstTable &GetOstTable() { return ostTable; }
 
-    MemDefUse *GetOrCreateMemDefUseFromBaseNode(BaseNode *node)
-    {
-        auto iter = memDefUsePart.find(node);
-        if (iter != memDefUsePart.end()) {
-            return iter->second;
-        }
-        auto *newDefUse = allocator.New<MemDefUse>(allocator);
-        memDefUsePart[node] = newDefUse;
-        return newDefUse;
+  MemDefUse *GetOrCreateMemDefUseFromBaseNode(BaseNode *node) {
+    auto iter = memDefUsePart.find(node);
+    if (iter != memDefUsePart.end()) {
+      return iter->second;
     }
+    auto *newDefUse = allocator.New<MemDefUse>(allocator);
+    memDefUsePart[node] = newDefUse;
+    return newDefUse;
+  }
 
 private:
-    MapleAllocator &allocator;
-    MIRFunction &func;
-    OstTable ostTable;
-    MemDefUsePart memDefUsePart;
+  MapleAllocator &allocator;
+  MIRFunction &func;
+  OstTable ostTable;
+  MemDefUsePart memDefUsePart;
 };
-}  // namespace maple
-#endif  // MAPLE_IR_INCLUDE_MEM_REFERENCE_TABLE_H
+} // namespace maple
+#endif // MAPLE_IR_INCLUDE_MEM_REFERENCE_TABLE_H

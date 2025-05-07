@@ -24,64 +24,70 @@
 namespace DistributedDB {
 class SQLiteSingleVerContinueToken {
 public:
-    // For one device.
-    SQLiteSingleVerContinueToken(Timestamp begin, Timestamp end);
+  // For one device.
+  SQLiteSingleVerContinueToken(Timestamp begin, Timestamp end);
 
-    // For one device in query sync.
-    SQLiteSingleVerContinueToken(const SyncTimeRange &timeRange, const QueryObject &queryObject);
+  // For one device in query sync.
+  SQLiteSingleVerContinueToken(const SyncTimeRange &timeRange,
+                               const QueryObject &queryObject);
 
-    // For multiple device.
-    explicit SQLiteSingleVerContinueToken(MulDevTimeRanges timeRanges);
+  // For multiple device.
+  explicit SQLiteSingleVerContinueToken(MulDevTimeRanges timeRanges);
 
-    ~SQLiteSingleVerContinueToken();
+  ~SQLiteSingleVerContinueToken();
 
-    /*
-     * function: Check the magic number at the beginning and end of the SingleVerContinueToken.
-     * returnValue: Return true if the begin and end magic number is OK.
-     *              Return false if the begin or end magic number is error.
-     */
-    bool CheckValid() const;
+  /*
+   * function: Check the magic number at the beginning and end of the
+   * SingleVerContinueToken. returnValue: Return true if the begin and end magic
+   * number is OK. Return false if the begin or end magic number is error.
+   */
+  bool CheckValid() const;
 
-    Timestamp GetQueryBeginTime() const;
-    Timestamp GetQueryEndTime() const;
-    Timestamp GetDeletedBeginTime() const;
-    Timestamp GetDeletedEndTime() const;
+  Timestamp GetQueryBeginTime() const;
+  Timestamp GetQueryEndTime() const;
+  Timestamp GetDeletedBeginTime() const;
+  Timestamp GetDeletedEndTime() const;
 
-    void SetNextBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime);
-    const MulDevTimeRanges &GetTimeRanges();
-    void SetDeletedNextBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime);
-    const MulDevTimeRanges &GetDeletedTimeRanges() const;
+  void SetNextBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime);
+  const MulDevTimeRanges &GetTimeRanges();
+  void SetDeletedNextBeginTime(const DeviceID &deviceID,
+                               Timestamp nextBeginTime);
+  const MulDevTimeRanges &GetDeletedTimeRanges() const;
 
-    void FinishGetQueryData();
-    void FinishGetDeletedData();
+  void FinishGetQueryData();
+  void FinishGetDeletedData();
 
-    bool IsGetQueryDataFinished() const;
-    bool IsGetDeletedDataFinished() const;
+  bool IsGetQueryDataFinished() const;
+  bool IsGetDeletedDataFinished() const;
 
-    bool IsQuerySync() const;
-    QueryObject GetQuery() const;
+  bool IsQuerySync() const;
+  QueryObject GetQuery() const;
 
-    std::pair<int, sqlite3_stmt *> GetCloudQueryStmt(sqlite3 *db, bool forcePush, bool &stepNext,
-        const CloudWaterType mode);
-    void ReleaseCloudQueryStmt();
+  std::pair<int, sqlite3_stmt *> GetCloudQueryStmt(sqlite3 *db, bool forcePush,
+                                                   bool &stepNext,
+                                                   const CloudWaterType mode);
+  void ReleaseCloudQueryStmt();
 
-    void SetUser(const std::string &user);
+  void SetUser(const std::string &user);
+
 private:
-    void RemovePrevDevAndSetBeginTime(const DeviceID &deviceID, Timestamp nextBeginTime, MulDevTimeRanges &timeRanges);
+  void RemovePrevDevAndSetBeginTime(const DeviceID &deviceID,
+                                    Timestamp nextBeginTime,
+                                    MulDevTimeRanges &timeRanges);
 
-    Timestamp GetBeginTimestamp(const MulDevTimeRanges &timeRanges) const;
-    Timestamp GetEndTimestamp(const MulDevTimeRanges &timeRanges) const;
+  Timestamp GetBeginTimestamp(const MulDevTimeRanges &timeRanges) const;
+  Timestamp GetEndTimestamp(const MulDevTimeRanges &timeRanges) const;
 
-    static const unsigned int MAGIC_BEGIN = 0x600D0AC7;  // for token guard
-    static const unsigned int MAGIC_END = 0x0AC7600D;    // for token guard
-    unsigned int magicBegin_ = MAGIC_BEGIN;
-    std::map<DeviceID, QueryObject> queryObject_;
-    MulDevTimeRanges timeRanges_;
-    MulDevTimeRanges deleteTimeRanges_;
-    unsigned int magicEnd_ = MAGIC_END;
+  static const unsigned int MAGIC_BEGIN = 0x600D0AC7; // for token guard
+  static const unsigned int MAGIC_END = 0x0AC7600D;   // for token guard
+  unsigned int magicBegin_ = MAGIC_BEGIN;
+  std::map<DeviceID, QueryObject> queryObject_;
+  MulDevTimeRanges timeRanges_;
+  MulDevTimeRanges deleteTimeRanges_;
+  unsigned int magicEnd_ = MAGIC_END;
 
-    sqlite3_stmt *queryDataStmt_ = nullptr;
-    std::string user_;
+  sqlite3_stmt *queryDataStmt_ = nullptr;
+  std::string user_;
 };
-}  // namespace DistributedDB
-#endif  // SQLITE_SINGLE_VER_CONTINUE_TOKEN_H
+} // namespace DistributedDB
+#endif // SQLITE_SINGLE_VER_CONTINUE_TOKEN_H

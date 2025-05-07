@@ -20,49 +20,51 @@
 
 namespace panda::ecmascript::kungfu {
 struct ARKConst {
-    LLVMStackMapType::IntType offset;
+  LLVMStackMapType::IntType offset;
 };
 
 struct ArkStackMapHeader {
-    uint32_t secSize;
-    uint32_t callsiteNum;
+  uint32_t secSize;
+  uint32_t callsiteNum;
 };
 
 #pragma pack(1)
 struct CallsiteHeader {
-    uint32_t calliteOffsetInTxtSec {0}; // relative text start addr
-    uint32_t stackmapOffsetInSMSec{0}; // relative stackmap start addr
-    uint32_t deoptOffset {0};
-    uint16_t stackmapNum {0};
-    uint16_t deoptNum {0};
+  uint32_t calliteOffsetInTxtSec{0}; // relative text start addr
+  uint32_t stackmapOffsetInSMSec{0}; // relative stackmap start addr
+  uint32_t deoptOffset{0};
+  uint16_t stackmapNum{0};
+  uint16_t deoptNum{0};
 };
-#pragma pack ()
+#pragma pack()
 
 /* <vregId and kind, value> */
 struct ARKDeopt {
-    LLVMStackMapType::VRegId id; // deoptid
-    LocationTy::Kind kind;
-    std::variant<LLVMStackMapType::IntType, LLVMStackMapType::LargeInt, LLVMStackMapType::DwarfRegAndOffsetType> value;
+  LLVMStackMapType::VRegId id; // deoptid
+  LocationTy::Kind kind;
+  std::variant<LLVMStackMapType::IntType, LLVMStackMapType::LargeInt,
+               LLVMStackMapType::DwarfRegAndOffsetType>
+      value;
 };
 
 struct ARKCallsite {
-    CallsiteHeader head;
-    LLVMStackMapType::CallSiteInfo stackmaps;
-    std::vector<kungfu::ARKDeopt> callsite2Deopt;
-    bool operator < (const ARKCallsite & x) const
-    {
-        return head.calliteOffsetInTxtSec < x.head.calliteOffsetInTxtSec;
-    }
-    uint32_t CalHeadSize() const;
-    uint32_t CalStackMapSize(Triple triple) const;
+  CallsiteHeader head;
+  LLVMStackMapType::CallSiteInfo stackmaps;
+  std::vector<kungfu::ARKDeopt> callsite2Deopt;
+  bool operator<(const ARKCallsite &x) const {
+    return head.calliteOffsetInTxtSec < x.head.calliteOffsetInTxtSec;
+  }
+  uint32_t CalHeadSize() const;
+  uint32_t CalStackMapSize(Triple triple) const;
 };
 
 struct ARKCallsiteAOTFileInfo {
-    ArkStackMapHeader secHead;
-    std::vector<ARKCallsite> callsites;
+  ArkStackMapHeader secHead;
+  std::vector<ARKCallsite> callsites;
 };
 using ArkStackMap = LLVMStackMapType::CallSiteInfo;
-using CalleeRegAndOffsetVec = std::vector<LLVMStackMapType::DwarfRegAndOffsetType>;
+using CalleeRegAndOffsetVec =
+    std::vector<LLVMStackMapType::DwarfRegAndOffsetType>;
 // * ArkStackMap layout as the following:
 //               +-----------------------------------------+ ---------
 //               |                 secSize                 |         ^
@@ -94,4 +96,4 @@ using CalleeRegAndOffsetVec = std::vector<LLVMStackMapType::DwarfRegAndOffsetTyp
 //
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 } // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_ARK_STACKMAP_H
+#endif // ECMASCRIPT_ARK_STACKMAP_H

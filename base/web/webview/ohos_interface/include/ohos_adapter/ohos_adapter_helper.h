@@ -52,9 +52,9 @@
 #include "power_mgr_client_adapter.h"
 #include "print_manager_adapter.h"
 #include "screen_capture_adapter.h"
+#include "sensor_adapter.h"
 #include "soc_perf_client_adapter.h"
 #include "system_properties_adapter.h"
-#include "sensor_adapter.h"
 
 namespace OHOS::NWeb {
 class OhosAdapterHelper {

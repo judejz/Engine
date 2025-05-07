@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "command/rs_node_showing_command.h"
 
 using namespace testing;

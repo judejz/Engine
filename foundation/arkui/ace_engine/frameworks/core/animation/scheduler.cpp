@@ -36,7 +36,7 @@ void Scheduler::Start()
     startupTimestamp_ = context->GetTimeFromExternalTimer();
     scheduleId_ = static_cast<int32_t>(context->AddScheduleTask(AceType::Claim(this)));
 
-    displaySync_->RegisterOnFrameWithTimestamp([weak = WeakClaim(this)] (uint64_t nanoTimestamp) {
+    displaySync_->RegisterOnFrameWithTimestamp([weak = WeakClaim(this)](uint64_t nanoTimestamp) {
         auto scheduler = weak.Upgrade();
         CHECK_NULL_VOID(scheduler);
         scheduler->OnFrame(nanoTimestamp);
@@ -109,8 +109,8 @@ bool Scheduler::Animate(const AnimationOption& option, const RefPtr<Curve>& curv
     return context->Animate(option, curve, propertyCallback, finishCallBack);
 }
 
-void Scheduler::OpenImplicitAnimation(const AnimationOption& option, const RefPtr<Curve>& curve,
-    const std::function<void()>& finishCallBack)
+void Scheduler::OpenImplicitAnimation(
+    const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallBack)
 {
     auto context = context_.Upgrade();
     if (context == nullptr) {
@@ -132,8 +132,7 @@ bool Scheduler::CloseImplicitAnimation()
     return context->CloseImplicitAnimation();
 }
 
-void Scheduler::AddKeyFrame(
-    float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback)
+void Scheduler::AddKeyFrame(float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback)
 {
     auto context = context_.Upgrade();
     if (context == nullptr) {

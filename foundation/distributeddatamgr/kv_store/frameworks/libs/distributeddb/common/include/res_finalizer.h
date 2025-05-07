@@ -16,26 +16,29 @@
 #ifndef RES_FINALIZER_H
 #define RES_FINALIZER_H
 
-#include <functional>
 #include "macro_utils.h"
+#include <functional>
 
 namespace DistributedDB {
-// RAII style resource finalizer for using in functions where the resource should be finalized before each return after
-// the resource had been allocated. Just create an instance as function local stack variable and provide finalizer
-// function after where the resource allocated. Suggest using this RAII style instead of using goto statement.
+// RAII style resource finalizer for using in functions where the resource
+// should be finalized before each return after the resource had been allocated.
+// Just create an instance as function local stack variable and provide
+// finalizer function after where the resource allocated. Suggest using this
+// RAII style instead of using goto statement.
 class ResFinalizer {
 public:
-    explicit ResFinalizer(const std::function<void(void)> &inFinalizer) : finalizer_(inFinalizer) {}
-    ~ResFinalizer()
-    {
-        if (finalizer_) {
-            finalizer_();
-        }
+  explicit ResFinalizer(const std::function<void(void)> &inFinalizer)
+      : finalizer_(inFinalizer) {}
+  ~ResFinalizer() {
+    if (finalizer_) {
+      finalizer_();
     }
+  }
 
-    DISABLE_COPY_ASSIGN_MOVE(ResFinalizer);
+  DISABLE_COPY_ASSIGN_MOVE(ResFinalizer);
+
 private:
-    std::function<void(void)> finalizer_;
+  std::function<void(void)> finalizer_;
 };
 } // namespace DistributedDB
 #endif // RES_FINALIZER_H

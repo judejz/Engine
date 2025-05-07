@@ -26,51 +26,38 @@ namespace maplebe {
  */
 class RTSupport {
 public:
-    static RTSupport &GetRTSupportInstance()
-    {
-        static RTSupport RtSupport;
-        return RtSupport;
-    }
-    uint64_t GetObjectAlignment() const
-    {
-        return kObjectAlignment;
-    }
-    int64_t GetArrayContentOffset() const
-    {
-        return kArrayContentOffset;
-    }
-    int64_t GetArrayLengthOffset() const
-    {
-        return kArrayLengthOffset;
-    }
-    uint64_t GetFieldSize() const
-    {
-        return kRefFieldSize;
-    }
-    uint64_t GetFieldAlign() const
-    {
-        return kRefFieldAlign;
-    }
+  static RTSupport &GetRTSupportInstance() {
+    static RTSupport RtSupport;
+    return RtSupport;
+  }
+  uint64_t GetObjectAlignment() const { return kObjectAlignment; }
+  int64_t GetArrayContentOffset() const { return kArrayContentOffset; }
+  int64_t GetArrayLengthOffset() const { return kArrayLengthOffset; }
+  uint64_t GetFieldSize() const { return kRefFieldSize; }
+  uint64_t GetFieldAlign() const { return kRefFieldAlign; }
 
 protected:
-    static constexpr uint64_t kObjectAlignment = 8;
+  static constexpr uint64_t kObjectAlignment = 8;
 
 #ifdef USE_32BIT_REF
-    static constexpr uint32_t kRefFieldSize = 4;
-    static constexpr uint32_t kRefFieldAlign = 4;
+  static constexpr uint32_t kRefFieldSize = 4;
+  static constexpr uint32_t kRefFieldAlign = 4;
 #else
-    static constexpr uint32_t kRefFieldSize = 8;
-    static constexpr uint32_t kRefFieldAlign = 8;
+  static constexpr uint32_t kRefFieldSize = 8;
+  static constexpr uint32_t kRefFieldAlign = 8;
 #endif /* USE_32BIT_REF */
-    /* The array length offset is fixed since CONTENT_OFFSET is fixed to simplify code */
-    static constexpr int64_t kArrayLengthOffset = 12; /* shadow + monitor + [padding] */
-    /* The array content offset is aligned to 8B to alow hosting of size-8B elements */
-    static constexpr int64_t kArrayContentOffset = 16; /* fixed */
+  /* The array length offset is fixed since CONTENT_OFFSET is fixed to simplify
+   * code */
+  static constexpr int64_t kArrayLengthOffset =
+      12; /* shadow + monitor + [padding] */
+  /* The array content offset is aligned to 8B to alow hosting of size-8B
+   * elements */
+  static constexpr int64_t kArrayContentOffset = 16; /* fixed */
 
 private:
-    RTSupport() {}
-    static const std::string kObjectMapSectionName;
-    static const std::string kGctibLabelArrayOfObject;
+  RTSupport() {}
+  static const std::string kObjectMapSectionName;
+  static const std::string kGctibLabelArrayOfObject;
 };
 } /* namespace maplebe */
 

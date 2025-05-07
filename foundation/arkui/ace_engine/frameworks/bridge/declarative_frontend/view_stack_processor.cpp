@@ -327,8 +327,7 @@ RefPtr<GestureListenerComponent> ViewStackProcessor::GetClickGestureListenerComp
         }
     }
 
-    RefPtr<GestureListenerComponent> clickGestureComponent =
-        AceType::MakeRefPtr<OHOS::Ace::GestureListenerComponent>();
+    RefPtr<GestureListenerComponent> clickGestureComponent = AceType::MakeRefPtr<OHOS::Ace::GestureListenerComponent>();
     wrappingComponentsMap.emplace("click_gesture", clickGestureComponent);
     return clickGestureComponent;
 }
@@ -436,10 +435,8 @@ void ViewStackProcessor::Push(const RefPtr<Component>& component, bool isCustomV
         GetBoxComponent();
     }
 #else
-    bool isAccessEnable =
-        AceApplicationInfo::GetInstance().IsAccessibilityEnabled()
-        || SystemProperties::GetAccessibilityEnabled()
-        || SystemProperties::GetDebugBoundaryEnabled();
+    bool isAccessEnable = AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
+                          SystemProperties::GetAccessibilityEnabled() || SystemProperties::GetDebugBoundaryEnabled();
     if (!isCustomView && !AceType::InstanceOf<MultiComposedComponent>(component) &&
         !AceType::InstanceOf<TextSpanComponent>(component) && isAccessEnable) {
         GetBoxComponent();
@@ -454,7 +451,7 @@ bool ViewStackProcessor::ShouldPopImmediately()
     auto multiComposedComponent = AceType::DynamicCast<MultiComposedComponent>(GetMainComponent());
     auto soleChildComponent = AceType::DynamicCast<SoleChildComponent>(GetMainComponent());
     auto menuComponent = AceType::DynamicCast<MenuComponent>(GetMainComponent());
-    return ((type && strcmp(type, AceType::TypeName<TextSpanComponent>()) == 0)||
+    return ((type && strcmp(type, AceType::TypeName<TextSpanComponent>()) == 0) ||
             !(componentGroup || multiComposedComponent || soleChildComponent || menuComponent));
 }
 
@@ -523,7 +520,7 @@ void ViewStackProcessor::PopContainer()
     }
 
     while ((!componentGroup && !multiComposedComponent && !soleChildComponent) ||
-          (type &&  strcmp(type, AceType::TypeName<TextSpanComponent>()) == 0)) {
+           (type && strcmp(type, AceType::TypeName<TextSpanComponent>()) == 0)) {
         if (componentsStack_.size() <= 1) {
             break;
         }
@@ -590,8 +587,7 @@ std::pair<RefPtr<Component>, RefPtr<Component>> ViewStackProcessor::WrapComponen
     }
 
     std::string componentNames[] = { "stepperItem", "stepperDisplay", "flexItem", "display", "transform", "touch",
-        "pan_gesture", "click_gesture", "focusable", "coverage", "box", "shared_transition", "mouse",
-        "stepperScroll" };
+        "pan_gesture", "click_gesture", "focusable", "coverage", "box", "shared_transition", "mouse", "stepperScroll" };
     // In RS extra case, use isFirstNode to determine the top node.
     bool isFirstNode = true;
     for (auto& name : componentNames) {
@@ -646,13 +642,12 @@ std::pair<RefPtr<Component>, RefPtr<Component>> ViewStackProcessor::WrapComponen
         if (itemChildComponent) {
             components.emplace_back(itemChildComponent);
         }
-    } else if (!components.empty() && (
-        AceType::InstanceOf<BoxComponent>(mainComponent) ||
-        AceType::InstanceOf<FormComponent>(mainComponent) ||
-        AceType::InstanceOf<TextFieldComponent>(mainComponent) ||
-        AceType::InstanceOf<TextureComponent>(mainComponent) ||
-        AceType::InstanceOf<WebComponent>(mainComponent) ||
-        AceType::InstanceOf<XComponentComponent>(mainComponent))) {
+    } else if (!components.empty() &&
+               (AceType::InstanceOf<BoxComponent>(mainComponent) || AceType::InstanceOf<FormComponent>(mainComponent) ||
+                   AceType::InstanceOf<TextFieldComponent>(mainComponent) ||
+                   AceType::InstanceOf<TextureComponent>(mainComponent) ||
+                   AceType::InstanceOf<WebComponent>(mainComponent) ||
+                   AceType::InstanceOf<XComponentComponent>(mainComponent))) {
         // special types of mainComponent need be marked as standalone.
         // (head)(tail)  (standalone)
         //    others  -  mainComponent
@@ -712,8 +707,8 @@ std::pair<RefPtr<Component>, RefPtr<Component>> ViewStackProcessor::WrapComponen
     }
 
     for (auto&& component : components) {
-        component->SetTouchable(mainComponent->IsTouchable() &&
-        mainComponent->GetHitTestMode() != HitTestMode::HTMNONE);
+        component->SetTouchable(
+            mainComponent->IsTouchable() && mainComponent->GetHitTestMode() != HitTestMode::HTMNONE);
     }
 
     for (auto&& component : components) {

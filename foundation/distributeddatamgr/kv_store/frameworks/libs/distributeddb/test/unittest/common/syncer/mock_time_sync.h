@@ -16,39 +16,33 @@
 #ifndef MOCK_TIME_SYNC_H
 #define MOCK_TIME_SYNC_H
 
-#include <gmock/gmock.h>
 #include "time_sync.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockTimeSync : public TimeSync {
 public:
-    void ModifyTimer(int milliSeconds)
-    {
-        std::lock_guard<std::mutex> lock(timeDriverLock_);
-        RuntimeContext::GetInstance()->ModifyTimer(driverTimerId_, milliSeconds);
-    }
+  void ModifyTimer(int milliSeconds) {
+    std::lock_guard<std::mutex> lock(timeDriverLock_);
+    RuntimeContext::GetInstance()->ModifyTimer(driverTimerId_, milliSeconds);
+  }
 
-    void CallResetTimer()
-    {
-        TimeSync::ResetTimer();
-    }
+  void CallResetTimer() { TimeSync::ResetTimer(); }
 
-    bool CallIsClosed() const
-    {
-        return TimeSync::IsClosed();
-    }
+  bool CallIsClosed() const { return TimeSync::IsClosed(); }
 
-    static TimeOffset CallCalculateRawTimeOffset(const TimeSyncPacket &timeSyncInfo, TimeOffset deltaTime)
-    {
-        return TimeSync::CalculateRawTimeOffset(timeSyncInfo, deltaTime);
-    }
+  static TimeOffset
+  CallCalculateRawTimeOffset(const TimeSyncPacket &timeSyncInfo,
+                             TimeOffset deltaTime) {
+    return TimeSync::CalculateRawTimeOffset(timeSyncInfo, deltaTime);
+  }
 
-    static std::pair<TimeOffset, TimeOffset> CalCalculateTimeOffset(const TimeSyncPacket &timeSyncInfo)
-    {
-        return TimeSync::CalculateTimeOffset(timeSyncInfo);
-    }
+  static std::pair<TimeOffset, TimeOffset>
+  CalCalculateTimeOffset(const TimeSyncPacket &timeSyncInfo) {
+    return TimeSync::CalculateTimeOffset(timeSyncInfo);
+  }
 
-    MOCK_METHOD2(SyncStart, int(const CommErrHandler &, uint32_t));
+  MOCK_METHOD2(SyncStart, int(const CommErrHandler &, uint32_t));
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_TIME_SYNC_H

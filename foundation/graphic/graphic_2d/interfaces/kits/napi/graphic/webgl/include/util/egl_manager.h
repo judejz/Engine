@@ -16,9 +16,9 @@
 #ifndef WEBGL_EGL_MANAGER_H
 #define WEBGL_EGL_MANAGER_H
 
-#include <GLES2/gl2.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <GLES2/gl2.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -71,16 +71,18 @@ public:
     EGLSurface CreateSurface(NativeWindow* window);
 
     void CreateContext(int version);
+
 private:
-    EglManager() : eglDisplay_(EGL_NO_DISPLAY), eglConfig_(nullptr), eglContext_(EGL_NO_CONTEXT),
-        currentSurface_(nullptr) {}
+    EglManager()
+        : eglDisplay_(EGL_NO_DISPLAY), eglConfig_(nullptr), eglContext_(EGL_NO_CONTEXT), currentSurface_(nullptr)
+    {}
     EglManager(const EglManager&) = delete;
     EglManager& operator=(const EglManager&) = delete;
     EGLDisplay eglDisplay_;
     EGLConfig eglConfig_;
     EGLContext eglContext_;
     EGLSurface currentSurface_;
-    NativeWindow *eglWindow_ = nullptr;
+    NativeWindow* eglWindow_ = nullptr;
     bool initialized_ = false;
     int32_t eglWidth_ = 0;
     int32_t eglHeight_ = 0;

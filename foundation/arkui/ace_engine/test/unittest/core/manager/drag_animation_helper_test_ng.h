@@ -19,15 +19,15 @@
 
 #define private public
 #define protected public
+#include "test/mock/core/common/mock_container.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/manager/drag_drop/utils/drag_animation_helper.h"
-#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
+#include "core/components_ng/pattern/grid/grid_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-
-#include "test/mock/core/common/mock_container.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -44,10 +44,11 @@ public:
     void TearDown() override;
     std::pair<RefPtr<FrameNode>, std::list<RefPtr<FrameNode>>> CreateGridNodeWithChild(
         size_t childCount, const GridItemStyle& gridItemStyle = GridItemStyle::NONE);
+
 private:
     RefPtr<FrameNode> parentNode_;
     std::list<RefPtr<FrameNode>> childNodes_;
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H

@@ -16,28 +16,22 @@
 #ifndef ES2PANDA_COMPILER_CORE_LABEL_PAIR_H
 #define ES2PANDA_COMPILER_CORE_LABEL_PAIR_H
 
-#include <macros.h>
 #include <ir/irnode.h>
+#include <macros.h>
 
 namespace panda::es2panda::compiler {
 class LabelPair {
 public:
-    LabelPair(Label *begin, Label *end) : begin_(begin), end_(end) {}
+  LabelPair(Label *begin, Label *end) : begin_(begin), end_(end) {}
 
-    Label *Begin() const
-    {
-        return begin_;
-    }
+  Label *Begin() const { return begin_; }
 
-    Label *End() const
-    {
-        return end_;
-    }
+  Label *End() const { return end_; }
 
 protected:
-    Label *begin_ {};
-    Label *end_ {};
+  Label *begin_{};
+  Label *end_{};
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

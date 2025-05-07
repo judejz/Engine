@@ -32,63 +32,59 @@
 
 namespace OHOS::ArkCompiler::Toolchain {
 #ifdef WINDOWS_PLATFORM
-void* Load(std::string_view libraryName)
-{
-    HMODULE module = LoadLibrary(libraryName.data());
-    void* handle = reinterpret_cast<void*>(module);
-    if (handle != nullptr) {
-        return handle;
-    }
+void *Load(std::string_view libraryName) {
+  HMODULE module = LoadLibrary(libraryName.data());
+  void *handle = reinterpret_cast<void *>(module);
+  if (handle != nullptr) {
+    return handle;
+  }
 
-    LOGE("Failed to open %{public}s, reason:%{public}sn", libraryName.data(),
-        std::to_string(GetLastError()).c_str());
-    return nullptr;
+  LOGE("Failed to open %{public}s, reason:%{public}sn", libraryName.data(),
+       std::to_string(GetLastError()).c_str());
+  return nullptr;
 }
 
-void* ResolveSymbol(void* handle, std::string_view symbol)
-{
-    HMODULE module = reinterpret_cast<HMODULE>(handle);
-    void* addr = reinterpret_cast<void*>(GetProcAddress(module, symbol.data()));
-    if (addr != nullptr) {
-        return addr;
-    }
-    LOGE("Failed to get symbol:%{public}s, reason:%{public}s", symbol.data(),
-        std::to_string(GetLastError()).c_str());
-    return nullptr;
+void *ResolveSymbol(void *handle, std::string_view symbol) {
+  HMODULE module = reinterpret_cast<HMODULE>(handle);
+  void *addr = reinterpret_cast<void *>(GetProcAddress(module, symbol.data()));
+  if (addr != nullptr) {
+    return addr;
+  }
+  LOGE("Failed to get symbol:%{public}s, reason:%{public}s", symbol.data(),
+       std::to_string(GetLastError()).c_str());
+  return nullptr;
 }
 
-void CloseHandle(void* handle)
-{
-    if (handle != nullptr) {
-        FreeLibrary(reinterpret_cast<HMODULE>(handle));
-    }
+void CloseHandle(void *handle) {
+  if (handle != nullptr) {
+    FreeLibrary(reinterpret_cast<HMODULE>(handle));
+  }
 }
 #else // UNIX_PLATFORM
-void* Load(std::string_view libraryName)
-{
-    void* handle = dlopen(libraryName.data(), RTLD_LAZY);
-    if (handle != nullptr) {
-        return handle;
-    }
-    LOGE("Failed to open %{public}s, reason:%{public}sn", libraryName.data(), dlerror());
-    return nullptr;
+void *Load(std::string_view libraryName) {
+  void *handle = dlopen(libraryName.data(), RTLD_LAZY);
+  if (handle != nullptr) {
+    return handle;
+  }
+  LOGE("Failed to open %{public}s, reason:%{public}sn", libraryName.data(),
+       dlerror());
+  return nullptr;
 }
 
-void* ResolveSymbol(void* handle, std::string_view symbol)
-{
-    void* addr = dlsym(handle, symbol.data());
-    if (addr != nullptr) {
-        return addr;
-    }
-    LOGE("Failed to get symbol:%{public}s, reason:%{public}sn", symbol.data(), dlerror());
-    return nullptr;
+void *ResolveSymbol(void *handle, std::string_view symbol) {
+  void *addr = dlsym(handle, symbol.data());
+  if (addr != nullptr) {
+    return addr;
+  }
+  LOGE("Failed to get symbol:%{public}s, reason:%{public}sn", symbol.data(),
+       dlerror());
+  return nullptr;
 }
 
-void CloseHandle(void* handle)
-{
-    if (handle != nullptr) {
-        dlclose(handle);
-    }
+void CloseHandle(void *handle) {
+  if (handle != nullptr) {
+    dlclose(handle);
+  }
 }
 #endif
-}
+} // namespace OHOS::ArkCompiler::Toolchain

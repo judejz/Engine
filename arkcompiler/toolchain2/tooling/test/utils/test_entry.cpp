@@ -24,22 +24,21 @@ namespace panda::ecmascript::tooling::test {
 static std::thread g_debuggerThread;
 static std::unique_ptr<TestHooks> g_hooks = nullptr;
 
-bool StartDebuggerImpl([[maybe_unused]] const std::string &name, EcmaVM *vm, [[maybe_unused]] bool isDebugMode)
-{
-    std::string testName = GetCurrentTestName();
-    g_hooks = std::make_unique<TestHooks>(testName, vm);
-    g_debuggerThread = std::thread([] {
-        TestUtil::WaitForInit();
-        g_hooks->Run();
-    });
-    return true;
+bool StartDebuggerImpl([[maybe_unused]] const std::string &name, EcmaVM *vm,
+                       [[maybe_unused]] bool isDebugMode) {
+  std::string testName = GetCurrentTestName();
+  g_hooks = std::make_unique<TestHooks>(testName, vm);
+  g_debuggerThread = std::thread([] {
+    TestUtil::WaitForInit();
+    g_hooks->Run();
+  });
+  return true;
 }
 
-bool StopDebuggerImpl([[maybe_unused]] const std::string &name)
-{
-    g_hooks->TerminateTest();
-    g_debuggerThread.join();
-    g_hooks.reset();
-    return true;
+bool StopDebuggerImpl([[maybe_unused]] const std::string &name) {
+  g_hooks->TerminateTest();
+  g_debuggerThread.join();
+  g_hooks.reset();
+  return true;
 }
-}  // namespace panda::ecmascript::tooling::test
+} // namespace panda::ecmascript::tooling::test

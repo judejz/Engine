@@ -13,17 +13,17 @@
  * limitations under the License.
  */
 
-#include "common.h"
 #include "ans_inner_errors.h"
-#include "log.h"
+#include "common.h"
 #include "js_native_api.h"
 #include "js_native_api_types.h"
+#include "log.h"
 #include "napi_common_util.h"
 
 namespace OHOS {
 namespace NotificationNapi {
 
-napi_value Common::GetNotificationContent(const napi_env &env, const napi_value &value, NotificationRequest &request)
+napi_value Common::GetNotificationContent(const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -65,7 +65,7 @@ napi_value Common::GetNotificationContent(const napi_env &env, const napi_value 
 }
 
 napi_value Common::GetNotificationBasicContent(
-    const napi_env &env, const napi_value &result, NotificationRequest &request)
+    const napi_env& env, const napi_value& result, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -100,11 +100,11 @@ napi_value Common::GetNotificationBasicContent(
 }
 
 napi_value Common::GetNotificationBasicContentDetailed(
-    const napi_env &env, const napi_value &contentResult, std::shared_ptr<NotificationBasicContent> basicContent)
+    const napi_env& env, const napi_value& contentResult, std::shared_ptr<NotificationBasicContent> basicContent)
 {
     LOGD("enter");
 
-    char str[STR_MAX_SIZE] = {0};
+    char str[STR_MAX_SIZE] = { 0 };
     size_t strLen = 0;
 
     // title: string
@@ -139,7 +139,7 @@ napi_value Common::GetNotificationBasicContentDetailed(
 }
 
 napi_value Common::GetNotificationLongTextContent(
-    const napi_env &env, const napi_value &result, NotificationRequest &request)
+    const napi_env& env, const napi_value& result, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -176,17 +176,16 @@ napi_value Common::GetNotificationLongTextContent(
     return NapiGetNull(env);
 }
 
-napi_value Common::GetNotificationLongTextContentDetailed(
-    const napi_env &env, const napi_value &contentResult,
-    std::shared_ptr<OHOS::Notification::NotificationLongTextContent> &longContent)
+napi_value Common::GetNotificationLongTextContentDetailed(const napi_env& env, const napi_value& contentResult,
+    std::shared_ptr<OHOS::Notification::NotificationLongTextContent>& longContent)
 {
     LOGD("enter");
 
     napi_valuetype valuetype = napi_undefined;
     napi_value longContentResult = nullptr;
     bool hasProperty = false;
-    char str[STR_MAX_SIZE] = {0};
-    char long_str[LONG_STR_MAX_SIZE + 1] = {0};
+    char str[STR_MAX_SIZE] = { 0 };
+    char long_str[LONG_STR_MAX_SIZE + 1] = { 0 };
     size_t strLen = 0;
 
     if (GetNotificationBasicContentDetailed(env, contentResult, longContent) == nullptr) {
@@ -257,7 +256,7 @@ napi_value Common::GetNotificationLongTextContentDetailed(
 }
 
 napi_value Common::GetNotificationMultiLineContent(
-    const napi_env &env, const napi_value &result, NotificationRequest &request)
+    const napi_env& env, const napi_value& result, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -265,7 +264,7 @@ napi_value Common::GetNotificationMultiLineContent(
     napi_value contentResult = nullptr;
     napi_value multiLineContentResult = nullptr;
     bool hasProperty = false;
-    char str[STR_MAX_SIZE] = {0};
+    char str[STR_MAX_SIZE] = { 0 };
     size_t strLen = 0;
 
     NAPI_CALL(env, napi_has_named_property(env, result, "multiLine", &hasProperty));
@@ -347,15 +346,15 @@ napi_value Common::GetNotificationMultiLineContent(
     return NapiGetNull(env);
 }
 
-napi_value Common::GetNotificationMultiLineContentLines(const napi_env &env, const napi_value &result,
-    std::shared_ptr<OHOS::Notification::NotificationMultiLineContent> &multiLineContent)
+napi_value Common::GetNotificationMultiLineContentLines(const napi_env& env, const napi_value& result,
+    std::shared_ptr<OHOS::Notification::NotificationMultiLineContent>& multiLineContent)
 {
     LOGD("enter");
 
     bool isArray = false;
     napi_valuetype valuetype = napi_undefined;
     napi_value multilines = nullptr;
-    char str[STR_MAX_SIZE] = {0};
+    char str[STR_MAX_SIZE] = { 0 };
     size_t strLen = 0;
     uint32_t length = 0;
 
@@ -386,5 +385,5 @@ napi_value Common::GetNotificationMultiLineContentLines(const napi_env &env, con
 
     return NapiGetNull(env);
 }
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS

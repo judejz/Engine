@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "ecmascript/checkpoint/thread_state_transition.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_handle.h"
@@ -20,7 +21,6 @@
 #include "ecmascript/js_thread.h"
 #include "ecmascript/log.h"
 #include "ecmascript/tests/test_helper.h"
-#include "ecmascript/checkpoint/thread_state_transition.h"
 
 #include <csetjmp>
 #include <csignal>
@@ -30,288 +30,275 @@ namespace panda::test {
 
 class StateTransitioningTest : public BaseTestWithScope<false> {
 public:
-    void InitializeLogger()
-    {
-        panda::ecmascript::JSRuntimeOptions runtimeOptions;
-        runtimeOptions.SetLogLevel("error");
-        ecmascript::Log::Initialize(runtimeOptions);
-    }
+  void InitializeLogger() {
+    panda::ecmascript::JSRuntimeOptions runtimeOptions;
+    runtimeOptions.SetLogLevel("error");
+    ecmascript::Log::Initialize(runtimeOptions);
+  }
 
-    static void NewVMThreadEntry(EcmaVM *newVm,
-                                 bool nativeState,
-                                 std::atomic<bool> *changeToRunning,
-                                 std::atomic<bool> *isTestEnded,
-                                 std::atomic<size_t> *activeThreadCount)
+  static void NewVMThreadEntry(EcmaVM *newVm, bool nativeState,
+                               std::atomic<bool> *changeToRunning,
+                               std::atomic<bool> *isTestEnded,
+                               std::atomic<size_t> *activeThreadCount) {
+    panda::RuntimeOption postOption;
+    JSNApi::PostFork(newVm, postOption);
     {
-        panda::RuntimeOption postOption;
-        JSNApi::PostFork(newVm, postOption);
-        {
-            JSThread *thread = JSThread::GetCurrent();
-            ThreadManagedScope managedScope(thread);
-            if (nativeState) {
-                ThreadNativeScope nativeScope(thread);
-                activeThreadCount->fetch_add(1);
-                while (!isTestEnded->load() && !changeToRunning->load()) {}
-                ThreadManagedScope secondManagedScope(thread);
-                while (!isTestEnded->load()) {}
-            } else {
-                activeThreadCount->fetch_add(1);
-                while (!isTestEnded->load()) {
-                    JSThread::GetCurrent()->CheckSafepoint();
-                }
-            }
+      JSThread *thread = JSThread::GetCurrent();
+      ThreadManagedScope managedScope(thread);
+      if (nativeState) {
+        ThreadNativeScope nativeScope(thread);
+        activeThreadCount->fetch_add(1);
+        while (!isTestEnded->load() && !changeToRunning->load()) {
         }
-        JSNApi::DestroyJSVM(newVm);
-        activeThreadCount->fetch_sub(1);
-    }
-
-    void CreateNewVMInSeparateThread(bool nativeState)
-    {
-        std::thread t1([&]() {
-            RuntimeOption options;
-            EcmaVM *newVm = JSNApi::CreateJSVM(options);
-            vms.push_back(newVm);
-            {
-                ThreadManagedScope managedScope(newVm->GetJSThread());
-                JSNApi::PreFork(newVm);
-            }
-            size_t oldCount = activeThreadCount;
-            // This case isn't a really fork which causes JSThread::GetCurrentThread() equals nullptr in worker_thread.
-            // So reset the threadState as CREATED to skip the check.
-            newVm->GetAssociatedJSThread()->UpdateState(ThreadState::CREATED);
-            std::thread *worker_thread = new std::thread(StateTransitioningTest::NewVMThreadEntry, newVm, nativeState,
-                                                         &changeToRunning, &isTestEnded, &activeThreadCount);
-            threads.push_back(worker_thread);
-            while (activeThreadCount == oldCount) {
-            }
-        });
-        {
-            ThreadSuspensionScope suspensionScope(thread);
-            t1.join();
+        ThreadManagedScope secondManagedScope(thread);
+        while (!isTestEnded->load()) {
         }
-    }
-
-    void ChangeAllThreadsToRunning()
-    {
-        changeToRunning.store(true);
-    }
-
-    bool CheckAllThreadsSuspended()
-    {
-        bool result = true;
-        for (auto i: vms) {
-            result &= i->GetAssociatedJSThread()->HasSuspendRequest();
+      } else {
+        activeThreadCount->fetch_add(1);
+        while (!isTestEnded->load()) {
+          JSThread::GetCurrent()->CheckSafepoint();
         }
-        return result;
+      }
     }
+    JSNApi::DestroyJSVM(newVm);
+    activeThreadCount->fetch_sub(1);
+  }
 
-    bool CheckAllThreadsState(ThreadState expectedState)
+  void CreateNewVMInSeparateThread(bool nativeState) {
+    std::thread t1([&]() {
+      RuntimeOption options;
+      EcmaVM *newVm = JSNApi::CreateJSVM(options);
+      vms.push_back(newVm);
+      {
+        ThreadManagedScope managedScope(newVm->GetJSThread());
+        JSNApi::PreFork(newVm);
+      }
+      size_t oldCount = activeThreadCount;
+      // This case isn't a really fork which causes JSThread::GetCurrentThread()
+      // equals nullptr in worker_thread. So reset the threadState as CREATED to
+      // skip the check.
+      newVm->GetAssociatedJSThread()->UpdateState(ThreadState::CREATED);
+      std::thread *worker_thread = new std::thread(
+          StateTransitioningTest::NewVMThreadEntry, newVm, nativeState,
+          &changeToRunning, &isTestEnded, &activeThreadCount);
+      threads.push_back(worker_thread);
+      while (activeThreadCount == oldCount) {
+      }
+    });
     {
-        bool result = true;
-        for (auto i: vms) {
-            result &= (i->GetAssociatedJSThread()->GetState() == expectedState);
-        }
-        return result;
+      ThreadSuspensionScope suspensionScope(thread);
+      t1.join();
     }
+  }
 
-    void SuspendOrResumeAllThreads(bool toSuspend)
-    {
-        for (auto i: vms) {
-            if (toSuspend) {
-                i->GetAssociatedJSThread()->SuspendThread(false);
-            } else {
-                i->GetAssociatedJSThread()->ResumeThread(false);
-            }
-        }
+  void ChangeAllThreadsToRunning() { changeToRunning.store(true); }
+
+  bool CheckAllThreadsSuspended() {
+    bool result = true;
+    for (auto i : vms) {
+      result &= i->GetAssociatedJSThread()->HasSuspendRequest();
     }
+    return result;
+  }
 
-    void DestroyAllVMs()
-    {
-        isTestEnded = true;
-        while (activeThreadCount != 0) {}
-        for (auto i: threads) {
-            i->join();
-            delete(i);
-        }
+  bool CheckAllThreadsState(ThreadState expectedState) {
+    bool result = true;
+    for (auto i : vms) {
+      result &= (i->GetAssociatedJSThread()->GetState() == expectedState);
     }
+    return result;
+  }
 
-    std::list<EcmaVM *> vms;
-    std::list<std::thread *> threads;
-    std::atomic<size_t> activeThreadCount {0};
-    std::atomic<bool> isTestEnded {false};
-    std::atomic<bool> changeToRunning {false};
+  void SuspendOrResumeAllThreads(bool toSuspend) {
+    for (auto i : vms) {
+      if (toSuspend) {
+        i->GetAssociatedJSThread()->SuspendThread(false);
+      } else {
+        i->GetAssociatedJSThread()->ResumeThread(false);
+      }
+    }
+  }
+
+  void DestroyAllVMs() {
+    isTestEnded = true;
+    while (activeThreadCount != 0) {
+    }
+    for (auto i : threads) {
+      i->join();
+      delete (i);
+    }
+  }
+
+  std::list<EcmaVM *> vms;
+  std::list<std::thread *> threads;
+  std::atomic<size_t> activeThreadCount{0};
+  std::atomic<bool> isTestEnded{false};
+  std::atomic<bool> changeToRunning{false};
 };
 
-HWTEST_F_L0(StateTransitioningTest, ThreadStateTransitionScopeTest)
-{
-    ThreadState mainState = thread->GetState();
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::CREATED> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::CREATED);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::RUNNING> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::NATIVE> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::WAIT> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::IS_SUSPENDED> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
-    {
-        ThreadStateTransitionScope<JSThread, ThreadState::TERMINATED> scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::TERMINATED);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
+HWTEST_F_L0(StateTransitioningTest, ThreadStateTransitionScopeTest) {
+  ThreadState mainState = thread->GetState();
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::CREATED> scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::CREATED);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::RUNNING> scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::NATIVE> scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::WAIT> scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::IS_SUSPENDED> scope(
+        thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
+  {
+    ThreadStateTransitionScope<JSThread, ThreadState::TERMINATED> scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::TERMINATED);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
 }
 
-HWTEST_F_L0(StateTransitioningTest, ThreadManagedScopeTest)
-{
-    ThreadState mainState = thread->GetState();
+HWTEST_F_L0(StateTransitioningTest, ThreadManagedScopeTest) {
+  ThreadState mainState = thread->GetState();
+  {
+    ThreadManagedScope scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
+  }
+  if (mainState == ThreadState::RUNNING) {
+    ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
     {
-        ThreadManagedScope scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
+      ThreadManagedScope scope(thread);
+      EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
     }
-    if (mainState == ThreadState::RUNNING) {
-        ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
-        {
-            ThreadManagedScope scope(thread);
-            EXPECT_TRUE(thread->GetState() == ThreadState::RUNNING);
-        }
-        EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
+    EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
 }
 
-HWTEST_F_L0(StateTransitioningTest, ThreadNativeScopeTest)
-{
-    ThreadState mainState = thread->GetState();
+HWTEST_F_L0(StateTransitioningTest, ThreadNativeScopeTest) {
+  ThreadState mainState = thread->GetState();
+  {
+    ThreadNativeScope scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
+  }
+  if (mainState == ThreadState::NATIVE) {
+    ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
     {
-        ThreadNativeScope scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
+      ThreadNativeScope scope(thread);
+      EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
     }
-    if (mainState == ThreadState::NATIVE) {
-        ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
-        {
-            ThreadNativeScope scope(thread);
-            EXPECT_TRUE(thread->GetState() == ThreadState::NATIVE);
-        }
-        EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
+    EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
 }
 
-HWTEST_F_L0(StateTransitioningTest, ThreadSuspensionScopeTest)
-{
-    ThreadState mainState = thread->GetState();
+HWTEST_F_L0(StateTransitioningTest, ThreadSuspensionScopeTest) {
+  ThreadState mainState = thread->GetState();
+  {
+    ThreadSuspensionScope scope(thread);
+    EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
+  }
+  if (mainState == ThreadState::IS_SUSPENDED) {
+    ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
     {
-        ThreadSuspensionScope scope(thread);
-        EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
+      ThreadSuspensionScope scope(thread);
+      EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
     }
-    if (mainState == ThreadState::IS_SUSPENDED) {
-        ThreadStateTransitionScope<JSThread, ThreadState::WAIT> tempScope(thread);
-        {
-            ThreadSuspensionScope scope(thread);
-            EXPECT_TRUE(thread->GetState() == ThreadState::IS_SUSPENDED);
-        }
-        EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
-    }
-    EXPECT_TRUE(thread->GetState() == mainState);
+    EXPECT_TRUE(thread->GetState() == ThreadState::WAIT);
+  }
+  EXPECT_TRUE(thread->GetState() == mainState);
 }
 
-HWTEST_F_L0(StateTransitioningTest, IsInRunningStateTest)
-{
-    {
-        ThreadNativeScope scope(thread);
-        EXPECT_TRUE(!thread->IsInRunningState());
-    }
-    {
-        ThreadManagedScope scope(thread);
-        EXPECT_TRUE(thread->IsInRunningState());
-    }
+HWTEST_F_L0(StateTransitioningTest, IsInRunningStateTest) {
+  {
+    ThreadNativeScope scope(thread);
+    EXPECT_TRUE(!thread->IsInRunningState());
+  }
+  {
+    ThreadManagedScope scope(thread);
+    EXPECT_TRUE(thread->IsInRunningState());
+  }
 }
 
-HWTEST_F_L0(StateTransitioningTest, ChangeStateTest)
-{
-    {
-        ThreadNativeScope nativeScope(thread);
-    }
-    {
-        ThreadNativeScope nativeScope(thread);
-        {
-            ThreadManagedScope managedScope(thread);
-        }
-    }
+HWTEST_F_L0(StateTransitioningTest, ChangeStateTest) {
+  { ThreadNativeScope nativeScope(thread); }
+  {
+    ThreadNativeScope nativeScope(thread);
+    { ThreadManagedScope managedScope(thread); }
+  }
 }
 
-HWTEST_F_L0(StateTransitioningTest, SuspendResumeRunningThreadVMTest)
-{
-    CreateNewVMInSeparateThread(false);
-    EXPECT_FALSE(CheckAllThreadsSuspended());
-    {
-        SuspendOrResumeAllThreads(true);
-        while (!CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {}
-        EXPECT_TRUE(CheckAllThreadsSuspended());
-        EXPECT_TRUE(CheckAllThreadsState(ThreadState::IS_SUSPENDED));
+HWTEST_F_L0(StateTransitioningTest, SuspendResumeRunningThreadVMTest) {
+  CreateNewVMInSeparateThread(false);
+  EXPECT_FALSE(CheckAllThreadsSuspended());
+  {
+    SuspendOrResumeAllThreads(true);
+    while (!CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {
     }
-    SuspendOrResumeAllThreads(false);
-    while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {}
-    EXPECT_FALSE(CheckAllThreadsSuspended());
-    EXPECT_FALSE(CheckAllThreadsState(ThreadState::IS_SUSPENDED));
-    DestroyAllVMs();
+    EXPECT_TRUE(CheckAllThreadsSuspended());
+    EXPECT_TRUE(CheckAllThreadsState(ThreadState::IS_SUSPENDED));
+  }
+  SuspendOrResumeAllThreads(false);
+  while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {
+  }
+  EXPECT_FALSE(CheckAllThreadsSuspended());
+  EXPECT_FALSE(CheckAllThreadsState(ThreadState::IS_SUSPENDED));
+  DestroyAllVMs();
 }
 
-HWTEST_F_L0(StateTransitioningTest, SuspendAllManagedTest)
-{
-    CreateNewVMInSeparateThread(false);
-    EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
-    {
-        SuspendAllScope suspendScope(JSThread::GetCurrent());
-        EXPECT_TRUE(CheckAllThreadsSuspended());
-    }
-    while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {}
-    EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
-    DestroyAllVMs();
+HWTEST_F_L0(StateTransitioningTest, SuspendAllManagedTest) {
+  CreateNewVMInSeparateThread(false);
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
+  {
+    SuspendAllScope suspendScope(JSThread::GetCurrent());
+    EXPECT_TRUE(CheckAllThreadsSuspended());
+  }
+  while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {
+  }
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
+  DestroyAllVMs();
 }
 
-HWTEST_F_L0(StateTransitioningTest, SuspendAllNativeTest)
-{
-    CreateNewVMInSeparateThread(true);
+HWTEST_F_L0(StateTransitioningTest, SuspendAllNativeTest) {
+  CreateNewVMInSeparateThread(true);
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
+  {
+    SuspendAllScope suspendScope(JSThread::GetCurrent());
     EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
-    {
-        SuspendAllScope suspendScope(JSThread::GetCurrent());
-        EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
-    }
-    EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
-    DestroyAllVMs();
+  }
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
+  DestroyAllVMs();
 }
 
-HWTEST_F_L0(StateTransitioningTest, SuspendAllNativeTransferToRunningTest)
-{
-    CreateNewVMInSeparateThread(true);
+HWTEST_F_L0(StateTransitioningTest, SuspendAllNativeTransferToRunningTest) {
+  CreateNewVMInSeparateThread(true);
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
+  {
+    SuspendAllScope suspendScope(JSThread::GetCurrent());
     EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
-    {
-        SuspendAllScope suspendScope(JSThread::GetCurrent());
-        EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
-        ChangeAllThreadsToRunning();
-        while (!CheckAllThreadsState(ThreadState::NATIVE)) {}
-        EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
+    ChangeAllThreadsToRunning();
+    while (!CheckAllThreadsState(ThreadState::NATIVE)) {
     }
-    while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {}
-    while (CheckAllThreadsState(ThreadState::NATIVE)) {}
-    EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
-    DestroyAllVMs();
+    EXPECT_TRUE(CheckAllThreadsState(ThreadState::NATIVE));
+  }
+  while (CheckAllThreadsState(ThreadState::IS_SUSPENDED)) {
+  }
+  while (CheckAllThreadsState(ThreadState::NATIVE)) {
+  }
+  EXPECT_TRUE(CheckAllThreadsState(ThreadState::RUNNING));
+  DestroyAllVMs();
 }
-}  // namespace panda::test
+} // namespace panda::test

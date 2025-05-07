@@ -16,6 +16,7 @@
 #define OHOS_AAFWK_UI_SERVICE_INTERFACE_H
 
 #include <iremote_broker.h>
+
 #include "want.h"
 
 #include "base/utils/macros.h"
@@ -39,18 +40,18 @@ public:
      * @brief Called back to OnPush
      *
      */
-    virtual void OnPushCallBack(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData) = 0;
+    virtual void OnPushCallBack(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+        const std::string& data, const std::string& extraData) = 0;
 
     /**
      * @brief Called back to OnRequest
      *
      */
-    virtual void OnRequestCallBack(const AAFwk::Want& want, const std::string& name,  const std::string& data) = 0;
+    virtual void OnRequestCallBack(const AAFwk::Want& want, const std::string& name, const std::string& data) = 0;
 
     virtual void OnReturnRequest(
-        const AAFwk::Want& want, const std::string& source,  const std::string& data, const std::string& extraData) = 0;
+        const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData) = 0;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_INTERFACE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_INTERFACE_H

@@ -18,97 +18,96 @@
 #include "securec.h"
 
 namespace panda::ecmascript {
-int DynChunk::Expand(size_t newSize)
-{
-    if (newSize > allocatedSize_) {
-        if (error_) {
-            return FAILURE;
-        }
-        ASSERT(allocatedSize_ <= std::numeric_limits<size_t>::max() / ALLOCATE_MULTIPLIER);
-        size_t size = allocatedSize_ * ALLOCATE_MULTIPLIER;
-        if (size > newSize) {
-            newSize = size;
-        }
-        newSize = std::max(newSize, ALLOCATE_MIN_SIZE);
-        auto *newBuf = chunk_->NewArray<uint8_t>(newSize);
-        if (newBuf == nullptr) {
-            error_ = true;
-            return FAILURE;
-        }
-        if (memset_s(newBuf, newSize, 0, newSize) != EOK) {
-            error_ = true;
-            return FAILURE;
-        }
-        if (buf_ != nullptr) {
-            if (memcpy_s(newBuf, size_, buf_, size_) != EOK) {
-                error_ = true;
-                return FAILURE;
-            }
-        }
-        buf_ = newBuf;
-        allocatedSize_ = newSize;
+int DynChunk::Expand(size_t newSize) {
+  if (newSize > allocatedSize_) {
+    if (error_) {
+      return FAILURE;
     }
-    return SUCCESS;
-}
-
-int DynChunk::Insert(uint32_t position, size_t len)
-{
-    if (size_ < position) {
+    ASSERT(allocatedSize_ <=
+           std::numeric_limits<size_t>::max() / ALLOCATE_MULTIPLIER);
+    size_t size = allocatedSize_ * ALLOCATE_MULTIPLIER;
+    if (size > newSize) {
+      newSize = size;
+    }
+    newSize = std::max(newSize, ALLOCATE_MIN_SIZE);
+    auto *newBuf = chunk_->NewArray<uint8_t>(newSize);
+    if (newBuf == nullptr) {
+      error_ = true;
+      return FAILURE;
+    }
+    if (memset_s(newBuf, newSize, 0, newSize) != EOK) {
+      error_ = true;
+      return FAILURE;
+    }
+    if (buf_ != nullptr) {
+      if (memcpy_s(newBuf, size_, buf_, size_) != EOK) {
+        error_ = true;
         return FAILURE;
+      }
     }
-    if (Expand(size_ + len) != 0) {
-        return FAILURE;
-    }
-    size_t moveSize = size_ - position;
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-    if (memmove_s(buf_ + position + len, moveSize, buf_ + position, moveSize) != EOK) {
-        return FAILURE;
-    }
-    size_ += len;
-    return SUCCESS;
+    buf_ = newBuf;
+    allocatedSize_ = newSize;
+  }
+  return SUCCESS;
 }
 
-int DynChunk::Emit(const uint8_t *data, size_t length)
-{
-    if (UNLIKELY((size_ + length) > allocatedSize_)) {
-        if (Expand(size_ + length) != 0) {
-            return FAILURE;
-        }
-    }
-
-    if (memcpy_s(buf_ + size_,  // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-                 length, data, length) != EOK) {
-        return FAILURE;
-    }
-    size_ += length;
-    return SUCCESS;
+int DynChunk::Insert(uint32_t position, size_t len) {
+  if (size_ < position) {
+    return FAILURE;
+  }
+  if (Expand(size_ + len) != 0) {
+    return FAILURE;
+  }
+  size_t moveSize = size_ - position;
+  // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+  if (memmove_s(buf_ + position + len, moveSize, buf_ + position, moveSize) !=
+      EOK) {
+    return FAILURE;
+  }
+  size_ += len;
+  return SUCCESS;
 }
 
-int DynChunk::EmitChar(uint8_t c)
-{
-    return Emit(&c, 1);
-}
-
-int DynChunk::EmitSelf(size_t offset, size_t length)
-{
-    if (UNLIKELY((size_ + length) > allocatedSize_)) {
-        if (Expand(size_ + length) != 0) {
-            return FAILURE;
-        }
+int DynChunk::Emit(const uint8_t *data, size_t length) {
+  if (UNLIKELY((size_ + length) > allocatedSize_)) {
+    if (Expand(size_ + length) != 0) {
+      return FAILURE;
     }
+  }
 
-    if (memcpy_s(buf_ + size_,  // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-                 length,
-                 buf_ + offset,  // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
-                 length) != EOK) {
-        return FAILURE;
+  if (memcpy_s(
+          buf_ +
+              size_, // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+          length, data, length) != EOK) {
+    return FAILURE;
+  }
+  size_ += length;
+  return SUCCESS;
+}
+
+int DynChunk::EmitChar(uint8_t c) { return Emit(&c, 1); }
+
+int DynChunk::EmitSelf(size_t offset, size_t length) {
+  if (UNLIKELY((size_ + length) > allocatedSize_)) {
+    if (Expand(size_ + length) != 0) {
+      return FAILURE;
     }
-    size_ += length;
-    return SUCCESS;
+  }
+
+  if (memcpy_s(
+          buf_ +
+              size_, // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+          length,
+          buf_ +
+              offset, // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
+          length) != EOK) {
+    return FAILURE;
+  }
+  size_ += length;
+  return SUCCESS;
 }
 
-int DynChunk::EmitStr(const char *str)
-{
-    return Emit(reinterpret_cast<const uint8_t *>(str), strlen(str) + 1);
+int DynChunk::EmitStr(const char *str) {
+  return Emit(reinterpret_cast<const uint8_t *>(str), strlen(str) + 1);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

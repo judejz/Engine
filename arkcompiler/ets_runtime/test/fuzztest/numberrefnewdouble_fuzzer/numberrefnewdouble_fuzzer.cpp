@@ -24,31 +24,29 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(double)
 
 namespace OHOS {
-    void NumberRefNewDoubleFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        [[maybe_unused]] Local<NumberRef> number = NumberRef::New(vm, input);
-        JSNApi::DestroyJSVM(vm);
-    }
+void NumberRefNewDoubleFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  double input = 0;
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  [[maybe_unused]] Local<NumberRef> number = NumberRef::New(vm, input);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NumberRefNewDoubleFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NumberRefNewDoubleFuzzTest(data, size);
+  return 0;
 }

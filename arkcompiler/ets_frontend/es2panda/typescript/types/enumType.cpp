@@ -19,34 +19,31 @@
 
 namespace panda::es2panda::checker {
 
-void EnumType::ToString(std::stringstream &ss) const
-{
-    ss << enumLiteralVar_->Name() << "." << enumVar_->Name();
+void EnumType::ToString(std::stringstream &ss) const {
+  ss << enumLiteralVar_->Name() << "." << enumVar_->Name();
 }
 
-void EnumType::Identical([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *other)
-{
-    // TODO(aszilagyi)
+void EnumType::Identical([[maybe_unused]] TypeRelation *relation,
+                         [[maybe_unused]] Type *other) {
+  // TODO(aszilagyi)
 }
 
-void EnumType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsNumberLiteralType()) {
-        relation->Result(true);
-    }
+void EnumType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsNumberLiteralType()) {
+    relation->Result(true);
+  }
 }
 
-TypeFacts EnumType::GetTypeFacts() const
-{
-    // TODO(aszilagyi)
-    return TypeFacts::NUMBER_FACTS;
+TypeFacts EnumType::GetTypeFacts() const {
+  // TODO(aszilagyi)
+  return TypeFacts::NUMBER_FACTS;
 }
 
-Type *EnumType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                            [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    // TODO(aszilagyi)
-    return this;
+Type *EnumType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                            [[maybe_unused]] TypeRelation *relation,
+                            [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  // TODO(aszilagyi)
+  return this;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

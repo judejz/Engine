@@ -166,8 +166,8 @@ private:
     OnSelectFunc onSelectId_;
     bool selectable_ = true;
     bool isSelected_ = false;
-    Dimension itemWidth_ {-1};
-    Dimension itemHeight_ {-1};
+    Dimension itemWidth_ { -1 };
+    Dimension itemHeight_ { -1 };
 };
 
 } // namespace OHOS::Ace

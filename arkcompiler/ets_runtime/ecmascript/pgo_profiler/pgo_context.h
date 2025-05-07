@@ -32,20 +32,20 @@ class PGOProfilerHeader;
 
 class PGOContext {
 public:
-    PGOContext() = default;
-    virtual ~PGOContext() = default;
-    virtual std::shared_ptr<PGOProfileTypePool> GetProfileTypePool() const = 0;
-    virtual uint32_t GetHotnessThreshold() const = 0;
-    virtual PGOProfilerHeader *GetHeader() const = 0;
-    virtual bool SupportElementsKind() const = 0;
-    virtual bool SupportElementsTrackInfo() const = 0;
-    virtual void ResetAbcIdRemap() const = 0;
-    virtual void AddAbcIdRemap(ApEntityId oldId, ApEntityId newId) const = 0;
-    virtual const std::map<ApEntityId, ApEntityId> &GetAbcIdRemap() const = 0;
+  PGOContext() = default;
+  virtual ~PGOContext() = default;
+  virtual std::shared_ptr<PGOProfileTypePool> GetProfileTypePool() const = 0;
+  virtual uint32_t GetHotnessThreshold() const = 0;
+  virtual PGOProfilerHeader *GetHeader() const = 0;
+  virtual bool SupportElementsKind() const = 0;
+  virtual bool SupportElementsTrackInfo() const = 0;
+  virtual void ResetAbcIdRemap() const = 0;
+  virtual void AddAbcIdRemap(ApEntityId oldId, ApEntityId newId) const = 0;
+  virtual const std::map<ApEntityId, ApEntityId> &GetAbcIdRemap() const = 0;
 
 private:
-    NO_COPY_SEMANTIC(PGOContext);
-    NO_MOVE_SEMANTIC(PGOContext);
+  NO_COPY_SEMANTIC(PGOContext);
+  NO_MOVE_SEMANTIC(PGOContext);
 };
 } // namespace panda::ecmascript::pgo
-#endif  // ECMASCRIPT_PGO_PROFILER_PGO_CONTEXT_H
+#endif // ECMASCRIPT_PGO_PROFILER_PGO_CONTEXT_H

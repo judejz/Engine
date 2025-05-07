@@ -18,8 +18,8 @@
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
-#include "ecmascript/js_primitive_ref.h"
 #include "ecmascript/js_handle.h"
+#include "ecmascript/js_primitive_ref.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
@@ -29,26 +29,25 @@ using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
 constexpr size_t NODE_NUMBERS = 2;
-void BooleanRefValueFuzzerTest([[maybe_unused]] const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    bool input = size % NODE_NUMBERS ? true : false;
-    Local<BooleanRef> obj = BooleanRef::New(vm, input);
-    obj->Value();
-    JSNApi::DestroyJSVM(vm);
+void BooleanRefValueFuzzerTest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  bool input = size % NODE_NUMBERS ? true : false;
+  Local<BooleanRef> obj = BooleanRef::New(vm, input);
+  obj->Value();
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BooleanRefValueFuzzerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BooleanRefValueFuzzerTest(data, size);
+  return 0;
 }

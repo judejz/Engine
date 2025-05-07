@@ -17,6 +17,7 @@
 #define OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_REGISTRY_H
 
 #include <memory>
+
 #include "ability_delegator.h"
 #include "ability_delegator_args.h"
 
@@ -46,13 +47,13 @@ public:
      * @param args, Indicates the AbilityDelegatorArgs object.
      */
     static void RegisterInstance(
-        const std::shared_ptr<AbilityDelegator> &delegator, const std::shared_ptr<AbilityDelegatorArgs> &args);
+        const std::shared_ptr<AbilityDelegator>& delegator, const std::shared_ptr<AbilityDelegatorArgs>& args);
 
 private:
     static std::shared_ptr<AbilityDelegator> abilityDelegator_;
     static std::shared_ptr<AbilityDelegatorArgs> abilityDelegatorArgs_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_REGISTRY_H
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_REGISTRY_H

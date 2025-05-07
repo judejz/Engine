@@ -18,7 +18,9 @@
 #ifdef ENABLE_RECORDING_DCL
 
 #include <string>
+
 #include "message_parcel.h"
+
 #include "common/rs_macros.h"
 
 namespace OHOS {

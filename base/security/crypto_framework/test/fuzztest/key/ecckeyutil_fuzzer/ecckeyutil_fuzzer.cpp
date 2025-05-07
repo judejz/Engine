@@ -19,68 +19,64 @@
 #include <cstdint>
 #include <string>
 
-#include "ecc_key_util.h"
 #include "blob.h"
 #include "detailed_ecc_key_params.h"
+#include "ecc_key_util.h"
 #include "result.h"
 
 using namespace std;
 
 namespace OHOS {
-    static bool g_testFlag = true;
-    static void TestEccKey(void)
-    {
-        HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
-        int32_t res = HcfEccKeyUtilCreate("NID_secp224r1", &returnCommonParamSpec);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-        FreeEccCommParamsSpec(returnCommonParamSpec);
-    }
-
-    static void TestSm2Key(void)
-    {
-        HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
-        int32_t res = HcfEccKeyUtilCreate("NID_sm2", &returnCommonParamSpec);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-        FreeEccCommParamsSpec(returnCommonParamSpec);
-    }
-
-    static void TestBrainpoolKey(void)
-    {
-        HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
-        int32_t res = HcfEccKeyUtilCreate("NID_brainpoolP160r1", &returnCommonParamSpec);
-        if (res != HCF_SUCCESS) {
-            return;
-        }
-        FreeEccCommParamsSpec(returnCommonParamSpec);
-    }
-
-    bool EccKeyUtilFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (g_testFlag) {
-            TestEccKey();
-            TestSm2Key();
-            TestBrainpoolKey();
-            g_testFlag = false;
-        }
-        HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
-        std::string algoName(reinterpret_cast<const char *>(data), size);
-        HcfResult res = HcfEccKeyUtilCreate(algoName.c_str(), &returnCommonParamSpec);
-        if (res != HCF_SUCCESS) {
-            return false;
-        }
-        FreeEccCommParamsSpec(returnCommonParamSpec);
-        return true;
-    }
+static bool g_testFlag = true;
+static void TestEccKey(void) {
+  HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
+  int32_t res = HcfEccKeyUtilCreate("NID_secp224r1", &returnCommonParamSpec);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+  FreeEccCommParamsSpec(returnCommonParamSpec);
 }
 
+static void TestSm2Key(void) {
+  HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
+  int32_t res = HcfEccKeyUtilCreate("NID_sm2", &returnCommonParamSpec);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+  FreeEccCommParamsSpec(returnCommonParamSpec);
+}
+
+static void TestBrainpoolKey(void) {
+  HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
+  int32_t res =
+      HcfEccKeyUtilCreate("NID_brainpoolP160r1", &returnCommonParamSpec);
+  if (res != HCF_SUCCESS) {
+    return;
+  }
+  FreeEccCommParamsSpec(returnCommonParamSpec);
+}
+
+bool EccKeyUtilFuzzTest(const uint8_t *data, size_t size) {
+  if (g_testFlag) {
+    TestEccKey();
+    TestSm2Key();
+    TestBrainpoolKey();
+    g_testFlag = false;
+  }
+  HcfEccCommParamsSpec *returnCommonParamSpec = nullptr;
+  std::string algoName(reinterpret_cast<const char *>(data), size);
+  HcfResult res = HcfEccKeyUtilCreate(algoName.c_str(), &returnCommonParamSpec);
+  if (res != HCF_SUCCESS) {
+    return false;
+  }
+  FreeEccCommParamsSpec(returnCommonParamSpec);
+  return true;
+}
+} // namespace OHOS
+
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::EccKeyUtilFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::EccKeyUtilFuzzTest(data, size);
+  return 0;
 }

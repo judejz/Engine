@@ -20,47 +20,38 @@
 
 namespace panda::es2panda::binder {
 class Scope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::checker {
 
 class EnumLiteralType : public Type {
 public:
-    enum class EnumLiteralTypeKind { NUMERIC, LITERAL };
+  enum class EnumLiteralTypeKind { NUMERIC, LITERAL };
 
-    EnumLiteralType(util::StringView name, binder::Scope *scope, EnumLiteralTypeKind kind)
-        : Type(TypeFlag::ENUM_LITERAL), name_(name), scope_(scope), kind_(kind)
-    {
-    }
+  EnumLiteralType(util::StringView name, binder::Scope *scope,
+                  EnumLiteralTypeKind kind)
+      : Type(TypeFlag::ENUM_LITERAL), name_(name), scope_(scope), kind_(kind) {}
 
-    binder::Scope *Scope()
-    {
-        return scope_;
-    }
+  binder::Scope *Scope() { return scope_; }
 
-    const binder::Scope *Scope() const
-    {
-        return scope_;
-    }
+  const binder::Scope *Scope() const { return scope_; }
 
-    EnumLiteralTypeKind Kind() const
-    {
-        return kind_;
-    }
+  EnumLiteralTypeKind Kind() const { return kind_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void ToStringAsSrc(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void ToStringAsSrc(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    util::StringView name_;
-    binder::Scope *scope_;
-    EnumLiteralTypeKind kind_;
+  util::StringView name_;
+  binder::Scope *scope_;
+  EnumLiteralTypeKind kind_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_ENUM_LITERAL_TYPE_H */

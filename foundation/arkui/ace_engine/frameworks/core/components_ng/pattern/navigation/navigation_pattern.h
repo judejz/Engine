@@ -26,17 +26,17 @@
 #include "core/components_ng/pattern/navigation/navigation_layout_algorithm.h"
 #include "core/components_ng/pattern/navigation/navigation_layout_property.h"
 #include "core/components_ng/pattern/navigation/navigation_stack.h"
+#include "core/components_ng/pattern/navigation/navigation_transition_proxy.h"
 #include "core/components_ng/pattern/navigation/title_bar_layout_property.h"
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
-#include "core/components_ng/pattern/navigation/navigation_transition_proxy.h"
 #include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "core/components_ng/pattern/pattern.h"
 
 namespace OHOS::Ace::NG {
 
 using namespace Framework;
-using OnNavigationAnimation = std::function<NavigationTransition(RefPtr<NavDestinationContext>,
-        RefPtr<NavDestinationContext>, NavigationOperation)>;
+using OnNavigationAnimation = std::function<NavigationTransition(
+    RefPtr<NavDestinationContext>, RefPtr<NavDestinationContext>, NavigationOperation)>;
 class NavigationPattern : public Pattern {
     DECLARE_ACE_TYPE(NavigationPattern, Pattern);
 
@@ -364,8 +364,7 @@ public:
     void AddToDumpManager();
     void RemoveFromDumpManager();
 
-    void NotifyDestinationLifecycle(const RefPtr<UINode>& destinationNode,
-        NavDestinationLifecycle lifecycle);
+    void NotifyDestinationLifecycle(const RefPtr<UINode>& destinationNode, NavDestinationLifecycle lifecycle);
     void AbortAnimation(RefPtr<NavigationGroupNode>& hostNode);
 
     void SetParentCustomNode(const RefPtr<UINode>& parentNode)
@@ -421,8 +420,7 @@ private:
     void InitFoldState();
 
     void CheckTopNavPathChange(const std::optional<std::pair<std::string, RefPtr<UINode>>>& preTopNavPath,
-        const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath,
-        int32_t preLastStandardIndex = -1);
+        const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath, int32_t preLastStandardIndex = -1);
     void TransitionWithAnimation(const RefPtr<NavDestinationGroupNode>& preTopNavDestination,
         const RefPtr<NavDestinationGroupNode>& newTopNavDestination, bool isPopPage, bool isNeedVisible = false);
     bool TriggerCustomAnimation(const RefPtr<NavDestinationGroupNode>& preTopNavDestination,
@@ -441,8 +439,8 @@ private:
     RefPtr<UINode> GenerateUINodeByIndex(int32_t index);
     void DoNavbarHideAnimation(const RefPtr<NavigationGroupNode>& hostNode);
     RefPtr<FrameNode> GetDividerNode() const;
-    void FireInterceptionEvent(bool isBefore,
-        const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath);
+    void FireInterceptionEvent(
+        bool isBefore, const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath);
     void InitPanEvent(const RefPtr<GestureEventHub>& gestureHub);
     void HandleDragStart();
     void HandleDragUpdate(float xOffset);
@@ -460,19 +458,19 @@ private:
     bool UpdateTitleModeChangeEventHub(const RefPtr<NavigationGroupNode>& hostNode);
     void NotifyPageShow(const std::string& pageName);
     int32_t FireNavDestinationStateChange(NavDestinationLifecycle lifecycle);
-    void UpdatePreNavDesZIndex(const RefPtr<FrameNode> &preTopNavDestination,
-        const RefPtr<FrameNode> &newTopNavDestination, int32_t preLastStandardIndex = -1);
+    void UpdatePreNavDesZIndex(const RefPtr<FrameNode>& preTopNavDestination,
+        const RefPtr<FrameNode>& newTopNavDestination, int32_t preLastStandardIndex = -1);
     void UpdateNavPathList();
     void RefreshNavDestination();
     RefPtr<NavigationPattern> GetParentNavigationPattern();
     void DealTransitionVisibility(const RefPtr<FrameNode>& node, bool isVisible, bool isNavBar);
-    void NotifyNavDestinationSwitch(const RefPtr<NavDestinationContext>& from,
-        const RefPtr<NavDestinationContext>& to, NavigationOperation operation);
+    void NotifyNavDestinationSwitch(const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to,
+        NavigationOperation operation);
 
     void UpdateIsAnimation(const std::optional<std::pair<std::string, RefPtr<UINode>>>& preTopNavPath);
     void StartTransition(const RefPtr<NavDestinationGroupNode>& preDestination,
-    const RefPtr<NavDestinationGroupNode>& topDestination,
-    bool isAnimated, bool isPopPage, bool isNeedVisible = false);
+        const RefPtr<NavDestinationGroupNode>& topDestination, bool isAnimated, bool isPopPage,
+        bool isNeedVisible = false);
     void ProcessAutoSave(const RefPtr<FrameNode>& node);
 
     void FireShowAndHideLifecycle(const RefPtr<NavDestinationGroupNode>& preDestination,
@@ -482,12 +480,10 @@ private:
 
     void PerformanceEventReport(int32_t nodeCount, int32_t depth, const std::string& navDestinationName);
     void StartDefaultAnimation(const RefPtr<NavDestinationGroupNode>& preTopDestination,
-        const RefPtr<NavDestinationGroupNode>& topDestination,
-        bool isPopPage, bool isNeedInVisible);
+        const RefPtr<NavDestinationGroupNode>& topDestination, bool isPopPage, bool isNeedInVisible);
     bool ExecuteAddAnimation(const RefPtr<NavDestinationGroupNode>& preTopDestination,
-        const RefPtr<NavDestinationGroupNode>& topDestination,
-        bool isPopPage, const RefPtr<NavigationTransitionProxy>& proxy,
-        NavigationTransition navigationTransition);
+        const RefPtr<NavDestinationGroupNode>& topDestination, bool isPopPage,
+        const RefPtr<NavigationTransitionProxy>& proxy, NavigationTransition navigationTransition);
     bool GetIsFocusable(const RefPtr<FrameNode>& frameNode);
 
     NavigationMode navigationMode_ = NavigationMode::AUTO;
@@ -522,7 +518,7 @@ private:
     bool isInDividerDrag_ = false;
     bool isDividerDraggable_ = true;
     bool isAnimated_ = false;
-    FoldStatus currentfoldStatus_ = FoldStatus::UNKNOWN;  // only used for mode-switch animation
+    FoldStatus currentfoldStatus_ = FoldStatus::UNKNOWN; // only used for mode-switch animation
     bool isReplace_ = false;
     bool isFinishInteractiveAnimation_ = true;
     int32_t lastPreIndex_ = false;

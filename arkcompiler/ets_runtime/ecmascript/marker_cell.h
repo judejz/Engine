@@ -24,30 +24,26 @@ namespace panda {
 namespace ecmascript {
 class MarkerCell : public TaggedObject {
 public:
-    static MarkerCell *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsMarkerCell());
-        return static_cast<MarkerCell *>(object);
-    }
+  static MarkerCell *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsMarkerCell());
+    return static_cast<MarkerCell *>(object);
+  }
 
-    static constexpr size_t BIT_FIELD_OFFSET = TaggedObjectSize();
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
-    DECL_VISIT_PRIMITIVE_OBJECT()
+  static constexpr size_t BIT_FIELD_OFFSET = TaggedObjectSize();
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  DECL_VISIT_PRIMITIVE_OBJECT()
 
-    // define BitField
-    static constexpr size_t IS_DETECTOR_INVALID_BITS = 1;
-    FIRST_BIT_FIELD(BitField, IsDetectorInvalid, bool, IS_DETECTOR_INVALID_BITS);
+  // define BitField
+  static constexpr size_t IS_DETECTOR_INVALID_BITS = 1;
+  FIRST_BIT_FIELD(BitField, IsDetectorInvalid, bool, IS_DETECTOR_INVALID_BITS);
 
-    DECL_DUMP()
+  DECL_DUMP()
 
-    inline void InvalidatePropertyDetector()
-    {
-        SetIsDetectorInvalid(true);
-    }
+  inline void InvalidatePropertyDetector() { SetIsDetectorInvalid(true); }
 };
 
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MARKER_CELL_H
+#endif // ECMASCRIPT_MARKER_CELL_H

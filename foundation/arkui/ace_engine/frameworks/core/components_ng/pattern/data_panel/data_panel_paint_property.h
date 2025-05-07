@@ -101,8 +101,7 @@ public:
         json->PutExtAttr("values", jsonDashArray, filter);
         json->PutExtAttr("trackBackgroundColor",
             GetTrackBackground().value_or(theme->GetBackgroundColor()).ColorToString().c_str(), filter);
-        json->PutExtAttr("strokeWidth",
-            GetStrokeWidth().value_or(theme->GetThickness()).ToString().c_str(), filter);
+        json->PutExtAttr("strokeWidth", GetStrokeWidth().value_or(theme->GetThickness()).ToString().c_str(), filter);
 
         ToJsonValueColors(json, filter);
         ToJsonTrackShadow(json, filter);

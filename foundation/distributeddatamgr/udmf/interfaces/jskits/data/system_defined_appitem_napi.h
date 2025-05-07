@@ -28,33 +28,35 @@ class UnifiedRecord;
 class SystemDefinedAppItem;
 class SystemDefinedAppItemNapi {
 public:
-    static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
-    std::shared_ptr<SystemDefinedAppItem> value_;
+  static napi_value Constructor(napi_env env);
+  static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in,
+                          napi_value &out);
+  std::shared_ptr<SystemDefinedAppItem> value_;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static SystemDefinedAppItemNapi *GetSystemDefinedAppItem(
-        napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static SystemDefinedAppItemNapi *
+  GetSystemDefinedAppItem(napi_env env, napi_callback_info info,
+                          std::shared_ptr<ContextBase> ctxt);
 
-    static napi_value GetAppId(napi_env env, napi_callback_info info);
-    static napi_value SetAppId(napi_env env, napi_callback_info info);
+  static napi_value GetAppId(napi_env env, napi_callback_info info);
+  static napi_value SetAppId(napi_env env, napi_callback_info info);
 
-    static napi_value GetAppName(napi_env env, napi_callback_info info);
-    static napi_value SetAppName(napi_env env, napi_callback_info info);
+  static napi_value GetAppName(napi_env env, napi_callback_info info);
+  static napi_value SetAppName(napi_env env, napi_callback_info info);
 
-    static napi_value GetAppIconId(napi_env env, napi_callback_info info);
-    static napi_value SetAppIconId(napi_env env, napi_callback_info info);
+  static napi_value GetAppIconId(napi_env env, napi_callback_info info);
+  static napi_value SetAppIconId(napi_env env, napi_callback_info info);
 
-    static napi_value GetAppLabelId(napi_env env, napi_callback_info info);
-    static napi_value SetAppLabelId(napi_env env, napi_callback_info info);
+  static napi_value GetAppLabelId(napi_env env, napi_callback_info info);
+  static napi_value SetAppLabelId(napi_env env, napi_callback_info info);
 
-    static napi_value GetBundleName(napi_env env, napi_callback_info info);
-    static napi_value SetBundleName(napi_env env, napi_callback_info info);
+  static napi_value GetBundleName(napi_env env, napi_callback_info info);
+  static napi_value SetBundleName(napi_env env, napi_callback_info info);
 
-    static napi_value GetAbilityName(napi_env env, napi_callback_info info);
-    static napi_value SetAbilityName(napi_env env, napi_callback_info info);
+  static napi_value GetAbilityName(napi_env env, napi_callback_info info);
+  static napi_value SetAbilityName(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

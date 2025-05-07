@@ -26,27 +26,27 @@
 namespace OHOS::NetStack::Socket {
 class TcpServerSendContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(TcpServerSendContext);
+  DISALLOW_COPY_AND_MOVE(TcpServerSendContext);
 
-    TcpServerSendContext() = delete;
+  TcpServerSendContext() = delete;
 
-    explicit TcpServerSendContext(napi_env env, EventManager *manager);
+  explicit TcpServerSendContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    TCPSendOptions options;
-    int32_t clientId_ = 0;
+  TCPSendOptions options;
+  int32_t clientId_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    bool GetData(napi_value udpSendOptions);
+  bool GetData(napi_value udpSendOptions);
 };
 } // namespace OHOS::NetStack::Socket
 

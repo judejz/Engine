@@ -30,7 +30,6 @@ extern "C" {
 #define FALSE 0
 #endif
 
-
 #ifdef __cplusplus
 }
 #endif

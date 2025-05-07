@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "napi/native_common.h"
 #include "napi/native_api.h"
+#include "napi/native_common.h"
 #include "napi/native_node_api.h"
 #include "securec.h"
 #include "test.h"
@@ -185,8 +185,8 @@ HWTEST_F(NapiExtTest, StringTest001, testing::ext::TestSize.Level1)
     bufferShort = nullptr;
 }
 
-#if  (defined(FOR_JERRYSCRIPT_TEST)) &&  (JERRY_API_MINOR_VERSION <= 3)
-    // jerryscript 2.3 do nothing
+#if (defined(FOR_JERRYSCRIPT_TEST)) && (JERRY_API_MINOR_VERSION <= 3)
+// jerryscript 2.3 do nothing
 #else
 // jerryscript 2.4 or quickjs or V8
 
@@ -431,8 +431,8 @@ HWTEST_F(NapiExtTest, AsyncInitTest001, testing::ext::TestSize.Level1)
     napi_env env = (napi_env)engine_;
 
     napi_value resourceName;
-    NAPI_CALL_RETURN_VOID(env, napi_create_string_utf8(env, "ACE_napi_async_init_Test_001",
-        NAPI_AUTO_LENGTH, &resourceName));
+    NAPI_CALL_RETURN_VOID(env, napi_create_string_utf8(env, "ACE_napi_async_init_Test_001", NAPI_AUTO_LENGTH,
+                                                       &resourceName));
 
     napi_async_context context = nullptr;
     napi_status ret = napi_async_init(env, nullptr, resourceName, &context);
@@ -524,7 +524,7 @@ HWTEST_F(NapiExtTest, OpenCallbackScopeTest002, testing::ext::TestSize.Level1)
 
     // Open a internal callback scope
     panda::Local<panda::ObjectRef> obj = panda::ObjectRef::New(env_->GetEcmaVm());
-    auto scope2 = callbackScopeManager->Open(engine_, obj, {0, 0});
+    auto scope2 = callbackScopeManager->Open(engine_, obj, { 0, 0 });
     int openCallbackScopes2 = callbackScopeManager->GetOpenCallbackScopes();
     int asyncCallbackScopeDepth2 = callbackScopeManager->GetAsyncCallbackScopeDepth();
 
@@ -587,9 +587,7 @@ HWTEST_F(NapiExtTest, AddFinalizerTest001, testing::ext::TestSize.Level1)
     const char* testStr = "test";
     napi_ref ref = nullptr;
     napi_add_finalizer(
-        env, object, (void*)testStr, [](napi_env env, void* data, void* hint) {
-            testValue = true;
-        }, nullptr, &ref);
+        env, object, (void*)testStr, [](napi_env env, void* data, void* hint) { testValue = true; }, nullptr, &ref);
 
     napi_delete_reference(env, ref);
     ASSERT_TRUE(testValue);

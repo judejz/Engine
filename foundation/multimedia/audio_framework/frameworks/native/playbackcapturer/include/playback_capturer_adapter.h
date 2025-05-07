@@ -16,8 +16,8 @@
 #ifndef PLAYBACK_CAPTURER_ADAPTER_H
 #define PLAYBACK_CAPTURER_ADAPTER_H
 
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,4 +33,3 @@ void SetInnerCapturerState(bool state);
 }
 #endif
 #endif // PLAYBACK_CAPTURER_ADAPTER_H
-

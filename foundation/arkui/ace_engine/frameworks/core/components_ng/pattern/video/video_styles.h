@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_VIDEO_VIDEO_STYLES_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_VIDEO_VIDEO_STYLES_H
 
-#include "core/components_ng/property/property.h"
 #include "base/geometry/ng/size_t.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/property/property.h"
 #include "core/image/image_source_info.h"
 
 namespace OHOS::Ace::NG {

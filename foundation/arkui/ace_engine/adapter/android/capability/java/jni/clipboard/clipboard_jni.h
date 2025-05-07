@@ -44,6 +44,7 @@ public:
     ClipboardJni() = delete;
 
     ~ClipboardJni() = delete;
+
 private:
     static void OnJniRegistered();
 

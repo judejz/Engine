@@ -22,16 +22,20 @@
 namespace panda::ecmascript {
 class NativeModuleFailureInfo final : public JSObject {
 public:
-    CAST_CHECK(NativeModuleFailureInfo, IsNativeModuleFailureInfo);
+  CAST_CHECK(NativeModuleFailureInfo, IsNativeModuleFailureInfo);
 
-    static JSHandle<NativeModuleFailureInfo> CreateNativeModuleFailureInfo(const EcmaVM *vm,
-        const std::string &failureInfo);
+  static JSHandle<NativeModuleFailureInfo>
+  CreateNativeModuleFailureInfo(const EcmaVM *vm,
+                                const std::string &failureInfo);
 
-    static constexpr size_t ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET = JSObject::SIZE;
-    ACCESSORS(ArkNativeModuleFailureInfo, ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET, SIZE)
+  static constexpr size_t ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET =
+      JSObject::SIZE;
+  ACCESSORS(ArkNativeModuleFailureInfo, ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET,
+            SIZE)
 
-    DECL_DUMP()
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET, SIZE)
+  DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject,
+                                  ARK_NATIVE_MODULE_FAILURE_INFO_OFFSET, SIZE)
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_NATIVE_MODULE_FAILURE_INFO_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_NATIVE_MODULE_FAILURE_INFO_H

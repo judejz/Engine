@@ -20,6 +20,7 @@
 #include <shared_mutex>
 #include <unordered_map>
 #include <vector>
+
 #include "system_properties_adapter.h"
 
 namespace OHOS::NWeb {
@@ -57,7 +58,7 @@ public:
     std::string GetSiteIsolationMode() override;
 
     int32_t GetFlowBufMaxFd() override;
-    
+
     bool GetOOPGPUEnable() override;
 
     void SetOOPGPUDisable() override;
@@ -73,6 +74,7 @@ public:
     std::vector<FrameRateSetting> GetLTPOConfig(const std::string& settingName) override;
 
     std::string GetOOPGPUStatus() override;
+
 private:
     SystemPropertiesAdapterImpl();
 
@@ -93,6 +95,6 @@ private:
     std::unordered_map<PropertiesKey, std::shared_mutex> sysPropMutex_;
 };
 
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
-#endif  // SYSTEM_PROPERTIES_ADAPTER_IMPL_H
+#endif // SYSTEM_PROPERTIES_ADAPTER_IMPL_H

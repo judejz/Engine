@@ -30,19 +30,20 @@ using Scope = panda::ecmascript::tooling::Scope;
 namespace OHOS::ArkCompiler::Toolchain {
 class StackManager final {
 public:
-    StackManager(int32_t sessionId) : sessionId_(sessionId) {}
+  StackManager(int32_t sessionId) : sessionId_(sessionId) {}
 
-    std::map<int32_t, std::map<int32_t, std::string>> GetScopeChainInfo();
-    void SetCallFrames(std::map<int32_t, std::unique_ptr<CallFrame>> callFrames);
-    void ClearCallFrame();
-    void ShowCallFrames();
-    void PrintScopeChainInfo(const std::map<int32_t, std::map<int32_t, std::string>>& scopeInfos);
+  std::map<int32_t, std::map<int32_t, std::string>> GetScopeChainInfo();
+  void SetCallFrames(std::map<int32_t, std::unique_ptr<CallFrame>> callFrames);
+  void ClearCallFrame();
+  void ShowCallFrames();
+  void PrintScopeChainInfo(
+      const std::map<int32_t, std::map<int32_t, std::string>> &scopeInfos);
 
 private:
-    [[maybe_unused]] int32_t sessionId_;
-    std::map<int32_t, std::unique_ptr<CallFrame>> callFrames_ {};
-    StackManager(const StackManager&) = delete;
-    StackManager& operator=(const StackManager&) = delete;
+  [[maybe_unused]] int32_t sessionId_;
+  std::map<int32_t, std::unique_ptr<CallFrame>> callFrames_{};
+  StackManager(const StackManager &) = delete;
+  StackManager &operator=(const StackManager &) = delete;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

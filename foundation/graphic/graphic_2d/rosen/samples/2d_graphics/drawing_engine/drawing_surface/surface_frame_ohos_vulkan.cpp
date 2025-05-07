@@ -20,12 +20,9 @@ namespace Rosen {
 
 SurfaceFrameOhosVulkan::SurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height)
     : SurfaceFrameOhos(width, height), surface_(surface), colorSpace_(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB)
-{
-}
+{}
 
-SurfaceFrameOhosVulkan::~SurfaceFrameOhosVulkan()
-{
-}
+SurfaceFrameOhosVulkan::~SurfaceFrameOhosVulkan() {}
 
 void SurfaceFrameOhosVulkan::SetColorSpace(GraphicColorGamut colorSpace)
 {

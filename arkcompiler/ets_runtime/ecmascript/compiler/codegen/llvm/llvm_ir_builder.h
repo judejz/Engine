@@ -21,458 +21,361 @@
 #include <unordered_map>
 #include <vector>
 
-#include "ecmascript/compiler/circuit.h"
-#include "ecmascript/compiler/gate.h"
-#include "ecmascript/compiler/stub_builder.h"
 #include "ecmascript/compiler/call_signature.h"
+#include "ecmascript/compiler/circuit.h"
 #include "ecmascript/compiler/common_stubs.h"
+#include "ecmascript/compiler/gate.h"
 #include "ecmascript/compiler/interpreter_stub.h"
-#include "ecmascript/compiler/rt_call_signature.h"
-#include "ecmascript/compiler/ir_module.h"
 #include "ecmascript/compiler/ir_builder.h"
+#include "ecmascript/compiler/ir_module.h"
+#include "ecmascript/compiler/rt_call_signature.h"
+#include "ecmascript/compiler/stub_builder.h"
 #include "ecmascript/jspandafile/method_literal.h"
-#include "llvm-c/DebugInfo.h"
 #include "llvm-c/Core.h"
+#include "llvm-c/DebugInfo.h"
 
 namespace panda::ecmascript::kungfu {
 class BasicBlock;
 class DebugInfo;
 using BasicBlockMap = std::map<int, std::unique_ptr<BasicBlock>>;
 class LLVMIRBuilder;
-using HandleType = void(LLVMIRBuilder::*)(GateRef gate);
+using HandleType = void (LLVMIRBuilder::*)(GateRef gate);
 
 class BasicBlock {
 public:
-    explicit BasicBlock(int id) : id_(id)
-    {
-        predecessors_ = {};
-        successors_ = {};
-        impl_ = nullptr;
-    }
+  explicit BasicBlock(int id) : id_(id) {
+    predecessors_ = {};
+    successors_ = {};
+    impl_ = nullptr;
+  }
 
-    int GetId() const
-    {
-        return id_;
-    }
+  int GetId() const { return id_; }
 
-    template<class T>
-    inline T *GetImpl() const
-    {
-        return static_cast<T *>(impl_);
-    }
+  template <class T> inline T *GetImpl() const {
+    return static_cast<T *>(impl_);
+  }
 
-    inline void SetImpl(void *impl)
-    {
-        impl_ = impl;
-    }
+  inline void SetImpl(void *impl) { impl_ = impl; }
 
-    template<class T>
-    inline void ResetImpl()
-    {
-        if (impl_) {
-            delete GetImpl<T>();
-            impl_ = nullptr;
-        }
+  template <class T> inline void ResetImpl() {
+    if (impl_) {
+      delete GetImpl<T>();
+      impl_ = nullptr;
     }
-    ~BasicBlock() = default;
+  }
+  ~BasicBlock() = default;
 
 private:
-    std::vector<BasicBlock *> predecessors_ {};
-    std::vector<BasicBlock *> successors_ {};
-    int id_ {-1};
-    void *impl_ {nullptr};
+  std::vector<BasicBlock *> predecessors_{};
+  std::vector<BasicBlock *> successors_{};
+  int id_{-1};
+  void *impl_{nullptr};
 };
 
 struct NotMergedPhiDesc {
-    int predBBId;
-    GateRef operand;
-    LLVMValueRef phi;
+  int predBBId;
+  GateRef operand;
+  LLVMValueRef phi;
 };
 
 struct BasicBlockImpl {
-    LLVMBasicBlockRef lBB_ = nullptr;
-    LLVMBasicBlockRef continuation = nullptr;
-    bool started = false;
-    bool ended = false;
-    std::vector<NotMergedPhiDesc> unmergedPhis_;
+  LLVMBasicBlockRef lBB_ = nullptr;
+  LLVMBasicBlockRef continuation = nullptr;
+  bool started = false;
+  bool ended = false;
+  std::vector<NotMergedPhiDesc> unmergedPhis_;
 };
 
 class LLVMModule : public IRModule {
 public:
-    LLVMModule(NativeAreaAllocator* allocator, const std::string &name, bool logDbg, const std::string &triple);
-    ~LLVMModule();
-    void SetUpForCommonStubs();
-    void SetUpForBytecodeHandlerStubs();
-    void SetUpForBuiltinsStubs();
-    void SetUpForBaselineStubs();
+  LLVMModule(NativeAreaAllocator *allocator, const std::string &name,
+             bool logDbg, const std::string &triple);
+  ~LLVMModule();
+  void SetUpForCommonStubs();
+  void SetUpForBytecodeHandlerStubs();
+  void SetUpForBuiltinsStubs();
+  void SetUpForBaselineStubs();
 
-    LLVMValueRef AddFunc(const panda::ecmascript::MethodLiteral *methodLiteral, const JSPandaFile *jsPandaFile);
-    LLVMModuleRef GetModule() const
-    {
-        return module_;
+  LLVMValueRef AddFunc(const panda::ecmascript::MethodLiteral *methodLiteral,
+                       const JSPandaFile *jsPandaFile);
+  LLVMModuleRef GetModule() const { return module_; }
+  LLVMTypeRef GetFuncType(const CallSignature *stubDescriptor);
+
+  LLVMTypeRef GenerateFuncType(const std::vector<LLVMValueRef> &params,
+                               const CallSignature *stubDescriptor);
+
+  void SetFunction(size_t index, LLVMValueRef func, bool isFastCall) {
+    funcIndexMap_.emplace_back(std::make_tuple(index, func, isFastCall));
+  }
+
+  ModuleKind GetModuleKind() const override { return MODULE_LLVM; }
+
+  LLVMValueRef GetFunction(size_t index) {
+    // next optimization can be performed
+    for (auto &it : funcIndexMap_) {
+      if (std::get<0>(it) == index) {
+        return std::get<1>(it);
+      }
     }
-    LLVMTypeRef GetFuncType(const CallSignature *stubDescriptor);
+    return nullptr;
+  }
 
-    LLVMTypeRef GenerateFuncType(const std::vector<LLVMValueRef> &params, const CallSignature *stubDescriptor);
+  size_t GetFuncCount() const { return funcIndexMap_.size(); }
 
-    void SetFunction(size_t index, LLVMValueRef func, bool isFastCall)
-    {
-        funcIndexMap_.emplace_back(std::make_tuple(index, func, isFastCall));
+  template <class Callback> void IteratefuncIndexMap(const Callback &cb) const {
+    for (auto record : funcIndexMap_) {
+      // 2: 3nd param
+      cb(std::get<0>(record), std::get<1>(record), std::get<2>(record));
     }
+  }
 
-    ModuleKind GetModuleKind() const override
-    {
-        return MODULE_LLVM;
-    }
+  const CallSignature *GetCSign(size_t index) const {
+    return callSigns_[index];
+  }
 
-    LLVMValueRef GetFunction(size_t index)
-    {
-        // next optimization can be performed
-        for (auto &it: funcIndexMap_) {
-            if (std::get<0>(it) == index) {
-                return std::get<1>(it);
-            }
-        }
-        return nullptr;
-    }
+  const std::vector<const CallSignature *> &GetCSigns() const {
+    return callSigns_;
+  }
 
-    size_t GetFuncCount() const
-    {
-        return funcIndexMap_.size();
-    }
+  LLVMContextRef GetContext() const { return context_; }
 
-    template<class Callback>
-    void IteratefuncIndexMap(const Callback &cb) const
-    {
-        for (auto record : funcIndexMap_) {
-            // 2: 3nd param
-            cb(std::get<0>(record), std::get<1>(record), std::get<2>(record));
-        }
-    }
+  LLVMMetadataRef GetDFileMD() const { return dFileMD_; }
 
-    const CallSignature *GetCSign(size_t index) const
-    {
-        return callSigns_[index];
-    }
+  LLVMDIBuilderRef GetDIBuilder() const { return dBuilder_; }
 
-    const std::vector<const CallSignature*> &GetCSigns() const
-    {
-        return callSigns_;
-    }
+  LLVMValueRef GetDeoptFunction();
 
-    LLVMContextRef GetContext() const
-    {
-        return context_;
-    }
+  static constexpr int kDeoptEntryOffset = 0;
 
-    LLVMMetadataRef GetDFileMD() const
-    {
-        return dFileMD_;
-    }
+  LLVMTypeRef GetVoidT() const { return voidT_; }
 
-    LLVMDIBuilderRef GetDIBuilder() const
-    {
-        return dBuilder_;
-    }
+  LLVMTypeRef GetInt1T() const { return int1T_; }
 
-    LLVMValueRef GetDeoptFunction();
+  LLVMTypeRef GetInt8T() const { return int8T_; }
 
-    static constexpr int kDeoptEntryOffset = 0;
+  LLVMTypeRef GetInt16T() const { return int16T_; }
 
-    LLVMTypeRef GetVoidT() const
-    {
-        return voidT_;
-    }
+  LLVMTypeRef GetInt32T() const { return int32T_; }
 
-    LLVMTypeRef GetInt1T() const
-    {
-        return int1T_;
-    }
+  LLVMTypeRef GetInt64T() const { return int64T_; }
 
-    LLVMTypeRef GetInt8T() const
-    {
-        return int8T_;
-    }
+  LLVMTypeRef GetFloatT() const { return floatT_; }
 
-    LLVMTypeRef GetInt16T() const
-    {
-        return int16T_;
-    }
+  LLVMTypeRef GetDoubleT() const { return doubleT_; }
 
-    LLVMTypeRef GetInt32T() const
-    {
-        return int32T_;
-    }
+  LLVMTypeRef GetTaggedPtrT() const { return taggedPtrT_; }
 
-    LLVMTypeRef GetInt64T() const
-    {
-        return int64T_;
-    }
+  LLVMTypeRef GetTaggedHPtrT() const { return taggedHPtrT_; }
 
-    LLVMTypeRef GetFloatT() const
-    {
-        return floatT_;
-    }
+  LLVMTypeRef GetRawPtrT() const { return rawPtrT_; }
 
-    LLVMTypeRef GetDoubleT() const
-    {
-        return doubleT_;
-    }
-
-    LLVMTypeRef GetTaggedPtrT() const
-    {
-        return taggedPtrT_;
-    }
-
-    LLVMTypeRef GetTaggedHPtrT() const
-    {
-        return taggedHPtrT_;
-    }
-
-    LLVMTypeRef GetRawPtrT() const
-    {
-        return rawPtrT_;
-    }
 private:
-    LLVMValueRef AddAndGetFunc(const CallSignature *stubDescriptor);
-    void InitialLLVMFuncTypeAndFuncByModuleCSigns();
-    LLVMTypeRef ConvertLLVMTypeFromVariableType(VariableType type);
-    LLVMTypeRef NewLType(MachineType machineType, GateType gateType);
-    // index:
-    //     stub scenario - sequence of function adding to llvmModule
-    //     aot scenario - method Id of function generated by panda files
-    std::vector<std::tuple<size_t, LLVMValueRef, bool>> funcIndexMap_;
-    std::vector<const CallSignature *> callSigns_;
-    LLVMModuleRef module_ {nullptr};
-    LLVMContextRef context_ {nullptr};
-    LLVMMetadataRef dFileMD_ {nullptr};
-    LLVMMetadataRef dUnitMD_ {nullptr};
-    LLVMDIBuilderRef dBuilder_ {nullptr};
+  LLVMValueRef AddAndGetFunc(const CallSignature *stubDescriptor);
+  void InitialLLVMFuncTypeAndFuncByModuleCSigns();
+  LLVMTypeRef ConvertLLVMTypeFromVariableType(VariableType type);
+  LLVMTypeRef NewLType(MachineType machineType, GateType gateType);
+  // index:
+  //     stub scenario - sequence of function adding to llvmModule
+  //     aot scenario - method Id of function generated by panda files
+  std::vector<std::tuple<size_t, LLVMValueRef, bool>> funcIndexMap_;
+  std::vector<const CallSignature *> callSigns_;
+  LLVMModuleRef module_{nullptr};
+  LLVMContextRef context_{nullptr};
+  LLVMMetadataRef dFileMD_{nullptr};
+  LLVMMetadataRef dUnitMD_{nullptr};
+  LLVMDIBuilderRef dBuilder_{nullptr};
 
-    LLVMTypeRef voidT_ {nullptr};
-    LLVMTypeRef int1T_ {nullptr};
-    LLVMTypeRef int8T_ {nullptr};
-    LLVMTypeRef int16T_ {nullptr};
-    LLVMTypeRef int32T_ {nullptr};
-    LLVMTypeRef int64T_ {nullptr};
-    LLVMTypeRef floatT_ {nullptr};
-    LLVMTypeRef doubleT_ {nullptr};
-    LLVMTypeRef taggedHPtrT_ {nullptr};
-    LLVMTypeRef taggedPtrT_ {nullptr};
-    LLVMTypeRef rawPtrT_ {nullptr};
+  LLVMTypeRef voidT_{nullptr};
+  LLVMTypeRef int1T_{nullptr};
+  LLVMTypeRef int8T_{nullptr};
+  LLVMTypeRef int16T_{nullptr};
+  LLVMTypeRef int32T_{nullptr};
+  LLVMTypeRef int64T_{nullptr};
+  LLVMTypeRef floatT_{nullptr};
+  LLVMTypeRef doubleT_{nullptr};
+  LLVMTypeRef taggedHPtrT_{nullptr};
+  LLVMTypeRef taggedPtrT_{nullptr};
+  LLVMTypeRef rawPtrT_{nullptr};
 };
 
 // runtime/common stub ID, opcodeOffset for bc stub
-using StubIdType = std::variant<RuntimeStubCSigns::ID, CommonStubCSigns::ID, LLVMValueRef>;
+using StubIdType =
+    std::variant<RuntimeStubCSigns::ID, CommonStubCSigns::ID, LLVMValueRef>;
 
 class LLVMIRBuilder {
 public:
-    LLVMIRBuilder(const std::vector<std::vector<GateRef>> *schedule, Circuit *circuit,
-                  LLVMModule *module, LLVMValueRef function, const CompilationConfig *cfg,
-                  CallSignature::CallConv callConv, bool enableLog, bool isFastCallAot, const std::string &funcName,
-                  bool enableOptInlining = false, bool enableOptBranchProfiling = true);
-    ~LLVMIRBuilder();
-    void Build();
+  LLVMIRBuilder(const std::vector<std::vector<GateRef>> *schedule,
+                Circuit *circuit, LLVMModule *module, LLVMValueRef function,
+                const CompilationConfig *cfg, CallSignature::CallConv callConv,
+                bool enableLog, bool isFastCallAot, const std::string &funcName,
+                bool enableOptInlining = false,
+                bool enableOptBranchProfiling = true);
+  ~LLVMIRBuilder();
+  void Build();
 
 private:
-    #define DECLAREVISITOPCODE(name, signature) void Visit##name signature;
-        OPCODES(DECLAREVISITOPCODE)
-    #undef DECLAREVISITOPCODE
-    #define DECLAREHANDLEOPCODE(name, ignore) void Handle##name(GateRef gate);
-        OPCODES(DECLAREHANDLEOPCODE)
-    #undef DECLAREHANDLEOPCODE
+#define DECLAREVISITOPCODE(name, signature) void Visit##name signature;
+  OPCODES(DECLAREVISITOPCODE)
+#undef DECLAREVISITOPCODE
+#define DECLAREHANDLEOPCODE(name, ignore) void Handle##name(GateRef gate);
+  OPCODES(DECLAREHANDLEOPCODE)
+#undef DECLAREHANDLEOPCODE
 
-    bool IsPrologue(int bbId) const
-    {
-        return bbId == 0;
-    }
-    void LinkToLLVMCfg(int bbId, const OperandsVector &predecessors);
-    BasicBlock *EnsureBB(int id);
-    LLVMValueRef CallingFp(LLVMModuleRef &module, LLVMBuilderRef &builder, bool isCaller);
-    LLVMValueRef GetCurrentSP();
-    LLVMValueRef ReadRegister(LLVMModuleRef &module, LLVMBuilderRef &builder, LLVMMetadataRef meta);
-    void GenPrologue();
-    void AssistGenPrologue(const size_t reservedSlotsSize, FrameType frameType);
-    LLVMBasicBlockRef EnsureLBB(BasicBlock *bb) const;
-    BasicBlockImpl *EnsureBBImpl(BasicBlock *bb) const;
-    void SetToCfg(BasicBlock *bb) const;
+  bool IsPrologue(int bbId) const { return bbId == 0; }
+  void LinkToLLVMCfg(int bbId, const OperandsVector &predecessors);
+  BasicBlock *EnsureBB(int id);
+  LLVMValueRef CallingFp(LLVMModuleRef &module, LLVMBuilderRef &builder,
+                         bool isCaller);
+  LLVMValueRef GetCurrentSP();
+  LLVMValueRef ReadRegister(LLVMModuleRef &module, LLVMBuilderRef &builder,
+                            LLVMMetadataRef meta);
+  void GenPrologue();
+  void AssistGenPrologue(const size_t reservedSlotsSize, FrameType frameType);
+  LLVMBasicBlockRef EnsureLBB(BasicBlock *bb) const;
+  BasicBlockImpl *EnsureBBImpl(BasicBlock *bb) const;
+  void SetToCfg(BasicBlock *bb) const;
 
-    LLVMTypeRef GetMachineRepType(MachineRep rep) const;
-    int FindBasicBlock(GateRef gate) const;
-    void EndCurrentBlock() const;
-    void Finish();
+  LLVMTypeRef GetMachineRepType(MachineRep rep) const;
+  int FindBasicBlock(GateRef gate) const;
+  void EndCurrentBlock() const;
+  void Finish();
 
-    void ProcessPhiWorkList();
-    void InitializeHandlers();
-    std::string LLVMValueToString(LLVMValueRef val) const;
+  void ProcessPhiWorkList();
+  void InitializeHandlers();
+  std::string LLVMValueToString(LLVMValueRef val) const;
 
-    LLVMTypeRef ConvertLLVMTypeFromGate(GateRef gate) const;
-    int64_t GetBitWidthFromMachineType(MachineType machineType) const;
-    LLVMValueRef PointerAdd(LLVMValueRef baseAddr, LLVMValueRef offsetInByte, LLVMTypeRef rep);
-    LLVMValueRef CanonicalizeToInt(LLVMValueRef value) const;
-    LLVMValueRef CanonicalizeToPtr(LLVMValueRef value) const;
-    LLVMValueRef CanonicalizeToPtr(LLVMValueRef value, LLVMTypeRef ptrType) const;
-    LLVMValueRef GetCurrentFrameType(LLVMValueRef currentSpFrameAddr);
-    void SetFunctionCallConv();
-    template<typename... Ts>
-    void VisitIntrinsic(GateRef gate, unsigned llvmId, Ts... inputs);
+  LLVMTypeRef ConvertLLVMTypeFromGate(GateRef gate) const;
+  int64_t GetBitWidthFromMachineType(MachineType machineType) const;
+  LLVMValueRef PointerAdd(LLVMValueRef baseAddr, LLVMValueRef offsetInByte,
+                          LLVMTypeRef rep);
+  LLVMValueRef CanonicalizeToInt(LLVMValueRef value) const;
+  LLVMValueRef CanonicalizeToPtr(LLVMValueRef value) const;
+  LLVMValueRef CanonicalizeToPtr(LLVMValueRef value, LLVMTypeRef ptrType) const;
+  LLVMValueRef GetCurrentFrameType(LLVMValueRef currentSpFrameAddr);
+  void SetFunctionCallConv();
+  template <typename... Ts>
+  void VisitIntrinsic(GateRef gate, unsigned llvmId, Ts... inputs);
 
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
-    LLVMValueRef GetFunction(LLVMValueRef glue, const CallSignature *signature, LLVMValueRef rtbaseoffset,
-                             const std::string &realName = "") const;
-    LLVMValueRef GetCallee(const std::vector<GateRef> &inList, const CallSignature *signature,
-                           const std::string &realName = "");
-    void CollectExraCallSiteInfo(std::vector<LLVMValueRef> &values, LLVMValueRef pcOffset,
-                                 GateRef frameState);
-    LLVMValueRef GetFunctionFromGlobalValue(LLVMValueRef glue, const CallSignature *signature,
-                                            LLVMValueRef reloc) const;
-    bool IsInterpreted() const;
-    bool IsBaselineBuiltin() const;
-    bool IsOptimized() const;
-    bool IsOptimizedJSFunction() const;
-    void SetGCLeafFunction(LLVMValueRef call);
-    void SetCallConvAttr(const CallSignature *calleeDescriptor, LLVMValueRef call);
-    bool IsHeapPointerType(LLVMTypeRef valueType);
+  bool IsLogEnabled() const { return enableLog_; }
+  LLVMValueRef GetFunction(LLVMValueRef glue, const CallSignature *signature,
+                           LLVMValueRef rtbaseoffset,
+                           const std::string &realName = "") const;
+  LLVMValueRef GetCallee(const std::vector<GateRef> &inList,
+                         const CallSignature *signature,
+                         const std::string &realName = "");
+  void CollectExraCallSiteInfo(std::vector<LLVMValueRef> &values,
+                               LLVMValueRef pcOffset, GateRef frameState);
+  LLVMValueRef GetFunctionFromGlobalValue(LLVMValueRef glue,
+                                          const CallSignature *signature,
+                                          LLVMValueRef reloc) const;
+  bool IsInterpreted() const;
+  bool IsBaselineBuiltin() const;
+  bool IsOptimized() const;
+  bool IsOptimizedJSFunction() const;
+  void SetGCLeafFunction(LLVMValueRef call);
+  void SetCallConvAttr(const CallSignature *calleeDescriptor,
+                       LLVMValueRef call);
+  bool IsHeapPointerType(LLVMTypeRef valueType);
 
-    LLVMTypeRef GetVoidT() const
-    {
-        return llvmModule_->GetVoidT();
-    }
+  LLVMTypeRef GetVoidT() const { return llvmModule_->GetVoidT(); }
 
-    LLVMTypeRef GetInt1T() const
-    {
-        return llvmModule_->GetInt1T();
-    }
+  LLVMTypeRef GetInt1T() const { return llvmModule_->GetInt1T(); }
 
-    LLVMTypeRef GetInt8T() const
-    {
-        return llvmModule_->GetInt8T();
-    }
+  LLVMTypeRef GetInt8T() const { return llvmModule_->GetInt8T(); }
 
-    LLVMTypeRef GetInt16T() const
-    {
-        return llvmModule_->GetInt16T();
-    }
+  LLVMTypeRef GetInt16T() const { return llvmModule_->GetInt16T(); }
 
-    LLVMTypeRef GetInt32T() const
-    {
-        return llvmModule_->GetInt32T();
-    }
+  LLVMTypeRef GetInt32T() const { return llvmModule_->GetInt32T(); }
 
-    LLVMTypeRef GetInt64T() const
-    {
-        return llvmModule_->GetInt64T();
-    }
+  LLVMTypeRef GetInt64T() const { return llvmModule_->GetInt64T(); }
 
-    LLVMTypeRef GetFloatT() const
-    {
-        return llvmModule_->GetFloatT();
-    }
+  LLVMTypeRef GetFloatT() const { return llvmModule_->GetFloatT(); }
 
-    LLVMTypeRef GetDoubleT() const
-    {
-        return llvmModule_->GetDoubleT();
-    }
+  LLVMTypeRef GetDoubleT() const { return llvmModule_->GetDoubleT(); }
 
-    LLVMTypeRef GetTaggedPtrT() const
-    {
-        return llvmModule_->GetTaggedPtrT();
-    }
+  LLVMTypeRef GetTaggedPtrT() const { return llvmModule_->GetTaggedPtrT(); }
 
-    LLVMTypeRef GetTaggedHPtrT() const
-    {
-        return llvmModule_->GetTaggedHPtrT();
-    }
+  LLVMTypeRef GetTaggedHPtrT() const { return llvmModule_->GetTaggedHPtrT(); }
 
-    LLVMTypeRef GetRawPtrT() const
-    {
-        return llvmModule_->GetRawPtrT();
-    }
+  LLVMTypeRef GetRawPtrT() const { return llvmModule_->GetRawPtrT(); }
 
 private:
-    LLVMDIBuilderRef GetDIBuilder() const
-    {
-        return llvmModule_ == nullptr ? nullptr : llvmModule_->GetDIBuilder();
-    }
+  LLVMDIBuilderRef GetDIBuilder() const {
+    return llvmModule_ == nullptr ? nullptr : llvmModule_->GetDIBuilder();
+  }
 
-    unsigned GetPtrAddressSpace(LLVMValueRef v) const;
-    bool IsLInteger(LLVMValueRef v) const;
-    bool IsLPointer(LLVMValueRef v) const;
-    LLVMRealPredicate ConvertLLVMPredicateFromFCMP(FCmpCondition cond);
-    LLVMIntPredicate ConvertLLVMPredicateFromICMP(ICmpCondition cond);
-    LLVMValueRef GetGlue(const std::vector<GateRef> &inList);
-    LLVMValueRef GetLeaveFrameOffset(LLVMValueRef glue);
-    LLVMValueRef GetRTStubOffset(LLVMValueRef glue, int index);
-    LLVMValueRef GetCoStubOffset(LLVMValueRef glue, int index);
-    LLVMValueRef GetBaselineStubOffset(LLVMValueRef glue, int index);
-    LLVMValueRef GetBCStubOffset(LLVMValueRef glue);
-    LLVMValueRef GetBCDebugStubOffset(LLVMValueRef glue);
-    LLVMValueRef GetBuiltinsStubOffset(LLVMValueRef glue);
-    LLVMValueRef GetBaseOffset(GateRef gate, LLVMValueRef glue);
-    CallExceptionKind GetCallExceptionKind(size_t index, OpCode op) const;
-    void ComputeArgCountAndExtraInfo(size_t &actualNumArgs, LLVMValueRef &pcOffset, GateRef &frameArgs,
-                                    const std::vector<GateRef> &inList, CallExceptionKind kind);
-    void SaveLexicalEnvOnOptJSFuncFrame(LLVMValueRef value);
-    void SaveByteCodePcOnOptJSFuncFrame(LLVMValueRef value);
-    void SaveJSFuncOnOptJSFuncFrame(LLVMValueRef value);
-    void SaveFrameTypeOnFrame(FrameType frameType, LLVMBuilderRef builder);
-    void UpdateLeaveFrame(LLVMValueRef glue);
-    LLVMTypeRef GetExperimentalDeoptTy();
-    LLVMValueRef GetExperimentalDeopt(LLVMModuleRef &module);
-    void GenDeoptEntry(LLVMModuleRef &module);
-    LLVMMetadataRef GetFunctionTypeMD(LLVMMetadataRef dFile);
-    bool SetDebugInfo(GateRef g, LLVMValueRef r);
-    LLVMValueRef ConvertToTagged(GateRef gate);
-    LLVMValueRef ConvertBoolToTaggedBoolean(GateRef gate);
-    LLVMValueRef ConvertInt32ToTaggedInt(GateRef gate);
-    LLVMValueRef ConvertInt32ToTaggedInt(LLVMValueRef value);
-    LLVMValueRef ConvertFloat64ToTaggedDouble(GateRef gate);
-    void SaveDeoptVregInfo(std::vector<LLVMValueRef> &values, int32_t index, size_t curDepth, size_t shift,
-                           GateRef gate);
-    void SaveDeoptVregInfoWithI64(std::vector<LLVMValueRef> &values, int32_t index, size_t curDepth, size_t shift,
-                           GateRef gate);
-    int LookupPredBB(GateRef start, int bbID);
-    LLVMValueRef GetLValue(const GateRef g)
-    {
-        return gate2LValue_[g];
-    }
-    void Bind(const GateRef g, const LLVMValueRef lv)
-    {
-        gate2LValue_[g] = lv;
-    }
+  unsigned GetPtrAddressSpace(LLVMValueRef v) const;
+  bool IsLInteger(LLVMValueRef v) const;
+  bool IsLPointer(LLVMValueRef v) const;
+  LLVMRealPredicate ConvertLLVMPredicateFromFCMP(FCmpCondition cond);
+  LLVMIntPredicate ConvertLLVMPredicateFromICMP(ICmpCondition cond);
+  LLVMValueRef GetGlue(const std::vector<GateRef> &inList);
+  LLVMValueRef GetLeaveFrameOffset(LLVMValueRef glue);
+  LLVMValueRef GetRTStubOffset(LLVMValueRef glue, int index);
+  LLVMValueRef GetCoStubOffset(LLVMValueRef glue, int index);
+  LLVMValueRef GetBaselineStubOffset(LLVMValueRef glue, int index);
+  LLVMValueRef GetBCStubOffset(LLVMValueRef glue);
+  LLVMValueRef GetBCDebugStubOffset(LLVMValueRef glue);
+  LLVMValueRef GetBuiltinsStubOffset(LLVMValueRef glue);
+  LLVMValueRef GetBaseOffset(GateRef gate, LLVMValueRef glue);
+  CallExceptionKind GetCallExceptionKind(size_t index, OpCode op) const;
+  void ComputeArgCountAndExtraInfo(size_t &actualNumArgs,
+                                   LLVMValueRef &pcOffset, GateRef &frameArgs,
+                                   const std::vector<GateRef> &inList,
+                                   CallExceptionKind kind);
+  void SaveLexicalEnvOnOptJSFuncFrame(LLVMValueRef value);
+  void SaveByteCodePcOnOptJSFuncFrame(LLVMValueRef value);
+  void SaveJSFuncOnOptJSFuncFrame(LLVMValueRef value);
+  void SaveFrameTypeOnFrame(FrameType frameType, LLVMBuilderRef builder);
+  void UpdateLeaveFrame(LLVMValueRef glue);
+  LLVMTypeRef GetExperimentalDeoptTy();
+  LLVMValueRef GetExperimentalDeopt(LLVMModuleRef &module);
+  void GenDeoptEntry(LLVMModuleRef &module);
+  LLVMMetadataRef GetFunctionTypeMD(LLVMMetadataRef dFile);
+  bool SetDebugInfo(GateRef g, LLVMValueRef r);
+  LLVMValueRef ConvertToTagged(GateRef gate);
+  LLVMValueRef ConvertBoolToTaggedBoolean(GateRef gate);
+  LLVMValueRef ConvertInt32ToTaggedInt(GateRef gate);
+  LLVMValueRef ConvertInt32ToTaggedInt(LLVMValueRef value);
+  LLVMValueRef ConvertFloat64ToTaggedDouble(GateRef gate);
+  void SaveDeoptVregInfo(std::vector<LLVMValueRef> &values, int32_t index,
+                         size_t curDepth, size_t shift, GateRef gate);
+  void SaveDeoptVregInfoWithI64(std::vector<LLVMValueRef> &values,
+                                int32_t index, size_t curDepth, size_t shift,
+                                GateRef gate);
+  int LookupPredBB(GateRef start, int bbID);
+  LLVMValueRef GetLValue(const GateRef g) { return gate2LValue_[g]; }
+  void Bind(const GateRef g, const LLVMValueRef lv) { gate2LValue_[g] = lv; }
 
-    const CompilationConfig *compCfg_ {nullptr};
-    const std::vector<std::vector<GateRef>> *scheduledGates_ {nullptr};
-    Circuit *circuit_ {nullptr};
-    GateAccessor acc_;
-    BasicBlock *currentBb_ {nullptr};
-    int lineNumber_ {0};
+  const CompilationConfig *compCfg_{nullptr};
+  const std::vector<std::vector<GateRef>> *scheduledGates_{nullptr};
+  Circuit *circuit_{nullptr};
+  GateAccessor acc_;
+  BasicBlock *currentBb_{nullptr};
+  int lineNumber_{0};
 
-    LLVMModuleRef module_ {nullptr};
-    LLVMContextRef context_ {nullptr};
-    LLVMValueRef function_ {nullptr};
-    LLVMBuilderRef builder_ {nullptr};
-    std::map<GateId, int> instID2bbID_;
-    BasicBlockMap bbID2BB_;
+  LLVMModuleRef module_{nullptr};
+  LLVMContextRef context_{nullptr};
+  LLVMValueRef function_{nullptr};
+  LLVMBuilderRef builder_{nullptr};
+  std::map<GateId, int> instID2bbID_;
+  BasicBlockMap bbID2BB_;
 
-    std::vector<BasicBlock *> phiRebuildWorklist_;
-    LLVMModule *llvmModule_ {nullptr};
-    std::unordered_map<GateRef, LLVMValueRef> gate2LValue_;
-    std::unordered_map<OpCode, HandleType> opHandlers_;
-    std::set<OpCode> illegalOpHandlers_;
-    int slotSize_ {-1};
-    LLVMTypeRef slotType_ {nullptr};
-    CallSignature::CallConv callConv_ = CallSignature::CallConv::CCallConv;
-    bool enableLog_ {false};
-    bool isFastCallAot_ {false};
-    LLVMMetadataRef dFuncMD_ {nullptr};
-    bool enableOptInlining_ {false};
-    bool enableOptBranchProfiling_ {true};
+  std::vector<BasicBlock *> phiRebuildWorklist_;
+  LLVMModule *llvmModule_{nullptr};
+  std::unordered_map<GateRef, LLVMValueRef> gate2LValue_;
+  std::unordered_map<OpCode, HandleType> opHandlers_;
+  std::set<OpCode> illegalOpHandlers_;
+  int slotSize_{-1};
+  LLVMTypeRef slotType_{nullptr};
+  CallSignature::CallConv callConv_ = CallSignature::CallConv::CCallConv;
+  bool enableLog_{false};
+  bool isFastCallAot_{false};
+  LLVMMetadataRef dFuncMD_{nullptr};
+  bool enableOptInlining_{false};
+  bool enableOptBranchProfiling_{true};
 
-    static constexpr std::string_view COLD_ATTR = "cold";
+  static constexpr std::string_view COLD_ATTR = "cold";
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LLVM_IR_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LLVM_IR_BUILDER_H

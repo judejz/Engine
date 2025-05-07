@@ -69,8 +69,7 @@ static napi_value JSRequestFocus(napi_env env, napi_callback_info info)
                 NapiThrow(env, "This component has unfocusable ancestor.", ERROR_CODE_NON_FOCUSABLE_ANCESTOR);
                 break;
             case NG::RequestFocusResult::NON_EXIST:
-                NapiThrow(env,
-                    "The component doesn't exist, is currently invisible, or has been disabled.",
+                NapiThrow(env, "The component doesn't exist, is currently invisible, or has been disabled.",
                     ERROR_CODE_NON_EXIST);
                 break;
             default:

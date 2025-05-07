@@ -16,47 +16,47 @@
 #ifndef HISTREAMER_PLUGINS_EVENT_H
 #define HISTREAMER_PLUGINS_EVENT_H
 
+#include "meta/any.h"
 #include <cstdint> // NOLINT: using int32_t in this file
 #include <string>
-#include "meta/any.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 enum struct PluginEventType : int32_t {
-    CLIENT_ERROR,
-    SERVER_ERROR,
-    OTHER_ERROR,
-    BELOW_LOW_WATERLINE,
-    ABOVE_LOW_WATERLINE,
-    AUDIO_INTERRUPT,
-    AUDIO_STATE_CHANGE,
-    EVENT_CHANNEL_OPENED,
-    EVENT_CHANNEL_OPEN_FAIL,
-    EVENT_CHANNEL_CLOSED,
-    SOURCE_DRM_INFO_UPDATE,
-    BUFFERING_START,
-    BUFFERING_PERCENT,
-    BUFFERING_END,
-    CACHED_DURATION,
-    VIDEO_SIZE_CHANGE,
-    SOURCE_BITRATE_START,
-    EVENT_BUFFER_PROGRESS,
+  CLIENT_ERROR,
+  SERVER_ERROR,
+  OTHER_ERROR,
+  BELOW_LOW_WATERLINE,
+  ABOVE_LOW_WATERLINE,
+  AUDIO_INTERRUPT,
+  AUDIO_STATE_CHANGE,
+  EVENT_CHANNEL_OPENED,
+  EVENT_CHANNEL_OPEN_FAIL,
+  EVENT_CHANNEL_CLOSED,
+  SOURCE_DRM_INFO_UPDATE,
+  BUFFERING_START,
+  BUFFERING_PERCENT,
+  BUFFERING_END,
+  CACHED_DURATION,
+  VIDEO_SIZE_CHANGE,
+  SOURCE_BITRATE_START,
+  EVENT_BUFFER_PROGRESS,
 };
 
 enum class NetworkClientErrorCode : int32_t {
-    ERROR_OK,
-    ERROR_TIME_OUT,
-    ERROR_NOT_RETRY,
-    ERROR_UNKNOWN,
+  ERROR_OK,
+  ERROR_TIME_OUT,
+  ERROR_NOT_RETRY,
+  ERROR_UNKNOWN,
 };
 
 using NetworkServerErrorCode = int;
 
 struct PluginEvent {
-    PluginEventType type;
-    Any param;
-    std::string description;
+  PluginEventType type;
+  Any param;
+  std::string description;
 };
 } // namespace Plugins
 } // namespace Media

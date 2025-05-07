@@ -21,24 +21,24 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool PutBackgroundColorFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size < sizeof(int))) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        int color;
-        if (memcpy_s(&color, sizeof(int), data, sizeof(int)) != 0) {
-            return true;
-        }
-        g_nweb->PutBackgroundColor(color);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool PutBackgroundColorFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size < sizeof(int))) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    int color;
+    if (memcpy_s(&color, sizeof(int), data, sizeof(int)) != 0) {
+        return true;
+    }
+    g_nweb->PutBackgroundColor(color);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

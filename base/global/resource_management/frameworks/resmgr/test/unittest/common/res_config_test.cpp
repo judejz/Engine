@@ -28,48 +28,41 @@ using namespace testing::ext;
 namespace {
 class ResConfigTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void ResConfigTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void ResConfigTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void ResConfigTest::TearDownTestCase(void)
-{
-    // step 2: input testsuit teardown step
+void ResConfigTest::TearDownTestCase(void) {
+  // step 2: input testsuit teardown step
 }
 
-void ResConfigTest::SetUp()
-{
-}
+void ResConfigTest::SetUp() {}
 
-void ResConfigTest::TearDown()
-{
-}
+void ResConfigTest::TearDown() {}
 
 /*
  * @tc.name: ResConfigFuncTest001
  * @tc.desc: Test Config function, non file case.
  * @tc.type: FUNC
  */
-HWTEST_F(ResConfigTest, ResConfigFuncTest001, TestSize.Level1)
-{
-    auto rc = std::make_shared<ResConfigImpl>();
-    rc->SetLocaleInfo("en", nullptr, "AU");
-    auto current = std::make_shared<ResConfigImpl>();
-    current->SetLocaleInfo("en", nullptr, "GB");
-    auto target = std::make_shared<ResConfigImpl>();
-    target->SetLocaleInfo("zh", nullptr, "CN");
-    EXPECT_TRUE(rc->Match(current));
-    EXPECT_TRUE(!(rc->Match(target)));
+HWTEST_F(ResConfigTest, ResConfigFuncTest001, TestSize.Level1) {
+  auto rc = std::make_shared<ResConfigImpl>();
+  rc->SetLocaleInfo("en", nullptr, "AU");
+  auto current = std::make_shared<ResConfigImpl>();
+  current->SetLocaleInfo("en", nullptr, "GB");
+  auto target = std::make_shared<ResConfigImpl>();
+  target->SetLocaleInfo("zh", nullptr, "CN");
+  EXPECT_TRUE(rc->Match(current));
+  EXPECT_TRUE(!(rc->Match(target)));
 };
-}
+} // namespace

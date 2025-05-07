@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-
+#include "weakmapref_fuzzer.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_map.h"
 #include "ecmascript/js_map_iterator.h"
@@ -23,52 +23,49 @@
 #include "ecmascript/linked_hash_table.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
-#include "weakmapref_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void WeakMapRefFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            if (data == nullptr || size <= 0) {
-                LOG_ECMA(ERROR) << "illegal input!";
-                return;
-            }
-            uint8_t* ptr = nullptr;
-            ptr = const_cast<uint8_t*>(data);
-            JSThread *thread = vm->GetJSThread();
-            ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-            JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-            JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakMapFunction();
-            JSHandle<JSWeakMap> weakMap =
-                JSHandle<JSWeakMap>::Cast(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor),
-                                                                            constructor));
-            JSHandle<LinkedHashMap> hashMap = LinkedHashMap::Create(thread);
-            weakMap->SetLinkedMap(thread, hashMap);
-            JSHandle<JSTaggedValue> weakMapTag = JSHandle<JSTaggedValue>::Cast(weakMap);
-            Local<WeakMapRef> map = JSNApiHelper::ToLocal<WeakMapRef>(weakMapTag);
-            JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
-            JSHandle<JSTaggedValue> key(factory->NewFromASCII("key"));
-            JSWeakMap::Set(thread, weakMap, key, value);
-            map->GetSize(vm);
-            map->GetTotalElements(vm);
-            map->GetKey(vm, 0);
-            map->GetValue(vm, 0);
-        }
-        JSNApi::DestroyJSVM(vm);
+void WeakMapRefFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (data == nullptr || size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
+    uint8_t *ptr = nullptr;
+    ptr = const_cast<uint8_t *>(data);
+    JSThread *thread = vm->GetJSThread();
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> constructor = env->GetBuiltinsWeakMapFunction();
+    JSHandle<JSWeakMap> weakMap =
+        JSHandle<JSWeakMap>::Cast(factory->NewJSObjectByConstructor(
+            JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<LinkedHashMap> hashMap = LinkedHashMap::Create(thread);
+    weakMap->SetLinkedMap(thread, hashMap);
+    JSHandle<JSTaggedValue> weakMapTag = JSHandle<JSTaggedValue>::Cast(weakMap);
+    Local<WeakMapRef> map = JSNApiHelper::ToLocal<WeakMapRef>(weakMapTag);
+    JSHandle<JSTaggedValue> value(factory->NewFromASCII("value"));
+    JSHandle<JSTaggedValue> key(factory->NewFromASCII("key"));
+    JSWeakMap::Set(thread, weakMap, key, value);
+    map->GetSize(vm);
+    map->GetTotalElements(vm);
+    map->GetKey(vm, 0);
+    map->GetValue(vm, 0);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::WeakMapRefFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::WeakMapRefFuzzTest(data, size);
+  return 0;
 }

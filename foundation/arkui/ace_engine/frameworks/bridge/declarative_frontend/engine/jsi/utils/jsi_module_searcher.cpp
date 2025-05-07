@@ -35,7 +35,7 @@ char* realpath(const char* path, char* resolvedPath)
     }
     return resolvedPath;
 }
-}
+} // namespace
 #endif
 
 namespace OHOS::Ace::Framework {
@@ -110,7 +110,7 @@ inline std::string StripString(const std::string& str, const char* charSet = " \
 
     return str.substr(startPos, str.find_last_not_of(charSet) - startPos + 1);
 }
-}
+} // namespace
 
 JsiModuleSearcher::JsiModuleSearcher(const std::string& bundleName, const std::string& assetPath)
 {

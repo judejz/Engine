@@ -28,53 +28,43 @@ using StringId = uint64_t;
 // To make sure when using String, it still stays where it was.
 class StringHashMap {
 public:
-    explicit StringHashMap(const EcmaVM *vm) : vm_(vm)
-    {
-        ASSERT(vm_ != nullptr);
-    }
-    ~StringHashMap()
-    {
-        Clear();
-    }
-    NO_MOVE_SEMANTIC(StringHashMap);
-    NO_COPY_SEMANTIC(StringHashMap);
-    /*
-     * The ID is the seat number in JSON file Range from 0~string_table_.size()
-     */
-    StringId GetStringId(const CString *cstr) const;
-    /*
-     * Get all keys sorted by insert order
-     */
-    const CVector<StringKey> &GetOrderedKeyStorage() const
-    {
-        return orderedKey_;
-    }
-    /*
-     * Get string by its hash key
-     */
-    CString *GetStringByKey(StringKey key) const;
-    size_t GetCapcity() const
-    {
-        ASSERT(orderedKey_.size() == hashmap_.size());
-        return orderedKey_.size();
-    }
-    /*
-     * For external call to use this StringTable
-     */
-    CString *GetString(const CString &cstr);
+  explicit StringHashMap(const EcmaVM *vm) : vm_(vm) { ASSERT(vm_ != nullptr); }
+  ~StringHashMap() { Clear(); }
+  NO_MOVE_SEMANTIC(StringHashMap);
+  NO_COPY_SEMANTIC(StringHashMap);
+  /*
+   * The ID is the seat number in JSON file Range from 0~string_table_.size()
+   */
+  StringId GetStringId(const CString *cstr) const;
+  /*
+   * Get all keys sorted by insert order
+   */
+  const CVector<StringKey> &GetOrderedKeyStorage() const { return orderedKey_; }
+  /*
+   * Get string by its hash key
+   */
+  CString *GetStringByKey(StringKey key) const;
+  size_t GetCapcity() const {
+    ASSERT(orderedKey_.size() == hashmap_.size());
+    return orderedKey_.size();
+  }
+  /*
+   * For external call to use this StringTable
+   */
+  CString *GetString(const CString &cstr);
 
 private:
-    StringKey GenerateStringKey(const CString *cstr) const;
-    CString *FindOrInsertString(const CString *cstr);
-    /*
-     * Free all memory
-     */
-    void Clear();
-    const EcmaVM *vm_;
-    CVector<StringKey> orderedKey_;  // Used for Serialize Order
-    size_t index_ {2};  // 2: Offset the String-Table Header
-    CUnorderedMap<StringKey, StringId> indexMap_;
-    CUnorderedMap<StringKey, CString *> hashmap_;
+  StringKey GenerateStringKey(const CString *cstr) const;
+  CString *FindOrInsertString(const CString *cstr);
+  /*
+   * Free all memory
+   */
+  void Clear();
+  const EcmaVM *vm_;
+  CVector<StringKey> orderedKey_; // Used for Serialize Order
+  size_t index_{2};               // 2: Offset the String-Table Header
+  CUnorderedMap<StringKey, StringId> indexMap_;
+  CUnorderedMap<StringKey, CString *> hashmap_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_DFX_HPROF_STRING_HASHMAP_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_DFX_HPROF_STRING_HASHMAP_H

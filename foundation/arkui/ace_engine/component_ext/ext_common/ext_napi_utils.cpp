@@ -142,4 +142,4 @@ bool ExtNapiUtils::CheckTypeForNapiValue(napi_env env, napi_value param, napi_va
 
     return valueType == expectType;
 }
-}
+} // namespace OHOS::Ace

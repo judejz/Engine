@@ -15,10 +15,10 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_slider.h"
 
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_slider_theme.h"
 #include "bridge/declarative_frontend/jsview/js_linear_gradient.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/slider_model_impl.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_slider_theme.h"
 #include "core/components/slider/render_slider.h"
 #include "core/components/slider/slider_element.h"
 #include "core/components_ng/pattern/slider/slider_model_ng.h"
@@ -122,9 +122,9 @@ void JSSlider::Create(const JSCallbackInfo& info)
 {
     static const double valueMin = -1000000.0f;
     double value = valueMin; // value:Current progress value. The default value is min.
-    double min = 0;   // min:Set the minimum value. The default value is 0.
-    double max = 100; // max:Set the maximum value. The default value is 100.
-    double step = 1;  // step:Sets the sliding jump value of the slider. The default value is 1.
+    double min = 0;          // min:Set the minimum value. The default value is 0.
+    double max = 100;        // max:Set the maximum value. The default value is 100.
+    double step = 1;         // step:Sets the sliding jump value of the slider. The default value is 1.
     bool reverse = false;
 
     if (!info[0]->IsObject()) {

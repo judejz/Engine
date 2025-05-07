@@ -15,152 +15,148 @@
 
 #include "native_implement_eventhandler.h"
 
-#include <cstdint>                         // for int32_t, uint32_t
-#include <memory>                           // for shared_ptr, operator!=
+#include <cstdint> // for int32_t, uint32_t
+#include <memory>  // for shared_ptr, operator!=
 
+#include "errors.h"               // for ErrCode
+#include "event_handler_errors.h" // for EVENT_HANDLER_ERR_NO_EVEN...
+#include "event_queue.h"          // for EventQueue
 #include "event_runner.h"
-#include "errors.h"                         // for ErrCode
-#include "event_handler_errors.h"           // for EVENT_HANDLER_ERR_NO_EVEN...
-#include "event_queue.h"                    // for EventQueue
 #include "file_descriptor_listener.h"
 
 struct FileDescriptorCallbacks {
-    const FileFDCallback readableCallback_;
-    const FileFDCallback writableCallback_;
-    const FileFDCallback shutdownCallback_;
-    const FileFDCallback exceptionCallback_;
+  const FileFDCallback readableCallback_;
+  const FileFDCallback writableCallback_;
+  const FileFDCallback shutdownCallback_;
+  const FileFDCallback exceptionCallback_;
 };
 
-class NativeFileDescriptorListener : public OHOS::AppExecFwk::FileDescriptorListener {
+class NativeFileDescriptorListener
+    : public OHOS::AppExecFwk::FileDescriptorListener {
 public:
-    explicit NativeFileDescriptorListener(const struct FileDescriptorCallbacks *fileDescriptorCallbacks)
-    {
-        if (fileDescriptorCallbacks->readableCallback_ != nullptr) {
-            onReadableCallback_ = fileDescriptorCallbacks->readableCallback_;
-        }
-        if (fileDescriptorCallbacks->writableCallback_ != nullptr) {
-            onWritableCallback_ = fileDescriptorCallbacks->writableCallback_;
-        }
-        if (fileDescriptorCallbacks->shutdownCallback_ != nullptr) {
-            onShutdownCallback_ = fileDescriptorCallbacks->shutdownCallback_;
-        }
-        if (fileDescriptorCallbacks->exceptionCallback_ != nullptr) {
-            onExceptionCallback_ = fileDescriptorCallbacks->exceptionCallback_;
-        }
+  explicit NativeFileDescriptorListener(
+      const struct FileDescriptorCallbacks *fileDescriptorCallbacks) {
+    if (fileDescriptorCallbacks->readableCallback_ != nullptr) {
+      onReadableCallback_ = fileDescriptorCallbacks->readableCallback_;
     }
-
-    ~NativeFileDescriptorListener()
-    {}
-
-    /**
-     * Called while file descriptor is readable.
-     *
-     * @param fileDescriptor File descriptor which is readable.
-     */
-    void OnReadable(int32_t filedescriptor)
-    {
-        if (onReadableCallback_ != nullptr) {
-            onReadableCallback_(filedescriptor);
-        }
+    if (fileDescriptorCallbacks->writableCallback_ != nullptr) {
+      onWritableCallback_ = fileDescriptorCallbacks->writableCallback_;
     }
-
-    /**
-     * Called while file descriptor is writable.
-     *
-     * @param fileDescriptor File descriptor which is writable.
-     */
-    void OnWritable(int32_t filedescriptor)
-    {
-        if (onWritableCallback_ != nullptr) {
-            onWritableCallback_(filedescriptor);
-        }
+    if (fileDescriptorCallbacks->shutdownCallback_ != nullptr) {
+      onShutdownCallback_ = fileDescriptorCallbacks->shutdownCallback_;
     }
-
-    /**
-     * Called while shutting down this file descriptor.
-     *
-     * @param fileDescriptor File descriptor which is shutting down.
-     */
-    void OnShutdown(int32_t filedescriptor)
-    {
-        if (onShutdownCallback_ != nullptr) {
-            onShutdownCallback_(filedescriptor);
-        }
+    if (fileDescriptorCallbacks->exceptionCallback_ != nullptr) {
+      onExceptionCallback_ = fileDescriptorCallbacks->exceptionCallback_;
     }
+  }
 
-    /**
-     * Called while error happened on this file descriptor.
-     *
-     * @param fileDescriptor Error happened on this file descriptor.
-     */
-    void OnException(int32_t filedescriptor)
-    {
-        if (onExceptionCallback_ != nullptr) {
-            onExceptionCallback_(filedescriptor);
-        }
+  ~NativeFileDescriptorListener() {}
+
+  /**
+   * Called while file descriptor is readable.
+   *
+   * @param fileDescriptor File descriptor which is readable.
+   */
+  void OnReadable(int32_t filedescriptor) {
+    if (onReadableCallback_ != nullptr) {
+      onReadableCallback_(filedescriptor);
     }
+  }
 
-    NativeFileDescriptorListener(const NativeFileDescriptorListener &) = delete;
-    NativeFileDescriptorListener &operator=(const NativeFileDescriptorListener &) = delete;
-    NativeFileDescriptorListener(NativeFileDescriptorListener &&) = delete;
-    NativeFileDescriptorListener &operator=(NativeFileDescriptorListener &&) = delete;
+  /**
+   * Called while file descriptor is writable.
+   *
+   * @param fileDescriptor File descriptor which is writable.
+   */
+  void OnWritable(int32_t filedescriptor) {
+    if (onWritableCallback_ != nullptr) {
+      onWritableCallback_(filedescriptor);
+    }
+  }
+
+  /**
+   * Called while shutting down this file descriptor.
+   *
+   * @param fileDescriptor File descriptor which is shutting down.
+   */
+  void OnShutdown(int32_t filedescriptor) {
+    if (onShutdownCallback_ != nullptr) {
+      onShutdownCallback_(filedescriptor);
+    }
+  }
+
+  /**
+   * Called while error happened on this file descriptor.
+   *
+   * @param fileDescriptor Error happened on this file descriptor.
+   */
+  void OnException(int32_t filedescriptor) {
+    if (onExceptionCallback_ != nullptr) {
+      onExceptionCallback_(filedescriptor);
+    }
+  }
+
+  NativeFileDescriptorListener(const NativeFileDescriptorListener &) = delete;
+  NativeFileDescriptorListener &
+  operator=(const NativeFileDescriptorListener &) = delete;
+  NativeFileDescriptorListener(NativeFileDescriptorListener &&) = delete;
+  NativeFileDescriptorListener &
+  operator=(NativeFileDescriptorListener &&) = delete;
 
 private:
-    FileFDCallback onReadableCallback_ = nullptr;
-    FileFDCallback onWritableCallback_ = nullptr;
-    FileFDCallback onShutdownCallback_ = nullptr;
-    FileFDCallback onExceptionCallback_ = nullptr;
+  FileFDCallback onReadableCallback_ = nullptr;
+  FileFDCallback onWritableCallback_ = nullptr;
+  FileFDCallback onShutdownCallback_ = nullptr;
+  FileFDCallback onExceptionCallback_ = nullptr;
 };
 
-EventRunnerNativeImplement::EventRunnerNativeImplement(bool current)
-{
-    if (current) {
-        eventRunner_ = EventRunner::Current();
-    } else {
-        eventRunner_ = EventRunner::Create(false);
-    }
+EventRunnerNativeImplement::EventRunnerNativeImplement(bool current) {
+  if (current) {
+    eventRunner_ = EventRunner::Current();
+  } else {
+    eventRunner_ = EventRunner::Create(false);
+  }
 }
 
-EventRunnerNativeImplement::~EventRunnerNativeImplement()
-{
-    eventRunner_ = nullptr;
+EventRunnerNativeImplement::~EventRunnerNativeImplement() {
+  eventRunner_ = nullptr;
 }
 
-const EventRunnerNativeImplement *EventRunnerNativeImplement::GetEventRunnerNativeObj()
-{
-    return new (std::nothrow) EventRunnerNativeImplement(true);
+const EventRunnerNativeImplement *
+EventRunnerNativeImplement::GetEventRunnerNativeObj() {
+  return new (std::nothrow) EventRunnerNativeImplement(true);
 }
 
-const EventRunnerNativeImplement *EventRunnerNativeImplement::CreateEventRunnerNativeObj()
-{
-    return new (std::nothrow) EventRunnerNativeImplement(false);
+const EventRunnerNativeImplement *
+EventRunnerNativeImplement::CreateEventRunnerNativeObj() {
+  return new (std::nothrow) EventRunnerNativeImplement(false);
 }
 
-ErrCode EventRunnerNativeImplement::RunEventRunnerNativeObj() const
-{
-    if (eventRunner_ != nullptr) {
-        return eventRunner_->Run();
-    }
-    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
+ErrCode EventRunnerNativeImplement::RunEventRunnerNativeObj() const {
+  if (eventRunner_ != nullptr) {
+    return eventRunner_->Run();
+  }
+  return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
 }
 
-ErrCode EventRunnerNativeImplement::StopEventRunnerNativeObj() const
-{
-    if (eventRunner_ != nullptr) {
-        return eventRunner_->Stop();
-    }
-    return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
+ErrCode EventRunnerNativeImplement::StopEventRunnerNativeObj() const {
+  if (eventRunner_ != nullptr) {
+    return eventRunner_->Stop();
+  }
+  return OHOS::AppExecFwk::EVENT_HANDLER_ERR_NO_EVENT_RUNNER;
 }
 
 ErrCode EventRunnerNativeImplement::AddFileDescriptorListener(
-    int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks *fdCallbacks) const
-{
-    auto nativeFileDescriptorListener = std::make_shared<NativeFileDescriptorListener>(fdCallbacks);
-    return eventRunner_->GetEventQueue()->AddFileDescriptorListener(
-        fileDescriptor, events, nativeFileDescriptorListener, "EventRunnerNativeTask");
+    int32_t fileDescriptor, uint32_t events,
+    const FileDescriptorCallbacks *fdCallbacks) const {
+  auto nativeFileDescriptorListener =
+      std::make_shared<NativeFileDescriptorListener>(fdCallbacks);
+  return eventRunner_->GetEventQueue()->AddFileDescriptorListener(
+      fileDescriptor, events, nativeFileDescriptorListener,
+      "EventRunnerNativeTask");
 }
 
-void EventRunnerNativeImplement::RemoveFileDescriptorListener(int32_t fileDescriptor) const
-{
-    eventRunner_->GetEventQueue()->RemoveFileDescriptorListener(fileDescriptor);
+void EventRunnerNativeImplement::RemoveFileDescriptorListener(
+    int32_t fileDescriptor) const {
+  eventRunner_->GetEventQueue()->RemoveFileDescriptorListener(fileDescriptor);
 }

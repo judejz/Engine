@@ -87,7 +87,7 @@ bool SwipeRecognizer::HandleSwipeEvent(const TouchEvent& point, uint32_t stage)
             auto callback = swipeCallback_[stage];
             auto callbackCatch = swipeCatchCallback_[stage];
             auto& status = statusMap_[point.id];
-            
+
             if (status.second && callbackCatch) {
                 auto direction = GetSwipeDirection(status.first, point);
                 if (direction == SwipeEventInfo::SwipeDirection::NONE) {

@@ -21,31 +21,34 @@
 namespace panda::ecmascript {
 class Constants final {
 public:
-    Constants() = default;
-    ~Constants() = default;
-    NO_COPY_SEMANTIC(Constants);
-    NO_MOVE_SEMANTIC(Constants);
+  Constants() = default;
+  ~Constants() = default;
+  NO_COPY_SEMANTIC(Constants);
+  NO_MOVE_SEMANTIC(Constants);
 
-    static constexpr int MAX_C_POINTER_BITS_COUNT = 10;
-    static constexpr int MAX_REGION_INDEX_BITS_COUNT = 10;
-    static constexpr int MAX_OBJECT_OFFSET_BITS_COUNT = 18;
-    static constexpr int MAX_C_POINTER_INDEX = (1U << MAX_C_POINTER_BITS_COUNT) - 1;
-    static constexpr int MAX_REGION_INDEX = (1U << MAX_REGION_INDEX_BITS_COUNT) - 1;
-    static constexpr int MAX_OBJECT_OFFSET = (1U << MAX_OBJECT_OFFSET_BITS_COUNT) - 1;
+  static constexpr int MAX_C_POINTER_BITS_COUNT = 10;
+  static constexpr int MAX_REGION_INDEX_BITS_COUNT = 10;
+  static constexpr int MAX_OBJECT_OFFSET_BITS_COUNT = 18;
+  static constexpr int MAX_C_POINTER_INDEX =
+      (1U << MAX_C_POINTER_BITS_COUNT) - 1;
+  static constexpr int MAX_REGION_INDEX =
+      (1U << MAX_REGION_INDEX_BITS_COUNT) - 1;
+  static constexpr int MAX_OBJECT_OFFSET =
+      (1U << MAX_OBJECT_OFFSET_BITS_COUNT) - 1;
 
-    // object or space align up
-    static constexpr size_t PAGE_SIZE_ALIGN_UP = 4_KB;
-    static constexpr size_t FREE_OBJECT_MIN_SIZE = 16;
-    static constexpr size_t MAX_UINT_16 = 0xFFFF;
-    static constexpr size_t MAX_UINT_32 = 0xFFFFFFFF;
-    static constexpr size_t MAX_OBJECT_INDEX = 0x0FFFFFFF;
-    static constexpr size_t REGION_INDEX_MASK = 0x3FF; // 10 bits
-    static constexpr int UINT_32_BITS_COUNT = 32;
-    static constexpr int UINT_64_BITS_COUNT = 64;
+  // object or space align up
+  static constexpr size_t PAGE_SIZE_ALIGN_UP = 4_KB;
+  static constexpr size_t FREE_OBJECT_MIN_SIZE = 16;
+  static constexpr size_t MAX_UINT_16 = 0xFFFF;
+  static constexpr size_t MAX_UINT_32 = 0xFFFFFFFF;
+  static constexpr size_t MAX_OBJECT_INDEX = 0x0FFFFFFF;
+  static constexpr size_t REGION_INDEX_MASK = 0x3FF; // 10 bits
+  static constexpr int UINT_32_BITS_COUNT = 32;
+  static constexpr int UINT_64_BITS_COUNT = 64;
 
-    // serialize use constants
-    static constexpr uint8_t MASK_METHOD_SPACE_BEGIN = 0xFF;
+  // serialize use constants
+  static constexpr uint8_t MASK_METHOD_SPACE_BEGIN = 0xFF;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_SNAPSHOT_MEM_CONSTANTS_H
+#endif // ECMASCRIPT_SNAPSHOT_MEM_CONSTANTS_H

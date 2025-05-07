@@ -17,26 +17,25 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-const char* GetStateString(State state)
-{
-    using namespace OHOS::Media::Plugin;
-    switch (state) {
-        case State::CREATED:
-            return "Created";
-        case State::INITIALIZED:
-            return "Initialized";
-        case State::DESTROYED:
-            return "Destroyed";
-        case State::PREPARED:
-            return "Prepared";
-        case State::RUNNING:
-            return "Running";
-        case State::PAUSED:
-            return "Paused";
-        default:
-            return "Invalid";
-    }
+const char *GetStateString(State state) {
+  using namespace OHOS::Media::Plugin;
+  switch (state) {
+  case State::CREATED:
+    return "Created";
+  case State::INITIALIZED:
+    return "Initialized";
+  case State::DESTROYED:
+    return "Destroyed";
+  case State::PREPARED:
+    return "Prepared";
+  case State::RUNNING:
+    return "Running";
+  case State::PAUSED:
+    return "Paused";
+  default:
+    return "Invalid";
+  }
 }
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

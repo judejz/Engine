@@ -18,7 +18,6 @@
 
 #include "base/utils/utils.h"
 
-
 namespace OHOS::Ace {
 
 enum DatePickerType {
@@ -190,7 +189,7 @@ public:
         if (lunarYear >= YEAR_START + LUNAR_INFO_SIZE) {
             return 0;
         }
-        uint32_t totalDays = 348;                          // lunar year has (12 * 29 =) 348 days at least
+        uint32_t totalDays = 348;                     // lunar year has (12 * 29 =) 348 days at least
         for (uint32_t i = 0x8000; i > 0x8; i >>= 1) { // get month info from bit of LUNAR_INFO
             totalDays += ((LUNAR_INFO[lunarYear - YEAR_START] & i) != 0) ? 1 : 0;
         }
@@ -239,11 +238,11 @@ private:
     static std::vector<std::string> years_; // year from 1900 to 2100,count is 201
 
     static std::vector<std::string> solarMonths_; // solar month from 1 to 12,count is 12
-    static std::vector<std::string> solarDays_; // solar day from 1 to 31, count is 31
+    static std::vector<std::string> solarDays_;   // solar day from 1 to 31, count is 31
 
     static std::vector<std::string> lunarMonths_; // lunar month from 1 to 24, count is 24
-    static std::vector<std::string> lunarDays_; // lunar day from 1 to 30, count is 30
-    static std::vector<std::string> tagOrder_; // year month day tag order
+    static std::vector<std::string> lunarDays_;   // lunar day from 1 to 30, count is 30
+    static std::vector<std::string> tagOrder_;    // year month day tag order
 };
 
 class PickerDateF {

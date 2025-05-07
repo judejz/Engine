@@ -25,31 +25,30 @@ using namespace panda::ecmascript::base::utf_helper;
 
 bool createstatus = true;
 namespace OHOS {
-    void StringRefWriteUtf8FuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            return;
-        }
-        Local<StringRef> res = StringRef::StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        char *value = new char[size]();
-        if (memcpy_s(value, size, data, size) != EOK) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        res->WriteUtf8(vm, value, (int)size);
-        delete[] value;
-        value = nullptr;
-        JSNApi::DestroyJSVM(vm);
-    }
+void StringRefWriteUtf8FuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    return;
+  }
+  Local<StringRef> res =
+      StringRef::StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  char *value = new char[size]();
+  if (memcpy_s(value, size, data, size) != EOK) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  res->WriteUtf8(vm, value, (int)size);
+  delete[] value;
+  value = nullptr;
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::StringRefWriteUtf8FuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::StringRefWriteUtf8FuzzTest(data, size);
+  return 0;
 }

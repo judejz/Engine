@@ -19,48 +19,30 @@
 #include "netstack_common_utils.h"
 
 namespace OHOS::NetStack::Fetch {
-FetchRequest::FetchRequest() : method_(FetchConstant::HTTP_METHOD_GET)
-{
-    header_[CommonUtils::ToLower(FetchConstant::HTTP_CONTENT_TYPE)] = FetchConstant::HTTP_CONTENT_TYPE_JSON; // default
+FetchRequest::FetchRequest() : method_(FetchConstant::HTTP_METHOD_GET) {
+  header_[CommonUtils::ToLower(FetchConstant::HTTP_CONTENT_TYPE)] =
+      FetchConstant::HTTP_CONTENT_TYPE_JSON; // default
 }
 
-void FetchRequest::SetUrl(const std::string &url)
-{
-    url_ = url;
+void FetchRequest::SetUrl(const std::string &url) { url_ = url; }
+
+void FetchRequest::SetMethod(const std::string &method) { method_ = method; }
+
+void FetchRequest::SetBody(const void *data, size_t length) {
+  body_.append(static_cast<const char *>(data), length);
 }
 
-void FetchRequest::SetMethod(const std::string &method)
-{
-    method_ = method;
+void FetchRequest::SetHeader(const std::string &key, const std::string &val) {
+  header_[key] = val;
 }
 
-void FetchRequest::SetBody(const void *data, size_t length)
-{
-    body_.append(static_cast<const char *>(data), length);
-}
+const std::string &FetchRequest::GetUrl() const { return url_; }
 
-void FetchRequest::SetHeader(const std::string &key, const std::string &val)
-{
-    header_[key] = val;
-}
+const std::string &FetchRequest::GetMethod() const { return method_; }
 
-const std::string &FetchRequest::GetUrl() const
-{
-    return url_;
-}
+const std::string &FetchRequest::GetBody() const { return body_; }
 
-const std::string &FetchRequest::GetMethod() const
-{
-    return method_;
-}
-
-const std::string &FetchRequest::GetBody() const
-{
-    return body_;
-}
-
-const std::map<std::string, std::string> &FetchRequest::GetHeader() const
-{
-    return header_;
+const std::map<std::string, std::string> &FetchRequest::GetHeader() const {
+  return header_;
 }
 } // namespace OHOS::NetStack::Fetch

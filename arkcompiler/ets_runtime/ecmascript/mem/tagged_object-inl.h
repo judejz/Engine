@@ -26,36 +26,35 @@
 #include "ecmascript/mem/heap.h"
 
 namespace panda::ecmascript {
-inline void TaggedObject::SetClassWithoutBarrier(JSHClass *hclass)
-{
-    class_ = reinterpret_cast<MarkWordType>(hclass);
+inline void TaggedObject::SetClassWithoutBarrier(JSHClass *hclass) {
+  class_ = reinterpret_cast<MarkWordType>(hclass);
 }
 
-inline void TaggedObject::SetClass(const JSThread *thread, JSHClass *hclass)
-{
-    Barriers::SetObject<true>(thread, this, 0, JSTaggedValue(hclass).GetRawData());
+inline void TaggedObject::SetClass(const JSThread *thread, JSHClass *hclass) {
+  Barriers::SetObject<true>(thread, this, 0,
+                            JSTaggedValue(hclass).GetRawData());
 }
 
-inline void TaggedObject::SetClass(const JSThread *thread, JSHandle<JSHClass> hclass)
-{
-    SetClass(thread, *hclass);
+inline void TaggedObject::SetClass(const JSThread *thread,
+                                   JSHandle<JSHClass> hclass) {
+  SetClass(thread, *hclass);
 }
 
-inline JSHClass *TaggedObject::GetClass() const
-{
-    return reinterpret_cast<JSHClass *>(class_);
+inline JSHClass *TaggedObject::GetClass() const {
+  return reinterpret_cast<JSHClass *>(class_);
 }
 
-inline void TaggedObject::SynchronizedSetClass(const JSThread *thread, JSHClass *hclass)
-{
-    Barriers::SynchronizedSetClass(thread, this, JSTaggedValue(hclass).GetRawData());
+inline void TaggedObject::SynchronizedSetClass(const JSThread *thread,
+                                               JSHClass *hclass) {
+  Barriers::SynchronizedSetClass(thread, this,
+                                 JSTaggedValue(hclass).GetRawData());
 }
 
-inline JSHClass *TaggedObject::SynchronizedGetClass() const
-{
-    return reinterpret_cast<JSHClass *>(
-        reinterpret_cast<volatile std::atomic<MarkWordType> *>(ToUintPtr(this))->load(std::memory_order_acquire));
+inline JSHClass *TaggedObject::SynchronizedGetClass() const {
+  return reinterpret_cast<JSHClass *>(
+      reinterpret_cast<volatile std::atomic<MarkWordType> *>(ToUintPtr(this))
+          ->load(std::memory_order_acquire));
 }
-}  //  namespace panda::ecmascript
+} //  namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_TAGGED_OBJECT_HEADER_INL_H
+#endif // ECMASCRIPT_TAGGED_OBJECT_HEADER_INL_H

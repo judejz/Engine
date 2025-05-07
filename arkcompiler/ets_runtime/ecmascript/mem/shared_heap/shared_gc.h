@@ -27,26 +27,28 @@
 namespace panda::ecmascript {
 class SharedGC : public GarbageCollector {
 public:
-    explicit SharedGC(SharedHeap *heap) : sHeap_(heap), sWorkManager_(heap->GetWorkManager()) {}
-    ~SharedGC() override = default;
-    NO_COPY_SEMANTIC(SharedGC);
-    NO_MOVE_SEMANTIC(SharedGC);
+  explicit SharedGC(SharedHeap *heap)
+      : sHeap_(heap), sWorkManager_(heap->GetWorkManager()) {}
+  ~SharedGC() override = default;
+  NO_COPY_SEMANTIC(SharedGC);
+  NO_MOVE_SEMANTIC(SharedGC);
 
-    void RunPhases() override;
-    void ResetWorkManager(SharedGCWorkManager *workManager);
+  void RunPhases() override;
+  void ResetWorkManager(SharedGCWorkManager *workManager);
+
 protected:
-    void Initialize() override;
-    void Mark() override;
-    void Sweep() override;
-    void Finish() override;
+  void Initialize() override;
+  void Mark() override;
+  void Sweep() override;
+  void Finish() override;
 
 private:
-    void UpdateRecordWeakReference();
+  void UpdateRecordWeakReference();
 
-    SharedHeap *sHeap_ {nullptr};
-    SharedGCWorkManager *sWorkManager_ {nullptr};
-    bool markingInProgress_ {false};
+  SharedHeap *sHeap_{nullptr};
+  SharedGCWorkManager *sWorkManager_{nullptr};
+  bool markingInProgress_{false};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_SHARED_HEAP_SHARED_GC_H
+#endif // ECMASCRIPT_MEM_SHARED_HEAP_SHARED_GC_H

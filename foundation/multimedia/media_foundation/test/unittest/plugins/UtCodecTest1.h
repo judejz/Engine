@@ -23,23 +23,23 @@ namespace Media {
 namespace Plugin {
 class UtCodecTest1 : public CodecPlugin {
 public:
-    explicit UtCodecTest1(std::string name) : CodecPlugin(std::move(name))
-    {
-    }
+  explicit UtCodecTest1(std::string name) : CodecPlugin(std::move(name)) {}
 
-    ~UtCodecTest1() override = default;
+  ~UtCodecTest1() override = default;
 
-    Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer, int32_t timeoutMs) override;
+  Status QueueInputBuffer(const std::shared_ptr<Buffer> &inputBuffer,
+                          int32_t timeoutMs) override;
 
-    Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers, int32_t timeoutMs) override;
+  Status QueueOutputBuffer(const std::shared_ptr<Buffer> &outputBuffers,
+                           int32_t timeoutMs) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status SetDataCallback(DataCallback* dataCallback) override;
+  Status SetDataCallback(DataCallback *dataCallback) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 };
 } // namespace Plugin
 } // namespace Media

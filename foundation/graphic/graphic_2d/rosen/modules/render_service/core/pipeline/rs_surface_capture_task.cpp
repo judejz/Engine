@@ -48,8 +48,8 @@ namespace OHOS {
 namespace Rosen {
 bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
 {
-    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) ||
-        captureConfig_.scaleX < 0.f || captureConfig_.scaleY < 0.f) {
+    if (ROSEN_EQ(captureConfig_.scaleX, 0.f) || ROSEN_EQ(captureConfig_.scaleY, 0.f) || captureConfig_.scaleX < 0.f ||
+        captureConfig_.scaleY < 0.f) {
         RS_LOGE("RSSurfaceCaptureTask::Run: SurfaceCapture scale is invalid.");
         RSMainThread::Instance()->NotifySurfaceCapProcFinish();
         return false;
@@ -69,8 +69,8 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
         nodeName = surfaceNode->GetName();
     } else if (auto displayNode = node->ReinterpretCastTo<RSDisplayRenderNode>()) {
         visitor_->SetHasingSecurityOrSkipOrProtectedLayer(FindSecurityOrSkipOrProtectedLayer());
-        pixelmap = CreatePixelMapByDisplayNode(displayNode, visitor_->IsUniRender(),
-            visitor_->GetHasingSecurityOrSkipOrProtectedLayer());
+        pixelmap = CreatePixelMapByDisplayNode(
+            displayNode, visitor_->IsUniRender(), visitor_->GetHasingSecurityOrSkipOrProtectedLayer());
         visitor_->IsDisplayNode(true);
     } else {
         RS_LOGE("RSSurfaceCaptureTask::Run: Invalid RSRenderNodeType!");
@@ -109,7 +109,7 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
     visitor_->SetSurface(surface.get());
     node->Process(visitor_);
     RSMainThread::Instance()->NotifySurfaceCapProcFinish();
-#if (defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
 #ifdef RS_ENABLE_UNI_RENDER
     if (RSSystemProperties::GetSnapshotWithDMAEnabled() && !isProcOnBgThread_) {
         RSUniRenderUtil::OptimizedFlushAndSubmit(surface, grContext);
@@ -121,15 +121,15 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
         auto wrapper = std::make_shared<std::tuple<std::unique_ptr<Media::PixelMap>>>();
         std::get<0>(*wrapper) = std::move(pixelmap);
         auto displayNode = node->ReinterpretCastTo<RSDisplayRenderNode>();
-        auto rotation = (displayNode != nullptr) ? displayNode->GetScreenRotation()
-            : ScreenRotation::INVALID_SCREEN_ROTATION;
+        auto rotation =
+            (displayNode != nullptr) ? displayNode->GetScreenRotation() : ScreenRotation::INVALID_SCREEN_ROTATION;
         bool ableRotation = ((displayNode != nullptr) && visitor_->IsUniRender());
         auto id = nodeId_;
         auto screenCorrection = ScreenCorrection(screenCorrection_);
         auto wrapperSf = std::make_shared<std::tuple<std::shared_ptr<Drawing::Surface>>>();
         std::get<0>(*wrapperSf) = std::move(surface);
-        std::function<void()> copytask = [wrapper, callback, backendTexture, wrapperSf,
-                                             ableRotation, rotation, id, screenCorrection]() -> void {
+        std::function<void()> copytask = [wrapper, callback, backendTexture, wrapperSf, ableRotation, rotation, id,
+                                             screenCorrection]() -> void {
             RS_TRACE_NAME("copy and send capture");
             if (!backendTexture.IsValid()) {
                 RS_LOGE("RSSurfaceCaptureTask: Surface bind Image failed: BackendTexture is invalid");
@@ -147,7 +147,7 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
                 return;
             }
 
-            Drawing::ImageInfo info = Drawing::ImageInfo{ pixelmap->GetWidth(), pixelmap->GetHeight(),
+            Drawing::ImageInfo info = Drawing::ImageInfo { pixelmap->GetWidth(), pixelmap->GetHeight(),
                 Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
             std::shared_ptr<Drawing::Surface> surface;
             auto grContext = RSBackgroundThread::Instance().GetShareGPUContext().get();
@@ -163,9 +163,9 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
             auto tmpImg = std::make_shared<Drawing::Image>();
             Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
             Drawing::BitmapFormat bitmapFormat =
-                Drawing::BitmapFormat{ Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-            tmpImg->BuildFromTexture(*canvas->GetGPUContext(), backendTexture.GetTextureInfo(),
-                origin, bitmapFormat, nullptr);
+                Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
+            tmpImg->BuildFromTexture(
+                *canvas->GetGPUContext(), backendTexture.GetTextureInfo(), origin, bitmapFormat, nullptr);
             canvas->DrawImage(*tmpImg, 0.f, 0.f, Drawing::SamplingOptions());
             surface->FlushAndSubmit(true);
             if (!CopyDataToPixelMap(tmpImg, pixelmap)) {
@@ -218,8 +218,8 @@ bool RSSurfaceCaptureTask::Run(sptr<RSISurfaceCaptureCallback> callback)
         return false;
     }
     if (!CopyDataToPixelMap(img, pixelmap)) {
-            RS_LOGE("RSSurfaceCaptureTask::Run: CopyDataToPixelMap failed");
-            return false;
+        RS_LOGE("RSSurfaceCaptureTask::Run: CopyDataToPixelMap failed");
+        return false;
     }
 #endif // RS_ENABLE_UNI_RENDER
 #endif
@@ -281,12 +281,12 @@ std::unique_ptr<Media::PixelMap> RSSurfaceCaptureTask::CreatePixelMapBySurfaceNo
     opts.size.width = ceil(pixmapWidth * captureConfig_.scaleX);
     opts.size.height = ceil(pixmapHeight * captureConfig_.scaleY);
     RS_LOGD("RSSurfaceCaptureTask::CreatePixelMapBySurfaceNode: NodeId:[%{public}" PRIu64 "],"
-        " origin pixelmap width is [%{public}u], height is [%{public}u],"
-        " created pixelmap width is [%{public}u], height is [%{public}u],"
-        " the scale is scaleY:[%{public}f], scaleY:[%{public}f],"
-        " isProcOnBgThread_[%{public}d]",
-        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height,
-        captureConfig_.scaleX, captureConfig_.scaleY, isProcOnBgThread_);
+            " origin pixelmap width is [%{public}u], height is [%{public}u],"
+            " created pixelmap width is [%{public}u], height is [%{public}u],"
+            " the scale is scaleY:[%{public}f], scaleY:[%{public}f],"
+            " isProcOnBgThread_[%{public}d]",
+        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height, captureConfig_.scaleX,
+        captureConfig_.scaleY, isProcOnBgThread_);
     return Media::PixelMap::Create(opts);
 }
 
@@ -318,12 +318,12 @@ std::unique_ptr<Media::PixelMap> RSSurfaceCaptureTask::CreatePixelMapByDisplayNo
     opts.size.width = ceil(pixmapWidth * captureConfig_.scaleX);
     opts.size.height = ceil(pixmapHeight * captureConfig_.scaleY);
     RS_LOGI("RSSurfaceCaptureTask::CreatePixelMapByDisplayNode: NodeId:[%{public}" PRIu64 "],"
-        " origin pixelmap width is [%{public}u], height is [%{public}u],"
-        " created pixelmap width is [%{public}u], height is [%{public}u],"
-        " the scale is scaleY:[%{public}f], scaleY:[%{public}f],"
-        " isProcOnBgThread_[%{public}d]",
-        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height,
-        captureConfig_.scaleX, captureConfig_.scaleY, isProcOnBgThread_);
+            " origin pixelmap width is [%{public}u], height is [%{public}u],"
+            " created pixelmap width is [%{public}u], height is [%{public}u],"
+            " the scale is scaleY:[%{public}f], scaleY:[%{public}f],"
+            " isProcOnBgThread_[%{public}d]",
+        node->GetId(), pixmapWidth, pixmapHeight, opts.size.width, opts.size.height, captureConfig_.scaleX,
+        captureConfig_.scaleY, isProcOnBgThread_);
     return Media::PixelMap::Create(opts);
 }
 
@@ -368,7 +368,7 @@ bool CopyDataToPixelMap(std::shared_ptr<Drawing::Image> img, const std::unique_p
     pixelmap->SetPixelsAddr(data, fdPtr, size, Media::AllocatorType::SHARE_MEM_ALLOC, nullptr);
 
 #else
-    auto data = (uint8_t *)malloc(size);
+    auto data = (uint8_t*)malloc(size);
     if (data == nullptr) {
         RS_LOGE("RSSurfaceCaptureTask::CopyDataToPixelMap data is nullptr");
         return false;
@@ -401,8 +401,8 @@ std::shared_ptr<Drawing::Surface> RSSurfaceCaptureTask::CreateSurface(const std:
         RS_LOGE("RSSurfaceCaptureTask::CreateSurface: address == nullptr");
         return nullptr;
     }
-    Drawing::ImageInfo info = Drawing::ImageInfo{pixelmap->GetWidth(), pixelmap->GetHeight(),
-        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL};
+    Drawing::ImageInfo info = Drawing::ImageInfo { pixelmap->GetWidth(), pixelmap->GetHeight(),
+        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL };
     if (isProcOnBgThread_) {
 #if defined(RS_ENABLE_UNI_RENDER)
         auto gpuContext = RSBackgroundThread::Instance().GetShareGPUContext().get();
@@ -445,17 +445,16 @@ bool RSSurfaceCaptureTask::FindSecurityOrSkipOrProtectedLayer()
 {
     const auto& nodeMap = RSMainThread::Instance()->GetContext().GetNodeMap();
     bool hasSecurityOrSkipOrProtectedLayer = false;
-    nodeMap.TraverseSurfaceNodes([this,
-        &hasSecurityOrSkipOrProtectedLayer](const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode)
-        mutable {
-        if (surfaceNode == nullptr || !surfaceNode->IsOnTheTree()) {
-            return;
-        }
-        if (surfaceNode->GetSecurityLayer() || surfaceNode->GetSkipLayer() || surfaceNode->GetProtectedLayer()) {
-            hasSecurityOrSkipOrProtectedLayer = true;
-            return;
-        }
-    });
+    nodeMap.TraverseSurfaceNodes(
+        [this, &hasSecurityOrSkipOrProtectedLayer](const std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) mutable {
+            if (surfaceNode == nullptr || !surfaceNode->IsOnTheTree()) {
+                return;
+            }
+            if (surfaceNode->GetSecurityLayer() || surfaceNode->GetSkipLayer() || surfaceNode->GetProtectedLayer()) {
+                hasSecurityOrSkipOrProtectedLayer = true;
+                return;
+            }
+        });
     return hasSecurityOrSkipOrProtectedLayer;
 }
 
@@ -477,7 +476,7 @@ void RSSurfaceCaptureVisitor::SetSurface(Drawing::Surface* surface)
     canvas_->SetDisableFilterCache(true);
 }
 
-void RSSurfaceCaptureVisitor::ProcessChildren(RSRenderNode &node)
+void RSSurfaceCaptureVisitor::ProcessChildren(RSRenderNode& node)
 {
     if (DrawBlurInCache(node)) {
         return;
@@ -490,17 +489,16 @@ void RSSurfaceCaptureVisitor::ProcessChildren(RSRenderNode &node)
     }
 }
 
-void RSSurfaceCaptureVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode &node)
+void RSSurfaceCaptureVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode& node)
 {
-    RS_TRACE_NAME("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode:" +
-        std::to_string(node.GetId()));
-    RS_LOGD("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode child size:[%{public}d] total",
-        node.GetChildrenCount());
+    RS_TRACE_NAME("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode:" + std::to_string(node.GetId()));
+    RS_LOGD("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode child size:[%{public}d] total", node.GetChildrenCount());
 
     // Mirror Display is unable to snapshot.
     if (node.IsMirrorDisplay()) {
         RS_LOGW("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode: \
-            Mirror Display(id:[%{public}" PRIu64 "])", node.GetId());
+            Mirror Display(id:[%{public}" PRIu64 "])",
+            node.GetId());
         return;
     }
 
@@ -513,7 +511,8 @@ void RSSurfaceCaptureVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode &node
         bool isCurtainScreenOn = RSMainThread::Instance()->IsCurtainScreenOn();
         if (hasSecurityOrSkipOrProtectedLayer_ || isCurtainScreenOn) {
             RS_LOGD("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode: \
-                process RSDisplayRenderNode(id:[%{public}" PRIu64 "]) Not using UniRender buffer.", node.GetId());
+                process RSDisplayRenderNode(id:[%{public}" PRIu64 "]) Not using UniRender buffer.",
+                node.GetId());
 
             // Adding matrix affine transformation logic
             auto& geoPtr = (node.GetRenderProperties().GetBoundsGeometry());
@@ -535,7 +534,8 @@ void RSSurfaceCaptureVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode &node
             }
 
             RS_LOGD("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode: \
-                process RSDisplayRenderNode(id:[%{public}" PRIu64 "]) using UniRender buffer.", node.GetId());
+                process RSDisplayRenderNode(id:[%{public}" PRIu64 "]) using UniRender buffer.",
+                node.GetId());
 
             FindHardwareEnabledNodes();
 
@@ -550,7 +550,8 @@ void RSSurfaceCaptureVisitor::ProcessDisplayRenderNode(RSDisplayRenderNode &node
             if (colorFilterMode >= ColorFilterMode::INVERT_COLOR_ENABLE_MODE &&
                 colorFilterMode <= ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE) {
                 RS_LOGD("RSSurfaceCaptureVisitor::ProcessDisplayRenderNode: \
-                    SetColorFilterModeToPaint mode:%{public}d.", static_cast<int32_t>(colorFilterMode));
+                    SetColorFilterModeToPaint mode:%{public}d.",
+                    static_cast<int32_t>(colorFilterMode));
                 RSBaseRenderUtil::SetColorFilterModeToPaint(colorFilterMode, params.paint);
             }
 
@@ -619,13 +620,12 @@ void RSSurfaceCaptureVisitor::AdjustZOrderAndDrawSurfaceNode(std::vector<std::sh
     }
 
     // sort the surfaceNodes by ZOrder
-    std::stable_sort(
-        nodes.begin(), nodes.end(), [](const auto& first, const auto& second) -> bool {
-            if (!first || !second) {
-                return false;
-            }
-            return first->GetRSSurfaceHandler()->GetGlobalZOrder() < second->GetRSSurfaceHandler()->GetGlobalZOrder();
-        });
+    std::stable_sort(nodes.begin(), nodes.end(), [](const auto& first, const auto& second) -> bool {
+        if (!first || !second) {
+            return false;
+        }
+        return first->GetRSSurfaceHandler()->GetGlobalZOrder() < second->GetRSSurfaceHandler()->GetGlobalZOrder();
+    });
 
     // draw hardware-composition nodes
     for (auto& surfaceNode : nodes) {
@@ -663,7 +663,7 @@ void RSSurfaceCaptureVisitor::CaptureSingleSurfaceNodeWithUni(RSSurfaceRenderNod
         canvas_->ConcatMatrix(geoPtr->GetMatrix());
     }
 
-    const RectF absBounds = {0, 0, property.GetBoundsWidth(), property.GetBoundsHeight()};
+    const RectF absBounds = { 0, 0, property.GetBoundsWidth(), property.GetBoundsHeight() };
     RRect absClipRRect = RRect(absBounds, property.GetCornerRadius());
     if (isSelfDrawingSurface) {
         RSPropertiesPainter::DrawShadow(property, *canvas_, &absClipRRect);
@@ -671,8 +671,7 @@ void RSSurfaceCaptureVisitor::CaptureSingleSurfaceNodeWithUni(RSSurfaceRenderNod
     }
     canvas_->Save();
     if (isSelfDrawingSurface && !property.GetCornerRadius().IsZero()) {
-        canvas_->ClipRoundRect(
-            RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
+        canvas_->ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
     } else {
         canvas_->ClipRect(Drawing::Rect(0, 0, property.GetBoundsWidth(), property.GetBoundsHeight()),
             Drawing::ClipOp::INTERSECT, true);
@@ -751,8 +750,8 @@ void RSSurfaceCaptureVisitor::CaptureSurfaceInDisplayWithUni(RSSurfaceRenderNode
         canvas_->SetMatrix(geoPtr->GetAbsMatrix());
     }
 
-    if (!node.GetHasSecurityLayer() && !node.GetHasSkipLayer() && !node.GetProtectedLayer() &&
-        isUIFirst_ && RSUniRenderUtil::HandleSubThreadNode(node, *canvas_)) {
+    if (!node.GetHasSecurityLayer() && !node.GetHasSkipLayer() && !node.GetProtectedLayer() && isUIFirst_ &&
+        RSUniRenderUtil::HandleSubThreadNode(node, *canvas_)) {
         RS_LOGD("RSSurfaceCaptureVisitor::CaptureSurfaceInDisplayWithUni: \
             process RSSurfaceRenderNode [%{public}s, %{public}" PRIu64 "] use cache texture.",
             node.GetName().c_str(), node.GetId());
@@ -776,13 +775,12 @@ void RSSurfaceCaptureVisitor::CaptureSurfaceInDisplayWithUni(RSSurfaceRenderNode
         canvas_->Save();
     }
 
-    const RectF absBounds = {0, 0, property.GetBoundsWidth(), property.GetBoundsHeight()};
+    const RectF absBounds = { 0, 0, property.GetBoundsWidth(), property.GetBoundsHeight() };
     RRect absClipRRect = RRect(absBounds, property.GetCornerRadius());
     RSPropertiesPainter::DrawShadow(property, *canvas_, &absClipRRect);
     RSPropertiesPainter::DrawOutline(property, *canvas_);
     if (!property.GetCornerRadius().IsZero()) {
-        canvas_->ClipRoundRect(
-            RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
+        canvas_->ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
     } else {
         canvas_->ClipRect(Drawing::Rect(0, 0, property.GetBoundsWidth(), property.GetBoundsHeight()),
             Drawing::ClipOp::INTERSECT, false);
@@ -807,7 +805,7 @@ void RSSurfaceCaptureVisitor::CaptureSurfaceInDisplayWithUni(RSSurfaceRenderNode
     RSPropertiesPainter::DrawFilter(property, *canvas_, FilterType::FOREGROUND_FILTER);
 }
 
-void RSSurfaceCaptureVisitor::ProcessSurfaceRenderNodeWithUni(RSSurfaceRenderNode &node)
+void RSSurfaceCaptureVisitor::ProcessSurfaceRenderNodeWithUni(RSSurfaceRenderNode& node)
 {
     auto& geoPtr = (node.GetRenderProperties().GetBoundsGeometry());
     if (geoPtr == nullptr) {
@@ -941,7 +939,7 @@ void RSSurfaceCaptureVisitor::ProcessSurfaceRenderNodeWithoutUni(RSSurfaceRender
     }
 }
 
-void RSSurfaceCaptureVisitor::ProcessSurfaceRenderNode(RSSurfaceRenderNode &node)
+void RSSurfaceCaptureVisitor::ProcessSurfaceRenderNode(RSSurfaceRenderNode& node)
 {
     RS_TRACE_NAME("RSSurfaceCaptureVisitor::Process:" + node.GetName());
 

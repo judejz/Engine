@@ -19,15 +19,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceFrameDarwin::RSSurfaceFrameDarwin(int32_t width, int32_t height)
-    : width_(width), height_(height)
+RSSurfaceFrameDarwin::RSSurfaceFrameDarwin(int32_t width, int32_t height) : width_(width), height_(height)
 {
     addr_ = std::make_unique<uint32_t[]>(width_ * height_);
 }
 
-void RSSurfaceFrameDarwin::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RSSurfaceFrameDarwin::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {}
 
 int32_t RSSurfaceFrameDarwin::GetBufferAge() const
 {
@@ -66,8 +63,8 @@ void RSSurfaceFrameDarwin::CreateSurface()
         return;
     }
 
-    Drawing::ImageInfo info = Drawing::ImageInfo(width_, height_,
-        Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL);
+    Drawing::ImageInfo info = Drawing::ImageInfo(
+        width_, height_, Drawing::ColorType::COLORTYPE_RGBA_8888, Drawing::AlphaType::ALPHATYPE_PREMUL);
     surface_ = Drawing::Surface::MakeRasterDirect(info, addr_.get(), width_);
 }
 } // namespace Rosen

@@ -28,81 +28,93 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base;
 
 namespace panda::test {
-class JSPromiseTest : public BaseTestWithScope<false> {
-};
+class JSPromiseTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(JSPromiseTest, CreateResolvingFunctions)
-{
-    EcmaVM *ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
-    ObjectFactory *factory = ecmaVM->GetFactory();
+HWTEST_F_L0(JSPromiseTest, CreateResolvingFunctions) {
+  EcmaVM *ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+  ObjectFactory *factory = ecmaVM->GetFactory();
 
-    JSHandle<JSTaggedValue> promiseFunc = env->GetPromiseFunction();
-    JSHandle<JSPromise> jsPromise =
-        JSHandle<JSPromise>::Cast(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(promiseFunc), promiseFunc));
-    JSHandle<ResolvingFunctionsRecord> reactions = JSPromise::CreateResolvingFunctions(thread, jsPromise);
-    JSHandle<JSTaggedValue> resolve(thread, reactions->GetResolveFunction());
-    JSHandle<JSTaggedValue> reject(thread, reactions->GetRejectFunction());
-    EXPECT_EQ(resolve->IsCallable(), true);
-    EXPECT_EQ(reject->IsCallable(), true);
+  JSHandle<JSTaggedValue> promiseFunc = env->GetPromiseFunction();
+  JSHandle<JSPromise> jsPromise =
+      JSHandle<JSPromise>::Cast(factory->NewJSObjectByConstructor(
+          JSHandle<JSFunction>(promiseFunc), promiseFunc));
+  JSHandle<ResolvingFunctionsRecord> reactions =
+      JSPromise::CreateResolvingFunctions(thread, jsPromise);
+  JSHandle<JSTaggedValue> resolve(thread, reactions->GetResolveFunction());
+  JSHandle<JSTaggedValue> reject(thread, reactions->GetRejectFunction());
+  EXPECT_EQ(resolve->IsCallable(), true);
+  EXPECT_EQ(reject->IsCallable(), true);
 }
 
-HWTEST_F_L0(JSPromiseTest, NewPromiseCapability)
-{
-    EcmaVM *ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
-    JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
+HWTEST_F_L0(JSPromiseTest, NewPromiseCapability) {
+  EcmaVM *ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+  JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
 
-    JSHandle<PromiseCapability> capbility = JSPromise::NewPromiseCapability(thread, promise);
-    JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
-    EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
+  JSHandle<PromiseCapability> capbility =
+      JSPromise::NewPromiseCapability(thread, promise);
+  JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
+  EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
 
-    JSHandle<JSPromiseReactionsFunction> resolve(thread, capbility->GetResolve());
-    JSHandle<JSPromiseReactionsFunction> reject(thread, capbility->GetReject());
-    EXPECT_EQ(resolve.GetTaggedValue().IsCallable(), true);
-    EXPECT_EQ(resolve.GetTaggedValue().IsCallable(), true);
+  JSHandle<JSPromiseReactionsFunction> resolve(thread, capbility->GetResolve());
+  JSHandle<JSPromiseReactionsFunction> reject(thread, capbility->GetReject());
+  EXPECT_EQ(resolve.GetTaggedValue().IsCallable(), true);
+  EXPECT_EQ(resolve.GetTaggedValue().IsCallable(), true);
 
-    JSHandle<JSPromise> resolvedPromise(thread, resolve->GetPromise());
-    JSHandle<JSPromise> rejectedPromise(thread, reject->GetPromise());
-    EXPECT_EQ(JSTaggedValue::SameValue(newPromise.GetTaggedValue(), resolvedPromise.GetTaggedValue()), true);
-    EXPECT_EQ(JSTaggedValue::SameValue(newPromise.GetTaggedValue(), rejectedPromise.GetTaggedValue()), true);
+  JSHandle<JSPromise> resolvedPromise(thread, resolve->GetPromise());
+  JSHandle<JSPromise> rejectedPromise(thread, reject->GetPromise());
+  EXPECT_EQ(JSTaggedValue::SameValue(newPromise.GetTaggedValue(),
+                                     resolvedPromise.GetTaggedValue()),
+            true);
+  EXPECT_EQ(JSTaggedValue::SameValue(newPromise.GetTaggedValue(),
+                                     rejectedPromise.GetTaggedValue()),
+            true);
 }
 
-HWTEST_F_L0(JSPromiseTest, FullFillPromise)
-{
-    EcmaVM *ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
-    JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
-    JSHandle<PromiseCapability> capbility = JSPromise::NewPromiseCapability(thread, promise);
-    JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
-    EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
-    EXPECT_EQ(newPromise->GetPromiseResult().IsUndefined(), true);
+HWTEST_F_L0(JSPromiseTest, FullFillPromise) {
+  EcmaVM *ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+  JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
+  JSHandle<PromiseCapability> capbility =
+      JSPromise::NewPromiseCapability(thread, promise);
+  JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
+  EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
+  EXPECT_EQ(newPromise->GetPromiseResult().IsUndefined(), true);
 
-    JSHandle<JSTaggedValue> resolve(thread, capbility->GetResolve());
-    JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-    EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(thread, resolve, undefined, undefined, 1);
-    info->SetCallArg(JSTaggedValue(33));
-    JSFunction::Call(info);
-    EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::FULFILLED);
-    EXPECT_EQ(JSTaggedValue::SameValue(newPromise->GetPromiseResult(), JSTaggedValue(33)), true);
+  JSHandle<JSTaggedValue> resolve(thread, capbility->GetResolve());
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, resolve, undefined, undefined, 1);
+  info->SetCallArg(JSTaggedValue(33));
+  JSFunction::Call(info);
+  EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::FULFILLED);
+  EXPECT_EQ(JSTaggedValue::SameValue(newPromise->GetPromiseResult(),
+                                     JSTaggedValue(33)),
+            true);
 }
 
-HWTEST_F_L0(JSPromiseTest, RejectPromise)
-{
-    EcmaVM *ecmaVM = thread->GetEcmaVM();
-    JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
-    JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
-    JSHandle<PromiseCapability> capbility = JSPromise::NewPromiseCapability(thread, promise);
-    JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
-    EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
-    EXPECT_EQ(newPromise->GetPromiseResult().IsUndefined(), true);
+HWTEST_F_L0(JSPromiseTest, RejectPromise) {
+  EcmaVM *ecmaVM = thread->GetEcmaVM();
+  JSHandle<GlobalEnv> env = ecmaVM->GetGlobalEnv();
+  JSHandle<JSTaggedValue> promise = env->GetPromiseFunction();
+  JSHandle<PromiseCapability> capbility =
+      JSPromise::NewPromiseCapability(thread, promise);
+  JSHandle<JSPromise> newPromise(thread, capbility->GetPromise());
+  EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::PENDING);
+  EXPECT_EQ(newPromise->GetPromiseResult().IsUndefined(), true);
 
-    JSHandle<JSTaggedValue> reject(thread, capbility->GetReject());
-    JSHandle<JSTaggedValue> undefined = thread->GlobalConstants()->GetHandledUndefined();
-    EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(thread, reject, undefined, undefined, 1);
-    info->SetCallArg(JSTaggedValue(44));
-    JSFunction::Call(info);
-    EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::REJECTED);
-    EXPECT_EQ(JSTaggedValue::SameValue(newPromise->GetPromiseResult(), JSTaggedValue(44)), true);
+  JSHandle<JSTaggedValue> reject(thread, capbility->GetReject());
+  JSHandle<JSTaggedValue> undefined =
+      thread->GlobalConstants()->GetHandledUndefined();
+  EcmaRuntimeCallInfo *info = EcmaInterpreter::NewRuntimeCallInfo(
+      thread, reject, undefined, undefined, 1);
+  info->SetCallArg(JSTaggedValue(44));
+  JSFunction::Call(info);
+  EXPECT_EQ(newPromise->GetPromiseState(), PromiseState::REJECTED);
+  EXPECT_EQ(JSTaggedValue::SameValue(newPromise->GetPromiseResult(),
+                                     JSTaggedValue(44)),
+            true);
 }
-}  // namespace panda::test
+} // namespace panda::test

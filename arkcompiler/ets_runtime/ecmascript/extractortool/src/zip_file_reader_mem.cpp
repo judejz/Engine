@@ -15,55 +15,54 @@
 
 #include "zip_file_reader_mem.h"
 
-#include <cstdlib>
 #include "securec.h"
-
+#include <cstdlib>
 
 namespace panda {
 namespace ecmascript {
-bool ZipFileReaderMem::init()
-{
-    if (!ZipFileReader::init()) {
-        return false;
-    }
-    posix_fadvise(fd_, 0, 0, POSIX_FADV_SEQUENTIAL);
+bool ZipFileReaderMem::init() {
+  if (!ZipFileReader::init()) {
+    return false;
+  }
+  posix_fadvise(fd_, 0, 0, POSIX_FADV_SEQUENTIAL);
 
-    fileContent_.resize(fileLen_);
-    auto pos = std::string::size_type{};
-    while (true) {
-        auto const readCount = read(fd_, fileContent_.data() + pos, fileContent_.size() - pos);
-        if (readCount < 0) {
-            fileContent_.clear();
-            return false;
-        } else if (readCount == 0) {
-            break;
-        }
-
-        pos += readCount;
-    }
-    return true;
-}
-
-std::string ZipFileReaderMem::ReadBuffer(size_t startPos, size_t bufferSize)
-{
-    if (startPos + bufferSize > fileContent_.length()) {
-        return "";
+  fileContent_.resize(fileLen_);
+  auto pos = std::string::size_type{};
+  while (true) {
+    auto const readCount =
+        read(fd_, fileContent_.data() + pos, fileContent_.size() - pos);
+    if (readCount < 0) {
+      fileContent_.clear();
+      return false;
+    } else if (readCount == 0) {
+      break;
     }
 
-    return fileContent_.substr(startPos, bufferSize);
+    pos += readCount;
+  }
+  return true;
 }
 
-bool ZipFileReaderMem::ReadBuffer(uint8_t *dst, size_t startPos, size_t bufferSize)
-{
-    if (!dst || startPos + bufferSize > fileContent_.length()) {
-        return false;
-    }
+std::string ZipFileReaderMem::ReadBuffer(size_t startPos, size_t bufferSize) {
+  if (startPos + bufferSize > fileContent_.length()) {
+    return "";
+  }
 
-    if (memcpy_s(dst, bufferSize, fileContent_.data() + startPos, bufferSize) != EOK) {
-        return false;
-    }
+  return fileContent_.substr(startPos, bufferSize);
+}
 
-    return true;
+bool ZipFileReaderMem::ReadBuffer(uint8_t *dst, size_t startPos,
+                                  size_t bufferSize) {
+  if (!dst || startPos + bufferSize > fileContent_.length()) {
+    return false;
+  }
+
+  if (memcpy_s(dst, bufferSize, fileContent_.data() + startPos, bufferSize) !=
+      EOK) {
+    return false;
+  }
+
+  return true;
 }
-}
-}
+} // namespace ecmascript
+} // namespace panda

@@ -13,58 +13,50 @@
  * limitations under the License.
  */
 
+#include "ecmascript/debugger/js_debugger.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/tests/test_helper.h"
 #include "tooling/test/utils/test_list.h"
-#include "ecmascript/debugger/js_debugger.h"
 
 namespace panda::ecmascript::tooling::test {
 using panda::test::TestHelper;
 
 class DebuggerCInterpTest : public testing::TestWithParam<const char *> {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        SetCurrentTestName(GetParam());
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, true);
-        JSNApi::DebugOption debugOption = {DEBUGGER_TEST_LIBRARY, true, -1};
-        JSNApi::StartDebugger(instance, debugOption);
-        if (instance->GetJsDebuggerManager() != nullptr) {
-            instance->GetJsDebuggerManager()->DisableObjectHashDisplay();
-        }
+  void SetUp() override {
+    SetCurrentTestName(GetParam());
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope, false, true);
+    JSNApi::DebugOption debugOption = {DEBUGGER_TEST_LIBRARY, true, -1};
+    JSNApi::StartDebugger(instance, debugOption);
+    if (instance->GetJsDebuggerManager() != nullptr) {
+      instance->GetJsDebuggerManager()->DisableObjectHashDisplay();
     }
+  }
 
-    void TearDown() override
-    {
-        JSNApi::StopDebugger(instance);
-        TestHelper::DestroyEcmaVMWithScope(instance, scope);
-    }
+  void TearDown() override {
+    JSNApi::StopDebugger(instance);
+    TestHelper::DestroyEcmaVMWithScope(instance, scope);
+  }
 
-    EcmaVM *instance {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *instance{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_P_L0(DebuggerCInterpTest, DebuggerSuite)
-{
-    std::string testName = GetCurrentTestName();
-    std::cout << "Running " << testName << std::endl;
-    ASSERT_NE(instance, nullptr);
-    auto [pandaFile, entryPoint] = GetTestEntryPoint(testName);
-    auto res = JSNApi::Execute(instance, pandaFile.c_str(), entryPoint.c_str());
-    ASSERT_TRUE(res);
+HWTEST_P_L0(DebuggerCInterpTest, DebuggerSuite) {
+  std::string testName = GetCurrentTestName();
+  std::cout << "Running " << testName << std::endl;
+  ASSERT_NE(instance, nullptr);
+  auto [pandaFile, entryPoint] = GetTestEntryPoint(testName);
+  auto res = JSNApi::Execute(instance, pandaFile.c_str(), entryPoint.c_str());
+  ASSERT_TRUE(res);
 }
 
-INSTANTIATE_TEST_SUITE_P(DebugAbcTest, DebuggerCInterpTest, testing::ValuesIn(GetTestList()));
-}  // namespace panda::ecmascript::tooling::test
+INSTANTIATE_TEST_SUITE_P(DebugAbcTest, DebuggerCInterpTest,
+                         testing::ValuesIn(GetTestList()));
+} // namespace panda::ecmascript::tooling::test

@@ -20,9 +20,7 @@
 extern "C" {
 #endif
 
-enum FenceStatus {
-    ERROR, ACTIVE, SIGNALED
-};
+enum FenceStatus { ERROR, ACTIVE, SIGNALED };
 
 bool IsSupportSwSync(void);
 int CreateTimeline(void);

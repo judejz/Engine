@@ -28,44 +28,45 @@ using namespace panda::ecmascript::builtins;
 #define MAXBYTELEN sizeof(uint32_t)
 
 namespace OHOS {
-    void BuiltinsArrayBufferGetValueFromBufferForBigIntFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            JSThread *thread = vm->GetJSThread();
-            JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
+void BuiltinsArrayBufferGetValueFromBufferForBigIntFuzzTest(const uint8_t *data,
+                                                            size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    JSThread *thread = vm->GetJSThread();
+    JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
 
-            uint32_t input;
-            if (size <= 0) {
-                return;
-            }
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-            JSHandle<BigInt> bigIntNum = BigInt::Uint32ToBigInt(thread, input);
-            JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
-            JSTaggedValue arrayBuffer =
-                BuiltinsArrayBuffer::AllocateArrayBuffer(thread, bufferConstructor, sizeof(uint64_t));
-
-            JSHandle<JSTaggedValue> val(bigIntNum);
-            BuiltinsArrayBuffer::SetValueInBuffer(thread, arrayBuffer, 0, DataViewType::BIGUINT64, val, true);
-            BuiltinsArrayBuffer::GetValueFromBuffer(thread, arrayBuffer, 0, DataViewType::BIGUINT64, true);
-        }
-        JSNApi::DestroyJSVM(vm);
+    uint32_t input;
+    if (size <= 0) {
+      return;
     }
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+    JSHandle<BigInt> bigIntNum = BigInt::Uint32ToBigInt(thread, input);
+    JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
+    JSTaggedValue arrayBuffer = BuiltinsArrayBuffer::AllocateArrayBuffer(
+        thread, bufferConstructor, sizeof(uint64_t));
+
+    JSHandle<JSTaggedValue> val(bigIntNum);
+    BuiltinsArrayBuffer::SetValueInBuffer(thread, arrayBuffer, 0,
+                                          DataViewType::BIGUINT64, val, true);
+    BuiltinsArrayBuffer::GetValueFromBuffer(thread, arrayBuffer, 0,
+                                            DataViewType::BIGUINT64, true);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BuiltinsArrayBufferGetValueFromBufferForBigIntFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BuiltinsArrayBufferGetValueFromBufferForBigIntFuzzTest(data, size);
+  return 0;
 }

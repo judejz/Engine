@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SHEET_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SHEET_COMPONENT_H
 
+#include "core/components/flex/flex_component.h"
+#include "core/components/sheet/sheet_element.h"
 #include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/element.h"
 #include "core/pipeline/base/render_node.h"
-#include "core/components/flex/flex_component.h"
-#include "core/components/sheet/sheet_element.h"
 
 namespace OHOS::Ace {
 

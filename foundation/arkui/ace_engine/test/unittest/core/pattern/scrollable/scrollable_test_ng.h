@@ -17,9 +17,9 @@
 #ifndef FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H
 #define FOUNDATION_ACE_TEST_CORE_PATTERN_SCROLLABLE_SCROLLABLE_TEST_NG_H
 #include "gtest/gtest.h"
+#include "test/unittest/core/pattern/test_ng.h"
 
 #include "frameworks/core/components_ng/base/frame_node.h"
-#include "test/unittest/core/pattern/test_ng.h"
 
 namespace OHOS::Ace::NG {
 using namespace testing;
@@ -29,7 +29,7 @@ class ScrollableTestNg : public TestNG {
 public:
     void SetUp() override;
     void TearDown() override;
-    
+
 protected:
     virtual void InitNestedScrolls();
 

@@ -21,16 +21,14 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-
 namespace OHOS {
 namespace Rosen {
 const bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
 const auto BLUR_TYPE = KAWASE_BLUR_ENABLED ? Drawing::ImageBlurType::KAWASE : Drawing::ImageBlurType::GAUSS;
-RSBlurFilter::RSBlurFilter(float blurRadiusX, float blurRadiusY) : RSDrawingFilterOriginal(
-    Drawing::ImageFilter::CreateBlurImageFilter(blurRadiusX, blurRadiusY, Drawing::TileMode::CLAMP, nullptr,
-        BLUR_TYPE)),
-    blurRadiusX_(blurRadiusX),
-    blurRadiusY_(blurRadiusY)
+RSBlurFilter::RSBlurFilter(float blurRadiusX, float blurRadiusY)
+    : RSDrawingFilterOriginal(Drawing::ImageFilter::CreateBlurImageFilter(
+          blurRadiusX, blurRadiusY, Drawing::TileMode::CLAMP, nullptr, BLUR_TYPE)),
+      blurRadiusX_(blurRadiusX), blurRadiusY_(blurRadiusY)
 {
     type_ = FilterType::BLUR;
 
@@ -61,8 +59,8 @@ std::string RSBlurFilter::GetDescription()
 std::string RSBlurFilter::GetDetailedDescription()
 {
     return "RSBlurFilterBlur, radius: " + std::to_string(blurRadiusX_) + " sigma" +
-        ", greyCoef1: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->x_) +
-        ", greyCoef2: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->y_);
+           ", greyCoef1: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->x_) +
+           ", greyCoef2: " + std::to_string(greyCoef_ == std::nullopt ? 0.0f : greyCoef_->y_);
 }
 
 bool RSBlurFilter::IsValid() const

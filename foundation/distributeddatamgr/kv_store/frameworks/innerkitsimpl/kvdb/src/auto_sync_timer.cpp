@@ -21,130 +21,128 @@
 #include "log_print.h"
 
 namespace OHOS::DistributedKv {
-AutoSyncTimer &AutoSyncTimer::GetInstance()
-{
-    static AutoSyncTimer instance;
-    return instance;
+AutoSyncTimer &AutoSyncTimer::GetInstance() {
+  static AutoSyncTimer instance;
+  return instance;
 }
 
-void AutoSyncTimer::StartTimer()
-{
-    std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
-    if (forceSyncTaskId_ == TaskExecutor::INVALID_TASK_ID) {
-        forceSyncTaskId_ =
-            TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(FORCE_SYNC_INTERVAL), ProcessTask());
-    }
-    if (delaySyncTaskId_ == TaskExecutor::INVALID_TASK_ID) {
-        delaySyncTaskId_ =
-            TaskExecutor::GetInstance().Schedule(std::chrono::milliseconds(AUTO_SYNC_INTERVAL), ProcessTask());
-    } else {
-        delaySyncTaskId_ =
-            TaskExecutor::GetInstance().Reset(delaySyncTaskId_, std::chrono::milliseconds(AUTO_SYNC_INTERVAL));
-    }
+void AutoSyncTimer::StartTimer() {
+  std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
+  if (forceSyncTaskId_ == TaskExecutor::INVALID_TASK_ID) {
+    forceSyncTaskId_ = TaskExecutor::GetInstance().Schedule(
+        std::chrono::milliseconds(FORCE_SYNC_INTERVAL), ProcessTask());
+  }
+  if (delaySyncTaskId_ == TaskExecutor::INVALID_TASK_ID) {
+    delaySyncTaskId_ = TaskExecutor::GetInstance().Schedule(
+        std::chrono::milliseconds(AUTO_SYNC_INTERVAL), ProcessTask());
+  } else {
+    delaySyncTaskId_ = TaskExecutor::GetInstance().Reset(
+        delaySyncTaskId_, std::chrono::milliseconds(AUTO_SYNC_INTERVAL));
+  }
 }
 
-void AutoSyncTimer::DoAutoSync(const std::string &appId, std::set<StoreId> storeIds)
-{
-    AddSyncStores(appId, std::move(storeIds));
-    StartTimer();
+void AutoSyncTimer::DoAutoSync(const std::string &appId,
+                               std::set<StoreId> storeIds) {
+  AddSyncStores(appId, std::move(storeIds));
+  StartTimer();
 }
 
-void AutoSyncTimer::AddSyncStores(const std::string &appId, std::set<StoreId> storeIds)
-{
-    stores_.Compute(appId, [&storeIds](const auto &key, std::vector<StoreId> &value) {
+void AutoSyncTimer::AddSyncStores(const std::string &appId,
+                                  std::set<StoreId> storeIds) {
+  stores_.Compute(
+      appId, [&storeIds](const auto &key, std::vector<StoreId> &value) {
         std::set<StoreId> tempStores(value.begin(), value.end());
         for (auto it = storeIds.begin(); it != storeIds.end(); it++) {
-            if (tempStores.count(*it) == 0) {
-                value.push_back(*it);
-            }
+          if (tempStores.count(*it) == 0) {
+            value.push_back(*it);
+          }
         }
         return !value.empty();
-    });
+      });
 }
 
-bool AutoSyncTimer::HasSyncStores()
-{
-    return !stores_.Empty();
-}
+bool AutoSyncTimer::HasSyncStores() { return !stores_.Empty(); }
 
-std::map<std::string, std::vector<StoreId>> AutoSyncTimer::GetStoreIds()
-{
-    std::map<std::string, std::vector<StoreId>> stores;
-    int count = SYNC_STORE_NUM;
-    stores_.EraseIf([&stores, &count](const std::string &key, std::vector<StoreId> &value) {
+std::map<std::string, std::vector<StoreId>> AutoSyncTimer::GetStoreIds() {
+  std::map<std::string, std::vector<StoreId>> stores;
+  int count = SYNC_STORE_NUM;
+  stores_.EraseIf(
+      [&stores, &count](const std::string &key, std::vector<StoreId> &value) {
         int size = value.size();
         if (size <= count) {
-            stores.insert({ key, std::move(value) });
-            count = count - size;
-            return true;
+          stores.insert({key, std::move(value)});
+          count = count - size;
+          return true;
         }
         auto &innerStore = stores[key];
         auto it = value.begin();
         while (it != value.end() && count > 0) {
-            innerStore.push_back(*it);
-            it++;
-            count--;
+          innerStore.push_back(*it);
+          it++;
+          count--;
         }
         value.erase(value.begin(), it);
         return value.empty();
-    });
-    return stores;
+      });
+  return stores;
 }
 
-std::function<void()> AutoSyncTimer::ProcessTask()
-{
-    return [this]() {
-        StopTimer();
-        auto service = KVDBServiceClient::GetInstance();
-        if (service == nullptr) {
-            StartTimer();
-            return;
-        }
-        auto storeIds = GetStoreIds();
-        for (const auto &id : storeIds) {
-            auto res = HasCollaboration(id.first);
-            if (!res.first) {
-                continue;
-            }
-            KVDBService::SyncInfo syncInfo;
-            syncInfo.devices.push_back(res.second);
-            ZLOGD("DoSync appId:%{public}s store size:%{public}zu", id.first.c_str(), id.second.size());
-            for (const auto &storeId : id.second) {
-                service->Sync({ id.first }, storeId, syncInfo);
-            }
-        }
-        if (HasSyncStores()) {
-            StartTimer();
-        }
-    };
-}
-
-std::pair<bool, std::string> AutoSyncTimer::HasCollaboration(const std::string &appId)
-{
-    std::vector<DistributedSchedule::EventNotify> events;
-    auto status = DistributedSchedule::DmsHandler::GetInstance().GetDSchedEventInfo(
-        DistributedSchedule::DMS_COLLABORATION, events);
-    if (status != SUCCESS) {
-        ZLOGE("Get collaboration events failed, status:%{public}d", status);
-        return { false, "" };
+std::function<void()> AutoSyncTimer::ProcessTask() {
+  return [this]() {
+    StopTimer();
+    auto service = KVDBServiceClient::GetInstance();
+    if (service == nullptr) {
+      StartTimer();
+      return;
     }
-    for (const auto &event : events) {
-        if (event.srcBundleName_ == appId || event.destBundleName_ == appId) {
-            ZLOGI("The application is collaboration, srcBundleName:%{public}s, destBundleName:%{public}s",
-                event.srcBundleName_.c_str(), event.destBundleName_.c_str());
-            return { true, std::move(event.dstNetworkId_) };
-        }
+    auto storeIds = GetStoreIds();
+    for (const auto &id : storeIds) {
+      auto res = HasCollaboration(id.first);
+      if (!res.first) {
+        continue;
+      }
+      KVDBService::SyncInfo syncInfo;
+      syncInfo.devices.push_back(res.second);
+      ZLOGD("DoSync appId:%{public}s store size:%{public}zu", id.first.c_str(),
+            id.second.size());
+      for (const auto &storeId : id.second) {
+        service->Sync({id.first}, storeId, syncInfo);
+      }
     }
-    ZLOGD("The application is not collaboration, appId:%{public}s", appId.c_str());
-    return { false, "" };
+    if (HasSyncStores()) {
+      StartTimer();
+    }
+  };
 }
 
-void AutoSyncTimer::StopTimer()
-{
-    std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
-    TaskExecutor::GetInstance().Remove(forceSyncTaskId_);
-    TaskExecutor::GetInstance().Remove(delaySyncTaskId_);
-    forceSyncTaskId_ = TaskExecutor::INVALID_TASK_ID;
-    delaySyncTaskId_ = TaskExecutor::INVALID_TASK_ID;
+std::pair<bool, std::string>
+AutoSyncTimer::HasCollaboration(const std::string &appId) {
+  std::vector<DistributedSchedule::EventNotify> events;
+  auto status =
+      DistributedSchedule::DmsHandler::GetInstance().GetDSchedEventInfo(
+          DistributedSchedule::DMS_COLLABORATION, events);
+  if (status != SUCCESS) {
+    ZLOGE("Get collaboration events failed, status:%{public}d", status);
+    return {false, ""};
+  }
+  for (const auto &event : events) {
+    if (event.srcBundleName_ == appId || event.destBundleName_ == appId) {
+      ZLOGI("The application is collaboration, srcBundleName:%{public}s, "
+            "destBundleName:%{public}s",
+            event.srcBundleName_.c_str(), event.destBundleName_.c_str());
+      return {true, std::move(event.dstNetworkId_)};
+    }
+  }
+  ZLOGD("The application is not collaboration, appId:%{public}s",
+        appId.c_str());
+  return {false, ""};
+}
+
+void AutoSyncTimer::StopTimer() {
+  std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
+  TaskExecutor::GetInstance().Remove(forceSyncTaskId_);
+  TaskExecutor::GetInstance().Remove(delaySyncTaskId_);
+  forceSyncTaskId_ = TaskExecutor::INVALID_TASK_ID;
+  delaySyncTaskId_ = TaskExecutor::INVALID_TASK_ID;
 }
 } // namespace OHOS::DistributedKv

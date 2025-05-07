@@ -23,11 +23,9 @@
 namespace OHOS::Ace::NG {
 class IconOptions {
 public:
-    IconOptions(CalcDimension size) : size_(size)
-    {}
+    IconOptions(CalcDimension size) : size_(size) {}
 
-    IconOptions(Color color, CalcDimension size) : color_(color), size_(size)
-    {}
+    IconOptions(Color color, CalcDimension size) : color_(color), size_(size) {}
 
     IconOptions(std::string src, std::string bundleName = "", std::string moduleName = "")
         : src_(src), bundleName_(bundleName), moduleName_(moduleName)

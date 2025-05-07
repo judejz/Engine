@@ -18,8 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectGridColumn::InspectGridColumn(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectGridColumn::InspectGridColumn(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
 
 void InspectGridColumn::PackAttrAndStyle()
 {

@@ -22,33 +22,35 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifIrefBox : public HeifFullBox {
 public:
-    HeifIrefBox() : HeifFullBox(BOX_TYPE_IREF) {}
+  HeifIrefBox() : HeifFullBox(BOX_TYPE_IREF) {}
 
-    struct Reference {
-        HeifBox box;
-        heif_item_id fromItemId;
-        std::vector<heif_item_id> toItemIds;
-    };
+  struct Reference {
+    HeifBox box;
+    heif_item_id fromItemId;
+    std::vector<heif_item_id> toItemIds;
+  };
 
-    bool HasReferences(heif_item_id itemId) const;
+  bool HasReferences(heif_item_id itemId) const;
 
-    std::vector<heif_item_id> GetReferences(heif_item_id itemId, uint32_t ref_type) const;
+  std::vector<heif_item_id> GetReferences(heif_item_id itemId,
+                                          uint32_t ref_type) const;
 
-    std::vector<Reference> GetReferencesFrom(heif_item_id itemId) const;
+  std::vector<Reference> GetReferencesFrom(heif_item_id itemId) const;
 
-    void AddReferences(heif_item_id from_id, uint32_t type, const std::vector<heif_item_id> &to_ids);
+  void AddReferences(heif_item_id from_id, uint32_t type,
+                     const std::vector<heif_item_id> &to_ids);
 
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseContent(HeifStreamReader &reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
-    void InferFullBoxVersion() override;
+  void InferFullBoxVersion() override;
 
 private:
-    void ParseItemRef(HeifStreamReader &reader, Reference& ref);
+  void ParseItemRef(HeifStreamReader &reader, Reference &ref);
 
-    std::vector<Reference> references_;
+  std::vector<Reference> references_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

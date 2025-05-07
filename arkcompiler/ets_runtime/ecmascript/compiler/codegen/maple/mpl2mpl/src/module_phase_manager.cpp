@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-#include "maple_phase_manager.h"
 #include "clone.h"
+#include "maple_phase_manager.h"
 
 #define CLANG (mirModule.IsCModule())
 
 namespace maple {
 MAPLE_ANALYSIS_PHASE_REGISTER(M2MKlassHierarchy, classhierarchy)
 
-}  // namespace maple
+} // namespace maple

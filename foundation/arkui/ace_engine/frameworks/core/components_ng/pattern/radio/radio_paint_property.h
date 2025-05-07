@@ -72,8 +72,8 @@ public:
             "indicatorColor", GetRadioIndicatorColor().value_or(radioTheme->GetPointColor()).ColorToString().c_str());
         if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
             static const char* INDICATRO_TYPE[] = { "TICK", "DOT", "CUSTOM" };
-            json->PutExtAttr("indicatorType",
-                INDICATRO_TYPE[static_cast<int32_t>(GetRadioIndicator().value_or(0))], filter);
+            json->PutExtAttr(
+                "indicatorType", INDICATRO_TYPE[static_cast<int32_t>(GetRadioIndicator().value_or(0))], filter);
         }
         json->PutExtAttr("radioStyle", jsonValue->ToString().c_str(), filter);
     }

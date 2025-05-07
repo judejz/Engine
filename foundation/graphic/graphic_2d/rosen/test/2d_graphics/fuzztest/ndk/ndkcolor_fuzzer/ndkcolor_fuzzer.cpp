@@ -18,12 +18,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "drawing_brush.h"
+#include "drawing_color.h"
 #include "get_object.h"
 #include "rosen_text/typography.h"
 #include "rosen_text/typography_create.h"
 
-#include "drawing_brush.h"
-#include "drawing_color.h"
 #include "draw/brush.h"
 
 namespace OHOS {
@@ -56,7 +56,6 @@ void NativeDrawingColorTest(const uint8_t* data, size_t size)
     OH_Drawing_BrushGetColor(brush);
     OH_Drawing_BrushDestroy(brush);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen

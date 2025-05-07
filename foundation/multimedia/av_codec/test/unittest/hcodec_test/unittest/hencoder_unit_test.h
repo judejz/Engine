@@ -16,50 +16,52 @@
 #ifndef HENCODER_UNIT_TEST_H
 #define HENCODER_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "hcodec.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
 class HEncoderCallback : public MediaCodecCallback {
 public:
-    HEncoderCallback() {}
-    ~HEncoderCallback() {}
-    void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
-    void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
-    void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
+  HEncoderCallback() {}
+  ~HEncoderCallback() {}
+  void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
+  void OnOutputFormatChanged(const Format &format) override;
+  void OnInputBufferAvailable(uint32_t index,
+                              std::shared_ptr<AVBuffer> buffer) override;
+  void OnOutputBufferAvailable(uint32_t index,
+                               std::shared_ptr<AVBuffer> buffer) override;
 };
 
 class HEncoderPreparingUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
-    sptr<Surface> CreateProducerSurface();
-    sptr<Surface> CreateConsumerSurface();
+  sptr<Surface> CreateProducerSurface();
+  sptr<Surface> CreateConsumerSurface();
 };
 
 class HEncoderUserCallingUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
-    bool ConfigureAvcEncoder(std::shared_ptr<HCodec>& encoder);
-    bool ConfigureHevcEncoder(std::shared_ptr<HCodec>& encoder);
-    bool SetCallbackToEncoder(std::shared_ptr<HCodec>& encoder);
+  bool ConfigureAvcEncoder(std::shared_ptr<HCodec> &encoder);
+  bool ConfigureHevcEncoder(std::shared_ptr<HCodec> &encoder);
+  bool SetCallbackToEncoder(std::shared_ptr<HCodec> &encoder);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

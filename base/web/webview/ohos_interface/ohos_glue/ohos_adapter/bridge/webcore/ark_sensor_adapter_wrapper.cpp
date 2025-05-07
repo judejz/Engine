@@ -21,9 +21,7 @@
 
 namespace OHOS::ArkWeb {
 
-ArkSensorAdapterWrapper::ArkSensorAdapterWrapper(ArkWebRefPtr<ArkSensorAdapter> ref)
-    : ctocpp_(ref)
-{}
+ArkSensorAdapterWrapper::ArkSensorAdapterWrapper(ArkWebRefPtr<ArkSensorAdapter> ref) : ctocpp_(ref) {}
 
 int32_t ArkSensorAdapterWrapper::IsOhosSensorSupported(int32_t sensorTypeId)
 {
@@ -60,14 +58,13 @@ int32_t ArkSensorAdapterWrapper::UnsubscribeOhosSensor(int32_t sensorTypeId)
     return ctocpp_->UnsubscribeOhosSensor(sensorTypeId);
 }
 
-int32_t ArkSensorAdapterWrapper::RegistOhosSensorCallback(int32_t sensorTypeId,
-    std::shared_ptr<NWeb::SensorCallbackAdapter> callbackAdapter)
+int32_t ArkSensorAdapterWrapper::RegistOhosSensorCallback(
+    int32_t sensorTypeId, std::shared_ptr<NWeb::SensorCallbackAdapter> callbackAdapter)
 {
     if (CHECK_SHARED_PTR_IS_NULL(callbackAdapter)) {
         return ctocpp_->RegistOhosSensorCallback(-1, nullptr);
     }
 
-    return ctocpp_->RegistOhosSensorCallback(sensorTypeId,
-        new ArkSensorCallbackAdapterImpl(callbackAdapter));
+    return ctocpp_->RegistOhosSensorCallback(sensorTypeId, new ArkSensorCallbackAdapterImpl(callbackAdapter));
 }
 } // namespace OHOS::ArkWeb

@@ -18,8 +18,8 @@
 #include "constant.h"
 #include "napi_constant.h"
 #include "napi_utils.h"
-#include "netmanager_base_log.h"
 #include "net_conn_callback_observer.h"
+#include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
 RegisterContext::RegisterContext(napi_env env, EventManager *manager) : BaseContext(env, manager)

@@ -18,39 +18,33 @@
 using namespace std;
 using namespace OHOS::MediaAVCodec;
 
-CommonTool::CommonTool()
-{
-    srand(time(nullptr) * 10);  // 10
+CommonTool::CommonTool() {
+  srand(time(nullptr) * 10); // 10
 }
 
-string CommonTool::GetRandString()
-{
-    string str;
-    int32_t len = rand() % STRING_LEN;
-    char c;
-    for (int32_t idx = 0; idx < len; idx++) {
-        c = rand() % CONSTASNTS;
-        str.push_back(c);
-    }
-    return str;
+string CommonTool::GetRandString() {
+  string str;
+  int32_t len = rand() % STRING_LEN;
+  char c;
+  for (int32_t idx = 0; idx < len; idx++) {
+    c = rand() % CONSTASNTS;
+    str.push_back(c);
+  }
+  return str;
 }
 
-int32_t CommonTool::GetRandInt()
-{
-    return RAND_INT_MIN + rand() % (RAND_INT_MAX - RAND_INT_MIN + 1);
+int32_t CommonTool::GetRandInt() {
+  return RAND_INT_MIN + rand() % (RAND_INT_MAX - RAND_INT_MIN + 1);
 }
 
-int64_t CommonTool::GetRandLong()
-{
-    return RAND_INT_MIN + rand() % (RAND_INT_MAX - RAND_INT_MIN + 1);
+int64_t CommonTool::GetRandLong() {
+  return RAND_INT_MIN + rand() % (RAND_INT_MAX - RAND_INT_MIN + 1);
 }
 
-float CommonTool::GetRandFloat()
-{
-    return (float)rand() / RAND_MAX * (DOUBLE_MAX - DOUBLE_MIN) + DOUBLE_MIN;
+float CommonTool::GetRandFloat() {
+  return (float)rand() / RAND_MAX * (DOUBLE_MAX - DOUBLE_MIN) + DOUBLE_MIN;
 }
 
-double CommonTool::GetRandDouble()
-{
-    return (double)rand() / RAND_MAX * (DOUBLE_MAX - DOUBLE_MIN) + DOUBLE_MIN;
+double CommonTool::GetRandDouble() {
+  return (double)rand() / RAND_MAX * (DOUBLE_MAX - DOUBLE_MIN) + DOUBLE_MIN;
 }

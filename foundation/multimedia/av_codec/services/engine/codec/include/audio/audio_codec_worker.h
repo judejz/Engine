@@ -16,8 +16,8 @@
 #ifndef AV_CODEC_ADIO_CODEC_WORKER_H
 #define AV_CODEC_ADIO_CODEC_WORKER_H
 
-#include "audio_buffers_manager.h"
 #include "audio_base_codec.h"
+#include "audio_buffers_manager.h"
 #include "avcodec_common.h"
 #include "avcodec_errors.h"
 #include "nocopyable.h"
@@ -31,66 +31,70 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioCodecWorker : public NoCopyable {
 public:
-    AudioCodecWorker(const std::shared_ptr<AudioBaseCodec> &codec, const std::shared_ptr<AVCodecCallback> &callback);
+  AudioCodecWorker(const std::shared_ptr<AudioBaseCodec> &codec,
+                   const std::shared_ptr<AVCodecCallback> &callback);
 
-    ~AudioCodecWorker();
+  ~AudioCodecWorker();
 
-    bool PushInputData(const uint32_t &index);
+  bool PushInputData(const uint32_t &index);
 
-    bool Configure();
+  bool Configure();
 
-    bool Start();
+  bool Start();
 
-    bool Stop();
+  bool Stop();
 
-    bool Pause();
+  bool Pause();
 
-    bool Resume();
+  bool Resume();
 
-    bool Release();
+  bool Release();
 
-    std::shared_ptr<AudioBuffersManager> GetInputBuffer() const noexcept;
+  std::shared_ptr<AudioBuffersManager> GetInputBuffer() const noexcept;
 
-    std::shared_ptr<AudioBuffersManager> GetOutputBuffer() const noexcept;
+  std::shared_ptr<AudioBuffersManager> GetOutputBuffer() const noexcept;
 
-    std::shared_ptr<AudioBufferInfo> GetOutputBufferInfo(const uint32_t &index) const noexcept;
+  std::shared_ptr<AudioBufferInfo>
+  GetOutputBufferInfo(const uint32_t &index) const noexcept;
 
-    std::shared_ptr<AudioBufferInfo> GetInputBufferInfo(const uint32_t &index) const noexcept;
-
-private:
-    void ProduceInputBuffer();
-    void ConsumerOutputBuffer();
-    void Dispose();
-    bool Begin();
-    bool HandInputBuffer(int32_t &ret);
-    void ReleaseOutputBuffer(const uint32_t &index, const int32_t &ret);
-    void SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo> &outBuffer, bool isEos, uint32_t index);
-    void ReleaseAllInBufferQueue();
-    void ReleaseAllInBufferAvaQueue();
-    void ResetTask();
+  std::shared_ptr<AudioBufferInfo>
+  GetInputBufferInfo(const uint32_t &index) const noexcept;
 
 private:
-    bool isFirFrame_;
-    std::atomic<bool> isRunning;
-    std::shared_ptr<AudioBaseCodec> codec_;
-    int32_t inputBufferSize;
-    int32_t outputBufferSize;
-    const int16_t bufferCount;
-    const std::string_view name_;
-    std::mutex stateMutex_;
-    std::mutex inAvaMutex_;
-    std::mutex inputMutex_;
-    std::mutex outputMutex_;
-    std::condition_variable inputCondition_;
-    std::condition_variable outputCondition_;
+  void ProduceInputBuffer();
+  void ConsumerOutputBuffer();
+  void Dispose();
+  bool Begin();
+  bool HandInputBuffer(int32_t &ret);
+  void ReleaseOutputBuffer(const uint32_t &index, const int32_t &ret);
+  void SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo> &outBuffer,
+                            bool isEos, uint32_t index);
+  void ReleaseAllInBufferQueue();
+  void ReleaseAllInBufferAvaQueue();
+  void ResetTask();
 
-    std::unique_ptr<TaskThread> inputTask_;
-    std::unique_ptr<TaskThread> outputTask_;
-    std::shared_ptr<AVCodecCallback> callback_;
-    std::shared_ptr<AudioBuffersManager> inputBuffer_;
-    std::shared_ptr<AudioBuffersManager> outputBuffer_;
-    std::queue<uint32_t> inBufIndexQue_;
-    std::queue<uint32_t> inBufAvaIndexQue_;
+private:
+  bool isFirFrame_;
+  std::atomic<bool> isRunning;
+  std::shared_ptr<AudioBaseCodec> codec_;
+  int32_t inputBufferSize;
+  int32_t outputBufferSize;
+  const int16_t bufferCount;
+  const std::string_view name_;
+  std::mutex stateMutex_;
+  std::mutex inAvaMutex_;
+  std::mutex inputMutex_;
+  std::mutex outputMutex_;
+  std::condition_variable inputCondition_;
+  std::condition_variable outputCondition_;
+
+  std::unique_ptr<TaskThread> inputTask_;
+  std::unique_ptr<TaskThread> outputTask_;
+  std::shared_ptr<AVCodecCallback> callback_;
+  std::shared_ptr<AudioBuffersManager> inputBuffer_;
+  std::shared_ptr<AudioBuffersManager> outputBuffer_;
+  std::queue<uint32_t> inBufIndexQue_;
+  std::queue<uint32_t> inBufAvaIndexQue_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

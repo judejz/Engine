@@ -14,7 +14,9 @@
  */
 
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_rect_bridge.h"
+
 #include "ecmascript/napi/include/jsnapi.h"
+
 #include "base/geometry/calc_dimension.h"
 #include "base/geometry/dimension.h"
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
@@ -121,8 +123,7 @@ ArkUINativeModuleValue RectBridge::ResetRadius(ArkUIRuntimeCallInfo* runtimeCall
 }
 
 void RectBridge::SetRadiusWithArray(const EcmaVM* vm, const Local<JSValueRef>& jsValue,
-    std::vector<ArkUI_Float32>& radiusValues,
-    std::vector<int32_t>& radiusUnits,
+    std::vector<ArkUI_Float32>& radiusValues, std::vector<int32_t>& radiusUnits,
     std::vector<uint32_t>& radiusValidPairs)
 {
     if (!jsValue->IsArray(vm)) {

@@ -22,22 +22,22 @@
 namespace panda::ecmascript {
 class JSAPIStackIterator : public JSObject {
 public:
-    static JSAPIStackIterator *Cast(TaggedObject *obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPIStackIterator());
-        return static_cast<JSAPIStackIterator *>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSAPIStackIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPIStackIterator());
+    return static_cast<JSAPIStackIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static constexpr size_t ITERATED_STACK_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedStack, ITERATED_STACK_OFFSET, NEXT_INDEX_OFFSET);
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_STACK_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedStack, ITERATED_STACK_OFFSET, NEXT_INDEX_OFFSET);
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_STACK_OFFSET, NEXT_INDEX_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_STACK_OFFSET,
+                                  NEXT_INDEX_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_STACK_ITERATOR_H
+#endif // ECMASCRIPT_JS_API_JS_API_STACK_ITERATOR_H

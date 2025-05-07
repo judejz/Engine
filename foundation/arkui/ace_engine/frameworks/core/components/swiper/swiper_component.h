@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SWIPER_SWIPER_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SWIPER_SWIPER_COMPONENT_H
 
-#include "core/components/common/layout/constants.h"
 #include "base/utils/macros.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/swiper_indicator.h"
 #include "core/components/declaration/swiper/swiper_declaration.h"
 #include "core/components/swiper/swiper_controller.h"
@@ -207,13 +207,10 @@ public:
 
     bool operator==(const SwiperComponent& swiper) const
     {
-        return *declaration_ == *swiper.declaration_ &&
-            show_ == swiper.show_ &&
-            slideContinued_ == swiper.slideContinued_ &&
-            disableRation_ == swiper.disableRation_ &&
-            disableSwipe_ == swiper.disableSwipe_ &&
-            mainSwiperSize_ == swiper.mainSwiperSize_ &&
-            curve_ == swiper.curve_;
+        return *declaration_ == *swiper.declaration_ && show_ == swiper.show_ &&
+               slideContinued_ == swiper.slideContinued_ && disableRation_ == swiper.disableRation_ &&
+               disableSwipe_ == swiper.disableSwipe_ && mainSwiperSize_ == swiper.mainSwiperSize_ &&
+               curve_ == swiper.curve_;
     }
 
 private:

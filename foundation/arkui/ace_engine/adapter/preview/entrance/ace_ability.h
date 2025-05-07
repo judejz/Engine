@@ -39,7 +39,7 @@ namespace OHOS::Rosen {
 class Window;
 class IAvoidAreaChangedListener;
 class IIgnoreViewSafeAreaListener;
-}
+} // namespace OHOS::Rosen
 
 namespace OHOS::Ace::Platform {
 
@@ -81,8 +81,7 @@ public:
     bool OnInputMethodEvent(const unsigned int codePoint) const;
 
     void OnConfigurationChanged(const DeviceConfig& newConfig);
-    void SurfaceChanged(
-        const DeviceOrientation& orientation, const double& resolution, int32_t& width, int32_t& height,
+    void SurfaceChanged(const DeviceOrientation& orientation, const double& resolution, int32_t& width, int32_t& height,
         WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED);
     void ReplacePage(const std::string& url, const std::string& params);
     void LoadDocument(const std::string& url, const std::string& componentName, SystemParams& systemParams);

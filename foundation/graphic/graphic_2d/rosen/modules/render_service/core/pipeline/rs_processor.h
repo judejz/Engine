@@ -18,12 +18,12 @@
 
 #include <memory>
 
-#include "params/rs_surface_render_params.h"
-#include "utils/matrix.h"
+#include "rs_base_render_engine.h"
 
 #include "drawable/rs_surface_render_node_drawable.h"
-#include "rs_base_render_engine.h"
+#include "params/rs_surface_render_params.h"
 #include "pipeline/rs_surface_render_node.h"
+#include "utils/matrix.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -33,7 +33,7 @@ class RSSurfaceRenderParams;
 namespace DrawableV2 {
 class RSDisplayRenderNodeDrawable;
 class RSSurfaceRenderNodeDrawable;
-}
+} // namespace DrawableV2
 class RSProcessor : public std::enable_shared_from_this<RSProcessor> {
 public:
     static inline constexpr RSProcessorType Type = RSProcessorType::RS_PROCESSOR;
@@ -50,8 +50,7 @@ public:
     virtual bool Init(RSDisplayRenderNode& node, int32_t offsetX, int32_t offsetY, ScreenId mirroredId,
         std::shared_ptr<RSBaseRenderEngine> renderEngine);
     virtual void CreateLayer(const RSSurfaceRenderNode& node, RSSurfaceRenderParams& params) {}
-    virtual void CreateUIFirstLayer(DrawableV2::RSSurfaceRenderNodeDrawable& drawable,
-        RSSurfaceRenderParams& params) {}
+    virtual void CreateUIFirstLayer(DrawableV2::RSSurfaceRenderNodeDrawable& drawable, RSSurfaceRenderParams& params) {}
     virtual void ProcessSurface(RSSurfaceRenderNode& node) = 0;
     virtual void ProcessDisplaySurface(RSDisplayRenderNode& node) = 0;
     virtual void PostProcess() = 0;
@@ -96,8 +95,7 @@ public:
     }
 
 protected:
-    void CalculateMirrorAdaptiveCoefficient(float curWidth, float curHeight,
-        float mirroredWidth, float mirroredHeight);
+    void CalculateMirrorAdaptiveCoefficient(float curWidth, float curHeight, float mirroredWidth, float mirroredHeight);
     void CalculateScreenTransformMatrix(const RSDisplayRenderNode& node);
     void SetMirrorScreenSwap(const RSDisplayRenderNode& node);
     void CalculateMirrorAdaptiveMatrix();

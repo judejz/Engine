@@ -84,7 +84,10 @@ public:
     virtual bool GetIsMultiRendererProcess() = 0;
     virtual bool GetIsEnhanceSurface() = 0;
     virtual bool GetIsPopup() = 0;
-    virtual std::string GetSharedRenderProcessToken() {return "";}
+    virtual std::string GetSharedRenderProcessToken()
+    {
+        return "";
+    }
 };
 
 class OHOS_NWEB_EXPORT NWebOutputFrameCallback {
@@ -222,7 +225,7 @@ enum class SystemThemeFlags : uint8_t {
 };
 
 class NWebSystemConfiguration {
-    public:
+public:
     virtual ~NWebSystemConfiguration() = default;
 
     virtual uint8_t GetThemeFlags() = 0;
@@ -1307,11 +1310,9 @@ public:
      * @return ture if succuess request snapshot to renderer.
      */
     /*--ark web()--*/
-    virtual bool WebPageSnapshot(const char* id,
-                                 PixelUnit type,
-                                 int width,
-                                 int height,
-                                 const WebSnapshotCallback callback) {
+    virtual bool WebPageSnapshot(
+        const char* id, PixelUnit type, int width, int height, const WebSnapshotCallback callback)
+    {
         return false;
     }
 
@@ -1319,7 +1320,7 @@ public:
      * @brief Notify that system configuration change.
      *
      * @param configuration system configuration.
-    */
+     */
     /*--ark web()--*/
     virtual void OnConfigurationUpdated(std::shared_ptr<NWebSystemConfiguration> configuration) {}
 
@@ -1328,7 +1329,8 @@ public:
      *
      * @param urlTrustList The url Trust list.
      */
-    virtual int SetUrlTrustList(const std::string& urlTrustList) {
+    virtual int SetUrlTrustList(const std::string& urlTrustList)
+    {
         return 0;
     }
 
@@ -1337,8 +1339,7 @@ public:
      *
      * @param callback will convert spanstring to html.
      */
-    virtual void PutSpanstringConvertHtmlCallback(
-        std::shared_ptr<NWebSpanstringConvertHtmlCallback> callback) {}
+    virtual void PutSpanstringConvertHtmlCallback(std::shared_ptr<NWebSpanstringConvertHtmlCallback> callback) {}
 
     /**
      * Web send key event.
@@ -1347,24 +1348,26 @@ public:
      * @param pressedCodes pressedCodes value.
      */
     /*--ark web()--*/
-    virtual bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction, const std::vector<int32_t>& pressedCodes) {
+    virtual bool WebSendKeyEvent(int32_t keyCode, int32_t keyAction, const std::vector<int32_t>& pressedCodes)
+    {
         return false;
     }
 
     /**
      * Set grant file access dirs.
      */
-    virtual void SetPathAllowingUniversalAccess(const std::vector<std::string>& dirList,
-                                                const std::vector<std::string>& moduleName,
-                                                std::string& errorPath) {}
+    virtual void SetPathAllowingUniversalAccess(
+        const std::vector<std::string>& dirList, const std::vector<std::string>& moduleName, std::string& errorPath)
+    {}
     /**
      * Execute an accessibility action on an accessibility node in the browser.
      * @param accessibilityId The id of the accessibility node.
      * @param action The action to be performed on the accessibility node.
      * @param actionArguments Data related to the current action.
      */
-    virtual void PerformAction(int64_t accessibilityId, uint32_t action,
-        const std::map<std::string, std::string>& actionArguments) {}
+    virtual void PerformAction(
+        int64_t accessibilityId, uint32_t action, const std::map<std::string, std::string>& actionArguments)
+    {}
 
     /**
      * Scroll to the position.
@@ -1387,11 +1390,9 @@ public:
     /**
      * @brief Send mouse wheel event.
      */
-    virtual void WebSendMouseWheelEvent(double x,
-                                        double y,
-                                        double delta_x,
-                                        double delta_y,
-                                        const std::vector<int32_t>& pressedCodes) {}
+    virtual void WebSendMouseWheelEvent(
+        double x, double y, double delta_x, double delta_y, const std::vector<int32_t>& pressedCodes)
+    {}
 
     /**
      * @brief Send touchpad fling event.
@@ -1402,11 +1403,9 @@ public:
      * @param vy velocity of y.
      * @param pressedCodes pressed codes.
      */
-    virtual void WebSendTouchpadFlingEvent(double x,
-                                           double y,
-                                           double vx,
-                                           double vy,
-                                           const std::vector<int32_t>& pressedCodes) {}
+    virtual void WebSendTouchpadFlingEvent(
+        double x, double y, double vx, double vy, const std::vector<int32_t>& pressedCodes)
+    {}
 
     /**
      * @brief Set url trust list with error message.
@@ -1414,7 +1413,8 @@ public:
      * @param urlTrustList The url Trust list.
      * @param detailErrMsg The url trust list detail message.
      */
-    virtual int SetUrlTrustListWithErrMsg(const std::string& urlTrustList, std::string& detailErrMsg) {
+    virtual int SetUrlTrustListWithErrMsg(const std::string& urlTrustList, std::string& detailErrMsg)
+    {
         return 0;
     }
 
@@ -1436,7 +1436,8 @@ public:
      * @param permission String: allow list
      */
     virtual void RegisterArkJSfunction(const std::string& object_name, const std::vector<std::string>& method_list,
-        const std::vector<std::string>& async_method_list, const int32_t object_id, const std::string& permission) {}
+        const std::vector<std::string>& async_method_list, const int32_t object_id, const std::string& permission)
+    {}
 
     /**
      * @brief resize visual viewport.
@@ -1453,7 +1454,10 @@ public:
      * @param size The size of the back forward cache could saved.
      * @param timeToLive The time of the back forward cache page could stay.
      */
-    virtual void SetBackForwardCacheOptions(int32_t size, int32_t timeToLive) { return; }
+    virtual void SetBackForwardCacheOptions(int32_t size, int32_t timeToLive)
+    {
+        return;
+    }
 
     /**
      * @brief set the callback of the autofill event.
@@ -1474,8 +1478,9 @@ public:
      * @param delta_y vertical offset.
      * @return false if web is focused.
      */
-    virtual bool ScrollByWithResult(float delta_x, float delta_y) {
-       return false;
+    virtual bool ScrollByWithResult(float delta_x, float delta_y)
+    {
+        return false;
     }
 
     /**

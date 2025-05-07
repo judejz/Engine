@@ -17,8 +17,8 @@
 #define ARK_SENSOR_ADAPTER_WRAPPER_H
 #pragma once
 
-#include "sensor_adapter.h"
 #include "ohos_adapter/include/ark_sensor_adapter.h"
+#include "sensor_adapter.h"
 
 namespace OHOS::ArkWeb {
 
@@ -32,8 +32,8 @@ public:
     double GetOhosSensorMinSupportedFrequency(int32_t sensorTypeId) override;
     double GetOhosSensorMaxSupportedFrequency(int32_t sensorTypeId) override;
     int32_t SubscribeOhosSensor(int32_t sensorTypeId, int64_t samplingInterval) override;
-    int32_t RegistOhosSensorCallback(int32_t sensorTypeId,
-        std::shared_ptr<NWeb::SensorCallbackAdapter> callbackAdapter) override;
+    int32_t RegistOhosSensorCallback(
+        int32_t sensorTypeId, std::shared_ptr<NWeb::SensorCallbackAdapter> callbackAdapter) override;
     int32_t UnsubscribeOhosSensor(int32_t sensorTypeId) override;
 
 private:

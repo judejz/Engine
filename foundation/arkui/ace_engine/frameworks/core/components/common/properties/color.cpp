@@ -44,8 +44,8 @@ constexpr uint8_t MIN_RGB_VALUE = 0;
 constexpr uint8_t MAX_RGB_VALUE = 255;
 constexpr double MIN_RGBA_OPACITY = 0.0;
 constexpr double MAX_RGBA_OPACITY = 1.0;
-const std::vector<size_t> EXPECT_MAGIC_COLOR_LENGTHS = {7, 9};
-const std::vector<size_t> EXPECT_MAGIC_MINI_COLOR_LENGTHS = {4, 5};
+const std::vector<size_t> EXPECT_MAGIC_COLOR_LENGTHS = { 7, 9 };
+const std::vector<size_t> EXPECT_MAGIC_MINI_COLOR_LENGTHS = { 4, 5 };
 } // namespace
 
 const Color Color::TRANSPARENT = Color(0x00000000);
@@ -162,11 +162,9 @@ bool Color::ParseColorString(const std::string& colorStr, Color& color, const Co
     tmpColorStr.erase(std::remove(tmpColorStr.begin(), tmpColorStr.end(), ' '), tmpColorStr.end());
 
     return (MatchColorWithMagic(tmpColorStr, maskAlpha, color) ||
-        MatchColorWithMagicMini(tmpColorStr, maskAlpha, color) ||
-        MatchColorWithRGB(tmpColorStr, color) ||
-        MatchColorWithRGBA(tmpColorStr, color) ||
-        MatchColorSpecialString(tmpColorStr, color) ||
-        ParseUintColorString(tmpColorStr, color, defaultColor));
+            MatchColorWithMagicMini(tmpColorStr, maskAlpha, color) || MatchColorWithRGB(tmpColorStr, color) ||
+            MatchColorWithRGBA(tmpColorStr, color) || MatchColorSpecialString(tmpColorStr, color) ||
+            ParseUintColorString(tmpColorStr, color, defaultColor));
 }
 
 bool Color::ParseColorString(std::string colorStr, Color& color, uint32_t maskAlpha)
@@ -224,11 +222,12 @@ std::string Color::ToString() const
 
 Color Color::FromARGB(uint8_t alpha, uint8_t red, uint8_t green, uint8_t blue)
 {
-    ColorParam colorValue {
+    ColorParam colorValue
+    {
 #if BIG_ENDIANNESS
         .argb = { .alpha = alpha, .red = red, .green = green, .blue = blue }
 #else
-        .argb = { .blue = blue, .green = green, .red = red, .alpha = alpha }
+        .argb = {.blue = blue, .green = green, .red = red, .alpha = alpha }
 #endif
     };
     return Color(colorValue);
@@ -284,7 +283,7 @@ const Color Color::LineColorTransition(const Color& startColor, const Color& end
     uint8_t blue = 0;
     uint8_t alpha = 0;
 
-    red = static_cast<uint8_t>((endColor.GetRed()- startColor.GetRed()) * percent) + startColor.GetRed();
+    red = static_cast<uint8_t>((endColor.GetRed() - startColor.GetRed()) * percent) + startColor.GetRed();
     green = static_cast<uint8_t>((endColor.GetGreen() - startColor.GetGreen()) * percent) + startColor.GetGreen();
     blue = static_cast<uint8_t>((endColor.GetBlue() - startColor.GetBlue()) * percent) + startColor.GetBlue();
     alpha = static_cast<uint8_t>((endColor.GetAlpha() - startColor.GetAlpha()) * percent) + startColor.GetAlpha();
@@ -418,8 +417,8 @@ bool Color::IsHexNumber(std::string& colorStr)
     return true;
 }
 
-bool Color::FastCheckColorType(const std::string& colorStr, const std::string& expectPrefix,
-    const std::vector<size_t>&  expectLengths)
+bool Color::FastCheckColorType(
+    const std::string& colorStr, const std::string& expectPrefix, const std::vector<size_t>& expectLengths)
 {
     if (colorStr.rfind(expectPrefix, 0) != 0) {
         return false;

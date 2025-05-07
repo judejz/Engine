@@ -30,8 +30,14 @@ public:
 
     void GenerateGEVisualEffect(std::shared_ptr<Drawing::GEVisualEffectContainer> visualEffectContainer) override;
     void SetMagnifierOffset(Drawing::Matrix& mat);
-    float GetMagnifierOffsetX() const { return offsetX_; }
-    float GetMagnifierOffsetY() const { return offsetY_; }
+    float GetMagnifierOffsetX() const
+    {
+        return offsetX_;
+    }
+    float GetMagnifierOffsetY() const
+    {
+        return offsetY_;
+    }
 
 private:
     friend class RSMarshallingHelper;

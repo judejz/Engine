@@ -47,22 +47,14 @@ bool SvgLineDeclaration::SetSpecializedStyle(const std::pair<std::string, std::s
 bool SvgLineDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgLineDeclaration&)> attrs[] = {
-        { DOM_SVG_X1,
-            [](const std::string& val, SvgLineDeclaration& declaration) {
-                declaration.SetX1(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X2,
-            [](const std::string& val, SvgLineDeclaration& declaration) {
-                declaration.SetX2(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y1,
-            [](const std::string& val, SvgLineDeclaration& declaration) {
-                declaration.SetY1(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y2,
-            [](const std::string& val, SvgLineDeclaration& declaration) {
-                declaration.SetY2(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X1, [](const std::string& val,
+                          SvgLineDeclaration& declaration) { declaration.SetX1(declaration.ParseDimension(val)); } },
+        { DOM_SVG_X2, [](const std::string& val,
+                          SvgLineDeclaration& declaration) { declaration.SetX2(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y1, [](const std::string& val,
+                          SvgLineDeclaration& declaration) { declaration.SetY1(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y2, [](const std::string& val,
+                          SvgLineDeclaration& declaration) { declaration.SetY2(declaration.ParseDimension(val)); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

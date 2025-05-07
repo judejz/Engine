@@ -21,13 +21,11 @@ namespace OHOS {
 namespace Global {
 namespace I18n {
 static const std::unordered_map<int32_t, std::string> ErrorCodeToMsg {
-    {I18N_NO_PERMISSION,
-        "Permission verification failed. The application does not have the permission required to call the API."},
-    {I18N_NOT_SYSTEM_APP,
-        "Permission verification failed. A non-system application calls a system API."},
-    {I18N_NOT_VALID, "Invalid parameter"},
-    {I18N_NOT_FOUND, "Parameter error"},
-    {I18N_OPTION_NOT_VALID, "Invalid option name"}
+    { I18N_NO_PERMISSION,
+        "Permission verification failed. The application does not have the permission required to call the API." },
+    { I18N_NOT_SYSTEM_APP, "Permission verification failed. A non-system application calls a system API." },
+    { I18N_NOT_VALID, "Invalid parameter" }, { I18N_NOT_FOUND, "Parameter error" },
+    { I18N_OPTION_NOT_VALID, "Invalid option name" }
 };
 
 void ErrorUtil::NapiThrow(napi_env env, int32_t errCode, bool throwError)
@@ -48,8 +46,8 @@ void ErrorUtil::NapiThrow(napi_env env, int32_t errCode, bool throwError)
     napi_throw(env, error);
 }
 
-void ErrorUtil::NapiThrow(napi_env env, int32_t errCode, const std::string& valueName,
-    const std::string& valueContent, bool throwError)
+void ErrorUtil::NapiThrow(
+    napi_env env, int32_t errCode, const std::string& valueName, const std::string& valueContent, bool throwError)
 {
     if (!throwError) {
         return;

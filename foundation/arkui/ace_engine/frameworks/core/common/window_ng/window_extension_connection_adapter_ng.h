@@ -18,11 +18,12 @@
 
 #include <string>
 
+#include "session/host/include/extension_session.h"
+
 #include "base/geometry/rect.h"
 #include "base/memory/referenced.h"
 #include "base/thread/task_executor.h"
 #include "core/components_ng/base/frame_node.h"
-#include "session/host/include/extension_session.h"
 
 namespace OHOS::Ace {
 class ACE_EXPORT WindowExtensionConnectionAdapterNG : public AceType {

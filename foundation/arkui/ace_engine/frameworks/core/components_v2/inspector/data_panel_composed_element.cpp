@@ -32,9 +32,8 @@ const std::unordered_map<std::string, std::function<std::string(const DataPanelC
 };
 
 using JsonFuncType = std::function<std::unique_ptr<JsonValue>(const DataPanelComposedElement&)>;
-const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP {
-    { "values", [](const DataPanelComposedElement& inspector) { return inspector.GetValues(); } }
-};
+const std::unordered_map<std::string, JsonFuncType> CREATE_JSON_JSON_VALUE_MAP { { "values",
+    [](const DataPanelComposedElement& inspector) { return inspector.GetValues(); } } };
 
 } // namespace
 

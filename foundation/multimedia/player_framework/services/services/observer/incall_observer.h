@@ -16,45 +16,44 @@
 #ifndef IN_CALL_OBSERVER_H
 #define IN_CALL_OBSERVER_H
 
-#include <mutex>
-#include <vector>
-#include <unordered_map>
-#include <chrono>
-#include <atomic>
 #include "media_telephony_listener.h"
 #include "screen_capture.h"
+#include <atomic>
+#include <chrono>
+#include <mutex>
+#include <unordered_map>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 
 class InCallObserverCallBack {
 public:
-    virtual ~InCallObserverCallBack() = default;
-    virtual bool StopAndRelease(AVScreenCaptureStateCode state);
+  virtual ~InCallObserverCallBack() = default;
+  virtual bool StopAndRelease(AVScreenCaptureStateCode state);
 };
 
 class InCallObserver {
 public:
-
-    static InCallObserver& GetInstance();
-    bool RegisterObserver();
-    void UnRegisterObserver();
-    bool OnCallStateUpdated(bool inCall);
-    bool IsInCall();
-    bool RegisterInCallObserverCallBack(std::weak_ptr<InCallObserverCallBack> inCallObserverCallBack);
-    void UnRegisterInCallObserverCallBack();
+  static InCallObserver &GetInstance();
+  bool RegisterObserver();
+  void UnRegisterObserver();
+  bool OnCallStateUpdated(bool inCall);
+  bool IsInCall();
+  bool RegisterInCallObserverCallBack(
+      std::weak_ptr<InCallObserverCallBack> inCallObserverCallBack);
+  void UnRegisterInCallObserverCallBack();
 
 private:
-
-    std::vector<MediaTelephonyListener *> mediaTelephonyListeners_;
-    std::weak_ptr<InCallObserverCallBack> inCallObserverCallBack_;
-    InCallObserver();
-    ~InCallObserver();
-    std::atomic<bool> inCall_{false};
-    std::mutex mutex_;
-    bool Init();
-    bool isTelephonyStateListenerDied_ = true;
+  std::vector<MediaTelephonyListener *> mediaTelephonyListeners_;
+  std::weak_ptr<InCallObserverCallBack> inCallObserverCallBack_;
+  InCallObserver();
+  ~InCallObserver();
+  std::atomic<bool> inCall_{false};
+  std::mutex mutex_;
+  bool Init();
+  bool isTelephonyStateListenerDied_ = true;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // IN_CALL_OBSERVER_H

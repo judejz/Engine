@@ -22,8 +22,9 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsSharedAsyncFunction : public base::BuiltinsBase {
 public:
-    // ecma2020 25.5.1.1 AsyncFunction (p1, p2, ... , pn, body)
-    static JSTaggedValue SharedAsyncFunctionConstructor(EcmaRuntimeCallInfo *argv);
+  // ecma2020 25.5.1.1 AsyncFunction (p1, p2, ... , pn, body)
+  static JSTaggedValue
+  SharedAsyncFunctionConstructor(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SHARED_ASYNC_FUNCTION_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SHARED_ASYNC_FUNCTION_H

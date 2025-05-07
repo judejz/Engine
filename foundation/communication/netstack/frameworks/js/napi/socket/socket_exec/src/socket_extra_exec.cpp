@@ -39,112 +39,118 @@
 #include "socket_module.h"
 
 namespace OHOS::NetStack::Socket::SocketExec {
-bool ExecGetLocalAddress(GetLocalAddressContext *context)
-{
-    if (context == nullptr) {
-        NETSTACK_LOGE("context is nullptr");
-        return false;
-    }
-    auto socketFD = context->GetSocketFd();
-    struct sockaddr_storage addr{};
-    socklen_t addrLen = sizeof(addr);
-    if (getsockname(socketFD, (struct sockaddr *)&addr, &addrLen) < 0) {
-        context->SetNeedThrowException(true);
-        context->SetErrorCode(errno);
-        return false;
-    }
+bool ExecGetLocalAddress(GetLocalAddressContext *context) {
+  if (context == nullptr) {
+    NETSTACK_LOGE("context is nullptr");
+    return false;
+  }
+  auto socketFD = context->GetSocketFd();
+  struct sockaddr_storage addr {};
+  socklen_t addrLen = sizeof(addr);
+  if (getsockname(socketFD, (struct sockaddr *)&addr, &addrLen) < 0) {
+    context->SetNeedThrowException(true);
+    context->SetErrorCode(errno);
+    return false;
+  }
 
-    char ipStr[INET6_ADDRSTRLEN] = {0};
-    Socket::NetAddress localAddress;
-    if (addr.ss_family == AF_INET) {
-        auto *addrIn = reinterpret_cast<struct sockaddr_in *>(&addr);
-        inet_ntop(AF_INET, &addrIn->sin_addr, ipStr, sizeof(ipStr));
-        localAddress.SetFamilyBySaFamily(AF_INET);
-        localAddress.SetRawAddress(ipStr);
-        localAddress.SetPort(ntohs(addrIn->sin_port));
-        context->localAddress_ = localAddress;
-    } else if (addr.ss_family == AF_INET6) {
-        auto *addrIn6 = reinterpret_cast<struct sockaddr_in6 *>(&addr);
-        inet_ntop(AF_INET6, &addrIn6->sin6_addr, ipStr, sizeof(ipStr));
-        localAddress.SetFamilyBySaFamily(AF_INET6);
-        localAddress.SetRawAddress(ipStr);
-        localAddress.SetPort(ntohs(addrIn6->sin6_port));
-        context->localAddress_ = localAddress;
-    }
-    return true;
+  char ipStr[INET6_ADDRSTRLEN] = {0};
+  Socket::NetAddress localAddress;
+  if (addr.ss_family == AF_INET) {
+    auto *addrIn = reinterpret_cast<struct sockaddr_in *>(&addr);
+    inet_ntop(AF_INET, &addrIn->sin_addr, ipStr, sizeof(ipStr));
+    localAddress.SetFamilyBySaFamily(AF_INET);
+    localAddress.SetRawAddress(ipStr);
+    localAddress.SetPort(ntohs(addrIn->sin_port));
+    context->localAddress_ = localAddress;
+  } else if (addr.ss_family == AF_INET6) {
+    auto *addrIn6 = reinterpret_cast<struct sockaddr_in6 *>(&addr);
+    inet_ntop(AF_INET6, &addrIn6->sin6_addr, ipStr, sizeof(ipStr));
+    localAddress.SetFamilyBySaFamily(AF_INET6);
+    localAddress.SetRawAddress(ipStr);
+    localAddress.SetPort(ntohs(addrIn6->sin6_port));
+    context->localAddress_ = localAddress;
+  }
+  return true;
 }
 
-bool ExecTcpServerGetLocalAddress(TcpServerGetLocalAddressContext *context)
-{
-    if (context == nullptr) {
-        NETSTACK_LOGE("context is nullptr");
-        return false;
-    }
-    auto socketFD = context->GetSocketFd();
-    struct sockaddr_storage addr{};
-    socklen_t addrLen = sizeof(addr);
-    if (getsockname(socketFD, (struct sockaddr *)&addr, &addrLen) < 0) {
-        context->SetNeedThrowException(true);
-        context->SetErrorCode(errno);
-        return false;
-    }
+bool ExecTcpServerGetLocalAddress(TcpServerGetLocalAddressContext *context) {
+  if (context == nullptr) {
+    NETSTACK_LOGE("context is nullptr");
+    return false;
+  }
+  auto socketFD = context->GetSocketFd();
+  struct sockaddr_storage addr {};
+  socklen_t addrLen = sizeof(addr);
+  if (getsockname(socketFD, (struct sockaddr *)&addr, &addrLen) < 0) {
+    context->SetNeedThrowException(true);
+    context->SetErrorCode(errno);
+    return false;
+  }
 
-    char ipStr[INET6_ADDRSTRLEN] = {0};
-    Socket::NetAddress localAddress;
-    if (addr.ss_family == AF_INET) {
-        auto *addrIn = reinterpret_cast<struct sockaddr_in *>(&addr);
-        inet_ntop(AF_INET, &addrIn->sin_addr, ipStr, sizeof(ipStr));
-        localAddress.SetFamilyBySaFamily(AF_INET);
-        localAddress.SetRawAddress(ipStr);
-        localAddress.SetPort(ntohs(addrIn->sin_port));
-        context->localAddress_ = localAddress;
-    } else if (addr.ss_family == AF_INET6) {
-        auto *addrIn6 = reinterpret_cast<struct sockaddr_in6 *>(&addr);
-        inet_ntop(AF_INET6, &addrIn6->sin6_addr, ipStr, sizeof(ipStr));
-        localAddress.SetFamilyBySaFamily(AF_INET6);
-        localAddress.SetRawAddress(ipStr);
-        localAddress.SetPort(ntohs(addrIn6->sin6_port));
-        context->localAddress_ = localAddress;
-    }
-    return true;
+  char ipStr[INET6_ADDRSTRLEN] = {0};
+  Socket::NetAddress localAddress;
+  if (addr.ss_family == AF_INET) {
+    auto *addrIn = reinterpret_cast<struct sockaddr_in *>(&addr);
+    inet_ntop(AF_INET, &addrIn->sin_addr, ipStr, sizeof(ipStr));
+    localAddress.SetFamilyBySaFamily(AF_INET);
+    localAddress.SetRawAddress(ipStr);
+    localAddress.SetPort(ntohs(addrIn->sin_port));
+    context->localAddress_ = localAddress;
+  } else if (addr.ss_family == AF_INET6) {
+    auto *addrIn6 = reinterpret_cast<struct sockaddr_in6 *>(&addr);
+    inet_ntop(AF_INET6, &addrIn6->sin6_addr, ipStr, sizeof(ipStr));
+    localAddress.SetFamilyBySaFamily(AF_INET6);
+    localAddress.SetRawAddress(ipStr);
+    localAddress.SetPort(ntohs(addrIn6->sin6_port));
+    context->localAddress_ = localAddress;
+  }
+  return true;
 }
 
-napi_value GetLocalAddressCallback(GetLocalAddressContext *context)
-{
-    napi_value obj = NapiUtils::CreateObject(context->GetEnv());
-    if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
-        return NapiUtils::GetUndefined(context->GetEnv());
-    }
-    auto env = context->GetEnv();
-    NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS, context->localAddress_.GetAddress());
-    NapiUtils::SetUint32Property(env, obj, KEY_FAMILY, context->localAddress_.GetJsValueFamily());
-    NapiUtils::SetUint32Property(env, obj, KEY_PORT, context->localAddress_.GetPort());
-    return obj;
+napi_value GetLocalAddressCallback(GetLocalAddressContext *context) {
+  napi_value obj = NapiUtils::CreateObject(context->GetEnv());
+  if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
+    return NapiUtils::GetUndefined(context->GetEnv());
+  }
+  auto env = context->GetEnv();
+  NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS,
+                                   context->localAddress_.GetAddress());
+  NapiUtils::SetUint32Property(env, obj, KEY_FAMILY,
+                               context->localAddress_.GetJsValueFamily());
+  NapiUtils::SetUint32Property(env, obj, KEY_PORT,
+                               context->localAddress_.GetPort());
+  return obj;
 }
 
-napi_value TcpConnectionGetLocalAddressCallback(TcpConnectionGetLocalAddressContext *context)
-{
-    napi_value obj = NapiUtils::CreateObject(context->GetEnv());
-    if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
-        return NapiUtils::GetUndefined(context->GetEnv());
-    }
-    auto env = context->GetEnv();
-    NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS, context->localAddress_.GetAddress());
-    NapiUtils::SetUint32Property(env, obj, KEY_FAMILY, context->localAddress_.GetJsValueFamily());
-    NapiUtils::SetUint32Property(env, obj, KEY_PORT, context->localAddress_.GetPort());
-    return obj;
+napi_value TcpConnectionGetLocalAddressCallback(
+    TcpConnectionGetLocalAddressContext *context) {
+  napi_value obj = NapiUtils::CreateObject(context->GetEnv());
+  if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
+    return NapiUtils::GetUndefined(context->GetEnv());
+  }
+  auto env = context->GetEnv();
+  NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS,
+                                   context->localAddress_.GetAddress());
+  NapiUtils::SetUint32Property(env, obj, KEY_FAMILY,
+                               context->localAddress_.GetJsValueFamily());
+  NapiUtils::SetUint32Property(env, obj, KEY_PORT,
+                               context->localAddress_.GetPort());
+  return obj;
 }
 
-napi_value TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext *context)
-{
-    napi_value obj = NapiUtils::CreateObject(context->GetEnv());
-    if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
-        return NapiUtils::GetUndefined(context->GetEnv());
-    }
-    auto env = context->GetEnv();
-    NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS, context->localAddress_.GetAddress());
-    NapiUtils::SetUint32Property(env, obj, KEY_FAMILY, context->localAddress_.GetJsValueFamily());
-    NapiUtils::SetUint32Property(env, obj, KEY_PORT, context->localAddress_.GetPort());
-    return obj;
+napi_value
+TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext *context) {
+  napi_value obj = NapiUtils::CreateObject(context->GetEnv());
+  if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
+    return NapiUtils::GetUndefined(context->GetEnv());
+  }
+  auto env = context->GetEnv();
+  NapiUtils::SetStringPropertyUtf8(env, obj, KEY_ADDRESS,
+                                   context->localAddress_.GetAddress());
+  NapiUtils::SetUint32Property(env, obj, KEY_FAMILY,
+                               context->localAddress_.GetJsValueFamily());
+  NapiUtils::SetUint32Property(env, obj, KEY_PORT,
+                               context->localAddress_.GetPort());
+  return obj;
 }
 } // namespace OHOS::NetStack::Socket::SocketExec

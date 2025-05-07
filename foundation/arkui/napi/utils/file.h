@@ -21,6 +21,6 @@
 
 #include "utils/macros.h"
 
-NAPI_EXPORT bool RealPath(const char *path, char *resolvedPath, size_t bufferSize);
+NAPI_EXPORT bool RealPath(const char* path, char* resolvedPath, size_t bufferSize);
 
 #endif /* FOUNDATION_ACE_NAPI_UTILS_FILE_H */

@@ -14,20 +14,20 @@
  */
 
 #include <cstring>
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 #include <securec.h>
 #include <ui/rs_surface_node.h>
 #include <unordered_map>
 
 #define private public
-#include "nweb.h"
-#include "nweb_helper.h"
-#include "nweb_adapter_helper.h"
-#include "nweb_create_window.h"
-#include "nweb_c_api.h"
-#include "nweb_init_params.h"
 #include "foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/application_context.h"
+#include "nweb.h"
+#include "nweb_adapter_helper.h"
+#include "nweb_c_api.h"
+#include "nweb_create_window.h"
+#include "nweb_helper.h"
+#include "nweb_init_params.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -157,14 +157,11 @@ void NwebHelperTest::SetUpTestCase(void)
     EXPECT_NE(g_surface, nullptr);
 }
 
-void NwebHelperTest::TearDownTestCase(void)
-{}
+void NwebHelperTest::TearDownTestCase(void) {}
 
-void NwebHelperTest::SetUp(void)
-{}
+void NwebHelperTest::SetUp(void) {}
 
-void NwebHelperTest::TearDown(void)
-{}
+void NwebHelperTest::TearDown(void) {}
 
 std::unordered_map<std::string, std::string> g_argsMap;
 
@@ -192,28 +189,22 @@ HWTEST_F(NwebHelperTest, NWebHelper_SetBundlePath_001, TestSize.Level1)
     NWebHelper::Instance().PrepareForPageLoad("web_test", true, 0);
     NWebHelper::Instance().WarmupServiceWorker("web_test");
     NWebHelper::Instance().PrefetchResource(nullptr, {}, "web_test", 0);
-    NWebHelper::Instance().ClearPrefetchedResource({"web_test"});
+    NWebHelper::Instance().ClearPrefetchedResource({ "web_test" });
     NWebHelper::Instance().EnableBackForwardCache(true, true);
     result = NWebHelper::Instance().InitAndRun(false);
     EXPECT_FALSE(result);
-    ApplicationContextMock *contextMock = new ApplicationContextMock();
+    ApplicationContextMock* contextMock = new ApplicationContextMock();
     ASSERT_NE(contextMock, nullptr);
     g_applicationContext.reset(contextMock);
-    EXPECT_CALL(*contextMock, GetBaseDir())
-        .Times(1)
-        .WillRepeatedly(::testing::Return(""));
+    EXPECT_CALL(*contextMock, GetBaseDir()).Times(1).WillRepeatedly(::testing::Return(""));
     result = NWebHelper::Instance().InitAndRun(false);
     EXPECT_FALSE(result);
-    NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(),
-        DEFAULT_WIDTH, DEFAULT_HEIGHT);
+    NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
 
-    EXPECT_CALL(*contextMock, GetBaseDir())
-        .Times(2)
-        .WillRepeatedly(::testing::Return("test_web"));
+    EXPECT_CALL(*contextMock, GetBaseDir()).Times(2).WillRepeatedly(::testing::Return("test_web"));
     result = NWebHelper::Instance().InitAndRun(false);
     EXPECT_TRUE(result);
-    NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(),
-        DEFAULT_WIDTH, DEFAULT_HEIGHT);
+    NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
     result = NWebHelper::Instance().LoadNWebSDK();
     EXPECT_TRUE(result);
     result = NWebHelper::Instance().LoadNWebSDK();
@@ -262,21 +253,17 @@ HWTEST_F(NwebHelperTest, NWebHelper_GetDataBase_003, TestSize.Level1)
     std::shared_ptr<NWebCookieManager> cook = NWebHelper::Instance().GetCookieManager();
     EXPECT_EQ(cook, nullptr);
 
-    void *enhanceSurfaceInfo = nullptr;
+    void* enhanceSurfaceInfo = nullptr;
     int32_t temp = 1;
     std::shared_ptr<NWeb> nweb =
-        NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(),
-        DEFAULT_WIDTH, DEFAULT_HEIGHT);
+        NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
     EXPECT_EQ(nweb, nullptr);
-    enhanceSurfaceInfo = static_cast<void *>(&temp);
-    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(),
-                                                    DEFAULT_WIDTH, DEFAULT_HEIGHT);
+    enhanceSurfaceInfo = static_cast<void*>(&temp);
+    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
     EXPECT_EQ(nweb, nullptr);
-    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(),
-                                                    DEFAULT_WIDTH, NWEB_MAX_WIDTH);
+    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(), DEFAULT_WIDTH, NWEB_MAX_WIDTH);
     EXPECT_EQ(nweb, nullptr);
-    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(),
-                                                    NWEB_MAX_WIDTH, DEFAULT_HEIGHT);
+    nweb = NWebAdapterHelper::Instance().CreateNWeb(enhanceSurfaceInfo, GetInitArgs(), NWEB_MAX_WIDTH, DEFAULT_HEIGHT);
     EXPECT_EQ(nweb, nullptr);
     std::shared_ptr<NWebCreateInfoImpl> create_info = std::make_shared<NWebCreateInfoImpl>();
     nweb = NWebHelper::Instance().CreateNWeb(create_info);
@@ -297,14 +284,11 @@ HWTEST_F(NwebHelperTest, NWebHelper_TryPreReadLib_004, TestSize.Level1)
     EXPECT_TRUE(result);
     sptr<Surface> surface = nullptr;
     std::shared_ptr<NWeb> nweb =
-        NWebAdapterHelper::Instance().CreateNWeb(surface, GetInitArgs(),
-        DEFAULT_WIDTH, DEFAULT_HEIGHT);
+        NWebAdapterHelper::Instance().CreateNWeb(surface, GetInitArgs(), DEFAULT_WIDTH, DEFAULT_HEIGHT);
     EXPECT_EQ(nweb, nullptr);
-    nweb = NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(),
-                                                    DEFAULT_WIDTH, NWEB_MAX_WIDTH);
+    nweb = NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(), DEFAULT_WIDTH, NWEB_MAX_WIDTH);
     EXPECT_EQ(nweb, nullptr);
-    nweb = NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(),
-                                                    NWEB_MAX_WIDTH, DEFAULT_HEIGHT);
+    nweb = NWebAdapterHelper::Instance().CreateNWeb(g_surface, GetInitArgs(), NWEB_MAX_WIDTH, DEFAULT_HEIGHT);
     EXPECT_EQ(nweb, nullptr);
 }
 
@@ -325,7 +309,7 @@ HWTEST_F(NwebHelperTest, NWebHelper_GetConfigPath_005, TestSize.Level1)
     NWebHelper::Instance().PrepareForPageLoad("web_test", true, 0);
     NWebHelper::Instance().WarmupServiceWorker("web_test");
     NWebHelper::Instance().PrefetchResource(nullptr, {}, "web_test", 0);
-    NWebHelper::Instance().ClearPrefetchedResource({"web_test"});
+    NWebHelper::Instance().ClearPrefetchedResource({ "web_test" });
     NWebHelper::Instance().bundlePath_.clear();
     NWebHelper::Instance().EnableBackForwardCache(true, true);
     bool result = NWebHelper::Instance().InitAndRun(false);
@@ -335,8 +319,7 @@ HWTEST_F(NwebHelperTest, NWebHelper_GetConfigPath_005, TestSize.Level1)
 
     // To test SetRenderProcessMode and GetRenderProcessMode.
     NWebHelper::Instance().SetRenderProcessMode(RenderProcessMode::SINGLE_MODE);
-    RenderProcessMode render_process_mode =
-        NWebHelper::Instance().GetRenderProcessMode();
+    RenderProcessMode render_process_mode = NWebHelper::Instance().GetRenderProcessMode();
     EXPECT_EQ(render_process_mode, RenderProcessMode::SINGLE_MODE);
     NWebHelper::Instance().SetRenderProcessMode(RenderProcessMode::MULTIPLE_MODE);
     render_process_mode = NWebHelper::Instance().GetRenderProcessMode();
@@ -363,15 +346,15 @@ HWTEST_F(NwebHelperTest, NWebHelper_LoadNWebSDK_006, TestSize.Level1)
     EXPECT_EQ(nweb, nullptr);
     result = NWebHelper::Instance().LoadNWebSDK();
     EXPECT_TRUE(result);
-    static WebDownloadDelegateCallback *downloadCallback;
+    static WebDownloadDelegateCallback* downloadCallback;
     WebDownloader_CreateDownloadDelegateCallback(&downloadCallback);
     EXPECT_NE(downloadCallback, nullptr);
-    OnDownloadBeforeStart fun = [] (NWebDownloadItem *downloadItem, WebBeforeDownloadCallbackWrapper *wrapper) {};
+    OnDownloadBeforeStart fun = [](NWebDownloadItem* downloadItem, WebBeforeDownloadCallbackWrapper* wrapper) {};
     WebDownloader_SetDownloadBeforeStart(downloadCallback, fun);
     WebDownloadManager_PutDownloadCallback(downloadCallback);
-    OnDownloadDidUpdate didUpdate = [] (NWebDownloadItem *downloadItem, WebDownloadItemCallbackWrapper *wrapper) {};
+    OnDownloadDidUpdate didUpdate = [](NWebDownloadItem* downloadItem, WebDownloadItemCallbackWrapper* wrapper) {};
     WebDownloader_SetDownloadDidUpdate(downloadCallback, didUpdate);
-    NWebDownloadItem *downloadItem = nullptr;
+    NWebDownloadItem* downloadItem = nullptr;
     WebDownloadItem_CreateWebDownloadItem(&downloadItem);
     EXPECT_NE(downloadItem, nullptr);
     WebDownloader_ResumeDownloadStatic(downloadItem);
@@ -387,7 +370,7 @@ HWTEST_F(NwebHelperTest, NWebHelper_LoadNWebSDK_006, TestSize.Level1)
     EXPECT_NE(itemId, -1);
     NWebDownloadItemState state = WebDownloadItem_GetState(downloadItem);
     EXPECT_NE(state, NWebDownloadItemState::MAX_DOWNLOAD_STATE);
-    NWebDownloadItem *download = nullptr;
+    NWebDownloadItem* download = nullptr;
     int speed = WebDownloadItem_CurrentSpeed(download);
     EXPECT_EQ(speed, 0);
     int complete = WebDownloadItem_PercentComplete(download);
@@ -414,10 +397,10 @@ HWTEST_F(NwebHelperTest, NWebHelper_WebDownloadItem_IsPaused_007, TestSize.Level
 {
     bool result = NWebHelper::Instance().LoadNWebSDK();
     EXPECT_TRUE(result);
-    NWebDownloadItem *downloadItem = nullptr;
+    NWebDownloadItem* downloadItem = nullptr;
     WebDownloadItem_CreateWebDownloadItem(&downloadItem);
     EXPECT_NE(downloadItem, nullptr);
-    NWebDownloadItem *download = nullptr;
+    NWebDownloadItem* download = nullptr;
     bool isPaused = WebDownloadItem_IsPaused(download);
     EXPECT_FALSE(isPaused);
     char* method = WebDownloadItem_Method(downloadItem);
@@ -523,7 +506,7 @@ HWTEST_F(NwebHelperTest, NWebHelper_GetWebEngineHandler_008, TestSize.Level1)
 HWTEST_F(NwebHelperTest, NWebHelper_GetPerfConfig_001, TestSize.Level1)
 {
     EXPECT_TRUE(NWebAdapterHelper::Instance().GetPerfConfig("test").empty());
-    NWebConfigHelper::Instance().ltpoConfig_["test"] = {OHOS::NWeb::FrameRateSetting{0, 0, 0}};
+    NWebConfigHelper::Instance().ltpoConfig_["test"] = { OHOS::NWeb::FrameRateSetting { 0, 0, 0 } };
     EXPECT_FALSE(NWebAdapterHelper::Instance().GetPerfConfig("test").empty());
     NWebConfigHelper::Instance().ltpoConfig_.clear();
 }
@@ -633,5 +616,5 @@ HWTEST_F(NwebHelperTest, NWebHelper_GetAdsBlockManager_001, TestSize.Level1)
     auto manager = NWebHelper::Instance().GetAdsBlockManager();
     EXPECT_EQ(manager, nullptr);
 }
-} // namespace OHOS::NWeb
-}
+} // namespace NWeb
+} // namespace OHOS

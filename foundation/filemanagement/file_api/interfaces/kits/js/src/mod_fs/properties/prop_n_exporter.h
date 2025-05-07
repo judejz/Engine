@@ -24,52 +24,54 @@ namespace FileManagement {
 namespace ModuleFileIO {
 using namespace OHOS::FileManagement::LibN;
 struct AsyncIOWrtieArg {
-    NRef refWriteArrayBuf_;
-    std::unique_ptr<char[]> guardWriteStr_;
-    int actLen = 0;
+  NRef refWriteArrayBuf_;
+  std::unique_ptr<char[]> guardWriteStr_;
+  int actLen = 0;
 
-    explicit AsyncIOWrtieArg(NVal refWriteArrayBuf) : refWriteArrayBuf_(refWriteArrayBuf) {}
-    explicit AsyncIOWrtieArg(std::unique_ptr<char[]> &&guardWriteStr) : guardWriteStr_(move(guardWriteStr)) {}
-    ~AsyncIOWrtieArg() = default;
+  explicit AsyncIOWrtieArg(NVal refWriteArrayBuf)
+      : refWriteArrayBuf_(refWriteArrayBuf) {}
+  explicit AsyncIOWrtieArg(std::unique_ptr<char[]> &&guardWriteStr)
+      : guardWriteStr_(move(guardWriteStr)) {}
+  ~AsyncIOWrtieArg() = default;
 };
 
 struct AsyncAccessArg {
-    bool isAccess = false;
+  bool isAccess = false;
 };
 
 struct AsyncIOReadArg {
-    int lenRead = 0;
-    NRef refReadBuf;
+  int lenRead = 0;
+  NRef refReadBuf;
 
-    explicit AsyncIOReadArg(NVal jsReadBuf) : refReadBuf(jsReadBuf) {}
-    ~AsyncIOReadArg() = default;
+  explicit AsyncIOReadArg(NVal jsReadBuf) : refReadBuf(jsReadBuf) {}
+  ~AsyncIOReadArg() = default;
 };
 
 class PropNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "__properities__";
+  inline static const std::string className_ = "__properities__";
 
-    static napi_value AccessSync(napi_env env, napi_callback_info info);
-    static napi_value MkdirSync(napi_env env, napi_callback_info info);
-    static napi_value ReadSync(napi_env env, napi_callback_info info);
-    static napi_value UnlinkSync(napi_env env, napi_callback_info info);
-    static napi_value WriteSync(napi_env env, napi_callback_info info);
-    static napi_value Access(napi_env env, napi_callback_info info);
-    static napi_value Unlink(napi_env env, napi_callback_info info);
-    static napi_value Mkdir(napi_env env, napi_callback_info info);
-    static napi_value Read(napi_env env, napi_callback_info info);
-    static napi_value Write(napi_env env, napi_callback_info info);
-    bool ExportSync();
-    bool ExportAsync();
-    bool Export() override;
+  static napi_value AccessSync(napi_env env, napi_callback_info info);
+  static napi_value MkdirSync(napi_env env, napi_callback_info info);
+  static napi_value ReadSync(napi_env env, napi_callback_info info);
+  static napi_value UnlinkSync(napi_env env, napi_callback_info info);
+  static napi_value WriteSync(napi_env env, napi_callback_info info);
+  static napi_value Access(napi_env env, napi_callback_info info);
+  static napi_value Unlink(napi_env env, napi_callback_info info);
+  static napi_value Mkdir(napi_env env, napi_callback_info info);
+  static napi_value Read(napi_env env, napi_callback_info info);
+  static napi_value Write(napi_env env, napi_callback_info info);
+  bool ExportSync();
+  bool ExportAsync();
+  bool Export() override;
 #ifdef WIN_PLATFORM
-    std::string GetNExporterName() override;
+  std::string GetNExporterName() override;
 #else
-    std::string GetClassName() override;
+  std::string GetClassName() override;
 #endif
 
-    PropNExporter(napi_env env, napi_value exports);
-    ~PropNExporter() override;
+  PropNExporter(napi_env env, napi_value exports);
+  ~PropNExporter() override;
 };
 
 constexpr int DIR_DEFAULT_PERM = 0770;

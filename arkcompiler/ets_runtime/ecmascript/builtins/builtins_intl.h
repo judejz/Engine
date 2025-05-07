@@ -21,8 +21,8 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsIntl : public base::BuiltinsBase {
 public:
-    // 8.2.1 Intl.getCanonicalLocales ( locales )
-    static JSTaggedValue GetCanonicalLocales(EcmaRuntimeCallInfo *argv);
+  // 8.2.1 Intl.getCanonicalLocales ( locales )
+  static JSTaggedValue GetCanonicalLocales(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_INTL_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_INTL_H

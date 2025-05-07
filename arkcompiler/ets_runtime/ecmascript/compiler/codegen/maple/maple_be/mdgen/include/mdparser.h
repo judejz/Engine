@@ -23,30 +23,32 @@
 namespace MDGen {
 class MDParser {
 public:
-    MDParser(MDClassRange &newKeeper, maple::MemPool *memPool) : dataKeeper(newKeeper), mdMemPool(memPool) {}
-    ~MDParser() = default;
+  MDParser(MDClassRange &newKeeper, maple::MemPool *memPool)
+      : dataKeeper(newKeeper), mdMemPool(memPool) {}
+  ~MDParser() = default;
 
-    bool ParseFile(const std::string &inputFile);
-    bool ParseObjectStart();
-    bool ParseObject();
-    bool IsObjectStart(MDTokenKind k) const;
-    bool ParseDefType();
-    bool ParseMDClass();
-    bool ParseMDClassBody(MDClass &oneClass);
-    bool ParseMDObject();
-    bool ParseMDObjBody(MDObject &curObj);
-    bool ParseIntElement(MDObject &curObj, bool isVec);
-    bool ParseStrElement(MDObject &curObj, bool isVec);
-    bool ParseDefTyElement(MDObject &curObj, bool isVec, const std::set<unsigned int> &childSet);
-    bool ParseDefObjElement(MDObject &curObj, bool isVec, const MDClass &pClass);
+  bool ParseFile(const std::string &inputFile);
+  bool ParseObjectStart();
+  bool ParseObject();
+  bool IsObjectStart(MDTokenKind k) const;
+  bool ParseDefType();
+  bool ParseMDClass();
+  bool ParseMDClassBody(MDClass &oneClass);
+  bool ParseMDObject();
+  bool ParseMDObjBody(MDObject &curObj);
+  bool ParseIntElement(MDObject &curObj, bool isVec);
+  bool ParseStrElement(MDObject &curObj, bool isVec);
+  bool ParseDefTyElement(MDObject &curObj, bool isVec,
+                         const std::set<unsigned int> &childSet);
+  bool ParseDefObjElement(MDObject &curObj, bool isVec, const MDClass &pClass);
 
-    /* error process */
-    bool EmitError(const std::string &errMsg);
+  /* error process */
+  bool EmitError(const std::string &errMsg);
 
 private:
-    MDLexer lexer;
-    MDClassRange &dataKeeper;
-    maple::MemPool *mdMemPool;
+  MDLexer lexer;
+  MDClassRange &dataKeeper;
+  maple::MemPool *mdMemPool;
 };
 } /* namespace MDGen */
 

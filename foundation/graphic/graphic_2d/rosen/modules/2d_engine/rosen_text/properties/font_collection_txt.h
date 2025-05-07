@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "rosen_text/properties/font_collection_txt_base.h"
+
 #include "text/font_mgr.h"
 #include "utils/drawing_macros.h"
 
@@ -38,10 +39,9 @@ public:
 
     void RegisterTestFonts() override;
 
-    void LoadFontFromList(const uint8_t* font_data,
-                          int length,
-                          std::string family_name) override;
+    void LoadFontFromList(const uint8_t* font_data, int length, std::string family_name) override;
     void LoadSystemFont() override;
+
 private:
     std::shared_ptr<txt::FontCollection> txtCollection;
     std::shared_ptr<RSFontMgr> dynamicFontManager;

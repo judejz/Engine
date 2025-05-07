@@ -30,7 +30,7 @@ public:
     using CreatedCallback = std::function<void()>;
     using ReleasedCallback = std::function<void(bool)>;
     using EventCallback = std::function<void()>;
-    enum class State: char {
+    enum class State : char {
         WAITINGFORSIZE,
         CREATING,
         CREATED,
@@ -40,17 +40,16 @@ public:
 
     XComponentDelegate() = delete;
     ~XComponentDelegate() override;
-    XComponentDelegate(const WeakPtr<XComponentComponent>& xcomponentComponent,
-        const WeakPtr<PipelineContext>& context, ErrorCallback&& onError, const std::string& type)
-        : XComponentResource(type, context, std::move(onError)),
-        xcomponentComponent_(xcomponentComponent), state_(State::WAITINGFORSIZE) {
+    XComponentDelegate(const WeakPtr<XComponentComponent>& xcomponentComponent, const WeakPtr<PipelineContext>& context,
+        ErrorCallback&& onError, const std::string& type)
+        : XComponentResource(type, context, std::move(onError)), xcomponentComponent_(xcomponentComponent),
+          state_(State::WAITINGFORSIZE)
+    {
         ACE_DCHECK(!type.empty());
     }
 
-    void CreatePlatformResource(const Size& size, const Offset& position,
-        const WeakPtr<PipelineContext>& context);
-    void CreatePluginResource(const Size& size, const Offset& position,
-        const WeakPtr<PipelineContext>& context);
+    void CreatePlatformResource(const Size& size, const Offset& position, const WeakPtr<PipelineContext>& context);
+    void CreatePluginResource(const Size& size, const Offset& position, const WeakPtr<PipelineContext>& context);
     void AddCreatedCallback(const CreatedCallback& createdCallback);
     void RemoveCreatedCallback();
     void AddReleasedCallback(const ReleasedCallback& releasedCallback);
@@ -66,7 +65,7 @@ private:
     WeakPtr<XComponentComponent> xcomponentComponent_;
     std::list<CreatedCallback> createdCallbacks_;
     std::list<ReleasedCallback> releasedCallbacks_;
-    State state_ {State::WAITINGFORSIZE};
+    State state_ { State::WAITINGFORSIZE };
 };
 } // namespace OHOS::Ace
 

@@ -12,10 +12,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "number_format.h"
+
 #include "locale_config.h"
 #include "ohos/init_data.h"
 #include "utils.h"
-#include "number_format.h"
 
 namespace OHOS {
 namespace Global {
@@ -23,28 +24,23 @@ namespace I18n {
 bool NumberFormat::icuInitialized = NumberFormat::Init();
 
 std::unordered_map<std::string, UNumberUnitWidth> NumberFormat::unitStyle = {
-    { "long", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
-    { "short", UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT },
+    { "long", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME }, { "short", UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT },
     { "narrow", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
 };
 
 std::unordered_map<std::string, UNumberUnitWidth> NumberFormat::currencyStyle = {
-    { "symbol", UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT },
-    { "code", UNumberUnitWidth::UNUM_UNIT_WIDTH_ISO_CODE },
+    { "symbol", UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT }, { "code", UNumberUnitWidth::UNUM_UNIT_WIDTH_ISO_CODE },
     { "name", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
     { "narrowSymbol", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
 };
 
 std::unordered_map<std::string, UNumberSignDisplay> NumberFormat::signAutoStyle = {
-    { "auto", UNumberSignDisplay::UNUM_SIGN_AUTO },
-    { "never", UNumberSignDisplay::UNUM_SIGN_NEVER },
-    { "always", UNumberSignDisplay::UNUM_SIGN_ALWAYS },
-    { "exceptZero", UNumberSignDisplay::UNUM_SIGN_EXCEPT_ZERO }
+    { "auto", UNumberSignDisplay::UNUM_SIGN_AUTO }, { "never", UNumberSignDisplay::UNUM_SIGN_NEVER },
+    { "always", UNumberSignDisplay::UNUM_SIGN_ALWAYS }, { "exceptZero", UNumberSignDisplay::UNUM_SIGN_EXCEPT_ZERO }
 };
 
 std::unordered_map<std::string, UNumberSignDisplay> NumberFormat::signAccountingStyle = {
-    { "auto", UNumberSignDisplay::UNUM_SIGN_ACCOUNTING },
-    { "never", UNumberSignDisplay::UNUM_SIGN_NEVER },
+    { "auto", UNumberSignDisplay::UNUM_SIGN_ACCOUNTING }, { "never", UNumberSignDisplay::UNUM_SIGN_NEVER },
     { "always", UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_ALWAYS },
     { "exceptZero", UNumberSignDisplay::UNUM_SIGN_ACCOUNTING_EXCEPT_ZERO }
 };
@@ -56,26 +52,20 @@ std::unordered_map<UMeasurementSystem, std::string> NumberFormat::measurementSys
 };
 
 std::unordered_map<std::string, UNumberUnitWidth> NumberFormat::defaultUnitStyle = {
-    { "tablet", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
-    { "2in1", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
-    { "tv", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
-    { "pc", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
+    { "tablet", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME }, { "2in1", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
+    { "tv", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME }, { "pc", UNumberUnitWidth::UNUM_UNIT_WIDTH_FULL_NAME },
     { "wearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW },
-    { "liteWearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW },
-    { "watch", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
+    { "liteWearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }, { "watch", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
 };
 
 std::unordered_map<std::string, UNumberUnitWidth> NumberFormat::defaultCurrencyStyle = {
     { "wearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW },
-    { "liteWearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW },
-    { "watch", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
+    { "liteWearable", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }, { "watch", UNumberUnitWidth::UNUM_UNIT_WIDTH_NARROW }
 };
 
-std::map<std::string, std::string> NumberFormat::RelativeTimeFormatConfigs = {
-    { "numeric", "auto" }
-};
+std::map<std::string, std::string> NumberFormat::RelativeTimeFormatConfigs = { { "numeric", "auto" } };
 
-NumberFormat::NumberFormat(const std::vector<std::string> &localeTags, std::map<std::string, std::string> &configs)
+NumberFormat::NumberFormat(const std::vector<std::string>& localeTags, std::map<std::string, std::string>& configs)
 {
     SetDefaultStyle();
     UErrorCode status = U_ZERO_ERROR;
@@ -126,16 +116,13 @@ NumberFormat::NumberFormat(const std::vector<std::string> &localeTags, std::map<
     }
 }
 
-NumberFormat::~NumberFormat()
-{
-}
+NumberFormat::~NumberFormat() {}
 
 void NumberFormat::CreateRelativeTimeFormat(const std::string& locale)
 {
     if (unitUsage == "elapsed-time-second") {
         std::vector<std::string> locales = { locale };
-        relativeTimeFormat = std::make_unique<RelativeTimeFormat>(locales,
-            RelativeTimeFormatConfigs);
+        relativeTimeFormat = std::make_unique<RelativeTimeFormat>(locales, RelativeTimeFormatConfigs);
     }
 }
 
@@ -143,16 +130,15 @@ void NumberFormat::InitProperties()
 {
     if (!currency.empty()) {
         UErrorCode status = U_ZERO_ERROR;
-        numberFormat =
-            numberFormat.unit(icu::CurrencyUnit(icu::UnicodeString(currency.c_str()).getBuffer(), status));
+        numberFormat = numberFormat.unit(icu::CurrencyUnit(icu::UnicodeString(currency.c_str()).getBuffer(), status));
         if (currencyDisplay != UNumberUnitWidth::UNUM_UNIT_WIDTH_SHORT) {
             numberFormat = numberFormat.unitWidth(currencyDisplay);
         }
     }
     if (!styleString.empty() && styleString == "percent") {
         numberFormat = numberFormat.unit(icu::NoUnit::percent())
-            .scale(icu::number::Scale::powerOfTen(2)) // 2 means divided by 100
-            .precision(icu::number::Precision::fixedFraction(0));
+                           .scale(icu::number::Scale::powerOfTen(2)) // 2 means divided by 100
+                           .precision(icu::number::Precision::fixedFraction(0));
     }
     if (!styleString.empty() && styleString == "unit") {
         for (icu::MeasureUnit curUnit : unitArray) {
@@ -170,8 +156,8 @@ void NumberFormat::InitProperties()
         numberFormat = numberFormat.precision(icu::number::Precision::maxFraction(DEFAULT_FRACTION_DIGITS));
     }
     if (!useGrouping.empty()) {
-        numberFormat = numberFormat.grouping((useGrouping == "true") ?
-            UNumberGroupingStrategy::UNUM_GROUPING_AUTO : UNumberGroupingStrategy::UNUM_GROUPING_OFF);
+        numberFormat = numberFormat.grouping((useGrouping == "true") ? UNumberGroupingStrategy::UNUM_GROUPING_AUTO
+                                                                     : UNumberGroupingStrategy::UNUM_GROUPING_OFF);
     }
     if (!currencySign.empty() || !signDisplayString.empty()) {
         numberFormat = numberFormat.sign(signDisplay);
@@ -199,27 +185,24 @@ void NumberFormat::InitDigitsProperties()
     } else {
         int32_t minIntegerDigits = ConvertString2Int(minimumIntegerDigits, status);
         if (status == 0 && minIntegerDigits > 1) {
-            numberFormat =
-                numberFormat.integerWidth(icu::number::IntegerWidth::zeroFillTo(minIntegerDigits));
+            numberFormat = numberFormat.integerWidth(icu::number::IntegerWidth::zeroFillTo(minIntegerDigits));
         }
 
         status = 0;
         int32_t minFractionDigits = ConvertString2Int(minimumFractionDigits, status);
         if (status == 0) {
-            numberFormat =
-                numberFormat.precision(icu::number::Precision::minFraction(minFractionDigits));
+            numberFormat = numberFormat.precision(icu::number::Precision::minFraction(minFractionDigits));
         }
 
         status = 0;
         int32_t maxFractionDigits = ConvertString2Int(maximumFractionDigits, status);
         if (status == 0) {
-            numberFormat =
-                numberFormat.precision(icu::number::Precision::maxFraction(maxFractionDigits));
+            numberFormat = numberFormat.precision(icu::number::Precision::maxFraction(maxFractionDigits));
         }
     }
 }
 
-void NumberFormat::ParseConfigs(std::map<std::string, std::string> &configs)
+void NumberFormat::ParseConfigs(std::map<std::string, std::string>& configs)
 {
     if (configs.count("signDisplay") > 0) {
         signDisplayString = configs["signDisplay"];
@@ -258,7 +241,7 @@ void NumberFormat::ParseConfigs(std::map<std::string, std::string> &configs)
     ParseDigitsConfigs(configs);
 }
 
-void NumberFormat::ParseDigitsConfigs(std::map<std::string, std::string> &configs)
+void NumberFormat::ParseDigitsConfigs(std::map<std::string, std::string>& configs)
 {
     if (configs.count("notation") > 0) {
         notationString = configs["notation"];
@@ -302,7 +285,7 @@ void NumberFormat::ParseDigitsConfigs(std::map<std::string, std::string> &config
     }
 }
 
-void NumberFormat::SetUnit(std::string &preferredUnit)
+void NumberFormat::SetUnit(std::string& preferredUnit)
 {
     if (preferredUnit.empty()) {
         return;
@@ -325,7 +308,7 @@ std::string NumberFormat::Format(double number)
         SetUnit(finalUnit);
         SetPrecisionWithByte(finalNumber, finalUnit);
     } else if (unitUsage == "elapsed-time-second" && ConvertDate(finalNumber, finalUnit) &&
-        relativeTimeFormat != nullptr) {
+               relativeTimeFormat != nullptr) {
         return relativeTimeFormat->Format(finalNumber, finalUnit);
     } else if (!unitUsage.empty()) {
         std::vector<std::string> preferredUnits;
@@ -364,7 +347,7 @@ std::string NumberFormat::Format(double number)
     return result;
 }
 
-void NumberFormat::GetResolvedOptions(std::map<std::string, std::string> &map)
+void NumberFormat::GetResolvedOptions(std::map<std::string, std::string>& map)
 {
     map.insert(std::make_pair("locale", localeBaseName));
     if (!styleString.empty()) {
@@ -397,7 +380,7 @@ void NumberFormat::GetResolvedOptions(std::map<std::string, std::string> &map)
     GetDigitsResolvedOptions(map);
 }
 
-void NumberFormat::GetDigitsResolvedOptions(std::map<std::string, std::string> &map)
+void NumberFormat::GetDigitsResolvedOptions(std::map<std::string, std::string>& map)
 {
     if (!numberingSystem.empty()) {
         map.insert(std::make_pair("numberingSystem", numberingSystem));
@@ -446,7 +429,7 @@ void NumberFormat::SetPrecisionWithByte(double number, const std::string& finalU
     } else if (number < 1) {
         // 2 is the number of significant digits in the decimal
         FractionDigits = 2;
-    // 10 is the threshold between different decimal
+        // 10 is the threshold between different decimal
     } else if (number < 10) {
         if (unitUsage == "size-shortfile-byte") {
             FractionDigits = 1;

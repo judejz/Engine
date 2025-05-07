@@ -29,34 +29,30 @@ using namespace testing::ext;
 namespace {
 class HapParserTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void HapParserTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void HapParserTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void HapParserTest::TearDownTestCase()
-{
-    // step 2: input testsuit teardown step
+void HapParserTest::TearDownTestCase() {
+  // step 2: input testsuit teardown step
 }
 
-void HapParserTest::SetUp()
-{
-    // step 3: input testcase setup step
+void HapParserTest::SetUp() {
+  // step 3: input testcase setup step
 }
 
-void HapParserTest::TearDown()
-{
-    // step 4: input testcase teardown step
+void HapParserTest::TearDown() {
+  // step 4: input testcase teardown step
 }
 
 #ifdef SUPPORT_GRAPHICS
@@ -65,52 +61,51 @@ void HapParserTest::TearDown()
  * @tc.desc: Test CreateResConfigFromKeyParams
  * @tc.type: FUNC
  */
-HWTEST_F(HapParserTest, HapParserFuncTest001, TestSize.Level1)
-{
-    std::vector<std::shared_ptr<KeyParam>> keyParams;
-    auto kp = std::make_shared<KeyParam>();
-    kp->type_ = LANGUAGES;
-    kp->value_ = 31336;
-    kp->InitStr();
-    keyParams.push_back(kp);
-    auto kp1 = std::make_shared<KeyParam>();
-    kp1->type_ = REGION;
-    kp1->value_ = 17230;
-    kp1->InitStr();
-    keyParams.push_back(kp1);
-    auto kp2 = std::make_shared<KeyParam>();
-    kp2->type_ = SCREEN_DENSITY;
-    kp2->value_ = SCREEN_DENSITY_SDPI;
-    kp->InitStr();
-    keyParams.push_back(kp2);
-    auto kp3 = std::make_shared<KeyParam>();
-    kp3->type_ = DEVICETYPE;
-    kp3->value_ = DEVICE_CAR;
-    kp3->InitStr();
-    keyParams.push_back(kp3);
-    auto kp4 = std::make_shared<KeyParam>();
-    kp4->type_ = DIRECTION;
-    kp4->value_ = DIRECTION_VERTICAL;
-    kp4->InitStr();
-    keyParams.push_back(kp4);
-    auto kp5 = std::make_shared<KeyParam>();
-    kp5->type_ = COLORMODE;
-    kp5->value_ = DARK;
-    kp5->InitStr();
-    keyParams.push_back(kp5);
-    auto config = HapParser::CreateResConfigFromKeyParams(keyParams);
-    if (config != nullptr) {
-        EXPECT_EQ(std::string("zh"), config->GetLocaleInfo()->getLanguage());
-        EXPECT_EQ(std::string("CN"), config->GetLocaleInfo()->getCountry());
-        EXPECT_EQ(std::string("Hans"), config->GetLocaleInfo()->getScript());
-        EXPECT_EQ(DEVICE_CAR, config->GetDeviceType());
-        EXPECT_EQ(DIRECTION_VERTICAL, config->GetDirection());
-        EXPECT_EQ(SCREEN_DENSITY_SDPI / BASE_DPI, config->GetScreenDensity());
-        EXPECT_EQ(DARK, config->GetColorMode());
-    } else {
-        EXPECT_TRUE(false);
-    }
-    keyParams.clear();
+HWTEST_F(HapParserTest, HapParserFuncTest001, TestSize.Level1) {
+  std::vector<std::shared_ptr<KeyParam>> keyParams;
+  auto kp = std::make_shared<KeyParam>();
+  kp->type_ = LANGUAGES;
+  kp->value_ = 31336;
+  kp->InitStr();
+  keyParams.push_back(kp);
+  auto kp1 = std::make_shared<KeyParam>();
+  kp1->type_ = REGION;
+  kp1->value_ = 17230;
+  kp1->InitStr();
+  keyParams.push_back(kp1);
+  auto kp2 = std::make_shared<KeyParam>();
+  kp2->type_ = SCREEN_DENSITY;
+  kp2->value_ = SCREEN_DENSITY_SDPI;
+  kp->InitStr();
+  keyParams.push_back(kp2);
+  auto kp3 = std::make_shared<KeyParam>();
+  kp3->type_ = DEVICETYPE;
+  kp3->value_ = DEVICE_CAR;
+  kp3->InitStr();
+  keyParams.push_back(kp3);
+  auto kp4 = std::make_shared<KeyParam>();
+  kp4->type_ = DIRECTION;
+  kp4->value_ = DIRECTION_VERTICAL;
+  kp4->InitStr();
+  keyParams.push_back(kp4);
+  auto kp5 = std::make_shared<KeyParam>();
+  kp5->type_ = COLORMODE;
+  kp5->value_ = DARK;
+  kp5->InitStr();
+  keyParams.push_back(kp5);
+  auto config = HapParser::CreateResConfigFromKeyParams(keyParams);
+  if (config != nullptr) {
+    EXPECT_EQ(std::string("zh"), config->GetLocaleInfo()->getLanguage());
+    EXPECT_EQ(std::string("CN"), config->GetLocaleInfo()->getCountry());
+    EXPECT_EQ(std::string("Hans"), config->GetLocaleInfo()->getScript());
+    EXPECT_EQ(DEVICE_CAR, config->GetDeviceType());
+    EXPECT_EQ(DIRECTION_VERTICAL, config->GetDirection());
+    EXPECT_EQ(SCREEN_DENSITY_SDPI / BASE_DPI, config->GetScreenDensity());
+    EXPECT_EQ(DARK, config->GetColorMode());
+  } else {
+    EXPECT_TRUE(false);
+  }
+  keyParams.clear();
 }
 #endif
 
@@ -119,15 +114,14 @@ HWTEST_F(HapParserTest, HapParserFuncTest001, TestSize.Level1)
  * @tc.desc: Test GetDeviceType
  * @tc.type: FUNC
  */
-HWTEST_F(HapParserTest, HapParserFuncTest002, TestSize.Level1)
-{
-    ASSERT_EQ(DEVICE_CAR, HapParser::GetDeviceType(DEVICE_CAR));
-    ASSERT_EQ(DEVICE_PAD, HapParser::GetDeviceType(DEVICE_PAD));
-    ASSERT_EQ(DEVICE_PHONE, HapParser::GetDeviceType(DEVICE_PHONE));
-    ASSERT_EQ(DEVICE_TABLET, HapParser::GetDeviceType(DEVICE_TABLET));
-    ASSERT_EQ(DEVICE_TV, HapParser::GetDeviceType(DEVICE_TV));
-    ASSERT_EQ(DEVICE_WEARABLE, HapParser::GetDeviceType(DEVICE_WEARABLE));
-    ASSERT_EQ(DEVICE_NOT_SET, HapParser::GetDeviceType(1000000));
+HWTEST_F(HapParserTest, HapParserFuncTest002, TestSize.Level1) {
+  ASSERT_EQ(DEVICE_CAR, HapParser::GetDeviceType(DEVICE_CAR));
+  ASSERT_EQ(DEVICE_PAD, HapParser::GetDeviceType(DEVICE_PAD));
+  ASSERT_EQ(DEVICE_PHONE, HapParser::GetDeviceType(DEVICE_PHONE));
+  ASSERT_EQ(DEVICE_TABLET, HapParser::GetDeviceType(DEVICE_TABLET));
+  ASSERT_EQ(DEVICE_TV, HapParser::GetDeviceType(DEVICE_TV));
+  ASSERT_EQ(DEVICE_WEARABLE, HapParser::GetDeviceType(DEVICE_WEARABLE));
+  ASSERT_EQ(DEVICE_NOT_SET, HapParser::GetDeviceType(1000000));
 }
 
 /*
@@ -135,15 +129,20 @@ HWTEST_F(HapParserTest, HapParserFuncTest002, TestSize.Level1)
  * @tc.desc: Test GetScreenDensity
  * @tc.type: FUNC
  */
-HWTEST_F(HapParserTest, HapParserFuncTest003, TestSize.Level1)
-{
-    ASSERT_EQ(SCREEN_DENSITY_SDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_SDPI));
-    ASSERT_EQ(SCREEN_DENSITY_MDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_MDPI));
-    ASSERT_EQ(SCREEN_DENSITY_LDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_LDPI));
-    ASSERT_EQ(SCREEN_DENSITY_XLDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_XLDPI));
-    ASSERT_EQ(SCREEN_DENSITY_XXLDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_XXLDPI));
-    ASSERT_EQ(SCREEN_DENSITY_XXXLDPI, HapParser::GetScreenDensity(SCREEN_DENSITY_XXXLDPI));
-    ASSERT_EQ(SCREEN_DENSITY_NOT_SET, HapParser::GetScreenDensity(10000000));
+HWTEST_F(HapParserTest, HapParserFuncTest003, TestSize.Level1) {
+  ASSERT_EQ(SCREEN_DENSITY_SDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_SDPI));
+  ASSERT_EQ(SCREEN_DENSITY_MDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_MDPI));
+  ASSERT_EQ(SCREEN_DENSITY_LDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_LDPI));
+  ASSERT_EQ(SCREEN_DENSITY_XLDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_XLDPI));
+  ASSERT_EQ(SCREEN_DENSITY_XXLDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_XXLDPI));
+  ASSERT_EQ(SCREEN_DENSITY_XXXLDPI,
+            HapParser::GetScreenDensity(SCREEN_DENSITY_XXXLDPI));
+  ASSERT_EQ(SCREEN_DENSITY_NOT_SET, HapParser::GetScreenDensity(10000000));
 }
 
 /*
@@ -151,42 +150,41 @@ HWTEST_F(HapParserTest, HapParserFuncTest003, TestSize.Level1)
  * @tc.desc: Test ToFolderPath
  * @tc.type: FUNC
  */
-HWTEST_F(HapParserTest, HapParserFuncTest004, TestSize.Level1)
-{
-    std::vector<std::shared_ptr<KeyParam>> keyParams;
-    auto kp1 = std::make_shared<KeyParam>();
-    kp1->type_ = LANGUAGES;
-    kp1->value_ = 31336;
-    kp1->InitStr();
-    keyParams.push_back(kp1);
-    auto kp2 = std::make_shared<KeyParam>();
-    kp2->type_ = REGION;
-    kp2->value_ = 17230;
-    kp2->InitStr();
-    keyParams.push_back(kp2);
-    auto kp3 = std::make_shared<KeyParam>();
-    kp3->type_ = SCREEN_DENSITY;
-    kp3->value_ = SCREEN_DENSITY_SDPI;
-    kp3->InitStr();
-    keyParams.push_back(kp3);
-    auto kp4 = std::make_shared<KeyParam>();
-    kp4->type_ = DEVICETYPE;
-    kp4->value_ = DEVICE_CAR;
-    kp4->InitStr();
-    keyParams.push_back(kp4);
-    auto kp5 = std::make_shared<KeyParam>();
-    kp5->type_ = DIRECTION;
-    kp5->value_ = DIRECTION_VERTICAL;
-    kp5->InitStr();
-    keyParams.push_back(kp5);
-    auto kp6 = std::make_shared<KeyParam>();
-    kp6->type_ = COLORMODE;
-    kp6->value_ = DARK;
-    kp6->InitStr();
-    keyParams.push_back(kp6);
-    std::string folder = HapParser::ToFolderPath(keyParams);
-    ASSERT_EQ("zh_CN-vertical-car-dark-sdpi", folder);
-    keyParams.clear();
+HWTEST_F(HapParserTest, HapParserFuncTest004, TestSize.Level1) {
+  std::vector<std::shared_ptr<KeyParam>> keyParams;
+  auto kp1 = std::make_shared<KeyParam>();
+  kp1->type_ = LANGUAGES;
+  kp1->value_ = 31336;
+  kp1->InitStr();
+  keyParams.push_back(kp1);
+  auto kp2 = std::make_shared<KeyParam>();
+  kp2->type_ = REGION;
+  kp2->value_ = 17230;
+  kp2->InitStr();
+  keyParams.push_back(kp2);
+  auto kp3 = std::make_shared<KeyParam>();
+  kp3->type_ = SCREEN_DENSITY;
+  kp3->value_ = SCREEN_DENSITY_SDPI;
+  kp3->InitStr();
+  keyParams.push_back(kp3);
+  auto kp4 = std::make_shared<KeyParam>();
+  kp4->type_ = DEVICETYPE;
+  kp4->value_ = DEVICE_CAR;
+  kp4->InitStr();
+  keyParams.push_back(kp4);
+  auto kp5 = std::make_shared<KeyParam>();
+  kp5->type_ = DIRECTION;
+  kp5->value_ = DIRECTION_VERTICAL;
+  kp5->InitStr();
+  keyParams.push_back(kp5);
+  auto kp6 = std::make_shared<KeyParam>();
+  kp6->type_ = COLORMODE;
+  kp6->value_ = DARK;
+  kp6->InitStr();
+  keyParams.push_back(kp6);
+  std::string folder = HapParser::ToFolderPath(keyParams);
+  ASSERT_EQ("zh_CN-vertical-car-dark-sdpi", folder);
+  keyParams.clear();
 }
 
 /*
@@ -194,9 +192,8 @@ HWTEST_F(HapParserTest, HapParserFuncTest004, TestSize.Level1)
  * @tc.desc: Test GetColorMode
  * @tc.type: FUNC
  */
-HWTEST_F(HapParserTest, HapParserFuncTest005, TestSize.Level1)
-{
-    ASSERT_EQ(DARK, HapParser::GetColorMode(DARK));
-    ASSERT_EQ(LIGHT, HapParser::GetColorMode(LIGHT));
+HWTEST_F(HapParserTest, HapParserFuncTest005, TestSize.Level1) {
+  ASSERT_EQ(DARK, HapParser::GetColorMode(DARK));
+  ASSERT_EQ(LIGHT, HapParser::GetColorMode(LIGHT));
 }
-}
+} // namespace

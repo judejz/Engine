@@ -16,64 +16,64 @@
 #ifndef SYNC_TYPES_H
 #define SYNC_TYPES_H
 
-#include <cstdint>
 #include "query_sync_object.h"
 #include "sync_config.h"
+#include <cstdint>
 
 namespace DistributedDB {
 enum MessageId {
-    TIME_SYNC_MESSAGE = 1,
-    DATA_SYNC_MESSAGE,
-    COMMIT_HISTORY_SYNC_MESSAGE,
-    MULTI_VER_DATA_SYNC_MESSAGE,
-    VALUE_SLICE_SYNC_MESSAGE,
-    LOCAL_DATA_CHANGED,
-    ABILITY_SYNC_MESSAGE,
-    QUERY_SYNC_MESSAGE,
-    CONTROL_SYNC_MESSAGE,
-    REMOTE_EXECUTE_MESSAGE,
-    UNKNOW_MESSAGE,
+  TIME_SYNC_MESSAGE = 1,
+  DATA_SYNC_MESSAGE,
+  COMMIT_HISTORY_SYNC_MESSAGE,
+  MULTI_VER_DATA_SYNC_MESSAGE,
+  VALUE_SLICE_SYNC_MESSAGE,
+  LOCAL_DATA_CHANGED,
+  ABILITY_SYNC_MESSAGE,
+  QUERY_SYNC_MESSAGE,
+  CONTROL_SYNC_MESSAGE,
+  REMOTE_EXECUTE_MESSAGE,
+  UNKNOW_MESSAGE,
 };
 
 enum SyncModeType {
-    PUSH,
-    PULL,
-    PUSH_AND_PULL,
-    AUTO_PUSH,
-    AUTO_PULL,
-    RESPONSE_PULL,
-    QUERY_PUSH,
-    QUERY_PULL,
-    QUERY_PUSH_PULL,
-    SUBSCRIBE_QUERY,
-    UNSUBSCRIBE_QUERY,
-    AUTO_SUBSCRIBE_QUERY,
-    INVALID_MODE
+  PUSH,
+  PULL,
+  PUSH_AND_PULL,
+  AUTO_PUSH,
+  AUTO_PULL,
+  RESPONSE_PULL,
+  QUERY_PUSH,
+  QUERY_PULL,
+  QUERY_PUSH_PULL,
+  SUBSCRIBE_QUERY,
+  UNSUBSCRIBE_QUERY,
+  AUTO_SUBSCRIBE_QUERY,
+  INVALID_MODE
 };
 
 enum class SyncType {
-    MANUAL_FULL_SYNC_TYPE = 1,
-    AUTO_SYNC_TYPE,
-    QUERY_SYNC_TYPE,
-    INVALID_SYNC_TYPE,
+  MANUAL_FULL_SYNC_TYPE = 1,
+  AUTO_SYNC_TYPE,
+  QUERY_SYNC_TYPE,
+  INVALID_SYNC_TYPE,
 };
 
 enum ControlCmdType {
-    SUBSCRIBE_QUERY_CMD,
-    UNSUBSCRIBE_QUERY_CMD,
-    INVALID_CONTROL_CMD,
+  SUBSCRIBE_QUERY_CMD,
+  UNSUBSCRIBE_QUERY_CMD,
+  INVALID_CONTROL_CMD,
 };
 
 struct UpdateWaterMark {
-    bool normalUpdateMark = false;
-    bool deleteUpdateMark = false;
+  bool normalUpdateMark = false;
+  bool deleteUpdateMark = false;
 };
 
 struct InternalSyncParma {
-    std::vector<std::string> devices;
-    int mode = 0;
-    bool isQuerySync = false;
-    QuerySyncObject syncQuery;
+  std::vector<std::string> devices;
+  int mode = 0;
+  bool isQuerySync = false;
+  QuerySyncObject syncQuery;
 };
 
 constexpr int32_t UNKNOWN_SECURITY_LABEL = -1;
@@ -82,7 +82,7 @@ constexpr int FAILED_GET_SEC_CLASSIFICATION = 0x55;
 constexpr uint8_t QUERY_SYNC_MODE_BASE = SyncModeType::QUERY_PUSH;
 constexpr int AUTO_RETRY_TIMES = 3;
 constexpr int MANUAL_RETRY_TIMES = 1;
-constexpr int TIME_SYNC_WAIT_TIME = 5000; // 5s
+constexpr int TIME_SYNC_WAIT_TIME = 5000;      // 5s
 constexpr uint64_t MAX_PACKETID = 10000000000; // max packetId
 constexpr int NOTIFY_MIN_MTU_SIZE = 30 * 1024; // 30k
 
@@ -92,13 +92,17 @@ constexpr size_t MAX_DEVICES_NUM = 32;
 
 // index 0 for packetId in data request
 // if ack reserve size is 1, reserve is {localWaterMark}
-// if ack reserve size is above 2, reserve is {localWaterMark, packetId, deletedWaterMark...}
+// if ack reserve size is above 2, reserve is {localWaterMark, packetId,
+// deletedWaterMark...}
 constexpr uint32_t REQUEST_PACKET_RESERVED_INDEX_PACKETID = 0;
-constexpr uint32_t ACK_PACKET_RESERVED_INDEX_PACKETID = 1; // index 1 for packetId
-constexpr uint32_t ACK_PACKET_RESERVED_INDEX_LOCAL_WATER_MARK = 0; // index 0 for localWaterMark
-constexpr uint32_t ACK_PACKET_RESERVED_INDEX_DELETE_WATER_MARK = 2; // index 2 for deleteDataWaterMark
+constexpr uint32_t ACK_PACKET_RESERVED_INDEX_PACKETID =
+    1; // index 1 for packetId
+constexpr uint32_t ACK_PACKET_RESERVED_INDEX_LOCAL_WATER_MARK =
+    0; // index 0 for localWaterMark
+constexpr uint32_t ACK_PACKET_RESERVED_INDEX_DELETE_WATER_MARK =
+    2; // index 2 for deleteDataWaterMark
 constexpr uint64_t MAX_TIMESTAMP = INT64_MAX;
 constexpr uint8_t REMOVE_DEVICE_DATA_MARK = 1;
 constexpr uint8_t SUPPORT_MARK = 1; // used for set is support one ability
-}
+} // namespace DistributedDB
 #endif

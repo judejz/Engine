@@ -16,6 +16,7 @@
 #define NAPI_VERSION 8
 
 #include "core/common/ai/image_analyzer_mgr.h"
+
 #include "core/common/ai/image_analyzer_default.h"
 
 namespace OHOS::Ace {
@@ -26,9 +27,7 @@ ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
     return instance;
 }
 
-ImageAnalyzerMgr::ImageAnalyzerMgr()
-{
-}
+ImageAnalyzerMgr::ImageAnalyzerMgr() {}
 
 bool ImageAnalyzerMgr::IsImageAnalyzerSupported()
 {
@@ -37,39 +36,22 @@ bool ImageAnalyzerMgr::IsImageAnalyzerSupported()
 
 void ImageAnalyzerMgr::BuildNodeFunc(
     void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig, void** overlayData)
-{
-}
+{}
 
-void ImageAnalyzerMgr::UpdateImage(
-    void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
-{
-}
+void ImageAnalyzerMgr::UpdateImage(void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig)
+{}
 
-void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config)
-{
-}
+void ImageAnalyzerMgr::UpdateConfig(void** overlayData, void* config) {}
 
-void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
+void ImageAnalyzerMgr::UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config) {}
 
-void ImageAnalyzerMgr::Release(void** overlayData)
-{
-}
+void ImageAnalyzerMgr::Release(void** overlayData) {}
 
-void ImageAnalyzerMgr::UpdatePressOverlay(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
+void ImageAnalyzerMgr::UpdatePressOverlay(void** overlayData, ImageAnalyzerInnerConfig* config) {}
 
-void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config)
-{
-}
+void ImageAnalyzerMgr::UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config) {}
 
-void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status)
-{
-}
+void ImageAnalyzerMgr::UpdateOverlayActiveStatus(void** overlayData, bool status) {}
 
-void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config)
-{
-}
-}
+void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config) {}
+} // namespace OHOS::Ace

@@ -25,9 +25,9 @@
 namespace OHOS::NWeb {
 namespace {
 #if defined(NWEB_SOC_PERF)
-    const uint32_t SOC_PERF_INVALID = UINT32_MAX;
+const uint32_t SOC_PERF_INVALID = UINT32_MAX;
 #endif
-}
+} // namespace
 
 SocPerfClientAdapterImpl::SocPerfClientAdapterImpl()
 {
@@ -87,4 +87,4 @@ uint32_t SocPerfClientAdapterImpl::ConvertId(int32_t id)
     return 0;
 #endif
 }
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb

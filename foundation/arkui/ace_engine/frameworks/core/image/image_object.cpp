@@ -25,8 +25,8 @@
 #include "core/common/container_scope.h"
 #include "core/components/image/render_image.h"
 #include "core/components_ng/render/canvas_image.h"
-#include "core/image/sk_image_cache.h"
 #include "core/image/image_compressor.h"
+#include "core/image/sk_image_cache.h"
 
 #ifdef APNG_IMAGE_SUPPORT
 #include "core/image/apng/apng_image_decoder.h"
@@ -169,8 +169,8 @@ Size SvgSkiaImageObject::MeasureForImage(RefPtr<RenderImage> image)
 }
 
 void StaticImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
-    const UploadSuccessCallback& successCallback,
-    const FailedCallback& failedCallback, const Size& imageSize, bool forceResize, bool syncMode)
+    const UploadSuccessCallback& successCallback, const FailedCallback& failedCallback, const Size& imageSize,
+    bool forceResize, bool syncMode)
 {
 #ifndef USE_ROSEN_DRAWING
     auto task = [context, successCallback, failedCallback, imageSize, forceResize, skData = skData_,
@@ -225,7 +225,6 @@ void StaticImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& contex
 #else
                             std::shared_ptr<RSImage> image, std::shared_ptr<RSData> compressData) {
 #endif
-
             if (!image && !compressData.get()) {
                 ImageProvider::ProccessUploadResult(taskExecutor, imageSource, imageSize, nullptr,
                     "Image data may be broken or absent in upload callback.");

@@ -14,17 +14,17 @@
  */
 
 #include "ffmpeg_encoder_plugin.h"
+#include "avcodec_codec_name.h"
+#include "avcodec_log.h"
+#include "common/log.h"
+#include "meta/mime_type.h"
+#include "osal/utils/util.h"
 #include <cstring>
 #include <iostream>
-#include <vector>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
-#include <string_view>
-#include "osal/utils/util.h"
-#include "common/log.h"
-#include "avcodec_log.h"
-#include "avcodec_codec_name.h"
-#include "meta/mime_type.h"
+#include <vector>
 
 namespace {
 using namespace OHOS::Media;
@@ -32,7 +32,8 @@ using namespace OHOS::Media::Plugins;
 using namespace OHOS::Media::Plugins::Ffmpeg;
 using namespace OHOS::MediaAVCodec;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "FFmpegEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO,
+                                               "FFmpegEncoderPlugin"};
 
 std::vector<std::string_view> codecVec = {
     AVCodecCodecName::AUDIO_ENCODER_AAC_NAME,
@@ -41,48 +42,51 @@ std::vector<std::string_view> codecVec = {
 
 void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap);
 
-void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap)
-{
-    switch (index) {
-        case 0: // 0:aac
-            cap.SetMime(MimeType::AUDIO_AAC);
-            definition.name = AVCodecCodecName::AUDIO_ENCODER_AAC_NAME;
-            definition.SetCreator([](const std::string &name) -> std::shared_ptr<CodecPlugin> {
-                return std::make_shared<FFmpegAACEncoderPlugin>(name);
-            });
-            break;
-        case 1: // 1:flac
-            cap.SetMime(MimeType::AUDIO_FLAC);
-            definition.name = AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME;
-            definition.SetCreator([](const std::string &name) -> std::shared_ptr<CodecPlugin> {
-                return std::make_shared<FFmpegFlacEncoderPlugin>(name);
-            });
-            break;
-        default:
-            MEDIA_LOG_I("codec is not supported right now");
-    }
+void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap) {
+  switch (index) {
+  case 0: // 0:aac
+    cap.SetMime(MimeType::AUDIO_AAC);
+    definition.name = AVCodecCodecName::AUDIO_ENCODER_AAC_NAME;
+    definition.SetCreator(
+        [](const std::string &name) -> std::shared_ptr<CodecPlugin> {
+          return std::make_shared<FFmpegAACEncoderPlugin>(name);
+        });
+    break;
+  case 1: // 1:flac
+    cap.SetMime(MimeType::AUDIO_FLAC);
+    definition.name = AVCodecCodecName::AUDIO_ENCODER_FLAC_NAME;
+    definition.SetCreator(
+        [](const std::string &name) -> std::shared_ptr<CodecPlugin> {
+          return std::make_shared<FFmpegFlacEncoderPlugin>(name);
+        });
+    break;
+  default:
+    MEDIA_LOG_I("codec is not supported right now");
+  }
 }
 
-Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register> &reg)
-{
-    for (size_t i = 0; i < codecVec.size(); i++) {
-        CodecPluginDef definition;
-        definition.pluginType = PluginType::AUDIO_ENCODER;
-        definition.rank = 100; // 100:rank
-        Capability cap;
-        SetDefinition(i, definition, cap);
-        cap.AppendFixedKey<CodecMode>(Tag::MEDIA_CODEC_MODE, CodecMode::SOFTWARE);
-        definition.AddInCaps(cap);
-        // do not delete the codec in the deleter
-        if (reg->AddPlugin(definition) != Status::OK) {
-            AVCODEC_LOGD("register enc-plugin codecName:%{public}s failed", definition.name.c_str());
-        }
-        AVCODEC_LOGD("register enc-plugin codecName:%{public}s", definition.name.c_str());
+Status RegisterAudioEncoderPlugins(const std::shared_ptr<Register> &reg) {
+  for (size_t i = 0; i < codecVec.size(); i++) {
+    CodecPluginDef definition;
+    definition.pluginType = PluginType::AUDIO_ENCODER;
+    definition.rank = 100; // 100:rank
+    Capability cap;
+    SetDefinition(i, definition, cap);
+    cap.AppendFixedKey<CodecMode>(Tag::MEDIA_CODEC_MODE, CodecMode::SOFTWARE);
+    definition.AddInCaps(cap);
+    // do not delete the codec in the deleter
+    if (reg->AddPlugin(definition) != Status::OK) {
+      AVCODEC_LOGD("register enc-plugin codecName:%{public}s failed",
+                   definition.name.c_str());
     }
-    return Status::OK;
+    AVCODEC_LOGD("register enc-plugin codecName:%{public}s",
+                 definition.name.c_str());
+  }
+  return Status::OK;
 }
 
 void UnRegisterAudioEncoderPlugin() {}
 
-PLUGIN_DEFINITION(FFmpegAudioEncoders, LicenseType::LGPL, RegisterAudioEncoderPlugins, UnRegisterAudioEncoderPlugin);
+PLUGIN_DEFINITION(FFmpegAudioEncoders, LicenseType::LGPL,
+                  RegisterAudioEncoderPlugins, UnRegisterAudioEncoderPlugin);
 } // namespace

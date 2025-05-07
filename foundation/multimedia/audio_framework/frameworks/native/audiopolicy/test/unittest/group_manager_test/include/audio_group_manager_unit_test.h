@@ -16,35 +16,35 @@
 #ifndef AUDIO_MANAGER_UNIT_TEST_H
 #define AUDIO_MANAGER_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "audio_system_manager.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioGroupManagerUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
 
 class AudioManagerCallbackImpl : public AudioManagerCallback {
 public:
-    AudioManagerCallbackImpl() {}
-    ~AudioManagerCallbackImpl() {}
-    void OnInterrupt(const InterruptAction &interruptAction) override {}
+  AudioManagerCallbackImpl() {}
+  ~AudioManagerCallbackImpl() {}
+  void OnInterrupt(const InterruptAction &interruptAction) override {}
 };
 
 class AudioRingerModeCallbackTest : public AudioRingerModeCallback {
 public:
-    AudioRingerModeCallbackTest() {}
-    ~AudioRingerModeCallbackTest() {}
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override {};
+  AudioRingerModeCallbackTest() {}
+  ~AudioRingerModeCallbackTest() {}
+  void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override{};
 };
 } // namespace AudioStandard
 } // namespace OHOS

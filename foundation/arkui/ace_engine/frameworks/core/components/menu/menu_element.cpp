@@ -105,8 +105,8 @@ void MenuElement::OnTargetCallback(const ComposeId& id, const Offset& point)
     Size targetSize = targetRender->GetPaintSize();
     Offset targetGlobalOffset = targetRender->GetOffsetToStage() + targetRender->GetPaintPosition();
 
-    Offset targetRightBottom(targetGlobalOffset.GetX() + targetSize.Width(),
-        targetGlobalOffset.GetY() + targetSize.Height());
+    Offset targetRightBottom(
+        targetGlobalOffset.GetX() + targetSize.Width(), targetGlobalOffset.GetY() + targetSize.Height());
 
     popup->ShowDialog(stack, targetGlobalOffset, targetRightBottom, true);
 }
@@ -142,7 +142,7 @@ RefPtr<RenderBox> MenuElement::GetBoxRenderChild(const RefPtr<Element>& element)
             targetRender = boxElement->GetRenderNode();
             break;
         }
-        targetElement =  targetElement->GetChildren().front();
+        targetElement = targetElement->GetChildren().front();
     }
     return AceType::DynamicCast<RenderBox>(targetRender);
 }

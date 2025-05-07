@@ -22,15 +22,16 @@
 namespace OHOS {
 class IProducerListener : public IRemoteBroker {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"surf.IProducerListener");
-    IProducerListener() = default;
-    virtual ~IProducerListener() noexcept = default;
-    virtual GSError OnBufferReleased() = 0;
-    virtual GSError OnBufferReleasedWithFence(const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence) = 0;
-    enum {
-        ON_BUFFER_RELEASED = 0,
-        ON_BUFFER_RELEASED_WITH_FENCE = 1,
-    };
+  DECLARE_INTERFACE_DESCRIPTOR(u"surf.IProducerListener");
+  IProducerListener() = default;
+  virtual ~IProducerListener() noexcept = default;
+  virtual GSError OnBufferReleased() = 0;
+  virtual GSError OnBufferReleasedWithFence(const sptr<SurfaceBuffer> &buffer,
+                                            const sptr<SyncFence> &fence) = 0;
+  enum {
+    ON_BUFFER_RELEASED = 0,
+    ON_BUFFER_RELEASED_WITH_FENCE = 1,
+  };
 };
 } // namespace OHOS
 

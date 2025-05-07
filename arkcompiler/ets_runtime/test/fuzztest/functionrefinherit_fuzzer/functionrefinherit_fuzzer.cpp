@@ -25,37 +25,39 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-void FunctionRefInheritFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            return;
-        }
-        JSThread *thread = vm->GetJSThread();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        JSHandle<JSTaggedValue> set = env->GetBuiltinsSetFunction();
-        Local<FunctionRef> setLocal = JSNApiHelper::ToLocal<FunctionRef>(set);
-        JSHandle<JSTaggedValue> map = env->GetBuiltinsMapFunction();
-        Local<FunctionRef> mapLocal = JSNApiHelper::ToLocal<FunctionRef>(map);
-        JSHandle<JSTaggedValue> setPrototype(thread, JSHandle<JSFunction>::Cast(set)->GetFunctionPrototype());
-        JSHandle<JSTaggedValue> mapPrototype(thread, JSHandle<JSFunction>::Cast(map)->GetFunctionPrototype());
-        JSHandle<JSTaggedValue> mapPrototypeProto(thread, JSTaggedValue::GetPrototype(thread, mapPrototype));
-        JSTaggedValue::SameValue(setPrototype, mapPrototypeProto);
-        mapLocal->Inherit(vm, setLocal);
+void FunctionRefInheritFuzzTest([[maybe_unused]] const uint8_t *data,
+                                size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
-    return;
+    JSThread *thread = vm->GetJSThread();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    JSHandle<JSTaggedValue> set = env->GetBuiltinsSetFunction();
+    Local<FunctionRef> setLocal = JSNApiHelper::ToLocal<FunctionRef>(set);
+    JSHandle<JSTaggedValue> map = env->GetBuiltinsMapFunction();
+    Local<FunctionRef> mapLocal = JSNApiHelper::ToLocal<FunctionRef>(map);
+    JSHandle<JSTaggedValue> setPrototype(
+        thread, JSHandle<JSFunction>::Cast(set)->GetFunctionPrototype());
+    JSHandle<JSTaggedValue> mapPrototype(
+        thread, JSHandle<JSFunction>::Cast(map)->GetFunctionPrototype());
+    JSHandle<JSTaggedValue> mapPrototypeProto(
+        thread, JSTaggedValue::GetPrototype(thread, mapPrototype));
+    JSTaggedValue::SameValue(setPrototype, mapPrototypeProto);
+    mapLocal->Inherit(vm, setLocal);
+  }
+  JSNApi::DestroyJSVM(vm);
+  return;
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::FunctionRefInheritFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::FunctionRefInheritFuzzTest(data, size);
+  return 0;
 }

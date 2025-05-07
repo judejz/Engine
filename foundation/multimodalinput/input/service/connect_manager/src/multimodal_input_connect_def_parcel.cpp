@@ -22,27 +22,25 @@
 
 namespace OHOS {
 namespace MMI {
-bool ConnectReqParcel::Marshalling(Parcel& out) const
-{
-    WRITEINT32(out, data.moduleId);
-    return out.WriteString(data.clientName);
+bool ConnectReqParcel::Marshalling(Parcel &out) const {
+  WRITEINT32(out, data.moduleId);
+  return out.WriteString(data.clientName);
 }
 
-ConnectReqParcel *ConnectReqParcel::Unmarshalling(Parcel& in)
-{
-    auto* request = new (std::nothrow) ConnectReqParcel();
-    if (request == nullptr) {
-        return nullptr;
-    }
+ConnectReqParcel *ConnectReqParcel::Unmarshalling(Parcel &in) {
+  auto *request = new (std::nothrow) ConnectReqParcel();
+  if (request == nullptr) {
+    return nullptr;
+  }
 
-    if (!in.ReadInt32(request->data.moduleId)) {
-        delete request;
-        request = nullptr;
-        return nullptr;
-    }
+  if (!in.ReadInt32(request->data.moduleId)) {
+    delete request;
+    request = nullptr;
+    return nullptr;
+  }
 
-    request->data.clientName = in.ReadString();
-    return request;
+  request->data.clientName = in.ReadString();
+  return request;
 }
 } // namespace MMI
 } // namespace OHOS

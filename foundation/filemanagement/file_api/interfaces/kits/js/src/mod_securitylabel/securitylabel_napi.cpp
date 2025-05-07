@@ -21,31 +21,28 @@ namespace ModuleSecurityLabel {
 /***********************************************
  * Module export and register
  ***********************************************/
-napi_value SecurityLabelExport(napi_env env, napi_value exports)
-{
-    static napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("setSecurityLabel", SetSecurityLabel),
-        DECLARE_NAPI_FUNCTION("setSecurityLabelSync", SetSecurityLabelSync),
-        DECLARE_NAPI_FUNCTION("getSecurityLabel", GetSecurityLabel),
-        DECLARE_NAPI_FUNCTION("getSecurityLabelSync", GetSecurityLabelSync),
-    };
-    NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
-    return exports;
+napi_value SecurityLabelExport(napi_env env, napi_value exports) {
+  static napi_property_descriptor desc[] = {
+      DECLARE_NAPI_FUNCTION("setSecurityLabel", SetSecurityLabel),
+      DECLARE_NAPI_FUNCTION("setSecurityLabelSync", SetSecurityLabelSync),
+      DECLARE_NAPI_FUNCTION("getSecurityLabel", GetSecurityLabel),
+      DECLARE_NAPI_FUNCTION("getSecurityLabelSync", GetSecurityLabelSync),
+  };
+  NAPI_CALL(env, napi_define_properties(env, exports,
+                                        sizeof(desc) / sizeof(desc[0]), desc));
+  return exports;
 }
 
-static napi_module _module = {
-    .nm_version = 1,
-    .nm_flags = 0,
-    .nm_filename = nullptr,
-    .nm_register_func = SecurityLabelExport,
-    .nm_modname = "file.securityLabel",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+static napi_module _module = {.nm_version = 1,
+                              .nm_flags = 0,
+                              .nm_filename = nullptr,
+                              .nm_register_func = SecurityLabelExport,
+                              .nm_modname = "file.securityLabel",
+                              .nm_priv = ((void *)0),
+                              .reserved = {0}};
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&_module);
 }
 } // namespace ModuleSecurityLabel
 } // namespace FileManagement

@@ -14,10 +14,12 @@
  */
 
 #include "napi_web_async_controller.h"
+
+#include <memory>
+
 #include "nweb.h"
 #include "nweb_helper.h"
 #include "nweb_store_web_archive_callback.h"
-#include <memory>
 
 #undef LOG_TAG
 #define LOG_TAG "NapiWebAsyncController"
@@ -33,8 +35,7 @@ napi_value NapiWebAsyncController::Init(napi_env env, napi_value exports)
 {
     const std::string WEB_ASYNC_CLIENT_CLASS_NAME = "WebAsyncController";
     napi_property_descriptor properties[] = {
-        {"storeWebArchive", nullptr, JS_StoreWebArchive, nullptr, nullptr, nullptr,
-         napi_default, nullptr},
+        { "storeWebArchive", nullptr, JS_StoreWebArchive, nullptr, nullptr, nullptr, napi_default, nullptr },
     };
     napi_value constructor = nullptr;
     napi_define_class(env, WEB_ASYNC_CLIENT_CLASS_NAME.c_str(), WEB_ASYNC_CLIENT_CLASS_NAME.length(),
@@ -45,14 +46,14 @@ napi_value NapiWebAsyncController::Init(napi_env env, napi_value exports)
     return exports;
 }
 
-napi_value NapiWebAsyncController::StoreWebArchiveInternal(napi_env env, napi_callback_info cbinfo,
-    const std::string &baseName, bool autoName)
+napi_value NapiWebAsyncController::StoreWebArchiveInternal(
+    napi_env env, napi_callback_info cbinfo, const std::string& baseName, bool autoName)
 {
     napi_value thisVar = nullptr;
     size_t argc = 1;
     size_t argcPromise = 2;
     size_t argcCallback = 3;
-    napi_value argv[3] = {0};
+    napi_value argv[3] = { 0 };
 
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -60,8 +61,8 @@ napi_value NapiWebAsyncController::StoreWebArchiveInternal(napi_env env, napi_ca
     napi_get_cb_info(env, cbinfo, &argc, argv, &thisVar, nullptr);
 
     // Get the native object of NapiWebAsyncController.
-    NapiWebAsyncController *webAsyncController = nullptr;
-    napi_unwrap(env, thisVar, (void **)&webAsyncController);
+    NapiWebAsyncController* webAsyncController = nullptr;
+    napi_unwrap(env, thisVar, (void**)&webAsyncController);
 
     if (!webAsyncController) {
         return result;
@@ -98,7 +99,7 @@ napi_value NapiWebAsyncController::JS_StoreWebArchive(napi_env env, napi_callbac
     size_t argc = 1;
     size_t argcPromise = 2;
     size_t argcCallback = 3;
-    napi_value argv[3] = {0};
+    napi_value argv[3] = { 0 };
 
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
@@ -145,9 +146,9 @@ napi_value NapiWebAsyncController::JS_StoreWebArchive(napi_env env, napi_callbac
 napi_value NapiWebAsyncController::JS_NapiWebAsyncController(napi_env env, napi_callback_info info)
 {
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
     napi_valuetype valueType;
@@ -172,7 +173,7 @@ napi_value NapiWebAsyncController::JS_NapiWebAsyncController(napi_env env, napi_
     int32_t nwebId = -1;
     napi_get_value_int32(env, result, &nwebId);
 
-    NapiWebAsyncController *webAsyncController = new (std::nothrow) NapiWebAsyncController(env, thisVar, nwebId);
+    NapiWebAsyncController* webAsyncController = new (std::nothrow) NapiWebAsyncController(env, thisVar, nwebId);
     if (webAsyncController == nullptr) {
         HILOG_ERROR(LOG_APP, "new webAsyncController failed");
         return nullptr;
@@ -180,8 +181,8 @@ napi_value NapiWebAsyncController::JS_NapiWebAsyncController(napi_env env, napi_
 
     napi_wrap(
         env, thisVar, webAsyncController,
-        [](napi_env env, void *data, void *hint) {
-            NapiWebAsyncController *webAsyncController = static_cast<NapiWebAsyncController *>(data);
+        [](napi_env env, void* data, void* hint) {
+            NapiWebAsyncController* webAsyncController = static_cast<NapiWebAsyncController*>(data);
             delete webAsyncController;
         },
         nullptr, nullptr);
@@ -191,8 +192,8 @@ napi_value NapiWebAsyncController::JS_NapiWebAsyncController(napi_env env, napi_
 
 NapiWebAsyncController::NapiWebAsyncController(napi_env env, napi_value thisVar, int32_t nwebId) : nwebId_(nwebId) {}
 
-void NapiWebAsyncController::StoreWebArchiveCallback(const std::string &baseName, bool autoName, napi_env env,
-    napi_ref jsCallback)
+void NapiWebAsyncController::StoreWebArchiveCallback(
+    const std::string& baseName, bool autoName, napi_env env, napi_ref jsCallback)
 {
     std::shared_ptr<NWeb> nweb = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb) {
@@ -243,8 +244,8 @@ void NapiWebAsyncController::StoreWebArchiveCallback(const std::string &baseName
     return;
 }
 
-void NapiWebAsyncController::StoreWebArchivePromise(const std::string &baseName, bool autoName, napi_env env,
-    napi_deferred deferred)
+void NapiWebAsyncController::StoreWebArchivePromise(
+    const std::string& baseName, bool autoName, napi_env env, napi_deferred deferred)
 {
     std::shared_ptr<NWeb> nweb = NWebHelper::Instance().GetNWeb(nwebId_);
     if (!nweb) {

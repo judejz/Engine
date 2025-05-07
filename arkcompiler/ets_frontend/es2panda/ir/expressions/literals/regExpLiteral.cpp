@@ -18,47 +18,46 @@
 #include <binder/variable.h>
 #include <compiler/core/pandagen.h>
 #include <compiler/core/regScope.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
 void RegExpLiteral::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void RegExpLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "RegExpLiteral"}, {"source", pattern_}, {"flags", flags_}});
+void RegExpLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "RegExpLiteral"}, {"source", pattern_}, {"flags", flags_}});
 }
 
-void RegExpLiteral::Compile(compiler::PandaGen *pg) const
-{
-    compiler::RegScope rs(pg);
-    /* [ ctor, newTarget, regexpPattern(, regexpFlags) ] */
-    compiler::VReg ctor = pg->AllocReg();
-    compiler::VReg pattern = pg->AllocReg();
-    size_t argCount = 2;
+void RegExpLiteral::Compile(compiler::PandaGen *pg) const {
+  compiler::RegScope rs(pg);
+  /* [ ctor, newTarget, regexpPattern(, regexpFlags) ] */
+  compiler::VReg ctor = pg->AllocReg();
+  compiler::VReg pattern = pg->AllocReg();
+  size_t argCount = 2;
 
-    pg->TryLoadGlobalByName(this, "RegExp");
-    pg->StoreAccumulator(this, ctor);
+  pg->TryLoadGlobalByName(this, "RegExp");
+  pg->StoreAccumulator(this, ctor);
 
-    pg->LoadAccumulatorString(this, pattern_);
-    pg->StoreAccumulator(this, pattern);
+  pg->LoadAccumulatorString(this, pattern_);
+  pg->StoreAccumulator(this, pattern);
 
-    if (!flags_.Empty()) {
-        compiler::VReg flag = pg->AllocReg();
-        pg->LoadAccumulatorString(this, flags_);
-        pg->StoreAccumulator(this, flag);
-        argCount++;
-    }
+  if (!flags_.Empty()) {
+    compiler::VReg flag = pg->AllocReg();
+    pg->LoadAccumulatorString(this, flags_);
+    pg->StoreAccumulator(this, flag);
+    argCount++;
+  }
 
-    pg->NewObject(this, ctor, argCount);
+  pg->NewObject(this, ctor, argCount);
 }
 
-checker::Type *RegExpLiteral::Check(checker::Checker *checker) const
-{
-    return checker->GlobalAnyType();
+checker::Type *RegExpLiteral::Check(checker::Checker *checker) const {
+  return checker->GlobalAnyType();
 }
 
-void RegExpLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void RegExpLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

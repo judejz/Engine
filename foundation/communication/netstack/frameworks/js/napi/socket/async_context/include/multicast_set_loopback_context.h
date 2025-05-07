@@ -25,28 +25,28 @@
 namespace OHOS::NetStack::Socket {
 class MulticastSetLoopbackContext final : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(MulticastSetLoopbackContext);
+  DISALLOW_COPY_AND_MOVE(MulticastSetLoopbackContext);
 
-    MulticastSetLoopbackContext() = delete;
+  MulticastSetLoopbackContext() = delete;
 
-    MulticastSetLoopbackContext(napi_env env, EventManager *manager);
+  MulticastSetLoopbackContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    void SetLoopbackMode(bool mode);
+  void SetLoopbackMode(bool mode);
 
-    bool GetLoopbackMode() const;
+  bool GetLoopbackMode() const;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    bool isLoopback_ = false;
+  bool isLoopback_ = false;
 };
 } // namespace OHOS::NetStack::Socket
 

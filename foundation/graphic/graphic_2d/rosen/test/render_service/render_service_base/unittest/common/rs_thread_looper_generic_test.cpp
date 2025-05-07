@@ -16,7 +16,6 @@
 #include "gtest/gtest.h"
 
 #include "common/rs_thread_looper.h"
-
 #include "common/rs_thread_looper_generic.h"
 
 using namespace testing;

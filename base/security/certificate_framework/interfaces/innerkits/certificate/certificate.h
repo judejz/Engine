@@ -23,16 +23,16 @@
 typedef struct HcfCertificate HcfCertificate;
 
 struct HcfCertificate {
-    struct CfObjectBase base;
+  struct CfObjectBase base;
 
-    /** Verify that this certificate corresponding to the specified public key. */
-    CfResult (*verify)(HcfCertificate *self, void *key);
+  /** Verify that this certificate corresponding to the specified public key. */
+  CfResult (*verify)(HcfCertificate *self, void *key);
 
-    /** Get the serialized cert data.*/
-    CfResult (*getEncoded)(HcfCertificate *self, CfEncodingBlob *encodedByte);
+  /** Get the serialized cert data.*/
+  CfResult (*getEncoded)(HcfCertificate *self, CfEncodingBlob *encodedByte);
 
-    /** Get the public key from this certificate. */
-    CfResult (*getPublicKey)(HcfCertificate *self, void **keyOut);
+  /** Get the public key from this certificate. */
+  CfResult (*getPublicKey)(HcfCertificate *self, void **keyOut);
 };
 
 #endif // CF_CERTIFICATE_H

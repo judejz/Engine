@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Float, Object, IFloat);
 
-ErrCode Float::GetValue(float &value) /* [out] */
+ErrCode Float::GetValue(float& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Float::GetValue(float &value) /* [out] */
     return ERR_OK;
 }
 
-bool Float::Equals(IObject &other) /* [in] */
+bool Float::Equals(IObject& other) /* [in] */
 {
-    Float *otherObj = static_cast<Float *>(IFloat::Query(&other));
+    Float* otherObj = static_cast<Float*>(IFloat::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -44,14 +44,14 @@ sptr<IFloat> Float::Box(float value) /* [in] */
     return object;
 }
 
-float Float::Unbox(IFloat *object) /* [in] */
+float Float::Unbox(IFloat* object) /* [in] */
 {
     float value;
     object->GetValue(value);
     return value;
 }
 
-sptr<IFloat> Float::Parse(const std::string &str) /* [in] */
+sptr<IFloat> Float::Parse(const std::string& str) /* [in] */
 {
     sptr<IFloat> object;
     std::size_t idx;
@@ -61,5 +61,5 @@ sptr<IFloat> Float::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

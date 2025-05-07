@@ -30,14 +30,15 @@ public:
      * @param moduleName Indicates the specified module name.
      * @param srcEntrance Indicates the abilityStage source path.
      */
-    AbilityStageMonitor(const std::string &moduleName, const std::string &srcEntrance)
-        : IAbilityStageMonitor(moduleName, srcEntrance) {}
+    AbilityStageMonitor(const std::string& moduleName, const std::string& srcEntrance)
+        : IAbilityStageMonitor(moduleName, srcEntrance)
+    {}
 
     /**
      * Default deconstructor used to deconstruct.
      */
     ~AbilityStageMonitor() = default;
 };
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_STAGE_MONITOR_H
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_STAGE_MONITOR_H

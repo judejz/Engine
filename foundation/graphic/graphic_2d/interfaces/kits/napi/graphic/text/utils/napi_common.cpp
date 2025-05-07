@@ -42,7 +42,7 @@ napi_value NapiThrowError(napi_env env, TextErrorCode err, const std::string& me
     return NapiGetUndefined(env);
 }
 
-bool OnMakeFontFamilies(napi_env& env, napi_value jsValue, std::vector<std::string> &fontFamilies)
+bool OnMakeFontFamilies(napi_env& env, napi_value jsValue, std::vector<std::string>& fontFamilies)
 {
     if (jsValue == nullptr) {
         return false;
@@ -132,7 +132,7 @@ void ParsePartTextStyle(napi_env env, napi_value argValue, TextStyle& textStyle)
     uint32_t fontStyle = 0;
     if (tempValue != nullptr && napi_get_value_uint32(env, tempValue, &fontStyle) == napi_ok) {
         textStyle.fontStyle = FontStyle(fontStyle);
-        
+
         // Let OBLIQUE be equal to ITALIC, it's a temp modify.
         if (textStyle.fontStyle == FontStyle::OBLIQUE) {
             textStyle.fontStyle = FontStyle::ITALIC;
@@ -161,7 +161,7 @@ void ParsePartTextStyle(napi_env env, napi_value argValue, TextStyle& textStyle)
     }
     napi_get_named_property(env, argValue, "ellipsisMode", &tempValue);
     uint32_t ellipsisModal = 0;
-    if (tempValue != nullptr && napi_get_value_uint32(env, tempValue, &ellipsisModal)== napi_ok) {
+    if (tempValue != nullptr && napi_get_value_uint32(env, tempValue, &ellipsisModal) == napi_ok) {
         textStyle.ellipsisModal = EllipsisModal(ellipsisModal);
     }
     napi_get_named_property(env, argValue, "locale", &tempValue);
@@ -190,8 +190,7 @@ void ReceiveFontFeature(napi_env env, napi_value argValue, TextStyle& textStyle)
     napi_value allFeatureValue = nullptr;
     napi_get_named_property(env, argValue, "fontFeatures", &allFeatureValue);
     uint32_t arrayLength = 0;
-    if (napi_get_array_length(env, allFeatureValue, &arrayLength) != napi_ok ||
-        !arrayLength) {
+    if (napi_get_array_length(env, allFeatureValue, &arrayLength) != napi_ok || !arrayLength) {
         TEXT_LOGE("The parameter of font features is unvaild");
         return;
     }
@@ -226,8 +225,7 @@ void ReceiveFontVariation(napi_env env, napi_value argValue, TextStyle& textStyl
     napi_value allVariationValue = nullptr;
     napi_get_named_property(env, argValue, "fontVariations", &allVariationValue);
     uint32_t arrayLength = 0;
-    if (napi_get_array_length(env, allVariationValue, &arrayLength) != napi_ok ||
-        !arrayLength) {
+    if (napi_get_array_length(env, allVariationValue, &arrayLength) != napi_ok || !arrayLength) {
         TEXT_LOGE("The parameter of font variations is unvaild");
         return;
     }
@@ -548,16 +546,16 @@ napi_value CreateTextStyleJsValue(napi_env env, TextStyle textStyle)
     napi_value objValue = nullptr;
     napi_create_object(env, &objValue);
     if (objValue != nullptr) {
-        napi_set_named_property(env, objValue, "decoration", CreateJsNumber(
-            env, static_cast<uint32_t>(textStyle.decoration)));
-        napi_set_named_property(env, objValue, "color", CreateJsNumber(env,
-            (uint32_t)textStyle.color.CastToColorQuad()));
-        napi_set_named_property(env, objValue, "fontWeight", CreateJsNumber(
-            env, static_cast<uint32_t>(textStyle.fontWeight)));
-        napi_set_named_property(env, objValue, "fontStyle", CreateJsNumber(
-            env, static_cast<uint32_t>(textStyle.fontStyle)));
-        napi_set_named_property(env, objValue, "baseline", CreateJsNumber(
-            env, static_cast<uint32_t>(textStyle.baseline)));
+        napi_set_named_property(
+            env, objValue, "decoration", CreateJsNumber(env, static_cast<uint32_t>(textStyle.decoration)));
+        napi_set_named_property(
+            env, objValue, "color", CreateJsNumber(env, (uint32_t)textStyle.color.CastToColorQuad()));
+        napi_set_named_property(
+            env, objValue, "fontWeight", CreateJsNumber(env, static_cast<uint32_t>(textStyle.fontWeight)));
+        napi_set_named_property(
+            env, objValue, "fontStyle", CreateJsNumber(env, static_cast<uint32_t>(textStyle.fontStyle)));
+        napi_set_named_property(
+            env, objValue, "baseline", CreateJsNumber(env, static_cast<uint32_t>(textStyle.baseline)));
         napi_set_named_property(env, objValue, "fontFamilies", CreateArrayStringJsValue(env, textStyle.fontFamilies));
         napi_set_named_property(env, objValue, "fontSize", CreateJsNumber(env, textStyle.fontSize));
         napi_set_named_property(env, objValue, "letterSpacing", CreateJsNumber(env, textStyle.letterSpacing));
@@ -566,8 +564,8 @@ napi_value CreateTextStyleJsValue(napi_env env, TextStyle textStyle)
         napi_set_named_property(env, objValue, "halfLeading", CreateJsValue(env, textStyle.halfLeading));
         napi_set_named_property(env, objValue, "heightOnly", CreateJsValue(env, textStyle.heightOnly));
         napi_set_named_property(env, objValue, "ellipsis", CreateStringJsValue(env, textStyle.ellipsis));
-        napi_set_named_property(env, objValue, "ellipsisMode", CreateJsNumber(
-            env, static_cast<uint32_t>(textStyle.ellipsisModal)));
+        napi_set_named_property(
+            env, objValue, "ellipsisMode", CreateJsNumber(env, static_cast<uint32_t>(textStyle.ellipsisModal)));
         napi_set_named_property(env, objValue, "locale", CreateJsValue(env, textStyle.locale));
     }
     return objValue;
@@ -580,7 +578,7 @@ struct NapiMap {
 
 static NapiMap CreateNapiMap(napi_env env)
 {
-    NapiMap res = {nullptr, nullptr};
+    NapiMap res = { nullptr, nullptr };
     napi_valuetype value_type;
 
     napi_value global = nullptr;
@@ -625,7 +623,7 @@ static bool NapiMapSet(napi_env env, NapiMap& map, uint32_t key, const RunMetric
     if (!keyValue || !runMetricsValue) {
         return false;
     }
-    napi_value args[2] = {keyValue, runMetricsValue};
+    napi_value args[2] = { keyValue, runMetricsValue };
     napi_status status = napi_call_function(env, map.instance, map.set_function, 2, args, nullptr);
     if (status != napi_ok) {
         return false;
@@ -636,7 +634,7 @@ static bool NapiMapSet(napi_env env, NapiMap& map, uint32_t key, const RunMetric
 napi_value ConvertMapToNapiMap(napi_env env, const std::map<size_t, RunMetrics>& map)
 {
     auto mapReturn = CreateNapiMap(env);
-    for (const auto &[key, val] : map) {
+    for (const auto& [key, val] : map) {
         NapiMapSet(env, mapReturn, static_cast<uint32_t>(key), val);
     }
     return mapReturn.instance;
@@ -659,14 +657,14 @@ napi_value CreateFontMetricsJsValue(napi_env env, Drawing::FontMetrics& fontMetr
         napi_set_named_property(env, objValue, "xMax", CreateJsNumber(env, fontMetrics.fXMax));
         napi_set_named_property(env, objValue, "xHeight", CreateJsNumber(env, fontMetrics.fXHeight));
         napi_set_named_property(env, objValue, "capHeight", CreateJsNumber(env, fontMetrics.fCapHeight));
-        napi_set_named_property(env, objValue, "underlineThickness", CreateJsNumber(env,
-            fontMetrics.fUnderlineThickness));
-        napi_set_named_property(env, objValue, "underlinePosition", CreateJsNumber(env,
-            fontMetrics.fUnderlinePosition));
-        napi_set_named_property(env, objValue, "strikethroughThickness", CreateJsNumber(env,
-            fontMetrics.fStrikeoutThickness));
-        napi_set_named_property(env, objValue, "strikethroughPosition", CreateJsNumber(env,
-            fontMetrics.fStrikeoutPosition));
+        napi_set_named_property(
+            env, objValue, "underlineThickness", CreateJsNumber(env, fontMetrics.fUnderlineThickness));
+        napi_set_named_property(
+            env, objValue, "underlinePosition", CreateJsNumber(env, fontMetrics.fUnderlinePosition));
+        napi_set_named_property(
+            env, objValue, "strikethroughThickness", CreateJsNumber(env, fontMetrics.fStrikeoutThickness));
+        napi_set_named_property(
+            env, objValue, "strikethroughPosition", CreateJsNumber(env, fontMetrics.fStrikeoutPosition));
     }
     return objValue;
 }
@@ -688,14 +686,12 @@ napi_value GetFontMetricsAndConvertToJsValue(napi_env env, Drawing::FontMetrics*
         napi_set_named_property(env, objValue, "xMax", CreateJsNumber(env, metrics->fXMax));
         napi_set_named_property(env, objValue, "xHeight", CreateJsNumber(env, metrics->fXHeight));
         napi_set_named_property(env, objValue, "capHeight", CreateJsNumber(env, metrics->fCapHeight));
-        napi_set_named_property(env, objValue, "underlineThickness", CreateJsNumber(env,
-            metrics->fUnderlineThickness));
-        napi_set_named_property(env, objValue, "underlinePosition", CreateJsNumber(env,
-            metrics->fUnderlinePosition));
-        napi_set_named_property(env, objValue, "strikethroughThickness", CreateJsNumber(env,
-            metrics->fStrikeoutThickness));
-        napi_set_named_property(env, objValue, "strikethroughPosition", CreateJsNumber(env,
-            metrics->fStrikeoutPosition));
+        napi_set_named_property(env, objValue, "underlineThickness", CreateJsNumber(env, metrics->fUnderlineThickness));
+        napi_set_named_property(env, objValue, "underlinePosition", CreateJsNumber(env, metrics->fUnderlinePosition));
+        napi_set_named_property(
+            env, objValue, "strikethroughThickness", CreateJsNumber(env, metrics->fStrikeoutThickness));
+        napi_set_named_property(
+            env, objValue, "strikethroughPosition", CreateJsNumber(env, metrics->fStrikeoutPosition));
     }
     return objValue;
 }

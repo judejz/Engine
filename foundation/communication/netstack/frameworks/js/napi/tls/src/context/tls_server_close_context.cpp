@@ -27,38 +27,41 @@ namespace NetStack {
 namespace TlsSocketServer {
 static constexpr std::string_view PARSE_ERROR = "data is not int";
 
-TLSServerCloseContext::TLSServerCloseContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSServerCloseContext::TLSServerCloseContext(napi_env env,
+                                             EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void TLSServerCloseContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
-    if (paramsCount == TlsSocket::PARAM_JUST_OPTIONS) {
-        SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_0]) == napi_ok);
-        return;
-    }
-    if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+void TLSServerCloseContext::ParseParams(napi_value *params,
+                                        size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
+  if (paramsCount == TlsSocket::PARAM_JUST_OPTIONS) {
+    SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_0]) == napi_ok);
+    return;
+  }
+  if (paramsCount == TlsSocket::PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[TlsSocket::ARG_INDEX_1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool TLSServerCloseContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == TlsSocket::PARAM_JUST_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) != napi_function) {
-            NETSTACK_LOGE("first param is not function");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
-            return false;
-        }
-        return true;
-    } else if (paramsCount == TlsSocket::PARAM_NONE) {
-        return true;
+bool TLSServerCloseContext::CheckParamsType(napi_value *params,
+                                            size_t paramsCount) {
+  if (paramsCount == TlsSocket::PARAM_JUST_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) !=
+        napi_function) {
+      NETSTACK_LOGE("first param is not function");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR.data());
+      return false;
     }
-    return false;
+    return true;
+  } else if (paramsCount == TlsSocket::PARAM_NONE) {
+    return true;
+  }
+  return false;
 }
 } // namespace TlsSocketServer
 } // namespace NetStack

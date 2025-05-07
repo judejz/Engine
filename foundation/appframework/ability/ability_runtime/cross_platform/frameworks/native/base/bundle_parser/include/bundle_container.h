@@ -44,6 +44,7 @@ public:
     void SetAppCodePath(const std::string& codePath);
     void SetPidAndUid(int32_t pid, int32_t uid);
     std::string GetBundleName() const;
+
 private:
     std::shared_ptr<InnerBundleInfo> bundleInfo_ = nullptr;
 };

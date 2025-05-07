@@ -19,8 +19,8 @@
 #include "base/utils/macros.h"
 #include "core/common/container.h"
 #include "core/components/common/layout/constants.h"
-#include "core/pipeline/base/component_group.h"
 #include "core/focus/focus_node.h"
+#include "core/pipeline/base/component_group.h"
 #include "core/pipeline/base/component_group_element.h"
 
 namespace OHOS::Ace {

@@ -24,33 +24,38 @@ namespace OHOS {
 namespace Media {
 class MediaDataCallback : public IMediaDataSource, public NoCopyable {
 public:
-    explicit MediaDataCallback(const sptr<IStandardMediaDataSource> &ipcProxy);
-    virtual ~MediaDataCallback();
+  explicit MediaDataCallback(const sptr<IStandardMediaDataSource> &ipcProxy);
+  virtual ~MediaDataCallback();
 
-    int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos = -1) override;
-    int32_t GetSize(int64_t &size) override;
+  int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length,
+                 int64_t pos = -1) override;
+  int32_t GetSize(int64_t &size) override;
 
-    // This interface has been deprecated
-    int32_t ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
-    // This interface has been deprecated
-    int32_t ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
+  // This interface has been deprecated
+  int32_t ReadAt(int64_t pos, uint32_t length,
+                 const std::shared_ptr<AVSharedMemory> &mem) override;
+  // This interface has been deprecated
+  int32_t ReadAt(uint32_t length,
+                 const std::shared_ptr<AVSharedMemory> &mem) override;
+
 private:
-    sptr<IStandardMediaDataSource> callbackProxy_ = nullptr;
+  sptr<IStandardMediaDataSource> callbackProxy_ = nullptr;
 };
 
-class MediaDataSourceProxy : public IRemoteProxy<IStandardMediaDataSource>, public NoCopyable {
+class MediaDataSourceProxy : public IRemoteProxy<IStandardMediaDataSource>,
+                             public NoCopyable {
 public:
-    explicit MediaDataSourceProxy(const sptr<IRemoteObject> &impl);
-    virtual ~MediaDataSourceProxy();
+  explicit MediaDataSourceProxy(const sptr<IRemoteObject> &impl);
+  virtual ~MediaDataSourceProxy();
 
-    int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos = -1,
-        bool isHistreamer = false) override;
-    int32_t GetSize(int64_t &size) override;
+  int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length,
+                 int64_t pos = -1, bool isHistreamer = false) override;
+  int32_t GetSize(int64_t &size) override;
 
 private:
-    class BufferCache;
-    std::unique_ptr<BufferCache> BufferCache_;
-    static inline BrokerDelegator<MediaDataSourceProxy> delegator_;
+  class BufferCache;
+  std::unique_ptr<BufferCache> BufferCache_;
+  static inline BrokerDelegator<MediaDataSourceProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

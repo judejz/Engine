@@ -16,18 +16,20 @@
 #define DISTRIBUTED_DB_LOG_PRINT_H
 
 #if defined _WIN32
-    #ifndef RUNNING_ON_WIN
-        #define RUNNING_ON_WIN
-    #endif
+#ifndef RUNNING_ON_WIN
+#define RUNNING_ON_WIN
+#endif
 #else
-    #ifndef RUNNING_ON_LINUX
-        #define RUNNING_ON_LINUX
-    #endif
+#ifndef RUNNING_ON_LINUX
+#define RUNNING_ON_LINUX
+#endif
 #endif
 
 #include "hilog/log.h"
 
-static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001630, "DistributedDB[TEST]" };
-#define MST_LOG(fmt, ...) \
-    OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%s: " fmt, __FUNCTION__, ##__VA_ARGS__)
+static constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {
+    LOG_CORE, 0xD001630, "DistributedDB[TEST]"};
+#define MST_LOG(fmt, ...)                                                      \
+  OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%s: " fmt, __FUNCTION__,            \
+                               ##__VA_ARGS__)
 #endif

@@ -17,7 +17,9 @@
 #define PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H
 
 #include <memory>
+
 #include "ability_access_ctrl_ios.h"
+
 #include "plugins/ability_access_ctrl/ability_access_ctrl.h"
 
 namespace OHOS::Plugin {
@@ -31,7 +33,7 @@ public:
     bool CheckPermission(const std::string& permission) override;
     void RequestPermissions(
         const std::vector<std::string>& permissions, RequestPermissionCallback callback, void* data) override;
-    void RequestPermission(const std::string& permission, CallbackInfo *cbInfo, bool isLast);
+    void RequestPermission(const std::string& permission, CallbackInfo* cbInfo, bool isLast);
 };
 } // namespace OHOS::Plugin
-#endif  // PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H
+#endif // PLUGINS_IOS_ABILITYACCESSCTRL_ABILITY_ACCESS_CTRL_IMPL_H

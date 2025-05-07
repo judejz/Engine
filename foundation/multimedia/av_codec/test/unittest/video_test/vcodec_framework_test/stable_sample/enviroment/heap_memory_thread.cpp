@@ -23,46 +23,45 @@ constexpr size_t MAX_HEAPNUM = 512;
 
 namespace OHOS {
 namespace MediaAVCodec {
-HeapMemoryThread::HeapMemoryThread()
-{
-    heapMemoryLoop_ = make_unique<thread>(&HeapMemoryThread::HeapMemoryLoop, this);
+HeapMemoryThread::HeapMemoryThread() {
+  heapMemoryLoop_ =
+      make_unique<thread>(&HeapMemoryThread::HeapMemoryLoop, this);
 
-    std::string name = "heap_memory_thread";
-    pthread_setname_np(heapMemoryLoop_->native_handle(), name.substr(0, 15).c_str()); // 15: max thread name
+  std::string name = "heap_memory_thread";
+  pthread_setname_np(heapMemoryLoop_->native_handle(),
+                     name.substr(0, 15).c_str()); // 15: max thread name
 }
 
-HeapMemoryThread::~HeapMemoryThread()
-{
-    isStopLoop_ = true;
-    if (heapMemoryLoop_ != nullptr && heapMemoryLoop_->joinable()) {
-        heapMemoryLoop_->join();
-    }
+HeapMemoryThread::~HeapMemoryThread() {
+  isStopLoop_ = true;
+  if (heapMemoryLoop_ != nullptr && heapMemoryLoop_->joinable()) {
+    heapMemoryLoop_->join();
+  }
 }
 
-void HeapMemoryThread::HeapMemoryLoop() const
-{
-    queue<uint8_t *> memoryList;
-    while (!isStopLoop_) {
-        uint8_t *memory = new uint8_t[sizeof(OH_AVMemory)];
-        uint8_t *buffer = new uint8_t[sizeof(OH_AVBuffer)];
-        uint8_t *format = new uint8_t[sizeof(OH_AVFormat)];
-        memset_s(memory, sizeof(OH_AVMemory), 0, sizeof(OH_AVMemory));
-        memset_s(buffer, sizeof(OH_AVBuffer), 0, sizeof(OH_AVBuffer));
-        memset_s(format, sizeof(OH_AVFormat), 0, sizeof(OH_AVFormat));
-        while (memoryList.size() >= MAX_HEAPNUM) {
-            uint8_t *memoryFront = memoryList.front();
-            delete memoryFront;
-            memoryList.pop();
-        }
-        memoryList.push(memory);
-        memoryList.push(buffer);
-        memoryList.push(format);
+void HeapMemoryThread::HeapMemoryLoop() const {
+  queue<uint8_t *> memoryList;
+  while (!isStopLoop_) {
+    uint8_t *memory = new uint8_t[sizeof(OH_AVMemory)];
+    uint8_t *buffer = new uint8_t[sizeof(OH_AVBuffer)];
+    uint8_t *format = new uint8_t[sizeof(OH_AVFormat)];
+    memset_s(memory, sizeof(OH_AVMemory), 0, sizeof(OH_AVMemory));
+    memset_s(buffer, sizeof(OH_AVBuffer), 0, sizeof(OH_AVBuffer));
+    memset_s(format, sizeof(OH_AVFormat), 0, sizeof(OH_AVFormat));
+    while (memoryList.size() >= MAX_HEAPNUM) {
+      uint8_t *memoryFront = memoryList.front();
+      delete memoryFront;
+      memoryList.pop();
     }
-    while (!memoryList.empty()) {
-        uint8_t *memoryFront = memoryList.front();
-        delete memoryFront;
-        memoryList.pop();
-    }
+    memoryList.push(memory);
+    memoryList.push(buffer);
+    memoryList.push(format);
+  }
+  while (!memoryList.empty()) {
+    uint8_t *memoryFront = memoryList.front();
+    delete memoryFront;
+    memoryList.pop();
+  }
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

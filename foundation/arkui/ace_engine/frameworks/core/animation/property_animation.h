@@ -19,8 +19,8 @@
 #include <functional>
 #include <list>
 
-#include "core/animation/curve.h"
 #include "core/animation/animatable.h"
+#include "core/animation/curve.h"
 #include "core/animation/interpolator.h"
 
 namespace OHOS::Ace {

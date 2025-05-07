@@ -37,78 +37,83 @@ enum class RelationType { COMPARABLE, ASSIGNABLE, IDENTICAL };
 
 class RelationKey {
 public:
-    uint64_t sourceId;
-    uint64_t targetId;
+  uint64_t sourceId;
+  uint64_t targetId;
 };
 
 class RelationKeyHasher {
 public:
-    size_t operator()(const RelationKey &key) const noexcept
-    {
-        return static_cast<size_t>(key.sourceId ^ key.targetId);
-    }
+  size_t operator()(const RelationKey &key) const noexcept {
+    return static_cast<size_t>(key.sourceId ^ key.targetId);
+  }
 };
 
 class RelationKeyComparator {
 public:
-    bool operator()(const RelationKey &lhs, const RelationKey &rhs) const
-    {
-        return lhs.sourceId == rhs.sourceId && lhs.targetId == rhs.targetId;
-    }
+  bool operator()(const RelationKey &lhs, const RelationKey &rhs) const {
+    return lhs.sourceId == rhs.sourceId && lhs.targetId == rhs.targetId;
+  }
 };
 
 class RealtionEntry {
 public:
-    RelationResult result;
-    RelationType type;
+  RelationResult result;
+  RelationType type;
 };
 
-using RelationMap = std::unordered_map<RelationKey, RealtionEntry, RelationKeyHasher, RelationKeyComparator>;
+using RelationMap =
+    std::unordered_map<RelationKey, RealtionEntry, RelationKeyHasher,
+                       RelationKeyComparator>;
 
 class RelationHolder {
 public:
-    RelationMap cached;
-    RelationType type {};
+  RelationMap cached;
+  RelationType type{};
 };
 
 class AsSrc {
 public:
-    explicit AsSrc(const Type *type) : type_(const_cast<Type *>(type)) {}
+  explicit AsSrc(const Type *type) : type_(const_cast<Type *>(type)) {}
 
-    const Type *GetType() const;
+  const Type *GetType() const;
 
 private:
-    Type *type_;
+  Type *type_;
 };
 
-using TypeErrorMessageElement = std::variant<const Type *, AsSrc, char *, util::StringView, lexer::TokenType, size_t>;
+using TypeErrorMessageElement =
+    std::variant<const Type *, AsSrc, char *, util::StringView,
+                 lexer::TokenType, size_t>;
 
 class TypeRelation {
 public:
-    explicit TypeRelation(Checker *checker);
+  explicit TypeRelation(Checker *checker);
 
-    bool IsIdenticalTo(Type *source, Type *target);
-    bool IsIdenticalTo(Signature *source, Signature *target);
-    bool IsIdenticalTo(IndexInfo *source, IndexInfo *target);
-    bool IsAssignableTo(Type *source, Type *target);
-    bool IsComparableTo(Type *source, Type *target);
-    void RaiseError(const std::string &errMsg, const lexer::SourcePosition &loc) const;
-    void RaiseError(std::initializer_list<TypeErrorMessageElement> list, const lexer::SourcePosition &loc) const;
+  bool IsIdenticalTo(Type *source, Type *target);
+  bool IsIdenticalTo(Signature *source, Signature *target);
+  bool IsIdenticalTo(IndexInfo *source, IndexInfo *target);
+  bool IsAssignableTo(Type *source, Type *target);
+  bool IsComparableTo(Type *source, Type *target);
+  void RaiseError(const std::string &errMsg,
+                  const lexer::SourcePosition &loc) const;
+  void RaiseError(std::initializer_list<TypeErrorMessageElement> list,
+                  const lexer::SourcePosition &loc) const;
 
-    void Result(bool res);
-    const Checker *GetChecker() const;
-    Checker *GetChecker();
-    ArenaAllocator *Allocator();
-    bool IsTrue() const;
+  void Result(bool res);
+  const Checker *GetChecker() const;
+  Checker *GetChecker();
+  ArenaAllocator *Allocator();
+  bool IsTrue() const;
 
 private:
-    RelationResult CacheLookup(const Type *source, const Type *target, const RelationHolder &holder,
-                               RelationType type) const;
+  RelationResult CacheLookup(const Type *source, const Type *target,
+                             const RelationHolder &holder,
+                             RelationType type) const;
 
-    Checker *checker_;
-    RelationResult result_;
-};  // namespace panda::es2panda::checker
+  Checker *checker_;
+  RelationResult result_;
+}; // namespace panda::es2panda::checker
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_TYPE_RELATION_H */

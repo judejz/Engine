@@ -185,4 +185,3 @@ HWTEST_F(DnsResolvListenTest, ProcGetKeyForCache001, TestSize.Level1)
 }
 } // namespace NetsysNative
 } // namespace OHOS
-

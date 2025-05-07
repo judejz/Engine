@@ -34,8 +34,8 @@
 #include "ecmascript/stackmap/litecg/litecg_stackmap_type.h"
 #include "ecmascript/stackmap/llvm/llvm_stackmap_parser.h"
 #ifdef JIT_ENABLE_CODE_SIGN
-#include "jit_buffer_integrity.h"
 #include "ecmascript/compiler/jit_signcode.h"
+#include "jit_buffer_integrity.h"
 #endif
 
 namespace panda::ecmascript::kungfu {
@@ -47,109 +47,116 @@ class CompilerLog;
 
 using namespace panda::ecmascript;
 
-LiteCGAssembler::LiteCGAssembler(LMIRModule &module, CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
+LiteCGAssembler::LiteCGAssembler(LMIRModule &module,
+                                 CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
                                  const std::vector<std::string> &litecgOptions)
-    : Assembler(codeSpaceOnDemand), lmirModule(module), litecgOptions(litecgOptions) {}
+    : Assembler(codeSpaceOnDemand), lmirModule(module),
+      litecgOptions(litecgOptions) {}
 
-static uint8_t *AllocateCodeSection(void *object, uint32_t size, [[maybe_unused]] uint32_t alignment,
-                                    const std::string &sectionName)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    return state.AllocaCodeSection(size, sectionName.c_str());
+static uint8_t *AllocateCodeSection(void *object, uint32_t size,
+                                    [[maybe_unused]] uint32_t alignment,
+                                    const std::string &sectionName) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  return state.AllocaCodeSection(size, sectionName.c_str());
 }
 
-static uint8_t *AllocateCodeSectionOnDemand(void *object, uint32_t size, [[maybe_unused]] uint32_t alignment,
-                                            const std::string &sectionName)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    return state.AllocaCodeSectionOnDemand(size, sectionName.c_str());
+static uint8_t *AllocateCodeSectionOnDemand(void *object, uint32_t size,
+                                            [[maybe_unused]] uint32_t alignment,
+                                            const std::string &sectionName) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  return state.AllocaCodeSectionOnDemand(size, sectionName.c_str());
 }
 
-static void SaveFunc2Addr(void *object, std::string funcName, uint32_t address)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    state.SaveFunc2Addr(funcName, address);
+static void SaveFunc2Addr(void *object, std::string funcName,
+                          uint32_t address) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  state.SaveFunc2Addr(funcName, address);
 }
 
-static void SaveFunc2FPtoPrevSPDelta(void *object, std::string funcName, int32_t fp2PrevSpDelta)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    state.SaveFunc2FPtoPrevSPDelta(funcName, fp2PrevSpDelta);
+static void SaveFunc2FPtoPrevSPDelta(void *object, std::string funcName,
+                                     int32_t fp2PrevSpDelta) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  state.SaveFunc2FPtoPrevSPDelta(funcName, fp2PrevSpDelta);
 }
 
-static void SaveFunc2CalleeOffsetInfo(void *object, std::string funcName, kungfu::CalleeRegAndOffsetVec calleeRegInfo)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    state.SaveFunc2CalleeOffsetInfo(funcName, calleeRegInfo);
+static void
+SaveFunc2CalleeOffsetInfo(void *object, std::string funcName,
+                          kungfu::CalleeRegAndOffsetVec calleeRegInfo) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  state.SaveFunc2CalleeOffsetInfo(funcName, calleeRegInfo);
 }
 
-static void SavePC2DeoptInfo(void *object, uint64_t pc, std::vector<uint8_t> deoptInfo)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    state.SavePC2DeoptInfo(pc, deoptInfo);
+static void SavePC2DeoptInfo(void *object, uint64_t pc,
+                             std::vector<uint8_t> deoptInfo) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  state.SavePC2DeoptInfo(pc, deoptInfo);
 }
 
-void SavePC2CallSiteInfo(void *object, uint64_t pc, std::vector<uint8_t> callSiteInfo)
-{
-    struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
-    state.SavePC2CallSiteInfo(pc, callSiteInfo);
+void SavePC2CallSiteInfo(void *object, uint64_t pc,
+                         std::vector<uint8_t> callSiteInfo) {
+  struct CodeInfo &state = *static_cast<struct CodeInfo *>(object);
+  state.SavePC2CallSiteInfo(pc, callSiteInfo);
 }
 
-void LiteCGAssembler::Run(const CompilerLog &log, [[maybe_unused]] bool fastCompileMode, bool isJit)
-{
-    maple::litecg::LiteCG liteCG(*lmirModule.GetModule(), litecgOptions);
-    if (log.OutputLLIR()) {
-        std::string irFileName = lmirModule.GetModule()->GetFileName() + ".mpl";
-        liteCG.DumpIRToFile(irFileName);
-    }
-    liteCG.SetupLiteCGEmitMemoryManager(&codeInfo_, isJit ? AllocateCodeSectionOnDemand : AllocateCodeSection,
-                                        SaveFunc2Addr, SaveFunc2FPtoPrevSPDelta, SaveFunc2CalleeOffsetInfo,
-                                        SavePC2DeoptInfo, SavePC2CallSiteInfo);
+void LiteCGAssembler::Run(const CompilerLog &log,
+                          [[maybe_unused]] bool fastCompileMode, bool isJit) {
+  maple::litecg::LiteCG liteCG(*lmirModule.GetModule(), litecgOptions);
+  if (log.OutputLLIR()) {
+    std::string irFileName = lmirModule.GetModule()->GetFileName() + ".mpl";
+    liteCG.DumpIRToFile(irFileName);
+  }
+  liteCG.SetupLiteCGEmitMemoryManager(
+      &codeInfo_, isJit ? AllocateCodeSectionOnDemand : AllocateCodeSection,
+      SaveFunc2Addr, SaveFunc2FPtoPrevSPDelta, SaveFunc2CalleeOffsetInfo,
+      SavePC2DeoptInfo, SavePC2CallSiteInfo);
 #ifdef JIT_ENABLE_CODE_SIGN
-    isJit &= JitFort::IsResourceAvailable();
-    if (isJit) {
-        JitCodeSignerBase *jitSigner = CreateJitCodeSigner(JitBufferIntegrityLevel::Level0);
-        JitSignCode *singleton = JitSignCode::GetInstance();
-        singleton->Reset();
-        singleton->SetCodeSigner(jitSigner);
-        singleton->SetKind(1);
-    }
+  isJit &= JitFort::IsResourceAvailable();
+  if (isJit) {
+    JitCodeSignerBase *jitSigner =
+        CreateJitCodeSigner(JitBufferIntegrityLevel::Level0);
+    JitSignCode *singleton = JitSignCode::GetInstance();
+    singleton->Reset();
+    singleton->SetCodeSigner(jitSigner);
+    singleton->SetKind(1);
+  }
 #endif
-    liteCG.DoCG(isJit);
+  liteCG.DoCG(isJit);
 }
 
-void LiteCGIRGeneratorImpl::GenerateCodeForStub(Circuit *circuit, const ControlFlowGraph &graph, size_t index,
-                                                const CompilationConfig *cfg)
-{
-    (void)circuit;
-    (void)graph;
-    (void)index;
-    (void)cfg;
+void LiteCGIRGeneratorImpl::GenerateCodeForStub(Circuit *circuit,
+                                                const ControlFlowGraph &graph,
+                                                size_t index,
+                                                const CompilationConfig *cfg) {
+  (void)circuit;
+  (void)graph;
+  (void)index;
+  (void)cfg;
 }
 
-void LiteCGIRGeneratorImpl::GenerateCode(Circuit *circuit, const ControlFlowGraph &graph, const CompilationConfig *cfg,
-                                         const panda::ecmascript::MethodLiteral *methodLiteral,
-                                         const JSPandaFile *jsPandaFile, const std::string &methodName,
-                                         const FrameType frameType,
-                                         bool enableOptInlining, [[maybe_unused]]bool enableBranchProfiling)
-{
-    circuit->SetFrameType(frameType);
-    CallSignature::CallConv conv;
-    if (methodLiteral->IsFastCall()) {
-        conv = CallSignature::CallConv::CCallConv;
-    } else {
-        conv = CallSignature::CallConv::WebKitJSCallConv;
-    }
-    LiteCGIRBuilder builder(&graph, circuit, module_, cfg, conv, enableLog_, enableOptInlining, methodLiteral,
-                            jsPandaFile, methodName);
-    builder.Build();
+void LiteCGIRGeneratorImpl::GenerateCode(
+    Circuit *circuit, const ControlFlowGraph &graph,
+    const CompilationConfig *cfg,
+    const panda::ecmascript::MethodLiteral *methodLiteral,
+    const JSPandaFile *jsPandaFile, const std::string &methodName,
+    const FrameType frameType, bool enableOptInlining,
+    [[maybe_unused]] bool enableBranchProfiling) {
+  circuit->SetFrameType(frameType);
+  CallSignature::CallConv conv;
+  if (methodLiteral->IsFastCall()) {
+    conv = CallSignature::CallConv::CCallConv;
+  } else {
+    conv = CallSignature::CallConv::WebKitJSCallConv;
+  }
+  LiteCGIRBuilder builder(&graph, circuit, module_, cfg, conv, enableLog_,
+                          enableOptInlining, methodLiteral, jsPandaFile,
+                          methodName);
+  builder.Build();
 }
 
-void LiteCGAssembler::CollectAnStackMap(CGStackMapInfo &stackMapInfo)
-{
-    auto &liteCGStackMapInfo = static_cast<LiteCGStackMapInfo&>(stackMapInfo);
-    const auto &codeInfo = GetCodeInfo();
-    liteCGStackMapInfo.AppendCallSiteInfo(codeInfo.GetPC2CallsiteInfo());
-    liteCGStackMapInfo.AppendDeoptInfo(codeInfo.GetPC2DeoptInfo());
+void LiteCGAssembler::CollectAnStackMap(CGStackMapInfo &stackMapInfo) {
+  auto &liteCGStackMapInfo = static_cast<LiteCGStackMapInfo &>(stackMapInfo);
+  const auto &codeInfo = GetCodeInfo();
+  liteCGStackMapInfo.AppendCallSiteInfo(codeInfo.GetPC2CallsiteInfo());
+  liteCGStackMapInfo.AppendDeoptInfo(codeInfo.GetPC2DeoptInfo());
 }
-}  // namespace panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu

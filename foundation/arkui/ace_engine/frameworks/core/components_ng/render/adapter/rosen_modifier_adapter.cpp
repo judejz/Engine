@@ -17,14 +17,14 @@
 #include <mutex>
 #include <unordered_map>
 
-#include "base/utils/utils.h"
-#include "core/components_ng/animation/animatable_arithmetic_proxy.h"
-#include "core/components_ng/render/modifier_adapter.h"
-
 #include "render_service_client/core/animation/rs_animation.h"
 #include "render_service_client/core/ui/rs_node.h"
+
+#include "base/utils/utils.h"
 #include "core/animation/native_curve_helper.h"
+#include "core/components_ng/animation/animatable_arithmetic_proxy.h"
 #include "core/components_ng/render/animation_utils.h"
+#include "core/components_ng/render/modifier_adapter.h"
 
 namespace OHOS::Ace::NG {
 
@@ -148,10 +148,8 @@ inline std::shared_ptr<RSPropertyBase> ConvertToRSProperty(const RefPtr<Property
         };
         castProp->SetUpCallbacks(getter, setter);
         if (castProp->GetUpdateCallback()) {
-            rsProp->SetUpdateCallback(
-                [cb = castProp->GetUpdateCallback()](const AnimatableArithmeticProxy& value) {
-                    cb(value.GetObject());
-                });
+            rsProp->SetUpdateCallback([cb = castProp->GetUpdateCallback()](
+                                          const AnimatableArithmeticProxy& value) { cb(value.GetObject()); });
         }
         return rsProp;
     }
@@ -272,8 +270,8 @@ Rosen::RSAnimationTimingProtocol OptionToTimingProtocol(const AnimationOption& o
 } // namespace
 
 template<>
-void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(const AnimationOption& option,
-    float value, float velocity, const FinishCallback& finishCallback)
+void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(
+    const AnimationOption& option, float value, float velocity, const FinishCallback& finishCallback)
 {
     const auto& timingProtocol = OptionToTimingProtocol(option);
     auto targetValue = std::make_shared<RSAnimatableProperty<float>>(value);

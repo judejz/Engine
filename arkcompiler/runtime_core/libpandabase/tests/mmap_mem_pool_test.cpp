@@ -222,7 +222,8 @@ HWTEST_F(MMapMemPoolTest, CheckEnoughPoolsTest, testing::ext::TestSize.Level0)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(MMapMemPoolTest, UpdateCompilerMemoryLimitTest, testing::ext::TestSize.Level0) {
+HWTEST_F(MMapMemPoolTest, UpdateCompilerMemoryLimitTest, testing::ext::TestSize.Level0)
+{
     MmapMemPool *memPool = CreateMMapMemPool(0, 0, 1_MB, 0);
     auto arena1 = memPool->AllocArena(4_MB, SpaceType::SPACE_TYPE_COMPILER, AllocatorType::HUMONGOUS_ALLOCATOR);
     ASSERT_NE(arena1, nullptr);

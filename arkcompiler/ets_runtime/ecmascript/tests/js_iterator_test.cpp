@@ -31,80 +31,77 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class JSIteratorTest : public BaseTestWithScope<false> {
-};
+class JSIteratorTest : public BaseTestWithScope<false> {};
 
-HWTEST_F_L0(JSIteratorTest, GetIterator)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
-    data->Set(thread, 0, JSTaggedValue(1));
-    data->Set(thread, 1, JSTaggedValue(1));
-    JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
-    EXPECT_TRUE(array->IsArray(thread));
-    JSHandle<JSArrayIterator> iter(JSIterator::GetIterator(thread, array));
-    EXPECT_TRUE(iter->IsJSArrayIterator());
-    EXPECT_TRUE(iter->GetIteratedArray().IsArray(thread));
+HWTEST_F_L0(JSIteratorTest, GetIterator) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
+  data->Set(thread, 0, JSTaggedValue(1));
+  data->Set(thread, 1, JSTaggedValue(1));
+  JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
+  EXPECT_TRUE(array->IsArray(thread));
+  JSHandle<JSArrayIterator> iter(JSIterator::GetIterator(thread, array));
+  EXPECT_TRUE(iter->IsJSArrayIterator());
+  EXPECT_TRUE(iter->GetIteratedArray().IsArray(thread));
 }
 
-HWTEST_F_L0(JSIteratorTest, IteratorNext)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSTaggedValue> valueStr = thread->GlobalConstants()->GetHandledValueString();
+HWTEST_F_L0(JSIteratorTest, IteratorNext) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> valueStr =
+      thread->GlobalConstants()->GetHandledValueString();
 
-    JSHandle<TaggedArray> data(factory->NewTaggedArray(1));
-    data->Set(thread, 0, JSTaggedValue(1));
-    JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
-    JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
-    JSHandle<JSTaggedValue> result(JSIterator::IteratorNext(thread, iter));
-    JSHandle<JSTaggedValue> resultValue(JSObject::GetProperty(thread, result, valueStr).GetValue());
-    EXPECT_EQ(resultValue->GetInt(), 1);
+  JSHandle<TaggedArray> data(factory->NewTaggedArray(1));
+  data->Set(thread, 0, JSTaggedValue(1));
+  JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
+  JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
+  JSHandle<JSTaggedValue> result(JSIterator::IteratorNext(thread, iter));
+  JSHandle<JSTaggedValue> resultValue(
+      JSObject::GetProperty(thread, result, valueStr).GetValue());
+  EXPECT_EQ(resultValue->GetInt(), 1);
 }
 
-HWTEST_F_L0(JSIteratorTest, IteratorComplete)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
-    data->Set(thread, 0, JSTaggedValue(1));
-    data->Set(thread, 1, JSTaggedValue(1));
-    JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
-    JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
-    JSHandle<JSTaggedValue> result1(JSIterator::IteratorNext(thread, iter));
-    EXPECT_EQ(false, JSIterator::IteratorComplete(thread, result1));
-    JSHandle<JSTaggedValue> result2(JSIterator::IteratorNext(thread, iter));
-    EXPECT_EQ(false, JSIterator::IteratorComplete(thread, result2));
-    JSHandle<JSTaggedValue> result3(JSIterator::IteratorNext(thread, iter));
-    EXPECT_EQ(true, JSIterator::IteratorComplete(thread, result3));
+HWTEST_F_L0(JSIteratorTest, IteratorComplete) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
+  data->Set(thread, 0, JSTaggedValue(1));
+  data->Set(thread, 1, JSTaggedValue(1));
+  JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
+  JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
+  JSHandle<JSTaggedValue> result1(JSIterator::IteratorNext(thread, iter));
+  EXPECT_EQ(false, JSIterator::IteratorComplete(thread, result1));
+  JSHandle<JSTaggedValue> result2(JSIterator::IteratorNext(thread, iter));
+  EXPECT_EQ(false, JSIterator::IteratorComplete(thread, result2));
+  JSHandle<JSTaggedValue> result3(JSIterator::IteratorNext(thread, iter));
+  EXPECT_EQ(true, JSIterator::IteratorComplete(thread, result3));
 }
 
-HWTEST_F_L0(JSIteratorTest, IteratorValue)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+HWTEST_F_L0(JSIteratorTest, IteratorValue) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
 
-    JSHandle<TaggedArray> data(factory->NewTaggedArray(3));
-    data->Set(thread, 0, JSTaggedValue(1));
-    data->Set(thread, 1, JSTaggedValue(1));
-    data->Set(thread, 2, JSTaggedValue(1));
-    JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
-    JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
-    JSHandle<JSTaggedValue> result(JSIterator::IteratorNext(thread, iter));
-    JSHandle<JSTaggedValue> resultValue(JSIterator::IteratorValue(thread, result));
-    EXPECT_EQ(resultValue->GetInt(), 1);
+  JSHandle<TaggedArray> data(factory->NewTaggedArray(3));
+  data->Set(thread, 0, JSTaggedValue(1));
+  data->Set(thread, 1, JSTaggedValue(1));
+  data->Set(thread, 2, JSTaggedValue(1));
+  JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
+  JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
+  JSHandle<JSTaggedValue> result(JSIterator::IteratorNext(thread, iter));
+  JSHandle<JSTaggedValue> resultValue(
+      JSIterator::IteratorValue(thread, result));
+  EXPECT_EQ(resultValue->GetInt(), 1);
 }
 
-HWTEST_F_L0(JSIteratorTest, IteratorStep)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
-    data->Set(thread, 0, JSTaggedValue(1));
-    data->Set(thread, 1, JSTaggedValue(2));
-    JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
-    JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
-    JSHandle<JSTaggedValue> result1(JSIterator::IteratorStep(thread, iter));
-    EXPECT_EQ(JSIterator::IteratorValue(thread, result1)->GetInt(), 1);
-    JSHandle<JSTaggedValue> result2(JSIterator::IteratorStep(thread, iter));
-    EXPECT_EQ(JSIterator::IteratorValue(thread, result2)->GetInt(), 2);
-    JSHandle<JSTaggedValue> result3(JSIterator::IteratorStep(thread, iter));
-    EXPECT_EQ(result3.GetTaggedValue(), JSTaggedValue::False());
+HWTEST_F_L0(JSIteratorTest, IteratorStep) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<TaggedArray> data(factory->NewTaggedArray(2));
+  data->Set(thread, 0, JSTaggedValue(1));
+  data->Set(thread, 1, JSTaggedValue(2));
+  JSHandle<JSTaggedValue> array(JSArray::CreateArrayFromList(thread, data));
+  JSHandle<JSTaggedValue> iter(JSIterator::GetIterator(thread, array));
+  JSHandle<JSTaggedValue> result1(JSIterator::IteratorStep(thread, iter));
+  EXPECT_EQ(JSIterator::IteratorValue(thread, result1)->GetInt(), 1);
+  JSHandle<JSTaggedValue> result2(JSIterator::IteratorStep(thread, iter));
+  EXPECT_EQ(JSIterator::IteratorValue(thread, result2)->GetInt(), 2);
+  JSHandle<JSTaggedValue> result3(JSIterator::IteratorStep(thread, iter));
+  EXPECT_EQ(result3.GetTaggedValue(), JSTaggedValue::False());
 }
-}  // namespace panda::test
+} // namespace panda::test

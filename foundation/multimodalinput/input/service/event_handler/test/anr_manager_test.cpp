@@ -35,8 +35,8 @@ using namespace testing::ext;
 
 class AnrManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 /**
@@ -45,14 +45,13 @@ public:
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_MarkProcessed_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    int32_t pid = 123;
-    int32_t eventType = 1;
-    int32_t eventId = 456;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->MarkProcessed(pid, eventType, eventId));
+HWTEST_F(AnrManagerTest, AnrManagerTest_MarkProcessed_001, TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  int32_t pid = 123;
+  int32_t eventType = 1;
+  int32_t eventId = 456;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->MarkProcessed(pid, eventType, eventId));
 }
 
 /**
@@ -61,12 +60,11 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_MarkProcessed_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimers_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    SessionPtr sess;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimers(sess));
+HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimers_001, TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  SessionPtr sess;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimers(sess));
 }
 
 /**
@@ -75,13 +73,13 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimers_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    SessionPtr session;
-    int32_t dispatchType = -1;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, dispatchType));
+HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_001,
+         TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  SessionPtr session;
+  int32_t dispatchType = -1;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, dispatchType));
 }
 
 /**
@@ -90,13 +88,13 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    SessionPtr session;
-    int32_t monitorType = 0;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, monitorType));
+HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_002,
+         TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  SessionPtr session;
+  int32_t monitorType = 0;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, monitorType));
 }
 
 /**
@@ -105,13 +103,13 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_003, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    SessionPtr session;
-    int32_t illegalType = 123;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, illegalType));
+HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_003,
+         TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  SessionPtr session;
+  int32_t illegalType = 123;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->RemoveTimersByType(session, illegalType));
 }
 
 /**
@@ -120,13 +118,12 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_RemoveTimersByType_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_003, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    int32_t pid = 1234;
-    int32_t ret = ANRMgr->SetANRNoticedPid(pid);
-    ASSERT_EQ(ret, RET_OK);
+HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_003, TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  int32_t pid = 1234;
+  int32_t ret = ANRMgr->SetANRNoticedPid(pid);
+  ASSERT_EQ(ret, RET_OK);
 }
 
 /**
@@ -135,13 +132,12 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
-    int32_t pid = -1;
-    int32_t ret = ANRMgr->SetANRNoticedPid(pid);
-    ASSERT_EQ(ret, RET_OK);
+HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_002, TestSize.Level1) {
+  UDSServer udsServer;
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->Init(udsServer));
+  int32_t pid = -1;
+  int32_t ret = ANRMgr->SetANRNoticedPid(pid);
+  ASSERT_EQ(ret, RET_OK);
 }
 
 /**
@@ -150,13 +146,12 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_SetANRNoticedPid_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_001, TestSize.Level1)
-{
-    int32_t type = 1;
-    int32_t id = 1001;
-    int64_t currentTime = 123456789;
-    SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->AddTimer(type, id, currentTime, sess));
+HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_001, TestSize.Level1) {
+  int32_t type = 1;
+  int32_t id = 1001;
+  int64_t currentTime = 123456789;
+  SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->AddTimer(type, id, currentTime, sess));
 }
 
 /**
@@ -165,13 +160,12 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_002, TestSize.Level1)
-{
-    int32_t type = -1;
-    int32_t id = -2;
-    int64_t currentTime = 123456789;
-    SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
-    ASSERT_NO_FATAL_FAILURE(ANRMgr->AddTimer(type, id, currentTime, sess));
+HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_002, TestSize.Level1) {
+  int32_t type = -1;
+  int32_t id = -2;
+  int64_t currentTime = 123456789;
+  SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
+  ASSERT_NO_FATAL_FAILURE(ANRMgr->AddTimer(type, id, currentTime, sess));
 }
 
 /**
@@ -180,13 +174,12 @@ HWTEST_F(AnrManagerTest, AnrManagerTest_AddTimer_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:SR000HQ0RR
  */
-HWTEST_F(AnrManagerTest, AnrManagerTest_TriggerANR_001, TestSize.Level1)
-{
-    int32_t type = 1;
-    int64_t time = 123456789;
-    SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
-    bool result = ANRMgr->TriggerANR(type, time, sess);
-    EXPECT_FALSE(result);
+HWTEST_F(AnrManagerTest, AnrManagerTest_TriggerANR_001, TestSize.Level1) {
+  int32_t type = 1;
+  int64_t time = 123456789;
+  SessionPtr sess = std::shared_ptr<OHOS::MMI::UDSSession>();
+  bool result = ANRMgr->TriggerANR(type, time, sess);
+  EXPECT_FALSE(result);
 }
 } // namespace MMI
 } // namespace OHOS

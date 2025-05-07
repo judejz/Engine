@@ -19,35 +19,34 @@
 
 namespace panda::es2panda::ir {
 
-void TSIntersectionType::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : types_) {
-        cb(it);
-    }
+void TSIntersectionType::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : types_) {
+    cb(it);
+  }
 }
 
-void TSIntersectionType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSIntersectionType"}, {"types", types_}});
+void TSIntersectionType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSIntersectionType"}, {"types", types_}});
 }
 
-void TSIntersectionType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
+void TSIntersectionType::Compile(
+    [[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSIntersectionType::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSIntersectionType::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-checker::Type *TSIntersectionType::GetType([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+TSIntersectionType::GetType([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSIntersectionType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = types_.begin(); iter != types_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSIntersectionType::UpdateSelf(const NodeUpdater &cb,
+                                    [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = types_.begin(); iter != types_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

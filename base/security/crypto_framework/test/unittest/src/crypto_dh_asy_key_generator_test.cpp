@@ -13,25 +13,25 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <cstring>
+#include <gtest/gtest.h>
 
 #include "asy_key_generator.h"
-#include "dh_asy_key_generator_openssl.h"
+#include "asy_key_params.h"
 #include "blob.h"
 #include "detailed_ecc_key_params.h"
+#include "dh_asy_key_generator_openssl.h"
+#include "ecc_common.h"
 #include "ecc_key_util.h"
 #include "ecc_openssl_common.h"
 #include "ecc_openssl_common_param_spec.h"
-#include "ecc_common.h"
 #include "ecdsa_openssl.h"
 #include "memory.h"
-#include "securec.h"
-#include "openssl_common.h"
-#include "asy_key_params.h"
-#include "params_parser.h"
 #include "memory_mock.h"
 #include "openssl_adapter_mock.h"
+#include "openssl_common.h"
+#include "params_parser.h"
+#include "securec.h"
 
 using namespace std;
 using namespace testing::ext;
@@ -39,10 +39,10 @@ using namespace testing::ext;
 namespace {
 class CryptoDHAsyKeyGeneratorTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoDHAsyKeyGeneratorTest::TearDownTestCase() {}
@@ -59,34 +59,16 @@ constexpr int BIT2 = 2;
 HcfAsyKeyGenerator *g_dh1536Generator = nullptr;
 HcfKeyPair *g_dh1536KeyPair = nullptr;
 
-static const char *GetMockClass(void)
-{
-    return "HcfEcc";
-}
-HcfObjectBase g_obj = {
-    .getClass = GetMockClass,
-    .destroy = nullptr
-};
+static const char *GetMockClass(void) { return "HcfEcc"; }
+HcfObjectBase g_obj = {.getClass = GetMockClass, .destroy = nullptr};
 
-HcfBlob g_mockDH1536PriKeyBlob = {
-    .data = nullptr,
-    .len = 0
-};
+HcfBlob g_mockDH1536PriKeyBlob = {.data = nullptr, .len = 0};
 
-HcfBlob g_mockDH1536PubKeyBlob = {
-    .data = nullptr,
-    .len = 0
-};
+HcfBlob g_mockDH1536PubKeyBlob = {.data = nullptr, .len = 0};
 
-HcfBlob g_mockECC_BrainPool160r1PriKeyBlob = {
-    .data = nullptr,
-    .len = 0
-};
+HcfBlob g_mockECC_BrainPool160r1PriKeyBlob = {.data = nullptr, .len = 0};
 
-HcfBlob g_mockECC_BrainPool160r1PubKeyBlob = {
-    .data = nullptr,
-    .len = 0
-};
+HcfBlob g_mockECC_BrainPool160r1PubKeyBlob = {.data = nullptr, .len = 0};
 
 string g_modp_1536_p =
     "ffffffffffffffffca237327f1746c084abc9804670c354e7096966d9ed52907"
@@ -300,1073 +282,1133 @@ string g_ffdhe_8192_p =
     "aec4617af681b202630c75d87d2fe363249b3ef9cc939dce146433fba9e13641"
     "ce2d3695d8b9c583273d3cf1afdc5620a2bb4a9aadf85458ffffffffffffffff";
 
-static HcfResult DH1536KeyBlob(HcfBlob * priblob, HcfBlob *pubblob)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-    if (res != HCF_SUCCESS) {
-        return res;
-    }
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &g_mockDH1536PriKeyBlob);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(keyPair);
-        return res;
-    }
-    res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &g_mockDH1536PubKeyBlob);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(g_dh1536Generator);
-        HcfObjDestroy(keyPair);
-        return res;
-    }
-
-    HcfObjDestroy(keyPair);
-    return HCF_SUCCESS;
-}
-
-static HcfResult ECC_BrainPool160r1KeyBlob(HcfBlob * priblob, HcfBlob *pubblob)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("ECC_BrainPoolP160r1", &generator);
-    if (res != HCF_SUCCESS) {
-        return res;
-    }
-
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        return res;
-    }
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &g_mockECC_BrainPool160r1PriKeyBlob);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        HcfObjDestroy(keyPair);
-        return res;
-    }
-    res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &g_mockECC_BrainPool160r1PubKeyBlob);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        HcfObjDestroy(keyPair);
-        return res;
-    }
-
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPair);
-    return HCF_SUCCESS;
-}
-
-static HcfResult HcfAsyKeyGeneratorCreateTest(const char *algName)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate(algName, &generator);
-    if (res == HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-    }
+static HcfResult DH1536KeyBlob(HcfBlob *priblob, HcfBlob *pubblob) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+  if (res != HCF_SUCCESS) {
     return res;
-}
-
-void CryptoDHAsyKeyGeneratorTest::SetUpTestCase()
-{
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &g_dh1536Generator);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(g_dh1536Generator, nullptr);
-    res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &g_dh1536KeyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(g_dh1536KeyPair, nullptr);
-    res = DH1536KeyBlob(&g_mockDH1536PriKeyBlob, &g_mockDH1536PubKeyBlob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    res = ECC_BrainPool160r1KeyBlob(&g_mockECC_BrainPool160r1PriKeyBlob, &g_mockECC_BrainPool160r1PubKeyBlob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_1, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp1536");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_2, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp2048");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_3, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp3072");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_4, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp4096");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_5, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp6144");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_6, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp8192");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_7, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe2048");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_8, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe3072");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_9, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe4096");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_10, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe6144");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_11, TestSize.Level0)
-{
-    HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe8192");
-    ASSERT_EQ(res, HCF_SUCCESS);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest002, TestSize.Level0)
-{
-    const char *className = g_dh1536Generator->base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest003, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    generator->base.destroy((HcfObjectBase *)generator);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest004, TestSize.Level0)
-{
-    const char *algoName = g_dh1536Generator->getAlgoName(g_dh1536Generator);
-    ASSERT_EQ(algoName, g_dh1536AlgoName);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest005, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
+  }
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base),
+                                         &g_mockDH1536PriKeyBlob);
+  if (res != HCF_SUCCESS) {
     HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest006, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest007, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->base.destroy(&(keyPair->base));
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest008, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->pubKey->base.base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest009, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
-    keyPair->pubKey = nullptr;
+    return res;
+  }
+  res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base),
+                                         &g_mockDH1536PubKeyBlob);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(g_dh1536Generator);
     HcfObjDestroy(keyPair);
+    return res;
+  }
+
+  HcfObjDestroy(keyPair);
+  return HCF_SUCCESS;
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest010, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(&(g_dh1536KeyPair->pubKey->base));
-    ASSERT_EQ(algorithmName, g_dhAlgoName);
+static HcfResult ECC_BrainPool160r1KeyBlob(HcfBlob *priblob, HcfBlob *pubblob) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("ECC_BrainPoolP160r1", &generator);
+  if (res != HCF_SUCCESS) {
+    return res;
+  }
 
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(&(g_dh1536KeyPair->pubKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    const char *formatName = g_dh1536KeyPair->pubKey->base.getFormat(&(g_dh1536KeyPair->pubKey->base));
-    ASSERT_EQ(formatName, g_dhpubkeyformatName);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest011, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->priKey->base.base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest012, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
-    keyPair->priKey = nullptr;
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest013, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(&(g_dh1536KeyPair->priKey->base));
-    ASSERT_EQ(algorithmName, g_dhAlgoName);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(&(g_dh1536KeyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    const char *formatName = g_dh1536KeyPair->priKey->base.getFormat(&(g_dh1536KeyPair->priKey->base));
-    ASSERT_EQ(formatName, g_dhprikeyformatName);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest014, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem(keyPair->priKey);
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-    HcfFree(blob.data);
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest015, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, nullptr, &g_mockDH1536PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob, nullptr, &keyPair);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest016, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest017, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->base.destroy(&(keyPair->base));
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest018, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->pubKey->base.base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest019, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
-    keyPair->pubKey = nullptr;
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest020, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(&(g_dh1536KeyPair->pubKey->base));
-    ASSERT_EQ(algorithmName, g_dhAlgoName);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(&(g_dh1536KeyPair->pubKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    const char *formatName = g_dh1536KeyPair->pubKey->base.getFormat(&(g_dh1536KeyPair->pubKey->base));
-    ASSERT_EQ(formatName, g_dhpubkeyformatName);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest021, TestSize.Level0)
-{
-    const char *className = g_dh1536KeyPair->priKey->base.base.getClass();
-    ASSERT_NE(className, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest022, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
-    keyPair->priKey = nullptr;
-    HcfObjDestroy(keyPair);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest023, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(&(g_dh1536KeyPair->priKey->base));
-    ASSERT_EQ(algorithmName, g_dhAlgoName);
-
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(&(g_dh1536KeyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    const char *formatName = g_dh1536KeyPair->priKey->base.getFormat(&(g_dh1536KeyPair->priKey->base));
-    ASSERT_EQ(formatName, g_dhprikeyformatName);
-
-    int32_t returnInt = 0;
-    res = g_dh1536KeyPair->priKey->getAsyKeySpecInt(g_dh1536KeyPair->priKey, DH_L_NUM, &returnInt);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_EQ(returnInt, 0);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest024, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem(keyPair->priKey);
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-    HcfFree(blob.data);
-    HcfObjDestroy(keyPair);
-}
-
-static void MemoryMallocTestFunc(uint32_t mallocCount)
-{
-    for (uint32_t i = 0; i < mallocCount; i++) {
-        ResetRecordMallocNum();
-        SetMockMallocIndex(i);
-        HcfAsyKeyGenerator *tmpGenerator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &tmpGenerator);
-        if (res != HCF_SUCCESS) {
-            continue;
-        }
-        HcfKeyPair *tmpKeyPair = nullptr;
-        res = tmpGenerator->generateKeyPair(tmpGenerator, nullptr, &tmpKeyPair);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfBlob tmpPubKeyBlob = {
-            .data = nullptr,
-            .len = 0
-        };
-        res = tmpKeyPair->pubKey->base.getEncoded(&(tmpKeyPair->pubKey->base), &tmpPubKeyBlob);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(tmpKeyPair);
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfBlob tmpPriKeyBlob = {
-            .data = nullptr,
-            .len = 0
-        };
-        res = tmpKeyPair->priKey->base.getEncoded(&(tmpKeyPair->priKey->base), &tmpPriKeyBlob);
-        if (res != HCF_SUCCESS) {
-            HcfFree(tmpPubKeyBlob.data);
-            HcfObjDestroy(tmpKeyPair);
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfKeyPair *tmpOutKeyPair = nullptr;
-        res = tmpGenerator->convertKey(tmpGenerator, nullptr, &tmpPubKeyBlob, &tmpPriKeyBlob, &tmpOutKeyPair);
-        HcfFree(tmpPubKeyBlob.data);
-        HcfFree(tmpPriKeyBlob.data);
-        HcfObjDestroy(tmpKeyPair);
-        HcfObjDestroy(tmpGenerator);
-        if (res == HCF_SUCCESS) {
-            HcfObjDestroy(tmpOutKeyPair);
-        }
-    }
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest025, TestSize.Level0)
-{
-    StartRecordMallocNum();
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
-
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob pubKeyBlob = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &pubKeyBlob);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(pubKeyBlob.data, nullptr);
-    ASSERT_NE(pubKeyBlob.len, 0);
-
-    HcfBlob priKeyBlob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &priKeyBlob);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(priKeyBlob.data, nullptr);
-    ASSERT_NE(priKeyBlob.len, 0);
-
-    HcfKeyPair *outKeyPair = nullptr;
-    res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &outKeyPair);
-
-    HcfFree(pubKeyBlob.data);
-    HcfFree(priKeyBlob.data);
-    HcfObjDestroy(outKeyPair);
-    HcfObjDestroy(keyPair);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  if (res != HCF_SUCCESS) {
     HcfObjDestroy(generator);
-
-    uint32_t mallocCount = GetMallocNum();
-    MemoryMallocTestFunc(mallocCount);
-
-    EndRecordMallocNum();
-}
-
-static void OpensslMockTestFunc(uint32_t mallocCount)
-{
-    for (uint32_t i = 0; i < mallocCount; i++) {
-        ResetOpensslCallNum();
-        SetOpensslCallMockIndex(i);
-        HcfAsyKeyGenerator *tmpGenerator = nullptr;
-        HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &tmpGenerator);
-        if (res != HCF_SUCCESS) {
-            continue;
-        }
-        HcfKeyPair *tmpKeyPair = nullptr;
-        res = tmpGenerator->generateKeyPair(tmpGenerator, nullptr, &tmpKeyPair);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfBlob tmpPubKeyBlob = { .data = nullptr, .len = 0 };
-        res = tmpKeyPair->pubKey->base.getEncoded(&(tmpKeyPair->pubKey->base), &tmpPubKeyBlob);
-        if (res != HCF_SUCCESS) {
-            HcfObjDestroy(tmpKeyPair);
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfBlob tmpPriKeyBlob = { .data = nullptr, .len = 0 };
-        res = tmpKeyPair->priKey->base.getEncoded(&(tmpKeyPair->priKey->base), &tmpPriKeyBlob);
-        if (res != HCF_SUCCESS) {
-            HcfFree(tmpPubKeyBlob.data);
-            HcfObjDestroy(tmpKeyPair);
-            HcfObjDestroy(tmpGenerator);
-            continue;
-        }
-        HcfKeyPair *tmpOutKeyPair = nullptr;
-        res = tmpGenerator->convertKey(tmpGenerator, nullptr, &tmpPubKeyBlob, &tmpPriKeyBlob, &tmpOutKeyPair);
-        HcfFree(tmpPubKeyBlob.data);
-        HcfFree(tmpPriKeyBlob.data);
-        HcfObjDestroy(tmpKeyPair);
-        HcfObjDestroy(tmpGenerator);
-        if (res == HCF_SUCCESS) {
-            HcfObjDestroy(tmpOutKeyPair);
-        }
-    }
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest026, TestSize.Level0)
-{
-    StartRecordOpensslCallNum();
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
-    ASSERT_EQ(res, HCF_SUCCESS);
-
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    HcfBlob pubKeyBlob = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &pubKeyBlob);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(pubKeyBlob.data, nullptr);
-    ASSERT_NE(pubKeyBlob.len, 0);
-
-    HcfBlob priKeyBlob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &priKeyBlob);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(priKeyBlob.data, nullptr);
-    ASSERT_NE(priKeyBlob.len, 0);
-
-    HcfKeyPair *outKeyPair = nullptr;
-    res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &outKeyPair);
-
-    HcfFree(pubKeyBlob.data);
-    HcfFree(priKeyBlob.data);
-    HcfObjDestroy(outKeyPair);
-    HcfObjDestroy(keyPair);
+    return res;
+  }
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base),
+                                         &g_mockECC_BrainPool160r1PriKeyBlob);
+  if (res != HCF_SUCCESS) {
     HcfObjDestroy(generator);
-
-    uint32_t mallocCount = GetOpensslCallNum();
-    OpensslMockTestFunc(mallocCount);
-
-    EndRecordOpensslCallNum();
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest027, TestSize.Level0)
-{
-    const char *algoName1 = g_dh1536Generator->getAlgoName(nullptr);
-    ASSERT_EQ(algoName1, nullptr);
-
-    const char *algoName2 = g_dh1536Generator->getAlgoName((HcfAsyKeyGenerator *)&g_obj);
-    ASSERT_EQ(algoName2, nullptr);
-}
-
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest028, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    generator->base.destroy(nullptr);
+    HcfObjDestroy(keyPair);
+    return res;
+  }
+  res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base),
+                                         &g_mockECC_BrainPool160r1PubKeyBlob);
+  if (res != HCF_SUCCESS) {
     HcfObjDestroy(generator);
+    HcfObjDestroy(keyPair);
+    return res;
+  }
+
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  return HCF_SUCCESS;
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest029, TestSize.Level0)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(generator, nullptr);
-
-    generator->base.destroy(&g_obj);
+static HcfResult HcfAsyKeyGeneratorCreateTest(const char *algName) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate(algName, &generator);
+  if (res == HCF_SUCCESS) {
     HcfObjDestroy(generator);
+  }
+  return res;
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest030, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(nullptr, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-
-    res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, nullptr);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-
-    res = g_dh1536Generator->convertKey((HcfAsyKeyGenerator *)&g_obj, nullptr, &g_mockDH1536PubKeyBlob,
-        &g_mockDH1536PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-
-    res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, nullptr, nullptr, &keyPair);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-
-    res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, &g_mockECC_BrainPool160r1PubKeyBlob,
-        &g_mockECC_BrainPool160r1PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
-    ASSERT_EQ(keyPair, nullptr);
-
-    HcfObjDestroy(keyPair);
+void CryptoDHAsyKeyGeneratorTest::SetUpTestCase() {
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &g_dh1536Generator);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(g_dh1536Generator, nullptr);
+  res = g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr,
+                                           &g_dh1536KeyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(g_dh1536KeyPair, nullptr);
+  res = DH1536KeyBlob(&g_mockDH1536PriKeyBlob, &g_mockDH1536PubKeyBlob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  res = ECC_BrainPool160r1KeyBlob(&g_mockECC_BrainPool160r1PriKeyBlob,
+                                  &g_mockECC_BrainPool160r1PubKeyBlob);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest031, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(nullptr);
-    ASSERT_EQ(algorithmName, nullptr);
-
-    const char *algorithmName1 = g_dh1536KeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
-    ASSERT_EQ(algorithmName1, nullptr);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_1,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp1536");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest032, TestSize.Level0)
-{
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(nullptr, &blob);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-
-    res = g_dh1536KeyPair->pubKey->base.getEncoded(&(g_dh1536KeyPair->pubKey->base), nullptr);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-
-    res = g_dh1536KeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-    HcfFree(blob.data);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_2,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp2048");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest033, TestSize.Level0)
-{
-    const char *formatName = g_dh1536KeyPair->pubKey->base.getFormat(nullptr);
-    ASSERT_EQ(formatName, nullptr);
-
-    const char *formatName1 = g_dh1536KeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
-    ASSERT_EQ(formatName1, nullptr);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_3,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp3072");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest034, TestSize.Level0)
-{
-    const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(nullptr);
-    ASSERT_EQ(algorithmName, nullptr);
-
-    const char *algorithmName1 = g_dh1536KeyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
-    ASSERT_EQ(algorithmName1, nullptr);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_4,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp4096");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest035, TestSize.Level0)
-{
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(nullptr, &blob);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-
-    res = g_dh1536KeyPair->priKey->base.getEncoded(&(g_dh1536KeyPair->priKey->base), nullptr);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-
-    res = g_dh1536KeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(blob.data, nullptr);
-    ASSERT_EQ(blob.len, 0);
-
-    HcfFree(blob.data);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_5,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp6144");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest036, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    const char *formatName = formatName = keyPair->priKey->base.getFormat(nullptr);
-    ASSERT_EQ(formatName, nullptr);
-
-    const char *formatName1 = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
-    ASSERT_EQ(formatName1, nullptr);
-
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_6,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_modp8192");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest037, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem(nullptr);
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_7,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe2048");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest038, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
-    HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(blob.data, nullptr);
-    ASSERT_NE(blob.len, 0);
-    HcfFree(blob.data);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_8,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe3072");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest039, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(nullptr);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_9,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe4096");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest040, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->pubKey->base.base.destroy(&g_obj);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_10,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe6144");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest041, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(nullptr);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest001_11,
+         TestSize.Level0) {
+  HcfResult res = HcfAsyKeyGeneratorCreateTest("DH_ffdhe8192");
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest042, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->priKey->base.base.destroy(&g_obj);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest002,
+         TestSize.Level0) {
+  const char *className = g_dh1536Generator->base.getClass();
+  ASSERT_NE(className, nullptr);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest043, TestSize.Level0)
-{
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_DH,
-        .bits = HCF_OPENSSL_DH_MODP_1536,
-        .primes = HCF_OPENSSL_PRIMES_2,
-    };
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest003,
+         TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
 
-    HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(returnSpi, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    res = returnSpi->engineConvertKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr, &g_mockDH1536PubKeyBlob,
-        &g_mockDH1536PriKeyBlob, &keyPair);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-
-    HcfObjDestroy(returnSpi);
-    HcfObjDestroy(keyPair);
+  generator->base.destroy((HcfObjectBase *)generator);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest044, TestSize.Level0)
-{
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_DH,
-        .bits = HCF_OPENSSL_DH_MODP_1536,
-        .primes = HCF_OPENSSL_PRIMES_2,
-    };
-
-    HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(returnSpi, nullptr);
-
-    HcfKeyPair *keyPair = nullptr;
-    res = returnSpi->engineGenerateKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj, &keyPair);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    ASSERT_EQ(keyPair, nullptr);
-
-    HcfObjDestroy(returnSpi);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest004,
+         TestSize.Level0) {
+  const char *algoName = g_dh1536Generator->getAlgoName(g_dh1536Generator);
+  ASSERT_EQ(algoName, g_dh1536AlgoName);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest045, TestSize.Level0)
-{
-    HcfAsyKeyGenParams params = {
-        .algo = HCF_ALG_DH,
-        .bits = HCF_OPENSSL_DH_MODP_1536,
-        .primes = HCF_OPENSSL_PRIMES_2,
-    };
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest005,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
 
-    HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(returnSpi, nullptr);
-
-    res = returnSpi->engineGenerateKeyPair(returnSpi, nullptr);
-    ASSERT_EQ(res, HCF_INVALID_PARAMS);
-
-    HcfObjDestroy(returnSpi);
+  HcfObjDestroy(keyPair);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest046, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
-
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->base.destroy(nullptr);
-    HcfObjDestroy(keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest006,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->base.getClass();
+  ASSERT_NE(className, nullptr);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest047, TestSize.Level0)
-{
-    HcfKeyPair *keyPair = nullptr;
-    HcfResult res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
-        &g_mockDH1536PubKeyBlob, &g_mockDH1536PriKeyBlob, &keyPair);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest007,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
 
-    ASSERT_EQ(res, HCF_SUCCESS);
-    ASSERT_NE(keyPair, nullptr);
-
-    keyPair->base.destroy(&g_obj);
-    HcfObjDestroy(keyPair);
+  keyPair->base.destroy(&(keyPair->base));
 }
 
-static char *ByteToHexString(unsigned char *byteArray, int byteArrayLen)
-{
-    char *hexString = static_cast<char *>(malloc(byteArrayLen * BIT2 + 1));
-    if (hexString == nullptr) {
-        return nullptr;
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest008,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->pubKey->base.base.getClass();
+  ASSERT_NE(className, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest009,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
+  keyPair->pubKey = nullptr;
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest010,
+         TestSize.Level0) {
+  const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(
+      &(g_dh1536KeyPair->pubKey->base));
+  ASSERT_EQ(algorithmName, g_dhAlgoName);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(
+      &(g_dh1536KeyPair->pubKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  const char *formatName =
+      g_dh1536KeyPair->pubKey->base.getFormat(&(g_dh1536KeyPair->pubKey->base));
+  ASSERT_EQ(formatName, g_dhpubkeyformatName);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest011,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->priKey->base.base.getClass();
+  ASSERT_NE(className, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest012,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
+  keyPair->priKey = nullptr;
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest013,
+         TestSize.Level0) {
+  const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(
+      &(g_dh1536KeyPair->priKey->base));
+  ASSERT_EQ(algorithmName, g_dhAlgoName);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(
+      &(g_dh1536KeyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  const char *formatName =
+      g_dh1536KeyPair->priKey->base.getFormat(&(g_dh1536KeyPair->priKey->base));
+  ASSERT_EQ(formatName, g_dhprikeyformatName);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest014,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->generateKeyPair(g_dh1536Generator, nullptr, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem(keyPair->priKey);
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+  HcfFree(blob.data);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest015,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, nullptr,
+                                      &g_mockDH1536PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob, nullptr, &keyPair);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest016,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->base.getClass();
+  ASSERT_NE(className, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest017,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->base.destroy(&(keyPair->base));
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest018,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->pubKey->base.base.getClass();
+  ASSERT_NE(className, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest019,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(&(keyPair->pubKey->base.base));
+  keyPair->pubKey = nullptr;
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest020,
+         TestSize.Level0) {
+  const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(
+      &(g_dh1536KeyPair->pubKey->base));
+  ASSERT_EQ(algorithmName, g_dhAlgoName);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(
+      &(g_dh1536KeyPair->pubKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  const char *formatName =
+      g_dh1536KeyPair->pubKey->base.getFormat(&(g_dh1536KeyPair->pubKey->base));
+  ASSERT_EQ(formatName, g_dhpubkeyformatName);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest021,
+         TestSize.Level0) {
+  const char *className = g_dh1536KeyPair->priKey->base.base.getClass();
+  ASSERT_NE(className, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest022,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(&(keyPair->priKey->base.base));
+  keyPair->priKey = nullptr;
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest023,
+         TestSize.Level0) {
+  const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(
+      &(g_dh1536KeyPair->priKey->base));
+  ASSERT_EQ(algorithmName, g_dhAlgoName);
+
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(
+      &(g_dh1536KeyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  const char *formatName =
+      g_dh1536KeyPair->priKey->base.getFormat(&(g_dh1536KeyPair->priKey->base));
+  ASSERT_EQ(formatName, g_dhprikeyformatName);
+
+  int32_t returnInt = 0;
+  res = g_dh1536KeyPair->priKey->getAsyKeySpecInt(g_dh1536KeyPair->priKey,
+                                                  DH_L_NUM, &returnInt);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_EQ(returnInt, 0);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest024,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem(keyPair->priKey);
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+  HcfFree(blob.data);
+  HcfObjDestroy(keyPair);
+}
+
+static void MemoryMallocTestFunc(uint32_t mallocCount) {
+  for (uint32_t i = 0; i < mallocCount; i++) {
+    ResetRecordMallocNum();
+    SetMockMallocIndex(i);
+    HcfAsyKeyGenerator *tmpGenerator = nullptr;
+    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &tmpGenerator);
+    if (res != HCF_SUCCESS) {
+      continue;
     }
-    int i;
-    for (i = 0; i < byteArrayLen; i++) {
-        if (sprintf_s(hexString + i * BIT2, (byteArrayLen - i) * BIT2 + 1, "%02x", byteArray[i]) < 0) {
-            HcfFree(hexString);
-            return nullptr;
-        }
+    HcfKeyPair *tmpKeyPair = nullptr;
+    res = tmpGenerator->generateKeyPair(tmpGenerator, nullptr, &tmpKeyPair);
+    if (res != HCF_SUCCESS) {
+      HcfObjDestroy(tmpGenerator);
+      continue;
     }
-    hexString[byteArrayLen * BIT2] = '\0';
+    HcfBlob tmpPubKeyBlob = {.data = nullptr, .len = 0};
+    res = tmpKeyPair->pubKey->base.getEncoded(&(tmpKeyPair->pubKey->base),
+                                              &tmpPubKeyBlob);
+    if (res != HCF_SUCCESS) {
+      HcfObjDestroy(tmpKeyPair);
+      HcfObjDestroy(tmpGenerator);
+      continue;
+    }
+    HcfBlob tmpPriKeyBlob = {.data = nullptr, .len = 0};
+    res = tmpKeyPair->priKey->base.getEncoded(&(tmpKeyPair->priKey->base),
+                                              &tmpPriKeyBlob);
+    if (res != HCF_SUCCESS) {
+      HcfFree(tmpPubKeyBlob.data);
+      HcfObjDestroy(tmpKeyPair);
+      HcfObjDestroy(tmpGenerator);
+      continue;
+    }
+    HcfKeyPair *tmpOutKeyPair = nullptr;
+    res = tmpGenerator->convertKey(tmpGenerator, nullptr, &tmpPubKeyBlob,
+                                   &tmpPriKeyBlob, &tmpOutKeyPair);
+    HcfFree(tmpPubKeyBlob.data);
+    HcfFree(tmpPriKeyBlob.data);
+    HcfObjDestroy(tmpKeyPair);
+    HcfObjDestroy(tmpGenerator);
+    if (res == HCF_SUCCESS) {
+      HcfObjDestroy(tmpOutKeyPair);
+    }
+  }
+}
 
-    char *reversedString = static_cast<char *>(malloc(byteArrayLen * BIT2 + 1));
-    if (reversedString == nullptr) {
-        HcfFree(hexString);
-        return nullptr;
-    }
-    int j = 0;
-    for (i = 0; i < byteArrayLen * BIT2; i += BIT8) {
-        char group[BIT8 + 1];
-        (void)memcpy_s(group, BIT8, hexString + i, BIT8);
-        group[BIT8] = '\0';
-        for (int k = 0; k < BIT4; k++) {
-            char temp = group[BIT2 * k];
-            group[BIT2 * k] = group[BIT2 * k + 1];
-            group[BIT2 * k + 1] = temp;
-        }
-        (void)memcpy_s(reversedString + j, BIT8, group, BIT8);
-        j += BIT8;
-    }
-    reversedString[j] = '\0';
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest025,
+         TestSize.Level0) {
+  StartRecordMallocNum();
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
 
-    for (i = 0; i < byteArrayLen * BIT2; i += BIT8) {
-        int start = i;
-        int end = i + BIT8 - 1;
-        if (end >= byteArrayLen * BIT2) {
-            end = byteArrayLen * BIT2 - 1;
-        }
-        for (j = start; j < end; j++, end--) {
-            char temp = reversedString[j];
-            reversedString[j] = reversedString[end];
-            reversedString[end] = temp;
-        }
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
+  res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &pubKeyBlob);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(pubKeyBlob.data, nullptr);
+  ASSERT_NE(pubKeyBlob.len, 0);
+
+  HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &priKeyBlob);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(priKeyBlob.data, nullptr);
+  ASSERT_NE(priKeyBlob.len, 0);
+
+  HcfKeyPair *outKeyPair = nullptr;
+  res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob,
+                              &outKeyPair);
+
+  HcfFree(pubKeyBlob.data);
+  HcfFree(priKeyBlob.data);
+  HcfObjDestroy(outKeyPair);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+
+  uint32_t mallocCount = GetMallocNum();
+  MemoryMallocTestFunc(mallocCount);
+
+  EndRecordMallocNum();
+}
+
+static void OpensslMockTestFunc(uint32_t mallocCount) {
+  for (uint32_t i = 0; i < mallocCount; i++) {
+    ResetOpensslCallNum();
+    SetOpensslCallMockIndex(i);
+    HcfAsyKeyGenerator *tmpGenerator = nullptr;
+    HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &tmpGenerator);
+    if (res != HCF_SUCCESS) {
+      continue;
     }
+    HcfKeyPair *tmpKeyPair = nullptr;
+    res = tmpGenerator->generateKeyPair(tmpGenerator, nullptr, &tmpKeyPair);
+    if (res != HCF_SUCCESS) {
+      HcfObjDestroy(tmpGenerator);
+      continue;
+    }
+    HcfBlob tmpPubKeyBlob = {.data = nullptr, .len = 0};
+    res = tmpKeyPair->pubKey->base.getEncoded(&(tmpKeyPair->pubKey->base),
+                                              &tmpPubKeyBlob);
+    if (res != HCF_SUCCESS) {
+      HcfObjDestroy(tmpKeyPair);
+      HcfObjDestroy(tmpGenerator);
+      continue;
+    }
+    HcfBlob tmpPriKeyBlob = {.data = nullptr, .len = 0};
+    res = tmpKeyPair->priKey->base.getEncoded(&(tmpKeyPair->priKey->base),
+                                              &tmpPriKeyBlob);
+    if (res != HCF_SUCCESS) {
+      HcfFree(tmpPubKeyBlob.data);
+      HcfObjDestroy(tmpKeyPair);
+      HcfObjDestroy(tmpGenerator);
+      continue;
+    }
+    HcfKeyPair *tmpOutKeyPair = nullptr;
+    res = tmpGenerator->convertKey(tmpGenerator, nullptr, &tmpPubKeyBlob,
+                                   &tmpPriKeyBlob, &tmpOutKeyPair);
+    HcfFree(tmpPubKeyBlob.data);
+    HcfFree(tmpPriKeyBlob.data);
+    HcfObjDestroy(tmpKeyPair);
+    HcfObjDestroy(tmpGenerator);
+    if (res == HCF_SUCCESS) {
+      HcfObjDestroy(tmpOutKeyPair);
+    }
+  }
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest026,
+         TestSize.Level0) {
+  StartRecordOpensslCallNum();
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
+  ASSERT_EQ(res, HCF_SUCCESS);
+
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
+  res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), &pubKeyBlob);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(pubKeyBlob.data, nullptr);
+  ASSERT_NE(pubKeyBlob.len, 0);
+
+  HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &priKeyBlob);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(priKeyBlob.data, nullptr);
+  ASSERT_NE(priKeyBlob.len, 0);
+
+  HcfKeyPair *outKeyPair = nullptr;
+  res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob,
+                              &outKeyPair);
+
+  HcfFree(pubKeyBlob.data);
+  HcfFree(priKeyBlob.data);
+  HcfObjDestroy(outKeyPair);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+
+  uint32_t mallocCount = GetOpensslCallNum();
+  OpensslMockTestFunc(mallocCount);
+
+  EndRecordOpensslCallNum();
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest027,
+         TestSize.Level0) {
+  const char *algoName1 = g_dh1536Generator->getAlgoName(nullptr);
+  ASSERT_EQ(algoName1, nullptr);
+
+  const char *algoName2 =
+      g_dh1536Generator->getAlgoName((HcfAsyKeyGenerator *)&g_obj);
+  ASSERT_EQ(algoName2, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest028,
+         TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  generator->base.destroy(nullptr);
+  HcfObjDestroy(generator);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest029,
+         TestSize.Level0) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("DH_modp1536", &generator);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(generator, nullptr);
+
+  generator->base.destroy(&g_obj);
+  HcfObjDestroy(generator);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest030,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res =
+      g_dh1536Generator->convertKey(nullptr, nullptr, &g_mockDH1536PubKeyBlob,
+                                    &g_mockDH1536PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+
+  res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr,
+                                      &g_mockDH1536PubKeyBlob,
+                                      &g_mockDH1536PriKeyBlob, nullptr);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+
+  res = g_dh1536Generator->convertKey((HcfAsyKeyGenerator *)&g_obj, nullptr,
+                                      &g_mockDH1536PubKeyBlob,
+                                      &g_mockDH1536PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+
+  res = g_dh1536Generator->convertKey(g_dh1536Generator, nullptr, nullptr,
+                                      nullptr, &keyPair);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+
+  res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockECC_BrainPool160r1PubKeyBlob,
+      &g_mockECC_BrainPool160r1PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_ERR_CRYPTO_OPERATION);
+  ASSERT_EQ(keyPair, nullptr);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest031,
+         TestSize.Level0) {
+  const char *algorithmName =
+      g_dh1536KeyPair->pubKey->base.getAlgorithm(nullptr);
+  ASSERT_EQ(algorithmName, nullptr);
+
+  const char *algorithmName1 =
+      g_dh1536KeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+  ASSERT_EQ(algorithmName1, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest032,
+         TestSize.Level0) {
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->pubKey->base.getEncoded(nullptr, &blob);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+
+  res = g_dh1536KeyPair->pubKey->base.getEncoded(
+      &(g_dh1536KeyPair->pubKey->base), nullptr);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+
+  res = g_dh1536KeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest033,
+         TestSize.Level0) {
+  const char *formatName = g_dh1536KeyPair->pubKey->base.getFormat(nullptr);
+  ASSERT_EQ(formatName, nullptr);
+
+  const char *formatName1 =
+      g_dh1536KeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+  ASSERT_EQ(formatName1, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest034,
+         TestSize.Level0) {
+  const char *algorithmName =
+      g_dh1536KeyPair->priKey->base.getAlgorithm(nullptr);
+  ASSERT_EQ(algorithmName, nullptr);
+
+  const char *algorithmName1 =
+      g_dh1536KeyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+  ASSERT_EQ(algorithmName1, nullptr);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest035,
+         TestSize.Level0) {
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  HcfResult res = g_dh1536KeyPair->priKey->base.getEncoded(nullptr, &blob);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+
+  res = g_dh1536KeyPair->priKey->base.getEncoded(
+      &(g_dh1536KeyPair->priKey->base), nullptr);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+
+  res = g_dh1536KeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(blob.data, nullptr);
+  ASSERT_EQ(blob.len, 0);
+
+  HcfFree(blob.data);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest036,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  const char *formatName = formatName =
+      keyPair->priKey->base.getFormat(nullptr);
+  ASSERT_EQ(formatName, nullptr);
+
+  const char *formatName1 = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+  ASSERT_EQ(formatName1, nullptr);
+
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest037,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem(nullptr);
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest038,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+  HcfBlob blob = {.data = nullptr, .len = 0};
+  res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(blob.data, nullptr);
+  ASSERT_NE(blob.len, 0);
+  HcfFree(blob.data);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest039,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(nullptr);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest040,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->pubKey->base.base.destroy(&g_obj);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest041,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(nullptr);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest042,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->priKey->base.base.destroy(&g_obj);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest043,
+         TestSize.Level0) {
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_DH,
+      .bits = HCF_OPENSSL_DH_MODP_1536,
+      .primes = HCF_OPENSSL_PRIMES_2,
+  };
+
+  HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(returnSpi, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  res = returnSpi->engineConvertKey((HcfAsyKeyGeneratorSpi *)&g_obj, nullptr,
+                                    &g_mockDH1536PubKeyBlob,
+                                    &g_mockDH1536PriKeyBlob, &keyPair);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+
+  HcfObjDestroy(returnSpi);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest044,
+         TestSize.Level0) {
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_DH,
+      .bits = HCF_OPENSSL_DH_MODP_1536,
+      .primes = HCF_OPENSSL_PRIMES_2,
+  };
+
+  HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(returnSpi, nullptr);
+
+  HcfKeyPair *keyPair = nullptr;
+  res = returnSpi->engineGenerateKeyPair((HcfAsyKeyGeneratorSpi *)&g_obj,
+                                         &keyPair);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+  ASSERT_EQ(keyPair, nullptr);
+
+  HcfObjDestroy(returnSpi);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest045,
+         TestSize.Level0) {
+  HcfAsyKeyGenParams params = {
+      .algo = HCF_ALG_DH,
+      .bits = HCF_OPENSSL_DH_MODP_1536,
+      .primes = HCF_OPENSSL_PRIMES_2,
+  };
+
+  HcfAsyKeyGeneratorSpi *returnSpi = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorSpiDhCreate(&params, &returnSpi);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(returnSpi, nullptr);
+
+  res = returnSpi->engineGenerateKeyPair(returnSpi, nullptr);
+  ASSERT_EQ(res, HCF_INVALID_PARAMS);
+
+  HcfObjDestroy(returnSpi);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest046,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->base.destroy(nullptr);
+  HcfObjDestroy(keyPair);
+}
+
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest047,
+         TestSize.Level0) {
+  HcfKeyPair *keyPair = nullptr;
+  HcfResult res = g_dh1536Generator->convertKey(
+      g_dh1536Generator, nullptr, &g_mockDH1536PubKeyBlob,
+      &g_mockDH1536PriKeyBlob, &keyPair);
+
+  ASSERT_EQ(res, HCF_SUCCESS);
+  ASSERT_NE(keyPair, nullptr);
+
+  keyPair->base.destroy(&g_obj);
+  HcfObjDestroy(keyPair);
+}
+
+static char *ByteToHexString(unsigned char *byteArray, int byteArrayLen) {
+  char *hexString = static_cast<char *>(malloc(byteArrayLen * BIT2 + 1));
+  if (hexString == nullptr) {
+    return nullptr;
+  }
+  int i;
+  for (i = 0; i < byteArrayLen; i++) {
+    if (sprintf_s(hexString + i * BIT2, (byteArrayLen - i) * BIT2 + 1, "%02x",
+                  byteArray[i]) < 0) {
+      HcfFree(hexString);
+      return nullptr;
+    }
+  }
+  hexString[byteArrayLen * BIT2] = '\0';
+
+  char *reversedString = static_cast<char *>(malloc(byteArrayLen * BIT2 + 1));
+  if (reversedString == nullptr) {
     HcfFree(hexString);
-    return reversedString;
+    return nullptr;
+  }
+  int j = 0;
+  for (i = 0; i < byteArrayLen * BIT2; i += BIT8) {
+    char group[BIT8 + 1];
+    (void)memcpy_s(group, BIT8, hexString + i, BIT8);
+    group[BIT8] = '\0';
+    for (int k = 0; k < BIT4; k++) {
+      char temp = group[BIT2 * k];
+      group[BIT2 * k] = group[BIT2 * k + 1];
+      group[BIT2 * k + 1] = temp;
+    }
+    (void)memcpy_s(reversedString + j, BIT8, group, BIT8);
+    j += BIT8;
+  }
+  reversedString[j] = '\0';
+
+  for (i = 0; i < byteArrayLen * BIT2; i += BIT8) {
+    int start = i;
+    int end = i + BIT8 - 1;
+    if (end >= byteArrayLen * BIT2) {
+      end = byteArrayLen * BIT2 - 1;
+    }
+    for (j = start; j < end; j++, end--) {
+      char temp = reversedString[j];
+      reversedString[j] = reversedString[end];
+      reversedString[end] = temp;
+    }
+  }
+  HcfFree(hexString);
+  return reversedString;
 }
 
-static HcfResult DhPrimeValueCompareWithOpenssl(const char *algName, string OpensslPrime)
-{
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate(algName, &generator);
-    if (res != HCF_SUCCESS) {
-        return res;
-    }
+static HcfResult DhPrimeValueCompareWithOpenssl(const char *algName,
+                                                string OpensslPrime) {
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate(algName, &generator);
+  if (res != HCF_SUCCESS) {
+    return res;
+  }
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        return res;
-    }
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(generator);
+    return res;
+  }
 
-    HcfBigInteger returnBigInteger = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DH_P_BN, &returnBigInteger);
-    if (res != HCF_SUCCESS) {
-        HcfObjDestroy(generator);
-        HcfObjDestroy(keyPair);
-        return res;
-    }
+  HcfBigInteger returnBigInteger = {.data = nullptr, .len = 0};
+  res = keyPair->pubKey->getAsyKeySpecBigInteger(keyPair->pubKey, DH_P_BN,
+                                                 &returnBigInteger);
+  if (res != HCF_SUCCESS) {
+    HcfObjDestroy(generator);
+    HcfObjDestroy(keyPair);
+    return res;
+  }
 
-    char *hexString = ByteToHexString(returnBigInteger.data, returnBigInteger.len);
-    if (hexString == nullptr) {
-        HcfFree(returnBigInteger.data);
-        HcfObjDestroy(generator);
-        HcfObjDestroy(keyPair);
-        return HCF_INVALID_PARAMS;
-    }
-    int32_t flag = strcmp(hexString, OpensslPrime.data());
-    if (flag) {
-        res = HCF_INVALID_PARAMS;
-    }
-
-    HcfFree(hexString);
+  char *hexString =
+      ByteToHexString(returnBigInteger.data, returnBigInteger.len);
+  if (hexString == nullptr) {
     HcfFree(returnBigInteger.data);
     HcfObjDestroy(generator);
     HcfObjDestroy(keyPair);
-    return res;
+    return HCF_INVALID_PARAMS;
+  }
+  int32_t flag = strcmp(hexString, OpensslPrime.data());
+  if (flag) {
+    res = HCF_INVALID_PARAMS;
+  }
+
+  HcfFree(hexString);
+  HcfFree(returnBigInteger.data);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  return res;
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest048, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp1536", g_modp_1536_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest048,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp1536", g_modp_1536_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest049, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp2048", g_modp_2048_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest049,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp2048", g_modp_2048_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest050, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp3072", g_modp_3072_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest050,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp3072", g_modp_3072_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest051, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp4096", g_modp_4096_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest051,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp4096", g_modp_4096_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest052, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp6144", g_modp_6144_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest052,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp6144", g_modp_6144_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest053, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp8192", g_modp_8192_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest053,
+         TestSize.Level0) {
+  HcfResult res = DhPrimeValueCompareWithOpenssl("DH_modp8192", g_modp_8192_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest054, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_ffdhe2048", g_ffdhe_2048_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest054,
+         TestSize.Level0) {
+  HcfResult res =
+      DhPrimeValueCompareWithOpenssl("DH_ffdhe2048", g_ffdhe_2048_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest055, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_ffdhe3072", g_ffdhe_3072_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest055,
+         TestSize.Level0) {
+  HcfResult res =
+      DhPrimeValueCompareWithOpenssl("DH_ffdhe3072", g_ffdhe_3072_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest056, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_ffdhe4096", g_ffdhe_4096_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest056,
+         TestSize.Level0) {
+  HcfResult res =
+      DhPrimeValueCompareWithOpenssl("DH_ffdhe4096", g_ffdhe_4096_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest057, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_ffdhe6144", g_ffdhe_6144_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest057,
+         TestSize.Level0) {
+  HcfResult res =
+      DhPrimeValueCompareWithOpenssl("DH_ffdhe6144", g_ffdhe_6144_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest058, TestSize.Level0)
-{
-    HcfResult res = DhPrimeValueCompareWithOpenssl("DH_ffdhe8192", g_ffdhe_8192_p);
-    ASSERT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest058,
+         TestSize.Level0) {
+  HcfResult res =
+      DhPrimeValueCompareWithOpenssl("DH_ffdhe8192", g_ffdhe_8192_p);
+  ASSERT_EQ(res, HCF_SUCCESS);
 }
-}
+} // namespace

@@ -24,11 +24,11 @@
 namespace panda::abc2program {
 
 class AbcMethodProcessor : public AbcFileEntityProcessor {
-  public:
+public:
     AbcMethodProcessor(panda_file::File::EntityId entity_id, Abc2ProgramEntityContainer &entity_container);
     void FillProgramData() override;
 
-  private:
+private:
     void FillFunctionData();
     void FillProto();
     uint32_t GetNumArgs() const;
@@ -49,6 +49,6 @@ class AbcMethodProcessor : public AbcFileEntityProcessor {
     const panda_file::DebugInfoExtractor &debug_info_extractor_;
 };
 
-} // namespace panda::abc2program
+}  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC_METHOD_PROCESSOR_H
+#endif  // ABC2PROGRAM_ABC_METHOD_PROCESSOR_H

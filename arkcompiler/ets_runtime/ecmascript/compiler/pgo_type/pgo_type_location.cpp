@@ -18,7 +18,8 @@
 
 namespace panda::ecmascript::kungfu {
 
-PGOTypeLocation::PGOTypeLocation(const JSPandaFile *jsPandaFile, uint32_t methodOffset, int32_t bcIdx)
-    : abcName_(jsPandaFile->GetNormalizedFileDesc()), methodOffset_(methodOffset), bcIdx_(bcIdx)
-{}
-}  // namespace panda::ecmascript::kungfu
+PGOTypeLocation::PGOTypeLocation(const JSPandaFile *jsPandaFile,
+                                 uint32_t methodOffset, int32_t bcIdx)
+    : abcName_(jsPandaFile->GetNormalizedFileDesc()),
+      methodOffset_(methodOffset), bcIdx_(bcIdx) {}
+} // namespace panda::ecmascript::kungfu

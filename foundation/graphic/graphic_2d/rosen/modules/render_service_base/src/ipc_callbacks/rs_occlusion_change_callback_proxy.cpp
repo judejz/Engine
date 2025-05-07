@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 RSOcclusionChangeCallbackProxy::RSOcclusionChangeCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSIOcclusionChangeCallback>(impl)
-{
-}
+{}
 
 void RSOcclusionChangeCallbackProxy::OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData)
 {

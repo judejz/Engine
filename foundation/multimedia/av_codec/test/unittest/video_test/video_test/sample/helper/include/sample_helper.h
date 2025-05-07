@@ -27,7 +27,7 @@ void PrintSampleInfo(const SampleInfo &info);
 void ShowCmdCursor();
 void HideCmdCursor();
 void PrintProgress(int32_t times, int32_t frames);
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_HELPER_H

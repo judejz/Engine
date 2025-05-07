@@ -19,8 +19,9 @@
 #include <functional>
 #include <string>
 
-#include "base/utils/macros.h"
 #include "buffer_mapping.h"
+
+#include "base/utils/macros.h"
 
 namespace OHOS::Ace::Platform {
 using AceCallMethodCallback = std::function<void(const std::string& methodName, const std::string& parameter)>;
@@ -29,11 +30,8 @@ using AceSendMessageCallback = std::function<void(const std::string& data)>;
 using AceSendMessageResponseCallback = std::function<void(const std::string& data)>;
 using AceSendWillTerminateResponseCallback = std::function<void(bool success)>;
 
-using AceMethodResultBinaryCallback = std::function<void(
-                                            const std::string& methodName,
-                                            int errorCode,
-                                            const std::string& errorMessage,
-                                            std::unique_ptr<BufferMapping> resultValue)>;
+using AceMethodResultBinaryCallback = std::function<void(const std::string& methodName, int errorCode,
+    const std::string& errorMessage, std::unique_ptr<BufferMapping> resultValue)>;
 
 using AceCallMethodBinaryCallback =
     std::function<void(const std::string& methodName, std::unique_ptr<BufferMapping> resultValue)>;

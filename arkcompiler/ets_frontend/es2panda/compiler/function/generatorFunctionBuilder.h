@@ -16,50 +16,48 @@
 #ifndef ES2PANDA_COMPILER_FUNCTION_GENERATOR_FUNCTION_BUILDER_H
 #define ES2PANDA_COMPILER_FUNCTION_GENERATOR_FUNCTION_BUILDER_H
 
-#include <ir/irnode.h>
 #include <compiler/function/functionBuilder.h>
+#include <ir/irnode.h>
 
 namespace panda::es2panda::ir {
 class YieldExpression;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
 class PandaGen;
 
 enum class GeneratorState {
-    UNDEFINED = 0,
-    SUSPENDED_START,
-    SUSPENDED_YIELD,
-    EXECUTING,
-    COMPLETED,
-    AWAITING_RETURN,
+  UNDEFINED = 0,
+  SUSPENDED_START,
+  SUSPENDED_YIELD,
+  EXECUTING,
+  COMPLETED,
+  AWAITING_RETURN,
 };
 
 class GeneratorFunctionBuilder : public FunctionBuilder {
 public:
-    explicit GeneratorFunctionBuilder(PandaGen *pg, CatchTable *catchTable) : FunctionBuilder(pg, catchTable) {}
+  explicit GeneratorFunctionBuilder(PandaGen *pg, CatchTable *catchTable)
+      : FunctionBuilder(pg, catchTable) {}
 
-    ~GeneratorFunctionBuilder() override = default;
-    NO_COPY_SEMANTIC(GeneratorFunctionBuilder);
-    NO_MOVE_SEMANTIC(GeneratorFunctionBuilder);
+  ~GeneratorFunctionBuilder() override = default;
+  NO_COPY_SEMANTIC(GeneratorFunctionBuilder);
+  NO_MOVE_SEMANTIC(GeneratorFunctionBuilder);
 
-    void Prepare(const ir::ScriptFunction *node) override;
-    void CleanUp(const ir::ScriptFunction *node) const override;
+  void Prepare(const ir::ScriptFunction *node) override;
+  void CleanUp(const ir::ScriptFunction *node) const override;
 
-    void DirectReturn(const ir::AstNode *node) const override;
-    void ImplicitReturn(const ir::AstNode *node) const override;
-    void ExplicitReturn(const ir::AstNode *node) const override;
+  void DirectReturn(const ir::AstNode *node) const override;
+  void ImplicitReturn(const ir::AstNode *node) const override;
+  void ExplicitReturn(const ir::AstNode *node) const override;
 
-    void Yield(const ir::AstNode *node) override;
+  void Yield(const ir::AstNode *node) override;
 
 protected:
-    BuilderType BuilderKind() const override
-    {
-        return BuilderType::GENERATOR;
-    }
+  BuilderType BuilderKind() const override { return BuilderType::GENERATOR; }
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

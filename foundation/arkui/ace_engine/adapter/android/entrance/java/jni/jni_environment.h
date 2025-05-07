@@ -155,6 +155,7 @@ public:
         const std::shared_ptr<JNIEnv>& jniEnvIn, jobject object, JavaLocalRefDeleter deleter = DeleteJavaLocalRef);
     static JavaWeakRef MakeJavaWeakRef(
         const std::shared_ptr<JNIEnv>& jniEnvIn, jobject object, JavaWeakRefDeleter deleter = DeleteJavaWeakRef);
+
 private:
     static JniEnvironment instance_;
     std::shared_ptr<JavaVM> javaVm_;

@@ -18,9 +18,9 @@
 #define ARKCOMPILER_TOOLCHAIN_COMMON_MACROS_H
 
 #ifndef PANDA_TARGET_WINDOWS
-#define TOOLCHAIN_EXPORT __attribute__((visibility ("default")))
+#define TOOLCHAIN_EXPORT __attribute__((visibility("default")))
 #else
 #define TOOLCHAIN_EXPORT __declspec(dllexport)
 #endif
 
-#endif  // ARKCOMPILER_TOOLCHAIN_COMMON_MACROS_H
+#endif // ARKCOMPILER_TOOLCHAIN_COMMON_MACROS_H

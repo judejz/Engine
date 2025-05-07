@@ -16,8 +16,8 @@
 #include "gtest/gtest.h"
 
 #include "base/i18n/localization.h"
-#include "core/common/task_executor_impl.h"
 #include "core/common/frontend.h"
+#include "core/common/task_executor_impl.h"
 #define private public
 #define protected public
 #include "core/components/plugin/plugin_element.h"

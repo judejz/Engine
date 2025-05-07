@@ -17,35 +17,33 @@
 
 namespace panda::es2panda::checker {
 
-void StringLiteralType::ToString(std::stringstream &ss) const
-{
-    ss << "\"" << value_ << "\"";
+void StringLiteralType::ToString(std::stringstream &ss) const {
+  ss << "\"" << value_ << "\"";
 }
 
-void StringLiteralType::ToStringAsSrc(std::stringstream &ss) const
-{
-    ss << "string";
+void StringLiteralType::ToStringAsSrc(std::stringstream &ss) const {
+  ss << "string";
 }
 
-void StringLiteralType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsStringLiteralType()) {
-        relation->Result(value_ == other->AsStringLiteralType()->Value());
-    }
+void StringLiteralType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsStringLiteralType()) {
+    relation->Result(value_ == other->AsStringLiteralType()->Value());
+  }
 }
 
-void StringLiteralType::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
+void StringLiteralType::AssignmentTarget(
+    [[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source) {}
 
-TypeFacts StringLiteralType::GetTypeFacts() const
-{
-    return value_.Empty() ? TypeFacts::EMPTY_STRING_FACTS : TypeFacts::NON_EMPTY_STRING_FACTS;
+TypeFacts StringLiteralType::GetTypeFacts() const {
+  return value_.Empty() ? TypeFacts::EMPTY_STRING_FACTS
+                        : TypeFacts::NON_EMPTY_STRING_FACTS;
 }
 
-Type *StringLiteralType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
-                                     [[maybe_unused]] TypeRelation *relation,
-                                     [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
+Type *StringLiteralType::Instantiate(
+    [[maybe_unused]] ArenaAllocator *allocator,
+    [[maybe_unused]] TypeRelation *relation,
+    [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

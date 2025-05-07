@@ -21,43 +21,54 @@
 namespace panda::ecmascript {
 class AOTCompilationEnv final : public CompilationEnv {
 public:
-    AOTCompilationEnv(EcmaVM *vm);
-    ~AOTCompilationEnv() = default;
-    bool IsAotCompiler() const override
-    {
-        return true;
-    }
+  AOTCompilationEnv(EcmaVM *vm);
+  ~AOTCompilationEnv() = default;
+  bool IsAotCompiler() const override { return true; }
 
-    JSRuntimeOptions &GetJSOptions() override;
+  JSRuntimeOptions &GetJSOptions() override;
 
-    // thread
-    const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &GetArrayHClassIndexMap() const override;
-    const BuiltinHClassEntries &GetBuiltinHClassEntries() const override;
-    JSHClass *GetBuiltinPrototypeHClass(BuiltinTypeId type) const override;
+  // thread
+  const CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> &
+  GetArrayHClassIndexMap() const override;
+  const BuiltinHClassEntries &GetBuiltinHClassEntries() const override;
+  JSHClass *GetBuiltinPrototypeHClass(BuiltinTypeId type) const override;
 
-    // context
-    JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile, panda_file::File::EntityId id) const override;
-    JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile, int32_t index) const override;
-    JSTaggedValue FindOrCreateUnsharedConstpool(const uint32_t methodOffset) const override;
-    JSTaggedValue FindOrCreateUnsharedConstpool(JSTaggedValue sharedConstpool) const override;
-    JSHandle<ConstantPool> FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
-        panda_file::File::EntityId id) override;
-    JSTaggedValue GetConstantPoolByMethodOffset(const uint32_t methodOffset) const override;
+  // context
+  JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile,
+                              panda_file::File::EntityId id) const override;
+  JSTaggedValue FindConstpool(const JSPandaFile *jsPandaFile,
+                              int32_t index) const override;
+  JSTaggedValue
+  FindOrCreateUnsharedConstpool(const uint32_t methodOffset) const override;
+  JSTaggedValue
+  FindOrCreateUnsharedConstpool(JSTaggedValue sharedConstpool) const override;
+  JSHandle<ConstantPool>
+  FindOrCreateConstPool(const JSPandaFile *jsPandaFile,
+                        panda_file::File::EntityId id) override;
+  JSTaggedValue
+  GetConstantPoolByMethodOffset(const uint32_t methodOffset) const override;
 
-    // ConstantPool
-    JSTaggedValue GetArrayLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const override;
-    JSTaggedValue GetObjectLiteralFromCache(JSTaggedValue constpool, uint32_t index, CString entry) const override;
-    JSTaggedValue GetMethodFromCache(JSTaggedValue constpool, uint32_t index) const override;
-    panda_file::File::EntityId GetIdFromCache(JSTaggedValue constpool, uint32_t index) const override;
+  // ConstantPool
+  JSTaggedValue GetArrayLiteralFromCache(JSTaggedValue constpool,
+                                         uint32_t index,
+                                         CString entry) const override;
+  JSTaggedValue GetObjectLiteralFromCache(JSTaggedValue constpool,
+                                          uint32_t index,
+                                          CString entry) const override;
+  JSTaggedValue GetMethodFromCache(JSTaggedValue constpool,
+                                   uint32_t index) const override;
+  panda_file::File::EntityId GetIdFromCache(JSTaggedValue constpool,
+                                            uint32_t index) const override;
 
-    // GlobalEnv
-    JSHandle<GlobalEnv> GetGlobalEnv() const override;
+  // GlobalEnv
+  JSHandle<GlobalEnv> GetGlobalEnv() const override;
 
-    // GlobalConstants
-    const GlobalEnvConstants *GlobalConstants() const override;
+  // GlobalConstants
+  const GlobalEnvConstants *GlobalConstants() const override;
 
-    JSTaggedValue GetStringFromConstantPool(const uint32_t methodOffset, const uint16_t cpIdx,
-        bool allowAlloc = true) const override;
+  JSTaggedValue
+  GetStringFromConstantPool(const uint32_t methodOffset, const uint16_t cpIdx,
+                            bool allowAlloc = true) const override;
 };
 } // namespace panda::ecmascript
-#endif  // ECMASCRIPT_COMPILER_AOT_COMPILATION_ENV_H
+#endif // ECMASCRIPT_COMPILER_AOT_COMPILATION_ENV_H

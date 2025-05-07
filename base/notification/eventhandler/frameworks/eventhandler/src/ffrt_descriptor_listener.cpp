@@ -19,56 +19,52 @@
 namespace OHOS {
 namespace AppExecFwk {
 namespace {
-    DEFINE_EH_HILOG_LABEL("FfrtDescriptorListener");
+DEFINE_EH_HILOG_LABEL("FfrtDescriptorListener");
 }
-void FfrtDescriptorListener::OnReadable(int32_t fileDescriptor)
-{
-    if (fileDescriptor < 0) {
-        HILOGW("OnReadable bad fd");
-        return;
-    }
-    InvokePollCb(EPOLLIN);
-}
-
-void FfrtDescriptorListener::OnWritable(int32_t fileDescriptor)
-{
-    if (fileDescriptor < 0) {
-        HILOGW("OnWritable bad fd");
-        return;
-    }
-    InvokePollCb(EPOLLOUT);
+void FfrtDescriptorListener::OnReadable(int32_t fileDescriptor) {
+  if (fileDescriptor < 0) {
+    HILOGW("OnReadable bad fd");
+    return;
+  }
+  InvokePollCb(EPOLLIN);
 }
 
-void FfrtDescriptorListener::OnShutdown(int32_t fileDescriptor)
-{
-    if (fileDescriptor < 0) {
-        HILOGW("OnShutdown bad fd");
-        return;
-    }
-    HILOGW("OnShutdown bad fd %{public}d", fileDescriptor);
-    InvokePollCb(EPOLLHUP);
+void FfrtDescriptorListener::OnWritable(int32_t fileDescriptor) {
+  if (fileDescriptor < 0) {
+    HILOGW("OnWritable bad fd");
+    return;
+  }
+  InvokePollCb(EPOLLOUT);
 }
 
-void FfrtDescriptorListener::OnException(int32_t fileDescriptor)
-{
-    if (fileDescriptor < 0) {
-        HILOGW("OnException bad fd");
-        return;
-    }
-    HILOGW("OnException bad fd %{public}d", fileDescriptor);
-    InvokePollCb(EPOLLERR);
+void FfrtDescriptorListener::OnShutdown(int32_t fileDescriptor) {
+  if (fileDescriptor < 0) {
+    HILOGW("OnShutdown bad fd");
+    return;
+  }
+  HILOGW("OnShutdown bad fd %{public}d", fileDescriptor);
+  InvokePollCb(EPOLLHUP);
 }
 
-uint32_t FfrtDescriptorListener::ConvertEvents(uint32_t events)
-{
-    uint32_t epollEvents = 0;
-    if ((events & EPOLLIN) != 0) {
-        epollEvents |= FILE_DESCRIPTOR_INPUT_EVENT;
-    }
-
-    if ((events & EPOLLOUT) != 0) {
-        epollEvents |= FILE_DESCRIPTOR_OUTPUT_EVENT;
-    }
-    return epollEvents;
+void FfrtDescriptorListener::OnException(int32_t fileDescriptor) {
+  if (fileDescriptor < 0) {
+    HILOGW("OnException bad fd");
+    return;
+  }
+  HILOGW("OnException bad fd %{public}d", fileDescriptor);
+  InvokePollCb(EPOLLERR);
 }
-}}
+
+uint32_t FfrtDescriptorListener::ConvertEvents(uint32_t events) {
+  uint32_t epollEvents = 0;
+  if ((events & EPOLLIN) != 0) {
+    epollEvents |= FILE_DESCRIPTOR_INPUT_EVENT;
+  }
+
+  if ((events & EPOLLOUT) != 0) {
+    epollEvents |= FILE_DESCRIPTOR_OUTPUT_EVENT;
+  }
+  return epollEvents;
+}
+} // namespace AppExecFwk
+} // namespace OHOS

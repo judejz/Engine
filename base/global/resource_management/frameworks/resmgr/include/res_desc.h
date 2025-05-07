@@ -16,12 +16,12 @@
 #ifndef OHOS_RESOURCE_MANAGER_RES_DESC_H
 #define OHOS_RESOURCE_MANAGER_RES_DESC_H
 
+#include "res_common.h"
+#include "res_config_impl.h"
 #include <cstdint>
 #include <map>
 #include <string>
 #include <vector>
-#include "res_common.h"
-#include "res_config_impl.h"
 
 namespace OHOS {
 namespace Global {
@@ -34,110 +34,98 @@ static constexpr uint32_t RES_VERSION_LEN = 128;
  * resource.index file header
  */
 typedef struct ResHeader {
-    // Type identifier for this chunk.  The meaning of this value depends
-    // on the containing chunk.
-    char version_[RES_VERSION_LEN];
+  // Type identifier for this chunk.  The meaning of this value depends
+  // on the containing chunk.
+  char version_[RES_VERSION_LEN];
 
-    // Size of the resource.index file (in bytes).  Including header
-    uint32_t length_;
+  // Size of the resource.index file (in bytes).  Including header
+  uint32_t length_;
 
-    // determiner key count
-    uint32_t keyCount_;
+  // determiner key count
+  uint32_t keyCount_;
 } ResHeader;
 
 class IdItem {
 public:
-    static const uint32_t HEADER_LEN = 12;
+  static const uint32_t HEADER_LEN = 12;
 
-    /**
-     * Whether the resType is array or not
-     * @param type the resType
-     * @return true if the resType is array, else false
-     */
-    static bool IsArrayOfType(ResType type)
-    {
-        if (type == ResType::STRINGARRAY || type == ResType::INTARRAY || type == ResType::THEME ||
-            type == ResType::PLURALS || type == ResType::PATTERN) {
-            return true;
-        }
-        return false;
+  /**
+   * Whether the resType is array or not
+   * @param type the resType
+   * @return true if the resType is array, else false
+   */
+  static bool IsArrayOfType(ResType type) {
+    if (type == ResType::STRINGARRAY || type == ResType::INTARRAY ||
+        type == ResType::THEME || type == ResType::PLURALS ||
+        type == ResType::PATTERN) {
+      return true;
     }
+    return false;
+  }
 
-    void JudgeArray()
-    {
-        this->isArray_ = IsArrayOfType(resType_);
-    }
+  void JudgeArray() { this->isArray_ = IsArrayOfType(resType_); }
 
-    /**
-     * only theme and pattern may have parent
-     * @return true when have parent
-     */
-    bool HaveParent() const;
+  /**
+   * only theme and pattern may have parent
+   * @return true when have parent
+   */
+  bool HaveParent() const;
 
-    static std::map<ResType, std::string> resTypeStrList;
-    /**
-     * judge the std::string value is ref or not
-     * ref start with '$' end with id
-     * sample: "$string:16777225"
-     * @param value
-     * @param resType when return true, set resType. as sample : ResType:STRING
-     * @param id      when return true, set id. as sample : 16777225
-     * @return        true: value is ref
-     */
-    static bool IsRef(const std::string &value, ResType &resType, int &id);
+  static std::map<ResType, std::string> resTypeStrList;
+  /**
+   * judge the std::string value is ref or not
+   * ref start with '$' end with id
+   * sample: "$string:16777225"
+   * @param value
+   * @param resType when return true, set resType. as sample : ResType:STRING
+   * @param id      when return true, set id. as sample : 16777225
+   * @return        true: value is ref
+   */
+  static bool IsRef(const std::string &value, ResType &resType, int &id);
 
-    std::string ToString() const;
+  std::string ToString() const;
 
-    std::string GetItemResName() const
-    {
-        return name_;
-    }
+  std::string GetItemResName() const { return name_; }
 
-    uint32_t GetItemResId() const
-    {
-        return id_;
-    }
+  uint32_t GetItemResId() const { return id_; }
 
-    ResType GetItemResType() const
-    {
-        return resType_;
-    }
+  ResType GetItemResType() const { return resType_; }
 
-    uint32_t size_;
-    ResType resType_;
-    uint32_t id_;
-    uint16_t valueLen_;
-    bool isArray_ = false;
-    std::string value_;
-    std::vector<std::string> values_;
-    std::string name_;
+  uint32_t size_;
+  ResType resType_;
+  uint32_t id_;
+  uint16_t valueLen_;
+  bool isArray_ = false;
+  std::string value_;
+  std::vector<std::string> values_;
+  std::string name_;
 
 private:
-    static bool sInit;
-    static bool Init();
+  static bool sInit;
+  static bool Init();
 };
 
 class IdParam {
 public:
-    ~IdParam();
-    std::string ToString() const;
+  ~IdParam();
+  std::string ToString() const;
 
-    uint32_t id_;
-    uint32_t offset_;
-    std::shared_ptr<IdItem> idItem_;
+  uint32_t id_;
+  uint32_t offset_;
+  std::shared_ptr<IdItem> idItem_;
 };
 
 class ResId {
 public:
-    static const uint32_t RESID_HEADER_LEN = 8;
-    static const uint32_t IDPARAM_HEADER_LEN = 8;
+  static const uint32_t RESID_HEADER_LEN = 8;
+  static const uint32_t IDPARAM_HEADER_LEN = 8;
 
-    ~ResId();
-    std::string ToString() const;
+  ~ResId();
+  std::string ToString() const;
 
-    char tag_[4];
-    uint32_t count_; // ID count
-    std::vector<std::shared_ptr<IdParam>> idParams_;
+  char tag_[4];
+  uint32_t count_; // ID count
+  std::vector<std::shared_ptr<IdParam>> idParams_;
 };
 
 /**
@@ -145,36 +133,30 @@ public:
  */
 class KeyParam {
 public:
-    // type of qualifier
-    KeyType type_;
+  // type of qualifier
+  KeyType type_;
 
-    // value of qualifiers
-    uint32_t value_;
+  // value of qualifiers
+  uint32_t value_;
 
-    // convert from value_
-    std::string str_;
+  // convert from value_
+  std::string str_;
 
-    void InitStr()
-    {
-        str_ = ConvertToStr();
-    }
+  void InitStr() { str_ = ConvertToStr(); }
 
-    const std::string &GetStr() const
-    {
-        return str_;
-    }
+  const std::string &GetStr() const { return str_; }
 
-    std::string ToString() const;
+  std::string ToString() const;
 
-    std::string GetDeviceTypeStr() const;
+  std::string GetDeviceTypeStr() const;
 
 private:
-    const std::string ConvertToStr() const;
-    std::string GetScreenDensityStr() const;
-    std::string GetColorModeStr() const;
-    std::string GetMccStr() const;
-    std::string GetMncStr() const;
-    std::string GetInputDeviceStr() const;
+  const std::string ConvertToStr() const;
+  std::string GetScreenDensityStr() const;
+  std::string GetColorModeStr() const;
+  std::string GetMccStr() const;
+  std::string GetMncStr() const;
+  std::string GetInputDeviceStr() const;
 };
 
 /**
@@ -183,47 +165,49 @@ private:
  */
 class ResKey {
 public:
-    static const uint32_t RESKEY_HEADER_LEN = 12;
+  static const uint32_t RESKEY_HEADER_LEN = 12;
 
-    static const uint32_t KEYPARAM_HEADER_LEN = 8;
+  static const uint32_t KEYPARAM_HEADER_LEN = 8;
 
-    ~ResKey();
+  ~ResKey();
 
-    std::string ToString() const;
-    // always 'KEYS'
-    char tag_[4];
+  std::string ToString() const;
+  // always 'KEYS'
+  char tag_[4];
 
-    // offset from the beginning of the index file, pointing to the resource ID data block
-    uint32_t offset_;
+  // offset from the beginning of the index file, pointing to the resource ID
+  // data block
+  uint32_t offset_;
 
-    // count of qualifiers
-    uint32_t keyParamsCount_;
+  // count of qualifiers
+  uint32_t keyParamsCount_;
 
-    // the qualifiers
-    std::vector<std::shared_ptr<KeyParam>> keyParams_;
+  // the qualifiers
+  std::vector<std::shared_ptr<KeyParam>> keyParams_;
 
-    // the resource ID data
-    std::shared_ptr<ResId> resId_;
+  // the resource ID data
+  std::shared_ptr<ResId> resId_;
 
-    // the resConfig of each ResKey and all resConfig_ in ValueUnderQualifierDir will point to this resConfig_
-    std::shared_ptr<ResConfigImpl> resConfig_;
+  // the resConfig of each ResKey and all resConfig_ in ValueUnderQualifierDir
+  // will point to this resConfig_
+  std::shared_ptr<ResConfigImpl> resConfig_;
 };
 /**
  * a ResDesc means a index file in hap zip
  */
 class ResDesc {
 public:
-    ResDesc();
+  ResDesc();
 
-    ~ResDesc();
+  ~ResDesc();
 
-    std::string ToString() const;
+  std::string ToString() const;
 
-    ResHeader *resHeader_;
+  ResHeader *resHeader_;
 
-    std::vector<std::shared_ptr<ResKey>> keys_;
+  std::vector<std::shared_ptr<ResKey>> keys_;
 
-    std::string GetCurrentDeviceType();
+  std::string GetCurrentDeviceType();
 };
 } // namespace Resource
 } // namespace Global

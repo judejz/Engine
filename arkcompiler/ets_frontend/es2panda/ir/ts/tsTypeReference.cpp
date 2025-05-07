@@ -18,71 +18,70 @@
 #include <binder/declaration.h>
 #include <binder/scope.h>
 #include <binder/variable.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/expressions/identifier.h>
+#include <ir/ts/tsEnumDeclaration.h>
 #include <ir/ts/tsInterfaceDeclaration.h>
 #include <ir/ts/tsTypeAliasDeclaration.h>
 #include <ir/ts/tsTypeParameterInstantiation.h>
-#include <ir/ts/tsEnumDeclaration.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSTypeReference::Iterate(const NodeTraverser &cb) const
-{
-    if (typeParams_) {
-        cb(typeParams_);
-    }
+void TSTypeReference::Iterate(const NodeTraverser &cb) const {
+  if (typeParams_) {
+    cb(typeParams_);
+  }
 
-    cb(typeName_);
+  cb(typeName_);
 }
 
-void TSTypeReference::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add(
-        {{"type", "TSTypeReference"}, {"typeName", typeName_}, {"typeParameters", AstDumper::Optional(typeParams_)}});
+void TSTypeReference::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypeReference"},
+               {"typeName", typeName_},
+               {"typeParameters", AstDumper::Optional(typeParams_)}});
 }
 
 void TSTypeReference::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeReference::Check(checker::Checker *checker) const
-{
-    GetType(checker);
-    return nullptr;
+checker::Type *TSTypeReference::Check(checker::Checker *checker) const {
+  GetType(checker);
+  return nullptr;
 }
 
-checker::Type *TSTypeReference::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
+checker::Type *TSTypeReference::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-    // TODO(aszilagyi): handle cases where type type_name_ is a QualifiedName
-    if (typeName_->IsTSQualifiedName()) {
-        return checker->GlobalAnyType();
-    }
+  // TODO(aszilagyi): handle cases where type type_name_ is a QualifiedName
+  if (typeName_->IsTSQualifiedName()) {
+    return checker->GlobalAnyType();
+  }
 
-    ASSERT(typeName_->IsIdentifier());
-    binder::Variable *var = typeName_->AsIdentifier()->Variable();
+  ASSERT(typeName_->IsIdentifier());
+  binder::Variable *var = typeName_->AsIdentifier()->Variable();
 
-    if (!var) {
-        checker->ThrowTypeError({"Cannot find name ", typeName_->AsIdentifier()->Name()}, Start());
-    }
+  if (!var) {
+    checker->ThrowTypeError(
+        {"Cannot find name ", typeName_->AsIdentifier()->Name()}, Start());
+  }
 
-    checker::Type *type = checker->GetTypeReferenceType(this, var);
+  checker::Type *type = checker->GetTypeReferenceType(this, var);
 
-    checker->NodeCache().insert({this, type});
-    return type;
+  checker->NodeCache().insert({this, type});
+  return type;
 }
 
-void TSTypeReference::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (typeParams_) {
-        typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))->AsTSTypeParameterInstantiation();
-    }
+void TSTypeReference::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  if (typeParams_) {
+    typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))
+                      ->AsTSTypeParameterInstantiation();
+  }
 
-    typeName_ = std::get<ir::AstNode *>(cb(typeName_))->AsExpression();
+  typeName_ = std::get<ir::AstNode *>(cb(typeName_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

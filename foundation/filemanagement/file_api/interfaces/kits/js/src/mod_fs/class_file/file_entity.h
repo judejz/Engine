@@ -29,11 +29,11 @@ namespace OHOS {
 namespace FileManagement {
 namespace ModuleFileIO {
 struct FileEntity {
-    std::unique_ptr<DistributedFS::FDGuard> fd_ = { nullptr };
-    std::string path_;
-    std::string uri_;
+  std::unique_ptr<DistributedFS::FDGuard> fd_ = {nullptr};
+  std::string path_;
+  std::string uri_;
 #ifndef WIN_PLATFORM
-    virtual ~FileEntity() {};
+  virtual ~FileEntity(){};
 #endif
 };
 } // namespace ModuleFileIO

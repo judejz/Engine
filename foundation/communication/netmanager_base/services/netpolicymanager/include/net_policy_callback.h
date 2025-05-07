@@ -22,8 +22,8 @@
 
 #include "singleton.h"
 
-#include "ffrt.h"
 #include "event_handler.h"
+#include "ffrt.h"
 #include "i_net_policy_callback.h"
 #include "net_quota_policy.h"
 

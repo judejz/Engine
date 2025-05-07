@@ -22,26 +22,29 @@
 namespace OHOS {
 namespace MMI {
 class FingersenseWrapper final {
-    DECLARE_DELAYED_SINGLETON(FingersenseWrapper);
-public:
-    DISALLOW_COPY_AND_MOVE(FingersenseWrapper);
-    void InitFingerSenseWrapper();
-    typedef void (*SET_CURRENT_TOOL_TYPE)(struct TouchType, int32_t&);
-    typedef void (*NOTIFY_TOUCH_UP)(struct TouchType*);
-    typedef void (*ENABLE_FINGERSENSE)();
-    typedef void (*DISABLE_FINGERSENSE)();
-    typedef void (*SEND_FINGERSENSE_DISPLAYMODE)(int32_t);
+  DECLARE_DELAYED_SINGLETON(FingersenseWrapper);
 
-    SET_CURRENT_TOOL_TYPE setCurrentToolType_ = nullptr;
-    NOTIFY_TOUCH_UP notifyTouchUp_ = nullptr;
-    ENABLE_FINGERSENSE enableFingersense_ = nullptr;
-    DISABLE_FINGERSENSE disableFingerSense_ = nullptr;
-    SEND_FINGERSENSE_DISPLAYMODE sendFingerSenseDisplayMode_ = nullptr;
+public:
+  DISALLOW_COPY_AND_MOVE(FingersenseWrapper);
+  void InitFingerSenseWrapper();
+  typedef void (*SET_CURRENT_TOOL_TYPE)(struct TouchType, int32_t &);
+  typedef void (*NOTIFY_TOUCH_UP)(struct TouchType *);
+  typedef void (*ENABLE_FINGERSENSE)();
+  typedef void (*DISABLE_FINGERSENSE)();
+  typedef void (*SEND_FINGERSENSE_DISPLAYMODE)(int32_t);
+
+  SET_CURRENT_TOOL_TYPE setCurrentToolType_ = nullptr;
+  NOTIFY_TOUCH_UP notifyTouchUp_ = nullptr;
+  ENABLE_FINGERSENSE enableFingersense_ = nullptr;
+  DISABLE_FINGERSENSE disableFingerSense_ = nullptr;
+  SEND_FINGERSENSE_DISPLAYMODE sendFingerSenseDisplayMode_ = nullptr;
+
 private:
-    void* fingerSenseWrapperHandle_ = nullptr;
+  void *fingerSenseWrapperHandle_ = nullptr;
 };
 
-#define FINGERSENSE_WRAPPER ::OHOS::DelayedSingleton<FingersenseWrapper>::GetInstance()
+#define FINGERSENSE_WRAPPER                                                    \
+  ::OHOS::DelayedSingleton<FingersenseWrapper>::GetInstance()
 } // namespace MMI
 } // namespace OHOS
 #endif // FINGERSENSE_WRAPPER_H

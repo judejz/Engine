@@ -26,59 +26,62 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class ThrowOOMErrorTest : public BaseTestWithScope<false> {
 public:
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
-        thread->GetEcmaVM()->SetEnableForceGC(false);
-        const_cast<Heap *>(thread->GetEcmaVM()->GetHeap())->SetMarkType(MarkType::MARK_FULL);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
+    thread->GetEcmaVM()->SetEnableForceGC(false);
+    const_cast<Heap *>(thread->GetEcmaVM()->GetHeap())
+        ->SetMarkType(MarkType::MARK_FULL);
+  }
 };
 
-HWTEST_F_L0(ThrowOOMErrorTest, ThrowNonMovableOOMError)
-{
+HWTEST_F_L0(ThrowOOMErrorTest, ThrowNonMovableOOMError) {
 #ifdef NDEBUG
-    static constexpr size_t SIZE = 100_KB / 8;
-    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-    for (int i = 0; i < 800; i++) {
-        [[maybe_unused]] JSHandle<TaggedArray> array =
-            thread->GetEcmaVM()->GetFactory()->NewTaggedArray(SIZE, JSTaggedValue::Hole(), MemSpaceType::NON_MOVABLE);
-    }
+  static constexpr size_t SIZE = 100_KB / 8;
+  [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+  for (int i = 0; i < 800; i++) {
+    [[maybe_unused]] JSHandle<TaggedArray> array =
+        thread->GetEcmaVM()->GetFactory()->NewTaggedArray(
+            SIZE, JSTaggedValue::Hole(), MemSpaceType::NON_MOVABLE);
+  }
 
-    EXPECT_TRUE(thread->HasPendingException());
-    JSType errorType = thread->GetException().GetTaggedObject()->GetClass()->GetObjectType();
-    EXPECT_EQ(errorType, JSType::JS_OOM_ERROR);
+  EXPECT_TRUE(thread->HasPendingException());
+  JSType errorType =
+      thread->GetException().GetTaggedObject()->GetClass()->GetObjectType();
+  EXPECT_EQ(errorType, JSType::JS_OOM_ERROR);
 #endif
 }
 
-HWTEST_F_L0(ThrowOOMErrorTest, ThrowOldSpaceMergeOOMError)
-{
-    auto ecmaVm = thread->GetEcmaVM();
-    auto heap = const_cast<Heap *>(ecmaVm->GetHeap());
-    auto oldSpace = heap->GetOldSpace();
-    oldSpace->SetMaximumCapacity(6_MB);
+HWTEST_F_L0(ThrowOOMErrorTest, ThrowOldSpaceMergeOOMError) {
+  auto ecmaVm = thread->GetEcmaVM();
+  auto heap = const_cast<Heap *>(ecmaVm->GetHeap());
+  auto oldSpace = heap->GetOldSpace();
+  oldSpace->SetMaximumCapacity(6_MB);
 
-    static constexpr size_t SIZE = 100_KB / 8;
-    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+  static constexpr size_t SIZE = 100_KB / 8;
+  [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
 
-    for (int i = 0; i < 46; i++) {
-        [[maybe_unused]] JSHandle<TaggedArray> array =
-            thread->GetEcmaVM()->GetFactory()->NewTaggedArray(SIZE, JSTaggedValue::Hole(), MemSpaceType::OLD_SPACE);
-    }
+  for (int i = 0; i < 46; i++) {
+    [[maybe_unused]] JSHandle<TaggedArray> array =
+        thread->GetEcmaVM()->GetFactory()->NewTaggedArray(
+            SIZE, JSTaggedValue::Hole(), MemSpaceType::OLD_SPACE);
+  }
 
-    EXPECT_TRUE(!thread->HasPendingException());
+  EXPECT_TRUE(!thread->HasPendingException());
 
-    for (int i = 0; i < 4; i++) {
-        [[maybe_unused]] JSHandle<TaggedArray> array =
-            thread->GetEcmaVM()->GetFactory()->NewTaggedArray(SIZE, JSTaggedValue::Hole(), MemSpaceType::SEMI_SPACE);
-    }
+  for (int i = 0; i < 4; i++) {
+    [[maybe_unused]] JSHandle<TaggedArray> array =
+        thread->GetEcmaVM()->GetFactory()->NewTaggedArray(
+            SIZE, JSTaggedValue::Hole(), MemSpaceType::SEMI_SPACE);
+  }
 
-    heap->CollectGarbage(TriggerGCType::YOUNG_GC);
-    heap->Prepare();
-    heap->CollectGarbage(TriggerGCType::YOUNG_GC);
-    heap->Prepare();
+  heap->CollectGarbage(TriggerGCType::YOUNG_GC);
+  heap->Prepare();
+  heap->CollectGarbage(TriggerGCType::YOUNG_GC);
+  heap->Prepare();
 
-    EXPECT_TRUE(thread->HasPendingException());
-    JSType errorType = thread->GetException().GetTaggedObject()->GetClass()->GetObjectType();
-    EXPECT_EQ(errorType, JSType::JS_OOM_ERROR);
+  EXPECT_TRUE(thread->HasPendingException());
+  JSType errorType =
+      thread->GetException().GetTaggedObject()->GetClass()->GetObjectType();
+  EXPECT_EQ(errorType, JSType::JS_OOM_ERROR);
 }
-}  // namespace panda::test
+} // namespace panda::test

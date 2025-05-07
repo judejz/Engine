@@ -74,11 +74,11 @@ void RenderSlider::Update(const RefPtr<Component>& component)
         if (slider->GetThickness().IsValid()) {
             thickness_ = NormalizeToPx(slider->GetThickness());
         } else {
-            thickness_ = mode_ == SliderMode::INSET ? NormalizeToPx(DEFAULT_INSET_TRACK_THICKNESS) :
-               NormalizeToPx(DEFAULT_OUTSET_TRACK_THICKNESS);
+            thickness_ = mode_ == SliderMode::INSET ? NormalizeToPx(DEFAULT_INSET_TRACK_THICKNESS)
+                                                    : NormalizeToPx(DEFAULT_OUTSET_TRACK_THICKNESS);
         }
-        scaleValue_ = mode_ == SliderMode::INSET ? thickness_ / NormalizeToPx(DEFAULT_INSET_TRACK_THICKNESS) :
-            thickness_ / NormalizeToPx(DEFAULT_OUTSET_TRACK_THICKNESS);
+        scaleValue_ = mode_ == SliderMode::INSET ? thickness_ / NormalizeToPx(DEFAULT_INSET_TRACK_THICKNESS)
+                                                 : thickness_ / NormalizeToPx(DEFAULT_OUTSET_TRACK_THICKNESS);
         SyncValueToComponent(std::clamp(slider->GetValue(), min_, max_));
 
         ApplyRestoreInfo();
@@ -369,7 +369,7 @@ bool RenderSlider::MouseHoverTest(const Point& parentLocalPoint)
         return false;
     }
     if (blockTouchRegion_.ContainsInRegion(
-        parentLocalPoint.GetX() - GetPosition().GetX(), parentLocalPoint.GetY() - GetPosition().GetY())) {
+            parentLocalPoint.GetX() - GetPosition().GetX(), parentLocalPoint.GetY() - GetPosition().GetY())) {
         if (mouseState_ == MouseState::NONE) {
             OnMouseHoverEnterTest();
             mouseState_ = MouseState::HOVER;
@@ -542,14 +542,14 @@ void RenderSlider::RenderBlockPosition(const Offset& touchPosition)
 {
     double diff = 0.0;
     if (direction_ == Axis::VERTICAL) {
-        diff = isReverse_ ? GetLayoutSize().Height() - touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP) :
-            touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP);
+        diff = isReverse_ ? GetLayoutSize().Height() - touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP)
+                          : touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP);
     } else {
-        if ((GetTextDirection() == TextDirection::LTR &&
-            !isReverse_) || (GetTextDirection() == TextDirection::RTL && isReverse_)) {
+        if ((GetTextDirection() == TextDirection::LTR && !isReverse_) ||
+            (GetTextDirection() == TextDirection::RTL && isReverse_)) {
             diff = touchPosition.GetX() - NormalizeToPx(SLIDER_PADDING_DP);
-        } else if ((GetTextDirection() == TextDirection::RTL &&
-            !isReverse_) || (GetTextDirection() == TextDirection::LTR && isReverse_)) {
+        } else if ((GetTextDirection() == TextDirection::RTL && !isReverse_) ||
+                   (GetTextDirection() == TextDirection::LTR && isReverse_)) {
             diff = GetLayoutSize().Width() - touchPosition.GetX() - NormalizeToPx(SLIDER_PADDING_DP);
         }
     }
@@ -589,14 +589,14 @@ void RenderSlider::UpdateBlockPosition(const Offset& touchPosition, bool isClick
     }
     double diff = 0.0;
     if (direction_ == Axis::VERTICAL) {
-        diff = isReverse_ ? GetLayoutSize().Height() - touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP) :
-            touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP);
+        diff = isReverse_ ? GetLayoutSize().Height() - touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP)
+                          : touchPosition.GetY() - NormalizeToPx(SLIDER_PADDING_DP);
     } else {
-        if ((GetTextDirection() == TextDirection::LTR &&
-            !isReverse_) || (GetTextDirection() == TextDirection::RTL && isReverse_)) {
+        if ((GetTextDirection() == TextDirection::LTR && !isReverse_) ||
+            (GetTextDirection() == TextDirection::RTL && isReverse_)) {
             diff = touchPosition.GetX() - NormalizeToPx(SLIDER_PADDING_DP);
-        } else if ((GetTextDirection() == TextDirection::RTL &&
-            !isReverse_) || (GetTextDirection() == TextDirection::LTR && isReverse_)) {
+        } else if ((GetTextDirection() == TextDirection::RTL && !isReverse_) ||
+                   (GetTextDirection() == TextDirection::LTR && isReverse_)) {
             diff = GetLayoutSize().Width() - touchPosition.GetX() - NormalizeToPx(SLIDER_PADDING_DP);
         }
     }
@@ -666,8 +666,8 @@ void RenderSlider::UpdateTouchRegion()
     if (direction_ == Axis::VERTICAL) {
         double dxOffset = GetLayoutSize().Width() * HALF;
         double dyOffset = trackLength_ * totalRatio_ + NormalizeToPx(SLIDER_PADDING_DP);
-        Vertex blockCenter = isReverse_ ?
-            TouchRegionPoint(dxOffset, GetLayoutSize().Height() - dyOffset) : TouchRegionPoint(dxOffset, dyOffset);
+        Vertex blockCenter = isReverse_ ? TouchRegionPoint(dxOffset, GetLayoutSize().Height() - dyOffset)
+                                        : TouchRegionPoint(dxOffset, dyOffset);
         TouchRegionPoint blockTopPoint =
             GetTopTouchRegion(blockCenter, NormalizeToPx(blockHotWidth_), NormalizeToPx(blockHotHeight_));
         TouchRegionPoint blockBottomPoint =
@@ -677,11 +677,11 @@ void RenderSlider::UpdateTouchRegion()
         double dxOffset = trackLength_ * totalRatio_ + NormalizeToPx(SLIDER_PADDING_DP);
         double dyOffset = GetLayoutSize().Height() * HALF;
         Vertex blockCenter = TouchRegionPoint();
-        if ((GetTextDirection() == TextDirection::LTR &&
-            !isReverse_) || (GetTextDirection() == TextDirection::RTL && isReverse_)) {
+        if ((GetTextDirection() == TextDirection::LTR && !isReverse_) ||
+            (GetTextDirection() == TextDirection::RTL && isReverse_)) {
             blockCenter = TouchRegionPoint(dxOffset, dyOffset);
-        } else if ((GetTextDirection() == TextDirection::RTL &&
-            !isReverse_) || (GetTextDirection() == TextDirection::LTR && isReverse_)) {
+        } else if ((GetTextDirection() == TextDirection::RTL && !isReverse_) ||
+                   (GetTextDirection() == TextDirection::LTR && isReverse_)) {
             blockCenter = TouchRegionPoint(GetLayoutSize().Width() - dxOffset, dyOffset);
         }
         TouchRegionPoint blockTopPoint =

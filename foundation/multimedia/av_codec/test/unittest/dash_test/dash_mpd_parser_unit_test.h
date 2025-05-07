@@ -16,8 +16,8 @@
 #ifndef DASH_MPD_PARSER_UNIT_TEST_H
 #define DASH_MPD_PARSER_UNIT_TEST_H
 
-#include <memory>
 #include "gtest/gtest.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -25,17 +25,17 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashMpdParserUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
-}
-}
-}
-}
-#endif //DASH_MPD_PARSER_UNIT_TEST_H
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
+#endif // DASH_MPD_PARSER_UNIT_TEST_H

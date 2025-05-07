@@ -19,147 +19,144 @@
 #include "ecmascript/compiler/stub_builder.h"
 
 namespace panda::ecmascript::kungfu {
-#define COMMON_STUB_LIST(V)           \
-    V(Add)                            \
-    V(Sub)                            \
-    V(Mul)                            \
-    V(Div)                            \
-    V(Mod)                            \
-    V(Equal)                          \
-    V(NotEqual)                       \
-    V(StrictEqual)                    \
-    V(StrictNotEqual)                 \
-    V(Less)                           \
-    V(LessEq)                         \
-    V(Greater)                        \
-    V(GreaterEq)                      \
-    V(Shl)                            \
-    V(Shr)                            \
-    V(Ashr)                           \
-    V(And)                            \
-    V(Or)                             \
-    V(Xor)                            \
-    V(Instanceof)                     \
-    V(TypeOf)                         \
-    V(Inc)                            \
-    V(Dec)                            \
-    V(Neg)                            \
-    V(Not)                            \
-    V(ToBooleanTrue)                  \
-    V(ToBooleanFalse)                 \
-    V(GetPropertyByName)              \
-    V(DeprecatedGetPropertyByName)    \
-    V(SetPropertyByName)              \
-    V(DeprecatedSetPropertyByName)    \
-    V(SetPropertyByNameWithOwn)       \
-    V(GetPropertyByIndex)             \
-    V(SetPropertyByIndex)             \
-    V(SetPropertyByIndexWithOwn)      \
-    V(GetPropertyByValue)             \
-    V(DeprecatedGetPropertyByValue)   \
-    V(SetPropertyByValue)             \
-    V(DeprecatedSetPropertyByValue)   \
-    V(TryLdGlobalByName)              \
-    V(TryStGlobalByName)              \
-    V(LdGlobalVar)                    \
-    V(LdObjByIndex)                   \
-    V(StGlobalVar)                    \
-    V(StObjByIndex)                   \
-    V(StOwnByIndex)                   \
-    V(StOwnByName)                    \
-    V(StOwnByNameWithNameSet)         \
-    V(StOwnByValue)                   \
-    V(StOwnByValueWithNameSet)        \
-    V(SetPropertyByValueWithOwn)      \
-    V(TryLoadICByName)                \
-    V(TryLoadICByValue)               \
-    V(TryStoreICByName)               \
-    V(TryStoreICByValue)              \
-    V(SetValueWithBarrier)            \
-    V(SetNonSValueWithBarrier)        \
-    V(SetValueWithEdenBarrier)        \
-    V(SetNonSValueWithEdenBarrier)    \
-    V(SetSValueWithBarrier)           \
-    V(NewLexicalEnv)                  \
-    V(CopyRestArgs)                   \
-    V(GetUnmappedArgs)                \
-    V(GetCallSpreadArgs)              \
-    V(NewThisObjectChecked)           \
-    V(ConstructorCheck)               \
-    V(CreateEmptyArray)               \
-    V(CreateArrayWithBuffer)          \
-    V(NewJSObject)                    \
-    V(JsBoundCallInternal)            \
-    V(CreateStringBySingleCharCode)   \
-    V(Getpropiterator)                \
-    V(Getnextpropname)                \
-    V(CreateJSSetIterator)            \
-    V(JSSetEntries)                   \
-    V(CreateJSMapIterator)            \
-    V(JSMapKeys)                      \
-    V(JSMapValues)                    \
-    V(JSMapGet)                       \
-    V(JSMapHas)                       \
-    V(JSSetHas)                       \
-    V(JSSetAdd)                       \
-    V(CreateJSTypedArrayEntries)      \
-    V(CreateJSTypedArrayKeys)         \
-    V(CreateJSTypedArrayValues)       \
-    V(JSMapDelete)                    \
-    V(JSSetDelete)                    \
-    V(GetSingleCharCodeByIndex)       \
-    V(FastStringEqual)                \
-    V(FastStringAdd)                  \
-    V(Definefunc)                     \
-    V(ConvertCharToInt32)             \
-    V(ConvertCharToDouble)            \
-    V(DeleteObjectProperty)           \
-    V(SameValue)                      \
-    V(StringIteratorNext)
+#define COMMON_STUB_LIST(V)                                                    \
+  V(Add)                                                                       \
+  V(Sub)                                                                       \
+  V(Mul)                                                                       \
+  V(Div)                                                                       \
+  V(Mod)                                                                       \
+  V(Equal)                                                                     \
+  V(NotEqual)                                                                  \
+  V(StrictEqual)                                                               \
+  V(StrictNotEqual)                                                            \
+  V(Less)                                                                      \
+  V(LessEq)                                                                    \
+  V(Greater)                                                                   \
+  V(GreaterEq)                                                                 \
+  V(Shl)                                                                       \
+  V(Shr)                                                                       \
+  V(Ashr)                                                                      \
+  V(And)                                                                       \
+  V(Or)                                                                        \
+  V(Xor)                                                                       \
+  V(Instanceof)                                                                \
+  V(TypeOf)                                                                    \
+  V(Inc)                                                                       \
+  V(Dec)                                                                       \
+  V(Neg)                                                                       \
+  V(Not)                                                                       \
+  V(ToBooleanTrue)                                                             \
+  V(ToBooleanFalse)                                                            \
+  V(GetPropertyByName)                                                         \
+  V(DeprecatedGetPropertyByName)                                               \
+  V(SetPropertyByName)                                                         \
+  V(DeprecatedSetPropertyByName)                                               \
+  V(SetPropertyByNameWithOwn)                                                  \
+  V(GetPropertyByIndex)                                                        \
+  V(SetPropertyByIndex)                                                        \
+  V(SetPropertyByIndexWithOwn)                                                 \
+  V(GetPropertyByValue)                                                        \
+  V(DeprecatedGetPropertyByValue)                                              \
+  V(SetPropertyByValue)                                                        \
+  V(DeprecatedSetPropertyByValue)                                              \
+  V(TryLdGlobalByName)                                                         \
+  V(TryStGlobalByName)                                                         \
+  V(LdGlobalVar)                                                               \
+  V(LdObjByIndex)                                                              \
+  V(StGlobalVar)                                                               \
+  V(StObjByIndex)                                                              \
+  V(StOwnByIndex)                                                              \
+  V(StOwnByName)                                                               \
+  V(StOwnByNameWithNameSet)                                                    \
+  V(StOwnByValue)                                                              \
+  V(StOwnByValueWithNameSet)                                                   \
+  V(SetPropertyByValueWithOwn)                                                 \
+  V(TryLoadICByName)                                                           \
+  V(TryLoadICByValue)                                                          \
+  V(TryStoreICByName)                                                          \
+  V(TryStoreICByValue)                                                         \
+  V(SetValueWithBarrier)                                                       \
+  V(SetNonSValueWithBarrier)                                                   \
+  V(SetValueWithEdenBarrier)                                                   \
+  V(SetNonSValueWithEdenBarrier)                                               \
+  V(SetSValueWithBarrier)                                                      \
+  V(NewLexicalEnv)                                                             \
+  V(CopyRestArgs)                                                              \
+  V(GetUnmappedArgs)                                                           \
+  V(GetCallSpreadArgs)                                                         \
+  V(NewThisObjectChecked)                                                      \
+  V(ConstructorCheck)                                                          \
+  V(CreateEmptyArray)                                                          \
+  V(CreateArrayWithBuffer)                                                     \
+  V(NewJSObject)                                                               \
+  V(JsBoundCallInternal)                                                       \
+  V(CreateStringBySingleCharCode)                                              \
+  V(Getpropiterator)                                                           \
+  V(Getnextpropname)                                                           \
+  V(CreateJSSetIterator)                                                       \
+  V(JSSetEntries)                                                              \
+  V(CreateJSMapIterator)                                                       \
+  V(JSMapKeys)                                                                 \
+  V(JSMapValues)                                                               \
+  V(JSMapGet)                                                                  \
+  V(JSMapHas)                                                                  \
+  V(JSSetHas)                                                                  \
+  V(JSSetAdd)                                                                  \
+  V(CreateJSTypedArrayEntries)                                                 \
+  V(CreateJSTypedArrayKeys)                                                    \
+  V(CreateJSTypedArrayValues)                                                  \
+  V(JSMapDelete)                                                               \
+  V(JSSetDelete)                                                               \
+  V(GetSingleCharCodeByIndex)                                                  \
+  V(FastStringEqual)                                                           \
+  V(FastStringAdd)                                                             \
+  V(Definefunc)                                                                \
+  V(ConvertCharToInt32)                                                        \
+  V(ConvertCharToDouble)                                                       \
+  V(DeleteObjectProperty)                                                      \
+  V(SameValue)                                                                 \
+  V(StringIteratorNext)
 
-#define COMMON_STUB_ID_LIST(V)          \
-    COMMON_STUB_LIST(V)
+#define COMMON_STUB_ID_LIST(V) COMMON_STUB_LIST(V)
 
-#define DECLARE_STUB_CLASS(name)                                                   \
-    class name##StubBuilder : public StubBuilder {                                 \
-    public:                                                                        \
-        explicit name##StubBuilder(CallSignature *callSignature, Environment *env) \
-            : StubBuilder(callSignature, env) {}                                   \
-        ~name##StubBuilder() = default;                                            \
-        NO_MOVE_SEMANTIC(name##StubBuilder);                                       \
-        NO_COPY_SEMANTIC(name##StubBuilder);                                       \
-        void GenerateCircuit() override;                                           \
-    };
-    COMMON_STUB_LIST(DECLARE_STUB_CLASS)
+#define DECLARE_STUB_CLASS(name)                                               \
+  class name##StubBuilder : public StubBuilder {                               \
+  public:                                                                      \
+    explicit name##StubBuilder(CallSignature *callSignature, Environment *env) \
+        : StubBuilder(callSignature, env) {}                                   \
+    ~name##StubBuilder() = default;                                            \
+    NO_MOVE_SEMANTIC(name##StubBuilder);                                       \
+    NO_COPY_SEMANTIC(name##StubBuilder);                                       \
+    void GenerateCircuit() override;                                           \
+  };
+COMMON_STUB_LIST(DECLARE_STUB_CLASS)
 #undef DECLARE_STUB_CLASS
 
 class CommonStubCSigns {
 public:
-    enum ID {
+  enum ID {
 #define DEF_STUB_ID(name) name,
-        COMMON_STUB_ID_LIST(DEF_STUB_ID)
+    COMMON_STUB_ID_LIST(DEF_STUB_ID)
 #undef DEF_STUB_ID
         NUM_OF_STUBS
-    };
+  };
 
-    static void Initialize();
+  static void Initialize();
 
-    static void GetCSigns(std::vector<const CallSignature*>& callSigns);
+  static void GetCSigns(std::vector<const CallSignature *> &callSigns);
 
-    static const CallSignature *Get(size_t index)
-    {
-        ASSERT(index < NUM_OF_STUBS);
-        return &callSigns_[index];
-    }
+  static const CallSignature *Get(size_t index) {
+    ASSERT(index < NUM_OF_STUBS);
+    return &callSigns_[index];
+  }
 
-    static const std::string &GetName(size_t index)
-    {
-        ASSERT(index < NUM_OF_STUBS);
-        return callSigns_[index].GetName();
-    }
+  static const std::string &GetName(size_t index) {
+    ASSERT(index < NUM_OF_STUBS);
+    return callSigns_[index].GetName();
+  }
 
 private:
-    static CallSignature callSigns_[NUM_OF_STUBS];
+  static CallSignature callSigns_[NUM_OF_STUBS];
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_COMMON_STUBS_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_COMMON_STUBS_H

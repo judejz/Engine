@@ -18,10 +18,11 @@
 #include <map>
 #include <unordered_set>
 
-#include "screen_manager/rs_screen_manager.h"
-#include "transaction/rs_render_service_stub.h"
 #include "vsync_controller.h"
 #include "vsync_distributor.h"
+
+#include "screen_manager/rs_screen_manager.h"
+#include "transaction/rs_render_service_stub.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -51,13 +52,13 @@ private:
     void DumpClearRefreshRateCounts(std::string& dumpString) const;
     void DumpJankStatsRs(std::string& dumpString) const;
     void DumpSurfaceNode(std::string& dumpString, NodeId id) const;
-    void WindowHitchsDump(std::unordered_set<std::u16string>& argSets, std::string& dumpString,
-        const std::u16string& arg) const;
+    void WindowHitchsDump(
+        std::unordered_set<std::u16string>& argSets, std::string& dumpString, const std::u16string& arg) const;
     void DumpMem(std::unordered_set<std::u16string>& argSets, std::string& dumpString) const;
-    void FPSDUMPProcess(std::unordered_set<std::u16string>& argSets, std::string& dumpString,
-        const std::u16string& arg) const;
-    void FPSDUMPClearProcess(std::unordered_set<std::u16string>& argSets,
-        std::string& dumpString, const std::u16string& arg) const;
+    void FPSDUMPProcess(
+        std::unordered_set<std::u16string>& argSets, std::string& dumpString, const std::u16string& arg) const;
+    void FPSDUMPClearProcess(
+        std::unordered_set<std::u16string>& argSets, std::string& dumpString, const std::u16string& arg) const;
 
     sptr<RSIRenderServiceConnection> CreateConnection(const sptr<RSIConnectionToken>& token) override;
     void RemoveConnection(sptr<IRemoteObject> token);
@@ -82,7 +83,7 @@ private:
     friend class RSProfiler;
 #endif
 };
-} // Rosen
-} // OHOS
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // RENDER_SERVICE_PIPELINE_RS_RENDER_SERVICE_H

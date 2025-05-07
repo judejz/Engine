@@ -14,182 +14,167 @@
  */
 #ifndef MAPLEBE_INCLUDE_TARGET_REGISTRY_H
 #define MAPLEBE_INCLUDE_TARGET_REGISTRY_H
-#include "types_def.h"
 #include "cg.h"
+#include "types_def.h"
 #if TARGX86_64
 #include "x86_64/assembler/assembler.h"
 #endif
-#include "target_machine.h"
 #include "mempool.h"
-
+#include "target_machine.h"
 
 namespace maplebe {
 using namespace maple;
 class TargetMachine;
 class Target {
-using CGCtorFnTy = CG *(*)(MIRModule &mod, const CGOptions &opts, const std::vector<std::string> &nameVec,
-                                   const std::unordered_map<std::string, std::vector<std::string>> &patternMap);
-using EmitterCtorFnTy = std::function<Emitter*(CG&, const std::string&)>;
+  using CGCtorFnTy =
+      CG *(*)(MIRModule &mod, const CGOptions &opts,
+              const std::vector<std::string> &nameVec,
+              const std::unordered_map<std::string, std::vector<std::string>>
+                  &patternMap);
+  using EmitterCtorFnTy = std::function<Emitter *(CG &, const std::string &)>;
 #if TARGX86_64
-using DecoupledEmitterCtorFnTy = std::function<Emitter*(CG &cg, assembler::Assembler &newAssembler)>;
+  using DecoupledEmitterCtorFnTy =
+      std::function<Emitter *(CG &cg, assembler::Assembler &newAssembler)>;
 #endif
-using TargetMachineCtorFnTy = std::function<TargetMachine*()>;
-friend struct TargetRegistry;
+  using TargetMachineCtorFnTy = std::function<TargetMachine *()>;
+  friend struct TargetRegistry;
 
 public:
-    Target() = default;
-    
-    const Target *getNext() const
-    {
-        return next;
-    }
+  Target() = default;
 
-    const std::string getName() const
-    {
-        return name;
-    }
+  const Target *getNext() const { return next; }
 
-    CG *createCG(MIRModule &mod, const CGOptions &opts, const std::vector<std::string> &nameVec,
-        const std::unordered_map<std::string, std::vector<std::string>> &patternMap) const
-    {
-        if (!CGCtorFn) {
-            return nullptr;
-        }
-        return CGCtorFn(mod, opts, nameVec, patternMap);
-    }
+  const std::string getName() const { return name; }
 
-    Emitter *createEmitter(CG &cg, const std::string &asmFileName) const
-    {
-        if (!EmitterCtorFn) {
-            return nullptr;
-        }
-        return EmitterCtorFn(cg, asmFileName);
+  CG *createCG(MIRModule &mod, const CGOptions &opts,
+               const std::vector<std::string> &nameVec,
+               const std::unordered_map<std::string, std::vector<std::string>>
+                   &patternMap) const {
+    if (!CGCtorFn) {
+      return nullptr;
     }
+    return CGCtorFn(mod, opts, nameVec, patternMap);
+  }
+
+  Emitter *createEmitter(CG &cg, const std::string &asmFileName) const {
+    if (!EmitterCtorFn) {
+      return nullptr;
+    }
+    return EmitterCtorFn(cg, asmFileName);
+  }
 
 #if TARGX86_64
-    Emitter *createDecoupledEmitter(CG &cg, assembler::Assembler &newAssembler) const
-    {
-        if (!DecoupedEmitterCtorFn) {
-            return nullptr;
-        }
-        return DecoupedEmitterCtorFn(cg, newAssembler);
+  Emitter *createDecoupledEmitter(CG &cg,
+                                  assembler::Assembler &newAssembler) const {
+    if (!DecoupedEmitterCtorFn) {
+      return nullptr;
     }
+    return DecoupedEmitterCtorFn(cg, newAssembler);
+  }
 #endif
-    TargetMachine *createTargetMachine() const
-    {
-        if (!TargetMachineCtorFn) {
-            return nullptr;
-        }
-        return TargetMachineCtorFn();
+  TargetMachine *createTargetMachine() const {
+    if (!TargetMachineCtorFn) {
+      return nullptr;
     }
+    return TargetMachineCtorFn();
+  }
 
 private:
-    // Next - The next registered target in the linked list, maintained by the
-    // TargetRegistry.
-    Target *next = nullptr;
-    // Name - The target name.
-    std::string name;
-    // Construction function for this target's CG, if
-    // registered (default = nullptr).
-    CGCtorFnTy CGCtorFn;
-    // Construction function for this target's Emitter, if
-    // registered (default = nullptr).
-    EmitterCtorFnTy EmitterCtorFn;
+  // Next - The next registered target in the linked list, maintained by the
+  // TargetRegistry.
+  Target *next = nullptr;
+  // Name - The target name.
+  std::string name;
+  // Construction function for this target's CG, if
+  // registered (default = nullptr).
+  CGCtorFnTy CGCtorFn;
+  // Construction function for this target's Emitter, if
+  // registered (default = nullptr).
+  EmitterCtorFnTy EmitterCtorFn;
 #if TARGX86_64
-    // Construction function for this target's DecoupledEmitter, if
-    // registered (default = nullptr).
-    DecoupledEmitterCtorFnTy DecoupedEmitterCtorFn;
+  // Construction function for this target's DecoupledEmitter, if
+  // registered (default = nullptr).
+  DecoupledEmitterCtorFnTy DecoupedEmitterCtorFn;
 #endif
-    // Construction function for this target's TargetMachine, if
-    // registered (default = nullptr).
-    TargetMachineCtorFnTy TargetMachineCtorFn;
+  // Construction function for this target's TargetMachine, if
+  // registered (default = nullptr).
+  TargetMachineCtorFnTy TargetMachineCtorFn;
 };
 
 struct TargetRegistry {
-    TargetRegistry() = delete;
-    static void RegisterTarget(Target &t, const std::string name);
-    static Target *lookupTarget(const std::string &targetName);
+  TargetRegistry() = delete;
+  static void RegisterTarget(Target &t, const std::string name);
+  static Target *lookupTarget(const std::string &targetName);
 
-    static void RegisterCGFunc(Target &t, Target::CGCtorFnTy Fn)
-    {
-        t.CGCtorFn = Fn;
-    }
+  static void RegisterCGFunc(Target &t, Target::CGCtorFnTy Fn) {
+    t.CGCtorFn = Fn;
+  }
 
-    static void RegisterEmitter(Target &t, Target::EmitterCtorFnTy Fn)
-    {
-        t.EmitterCtorFn = Fn;
-    }
+  static void RegisterEmitter(Target &t, Target::EmitterCtorFnTy Fn) {
+    t.EmitterCtorFn = Fn;
+  }
 #if TARGX86_64
-    static void RegisterDecoupledEmitter(Target &t, Target::DecoupledEmitterCtorFnTy Fn)
-    {
-        t.DecoupedEmitterCtorFn = Fn;
-    }
+  static void RegisterDecoupledEmitter(Target &t,
+                                       Target::DecoupledEmitterCtorFnTy Fn) {
+    t.DecoupedEmitterCtorFn = Fn;
+  }
 #endif
-    static void RegisterTargetMachine(Target &t, Target::TargetMachineCtorFnTy Fn)
-    {
-        t.TargetMachineCtorFn = Fn;
-    }
+  static void RegisterTargetMachine(Target &t,
+                                    Target::TargetMachineCtorFnTy Fn) {
+    t.TargetMachineCtorFn = Fn;
+  }
 };
 
-  
 struct RegisterTarget {
-    RegisterTarget(Target &t, const std::string name)
-    {
-        TargetRegistry::RegisterTarget(t, name);
-    }
+  RegisterTarget(Target &t, const std::string name) {
+    TargetRegistry::RegisterTarget(t, name);
+  }
 };
 
-template <class CGImpl>
-struct RegisterCGFUnc {
-    RegisterCGFUnc(Target &T)
-    {
-        TargetRegistry::RegisterCGFunc(T, &Allocator);
-    }
+template <class CGImpl> struct RegisterCGFUnc {
+  RegisterCGFUnc(Target &T) { TargetRegistry::RegisterCGFunc(T, &Allocator); }
 
 private:
-    static CG *Allocator(MIRModule &mod, const CGOptions &opts, const std::vector<std::string> &nameVec,
-                         const std::unordered_map<std::string, std::vector<std::string>> &patternMap)
-    {
-        return new CGImpl(mod, opts, nameVec, patternMap);
-    }
+  static CG *
+  Allocator(MIRModule &mod, const CGOptions &opts,
+            const std::vector<std::string> &nameVec,
+            const std::unordered_map<std::string, std::vector<std::string>>
+                &patternMap) {
+    return new CGImpl(mod, opts, nameVec, patternMap);
+  }
 };
 
-template <class EmitterImpl>
-struct RegisterEmitter {
-    RegisterEmitter(Target &T, MemPool *m)
-    {
-        std::function<Emitter*(CG&, const std::string&)> Allocator = [m](CG &cg, const std::string &asmFileName) {
-            return m->New<EmitterImpl>(cg, asmFileName);
+template <class EmitterImpl> struct RegisterEmitter {
+  RegisterEmitter(Target &T, MemPool *m) {
+    std::function<Emitter *(CG &, const std::string &)> Allocator =
+        [m](CG &cg, const std::string &asmFileName) {
+          return m->New<EmitterImpl>(cg, asmFileName);
         };
-        TargetRegistry::RegisterEmitter(T, Allocator);
-    }
+    TargetRegistry::RegisterEmitter(T, Allocator);
+  }
 };
 
 #if TARGX86_64
-template <class DecoupledEmitterImpl>
-struct RegisterDecoupledEmitter {
-    RegisterDecoupledEmitter(Target &T, MemPool *m)
-    {
-        std::function<Emitter*(CG &cg, assembler::Assembler &newAssembler)> Allocator = [m](CG &cg,
-            assembler::Assembler &newAssembler) {
-            return m->New<DecoupledEmitterImpl>(cg, newAssembler);
+template <class DecoupledEmitterImpl> struct RegisterDecoupledEmitter {
+  RegisterDecoupledEmitter(Target &T, MemPool *m) {
+    std::function<Emitter *(CG & cg, assembler::Assembler & newAssembler)>
+        Allocator = [m](CG &cg, assembler::Assembler &newAssembler) {
+          return m->New<DecoupledEmitterImpl>(cg, newAssembler);
         };
-        TargetRegistry::RegisterDecoupledEmitter(T, Allocator);
-    }
+    TargetRegistry::RegisterDecoupledEmitter(T, Allocator);
+  }
 };
 #endif
 
-template <class TargetMachineImpl>
-struct RegisterTargetMachine {
-    RegisterTargetMachine(Target &T, MemPool *m)
-    {
-        std::function<TargetMachine*()> Allocator = [m]() {
-            return m->New<TargetMachineImpl>();
-        };
-        TargetRegistry::RegisterTargetMachine(T, Allocator);
-    }
+template <class TargetMachineImpl> struct RegisterTargetMachine {
+  RegisterTargetMachine(Target &T, MemPool *m) {
+    std::function<TargetMachine *()> Allocator = [m]() {
+      return m->New<TargetMachineImpl>();
+    };
+    TargetRegistry::RegisterTargetMachine(T, Allocator);
+  }
 };
 
-}  /* namespace maplebe */
+} /* namespace maplebe */
 
-#endif  /* MAPLEBE_INCLUDE_TARGET_REGISTRY_H */
+#endif /* MAPLEBE_INCLUDE_TARGET_REGISTRY_H */

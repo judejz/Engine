@@ -33,11 +33,12 @@ using TaskHandle = void *;
 using Dependence = void *;
 class ConcurrentAdapter {
 public:
-    static int ScheduleTask(const TaskAction &action, Dependence inDeps = nullptr,
-        Dependence outDeps = nullptr);
-    static TaskHandle ScheduleTaskH(const TaskAction &action, Dependence inDeps = nullptr,
-        Dependence outDeps = nullptr);
+  static int ScheduleTask(const TaskAction &action, Dependence inDeps = nullptr,
+                          Dependence outDeps = nullptr);
+  static TaskHandle ScheduleTaskH(const TaskAction &action,
+                                  Dependence inDeps = nullptr,
+                                  Dependence outDeps = nullptr);
 };
-}
+} // namespace DistributedDB
 
 #endif // CONCURRENT_ADAPTER_H

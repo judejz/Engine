@@ -14,6 +14,7 @@
  */
 
 #include "file_spec_json.h"
+
 #include "log.h"
 
 namespace OHOS::Plugin::Request {
@@ -23,16 +24,13 @@ const std::string JSON_FILENAME = "filename";
 const std::string JSON_TYPE = "type";
 const std::string JSON_FD = "fd";
 
-void to_json(Json &json, const FileSpec &fileSpec)
+void to_json(Json& json, const FileSpec& fileSpec)
 {
-    json = Json({{JSON_NAME, fileSpec.name},
-                {JSON_URI, fileSpec.uri},
-                {JSON_FILENAME, fileSpec.filename},
-                {JSON_TYPE, fileSpec.type},
-                {JSON_FD, fileSpec.fd}});
+    json = Json({ { JSON_NAME, fileSpec.name }, { JSON_URI, fileSpec.uri }, { JSON_FILENAME, fileSpec.filename },
+        { JSON_TYPE, fileSpec.type }, { JSON_FD, fileSpec.fd } });
 }
 
-void from_json(const Json &json, FileSpec &fileSpec)
+void from_json(const Json& json, FileSpec& fileSpec)
 {
     if (json.find(JSON_NAME) != json.end() && json[JSON_NAME].is_string()) {
         json.at(JSON_NAME).get_to(fileSpec.name);

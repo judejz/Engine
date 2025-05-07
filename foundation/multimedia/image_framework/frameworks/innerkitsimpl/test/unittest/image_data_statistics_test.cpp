@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "image_data_statistics.h"
 #include <gtest/gtest.h>
 #include <string>
-#include "image_data_statistics.h"
 
 using namespace OHOS::Media;
 using namespace testing::ext;
@@ -24,9 +24,9 @@ namespace Multimedia {
 static const uint32_t BUFFER = 1024 * 1024;
 static const std::string INPUT_STRING = "hello10,title";
 class ImageDataStatisticsTest : public testing::Test {
-    public:
-        ImageDataStatisticsTest() {}
-        ~ImageDataStatisticsTest() {}
+public:
+  ImageDataStatisticsTest() {}
+  ~ImageDataStatisticsTest() {}
 };
 
 /**
@@ -34,12 +34,11 @@ class ImageDataStatisticsTest : public testing::Test {
  * @tc.desc: SetRequestMemory
  * @tc.type: FUNC
  */
-HWTEST_F(ImageDataStatisticsTest, DataStatistics001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageDataStatisticsTest: StartPacking001 start";
-    ImageDataStatistics imageDataStatistics(INPUT_STRING);
-    imageDataStatistics.SetRequestMemory(BUFFER);
-    GTEST_LOG_(INFO) << "ImagePackerTest: DataStatistics001 end";
+HWTEST_F(ImageDataStatisticsTest, DataStatistics001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageDataStatisticsTest: StartPacking001 start";
+  ImageDataStatistics imageDataStatistics(INPUT_STRING);
+  imageDataStatistics.SetRequestMemory(BUFFER);
+  GTEST_LOG_(INFO) << "ImagePackerTest: DataStatistics001 end";
 }
 
 /**
@@ -47,12 +46,11 @@ HWTEST_F(ImageDataStatisticsTest, DataStatistics001, TestSize.Level3)
  * @tc.desc: AddTitle
  * @tc.type: FUNC
  */
-HWTEST_F(ImageDataStatisticsTest, DataStatistics002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageDataStatisticsTest: StartPacking002 start";
-    ImageDataStatistics imageDataStatistics("%s%d,%s", "hello", 10, "title");
-    imageDataStatistics.AddTitle("datastatisticsTest");
-    GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking002 end";
+HWTEST_F(ImageDataStatisticsTest, DataStatistics002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageDataStatisticsTest: StartPacking002 start";
+  ImageDataStatistics imageDataStatistics("%s%d,%s", "hello", 10, "title");
+  imageDataStatistics.AddTitle("datastatisticsTest");
+  GTEST_LOG_(INFO) << "ImagePackerTest: StartPacking002 end";
 }
 } // namespace Multimedia
 } // namespace OHOS

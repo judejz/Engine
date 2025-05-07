@@ -43,12 +43,12 @@ public:
     ColorType GetColorType() const override;
     AlphaType GetAlphaType() const override;
     bool ExtractSubset(Bitmap& dst, const Rect& subset) const override;
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                    int32_t srcX, int32_t srcY) const override;
+    bool ReadPixels(
+        const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const override;
     void* GetPixels() const override;
     void SetPixels(void* pixels) override;
-    bool InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes,
-                       ReleaseProc releaseProc, void* context) override;
+    bool InstallPixels(
+        const ImageInfo& info, void* pixels, size_t rowBytes, ReleaseProc releaseProc, void* context) override;
     bool PeekPixels(Pixmap& pixmap) const override;
     size_t ComputeByteSize() const override;
     const SkBitmap& ExportSkiaBitmap() const;
@@ -70,6 +70,7 @@ public:
     std::shared_ptr<Data> Serialize() const override;
     bool Deserialize(std::shared_ptr<Data> data) override;
     ImageInfo GetImageInfo() override;
+
 private:
     SkBitmap skiaBitmap_;
 };

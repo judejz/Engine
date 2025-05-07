@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+#include "getformatfunction_fuzzer.h"
 #include "ecmascript/base/string_helper.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/intl/locale_helper.h"
@@ -23,44 +24,46 @@
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
 #include "ecmascript/object_factory-inl.h"
-#include "getformatfunction_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void NumberGetFormatFunctionFuzzerTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        auto thread = vm->GetAssociatedJSThread();
-        JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        JSHandle<JSTaggedValue> ctor = env->GetNumberFormatFunction();
-        JSHandle<JSNumberFormat> numberFormat =
-            JSHandle<JSNumberFormat>::Cast(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(ctor), ctor));
-        JSHandle<JSTaggedValue> locales(factory->NewFromASCII("zh-Hans-CN"));
-        JSHandle<JSTaggedValue> undefinedOptions(thread, JSTaggedValue::Undefined());
-        JSNumberFormat::InitializeNumberFormat(thread, numberFormat, locales, undefinedOptions);
-        JSHandle<JSTaggedValue> numberformatTagHandleVal = JSHandle<JSTaggedValue>::Cast(numberFormat);
-        Local<NumberFormatRef> object = JSNApiHelper::ToLocal<NumberFormatRef>(numberformatTagHandleVal);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        object->GetFormatFunction(vm);
+void NumberGetFormatFunctionFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                       size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    auto thread = vm->GetAssociatedJSThread();
+    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    JSHandle<JSTaggedValue> ctor = env->GetNumberFormatFunction();
+    JSHandle<JSNumberFormat> numberFormat = JSHandle<JSNumberFormat>::Cast(
+        factory->NewJSObjectByConstructor(JSHandle<JSFunction>(ctor), ctor));
+    JSHandle<JSTaggedValue> locales(factory->NewFromASCII("zh-Hans-CN"));
+    JSHandle<JSTaggedValue> undefinedOptions(thread,
+                                             JSTaggedValue::Undefined());
+    JSNumberFormat::InitializeNumberFormat(thread, numberFormat, locales,
+                                           undefinedOptions);
+    JSHandle<JSTaggedValue> numberformatTagHandleVal =
+        JSHandle<JSTaggedValue>::Cast(numberFormat);
+    Local<NumberFormatRef> object =
+        JSNApiHelper::ToLocal<NumberFormatRef>(numberformatTagHandleVal);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    object->GetFormatFunction(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::NumberGetFormatFunctionFuzzerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::NumberGetFormatFunctionFuzzerTest(data, size);
+  return 0;
 }

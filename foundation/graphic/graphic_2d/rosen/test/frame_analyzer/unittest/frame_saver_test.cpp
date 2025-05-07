@@ -16,9 +16,9 @@
 #include <gtest/gtest.h>
 #include <test_header.h>
 
-#include "frame_saver.h"
 #include "frame_collector.h"
 #include "frame_painter.h"
+#include "frame_saver.h"
 using namespace testing;
 using namespace testing::ext;
 

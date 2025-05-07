@@ -18,18 +18,19 @@
 
 #include <string>
 
-#include "base/geometry/animatable_float.h"
-#include "base/geometry/quaternion.h"
-#include "base/geometry/vec3.h"
-#include "base/utils/utils.h"
-#include "core/pipeline/base/element.h"
-#include "core/pipeline/base/measurable.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/custom/custom_render_descriptor.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/constants.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/geometry/geometry.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/gltf_animation.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/light.h"
 #include "foundation/graphic/graphic_3d/3d_widget_adapter/include/data_type/position.h"
+
+#include "base/geometry/animatable_float.h"
+#include "base/geometry/quaternion.h"
+#include "base/geometry/vec3.h"
+#include "base/utils/utils.h"
+#include "core/pipeline/base/element.h"
+#include "core/pipeline/base/measurable.h"
 
 namespace OHOS::Ace {
 
@@ -90,8 +91,8 @@ public:
         return cameraRotation_;
     }
 
-    void SetCameraPosition(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z,
-        AnimatableFloat distance, bool isAngular)
+    void SetCameraPosition(
+        AnimatableFloat x, AnimatableFloat y, AnimatableFloat z, AnimatableFloat distance, bool isAngular)
     {
         cameraPosition_.Set(x, y, z, distance, isAngular);
     }

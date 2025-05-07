@@ -17,6 +17,7 @@
 #define PIXMAP_H
 
 #include "drawing/engine_adapter/impl_interface/pixmap_impl.h"
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {

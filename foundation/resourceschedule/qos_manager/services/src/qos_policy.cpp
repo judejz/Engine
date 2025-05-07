@@ -14,8 +14,8 @@
  */
 
 #include "qos_policy.h"
-#include <unistd.h>
 #include "concurrent_task_log.h"
+#include <unistd.h>
 
 static struct QosPolicyDatas g_defaultQosPolicy = {
     .policyType = QOS_POLICY_DEFAULT,
@@ -28,8 +28,7 @@ static struct QosPolicyDatas g_defaultQosPolicy = {
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
-    }
-};
+    }};
 
 static struct QosPolicyDatas g_foregroundQosPolicy = {
     .policyType = QOS_POLICY_FRONT,
@@ -48,8 +47,7 @@ static struct QosPolicyDatas g_foregroundQosPolicy = {
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
 #endif
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
-    }
-};
+    }};
 
 static struct QosPolicyDatas g_backgroundQosPolicy = {
     .policyType = QOS_POLICY_BACK,
@@ -67,8 +65,7 @@ static struct QosPolicyDatas g_backgroundQosPolicy = {
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
 #endif
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
-    }
-};
+    }};
 
 static struct QosPolicyDatas g_systemServerQosPolicy = {
     .policyType = QOS_POLICY_SYSTEM_SERVER,
@@ -87,8 +84,7 @@ static struct QosPolicyDatas g_systemServerQosPolicy = {
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
 #endif
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
-    }
-};
+    }};
 
 static struct QosPolicyDatas g_focusQosPolicy = {
     .policyType = QOS_POLICY_FOCUS,
@@ -107,46 +103,43 @@ static struct QosPolicyDatas g_focusQosPolicy = {
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
 #endif
         {0, 0, 0, 1024, 0, SCHED_POLICY_OTHER},
-    }
-};
+    }};
 
 namespace OHOS {
 namespace ConcurrentTask {
-int QosPolicy::SetQosPolicy(struct QosPolicyDatas *policyDatas)
-{
-    return QosPolicySet(policyDatas);
+int QosPolicy::SetQosPolicy(struct QosPolicyDatas *policyDatas) {
+  return QosPolicySet(policyDatas);
 }
 
-void QosPolicy::Init()
-{
-    int ret;
+void QosPolicy::Init() {
+  int ret;
 
-    ret = SetQosPolicy(&g_defaultQosPolicy);
-    if (ret) {
-        CONCUR_LOGE("%{public}d set g_defaultQosPolicy failed", getuid());
-    }
+  ret = SetQosPolicy(&g_defaultQosPolicy);
+  if (ret) {
+    CONCUR_LOGE("%{public}d set g_defaultQosPolicy failed", getuid());
+  }
 
-    ret = SetQosPolicy(&g_foregroundQosPolicy);
-    if (ret) {
-        CONCUR_LOGE("%{public}d set g_foregroundQosPolicy failed", getuid());
-    }
+  ret = SetQosPolicy(&g_foregroundQosPolicy);
+  if (ret) {
+    CONCUR_LOGE("%{public}d set g_foregroundQosPolicy failed", getuid());
+  }
 
-    ret = SetQosPolicy(&g_backgroundQosPolicy);
-    if (ret) {
-        CONCUR_LOGE("%{public}d set g_backgroundQosPolicy failed", getuid());
-    }
+  ret = SetQosPolicy(&g_backgroundQosPolicy);
+  if (ret) {
+    CONCUR_LOGE("%{public}d set g_backgroundQosPolicy failed", getuid());
+  }
 
-    ret = SetQosPolicy(&g_systemServerQosPolicy);
-    if (ret) {
-        CONCUR_LOGE("%{public}d set g_systemServerQosPolicy failed", getuid());
-    }
+  ret = SetQosPolicy(&g_systemServerQosPolicy);
+  if (ret) {
+    CONCUR_LOGE("%{public}d set g_systemServerQosPolicy failed", getuid());
+  }
 
-    ret = SetQosPolicy(&g_focusQosPolicy);
-    if (ret) {
-        CONCUR_LOGE("%{public}d set g_focusQosPolicy failed", getuid());
-    }
+  ret = SetQosPolicy(&g_focusQosPolicy);
+  if (ret) {
+    CONCUR_LOGE("%{public}d set g_focusQosPolicy failed", getuid());
+  }
 
-    CONCUR_LOGI("set qos policy finish");
+  CONCUR_LOGI("set qos policy finish");
 }
-}
-}
+} // namespace ConcurrentTask
+} // namespace OHOS

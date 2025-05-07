@@ -24,6 +24,7 @@ namespace OHOS::Ace::V2 {
 
 class TabsElement : public ComponentGroupElement, public FocusGroup {
     DECLARE_ACE_TYPE(TabsElement, FocusGroup, ComponentGroupElement);
+
 public:
     void PerformBuild() override;
     void AddPendingTabBarItem(const RefPtr<TabBarItemComponent>& item)

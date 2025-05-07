@@ -94,7 +94,7 @@ HWTEST_F(ThreadPrivateDataCtlTest, GetContext002, Level2)
 HWTEST_F(ThreadPrivateDataCtlTest, GetGlHookTable001, Level1)
 {
     ThreadPrivateDataCtl threadPrivateDataCtl;
-    GlHookTable *table = nullptr;
+    GlHookTable* table = nullptr;
     threadPrivateDataCtl.SetGlHookTable(table);
     ASSERT_EQ(table, threadPrivateDataCtl.GetGlHookTable());
     threadPrivateDataCtl.~ThreadPrivateDataCtl();
@@ -112,4 +112,4 @@ HWTEST_F(ThreadPrivateDataCtlTest, GetGlHookTable002, Level2)
     ASSERT_EQ(nullptr, threadPrivateDataCtl.GetGlHookTable());
     threadPrivateDataCtl.~ThreadPrivateDataCtl();
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

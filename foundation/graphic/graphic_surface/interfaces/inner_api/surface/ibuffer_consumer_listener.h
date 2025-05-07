@@ -16,28 +16,28 @@
 #ifndef INTERFACES_INNERKITS_SURFACE_IBUFFER_CONSUMER_LISTENER_H
 #define INTERFACES_INNERKITS_SURFACE_IBUFFER_CONSUMER_LISTENER_H
 
-#include <refbase.h>
 #include "surface_type.h"
+#include <refbase.h>
 
 namespace OHOS {
 class IBufferConsumerListener : public RefBase {
 public:
-    virtual ~IBufferConsumerListener() = default;
-    virtual void OnBufferAvailable() = 0;
-    virtual void OnTunnelHandleChange() {};
-    virtual void OnGoBackground() {};
-    virtual void OnCleanCache() {};
-    virtual void OnTransformChange() {};
+  virtual ~IBufferConsumerListener() = default;
+  virtual void OnBufferAvailable() = 0;
+  virtual void OnTunnelHandleChange(){};
+  virtual void OnGoBackground(){};
+  virtual void OnCleanCache(){};
+  virtual void OnTransformChange(){};
 };
 
 class IBufferConsumerListenerClazz {
 public:
-    virtual ~IBufferConsumerListenerClazz() = default;
-    virtual void OnBufferAvailable() = 0;
-    virtual void OnTunnelHandleChange() {};
-    virtual void OnGoBackground() {};
-    virtual void OnCleanCache() {};
-    virtual void OnTransformChange() {};
+  virtual ~IBufferConsumerListenerClazz() = default;
+  virtual void OnBufferAvailable() = 0;
+  virtual void OnTunnelHandleChange(){};
+  virtual void OnGoBackground(){};
+  virtual void OnCleanCache(){};
+  virtual void OnTransformChange(){};
 };
 } // namespace OHOS
 

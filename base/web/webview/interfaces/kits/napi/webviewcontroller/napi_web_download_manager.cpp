@@ -15,11 +15,11 @@
 
 #include "napi_web_download_manager.h"
 
+#include <cstring>
 #include <js_native_api.h>
 #include <js_native_api_types.h>
 #include <napi/native_api.h>
 #include <securec.h>
-#include <cstring>
 
 #include "business_error.h"
 #include "nweb_c_api.h"
@@ -37,9 +37,9 @@ napi_value NapiWebDownloadManager::JS_SetDownloadDelegate(napi_env env, napi_cal
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadManager::JS_SetDownloadDelegate");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
     napi_value obj = argv[0];
@@ -47,8 +47,8 @@ napi_value NapiWebDownloadManager::JS_SetDownloadDelegate(napi_env env, napi_cal
     napi_valuetype objType = napi_undefined;
     napi_typeof(env, argv[0], &objType);
 
-    WebDownloadDelegate *delegate = nullptr;
-    napi_unwrap(env, obj, (void **)&delegate);
+    WebDownloadDelegate* delegate = nullptr;
+    napi_unwrap(env, obj, (void**)&delegate);
     if (!delegate) {
         WVLOG_E("[DOWNLOAD] NapiWebDownloadManager::JS_SetDownloadDelegate delegate is null");
         return nullptr;
@@ -63,7 +63,7 @@ napi_value NapiWebDownloadManager::JS_ResumeDownload(napi_env env, napi_callback
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadManager::JS_ResumeDownload");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
 
@@ -76,8 +76,8 @@ napi_value NapiWebDownloadManager::JS_ResumeDownload(napi_env env, napi_callback
     napi_valuetype objType = napi_undefined;
     napi_typeof(env, argv[0], &objType);
 
-    WebDownloadItem *webDownloadItem = nullptr;
-    napi_status status = napi_unwrap(env, argv[0], (void **)&webDownloadItem);
+    WebDownloadItem* webDownloadItem = nullptr;
+    napi_status status = napi_unwrap(env, argv[0], (void**)&webDownloadItem);
     if (status != napi_ok || webDownloadItem == nullptr) {
         WVLOG_E("[DOWNLOAD] unwrap webDownloadItem failed.");
     }
@@ -90,9 +90,9 @@ napi_value NapiWebDownloadManager::JS_Constructor(napi_env env, napi_callback_in
 {
     WVLOG_D("[DOWNLOAD] NapiWebDownloadManager::JS_Constructor");
     size_t argc = 1;
-    napi_value argv[1] = {0};
+    napi_value argv[1] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
 
     return thisVar;

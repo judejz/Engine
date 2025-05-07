@@ -12,11 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "core/common/ai/data_detector_loader.h"
+
 #include <dlfcn.h>
 
 #include "base/log/log.h"
 #include "base/log/log_wrapper.h"
-#include "core/common/ai/data_detector_loader.h"
 namespace OHOS::Ace {
 namespace {
 #ifdef __aarch64__
@@ -44,10 +45,10 @@ bool DataDetectorLoader::Init()
     if (mLibraryHandle_ == nullptr) {
         return false;
     }
-    mCreateDataDetectorInstance_ = (DataDetectorInterface* (*)())dlsym(mLibraryHandle_,
-        "OHOS_ACE_createDataDetectorInstance");
-    mDestoryDataDetectorInstance_ = (void (*)(DataDetectorInterface*))dlsym(
-        mLibraryHandle_, "OHOS_ACE_destroyDataDetectorInstance");
+    mCreateDataDetectorInstance_ =
+        (DataDetectorInterface * (*)()) dlsym(mLibraryHandle_, "OHOS_ACE_createDataDetectorInstance");
+    mDestoryDataDetectorInstance_ =
+        (void (*)(DataDetectorInterface*))dlsym(mLibraryHandle_, "OHOS_ACE_destroyDataDetectorInstance");
     if (mCreateDataDetectorInstance_ == nullptr || mDestoryDataDetectorInstance_ == nullptr) {
         LOGE("Could not find engine interface function in %s", AI_ADAPTER_SO_PATH);
         Close();
@@ -61,10 +62,8 @@ DataDetectorInstance DataDetectorLoader::CreateDataDetector()
     if (mCreateDataDetectorInstance_ == nullptr || mDestoryDataDetectorInstance_ == nullptr) {
         return DataDetectorInstance();
     }
-    return DataDetectorInstance(mCreateDataDetectorInstance_(), [lib = shared_from_this(),
-        destroy = mDestoryDataDetectorInstance_](DataDetectorInterface* e) {
-            destroy(e);
-        });
+    return DataDetectorInstance(mCreateDataDetectorInstance_(),
+        [lib = shared_from_this(), destroy = mDestoryDataDetectorInstance_](DataDetectorInterface* e) { destroy(e); });
 }
 
 void DataDetectorLoader::Close()

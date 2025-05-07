@@ -18,25 +18,25 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace panda::ecmascript {
-const CString GetPageTagString(PageTagType type, const std::string &spaceName, const uint32_t threadId)
-{
-    switch (type) {
-        case PageTagType::HEAP:
-            if (threadId == 0) {
-                return CString(HEAP_TAG).append(spaceName);
-            }
-            return CString(HEAP_TAG).append(std::to_string(threadId)).append(spaceName);
-        case PageTagType::MACHINE_CODE:
-            if (threadId == 0) {
-                return CODE_TAG;
-            }
-            return CString(CODE_TAG).append(std::to_string(threadId));
-        case PageTagType::MEMPOOL_CACHE:
-            return "ArkTS MemPoolCache";
-        default: {
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-        }
+const CString GetPageTagString(PageTagType type, const std::string &spaceName,
+                               const uint32_t threadId) {
+  switch (type) {
+  case PageTagType::HEAP:
+    if (threadId == 0) {
+      return CString(HEAP_TAG).append(spaceName);
     }
+    return CString(HEAP_TAG).append(std::to_string(threadId)).append(spaceName);
+  case PageTagType::MACHINE_CODE:
+    if (threadId == 0) {
+      return CODE_TAG;
+    }
+    return CString(CODE_TAG).append(std::to_string(threadId));
+  case PageTagType::MEMPOOL_CACHE:
+    return "ArkTS MemPoolCache";
+  default: {
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -16,62 +16,63 @@
 #include "functionExpression.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/base/scriptFunction.h>
 #include <ir/expressions/identifier.h>
 #include <ir/statements/variableDeclarator.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void FunctionExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(func_);
+void FunctionExpression::Iterate(const NodeTraverser &cb) const { cb(func_); }
+
+void FunctionExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "FunctionExpression"}, {"function", func_}});
 }
 
-void FunctionExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "FunctionExpression"}, {"function", func_}});
+void FunctionExpression::Compile(compiler::PandaGen *pg) const {
+  pg->DefineFunction(func_, func_, func_->Scope()->InternalName());
 }
 
-void FunctionExpression::Compile(compiler::PandaGen *pg) const
-{
-    pg->DefineFunction(func_, func_, func_->Scope()->InternalName());
+checker::Type *FunctionExpression::Check(checker::Checker *checker) const {
+  binder::Variable *funcVar = nullptr;
+
+  if (func_->Parent()->Parent() &&
+      func_->Parent()->Parent()->IsVariableDeclarator() &&
+      func_->Parent()->Parent()->AsVariableDeclarator()->Id()->IsIdentifier()) {
+    funcVar = func_->Parent()
+                  ->Parent()
+                  ->AsVariableDeclarator()
+                  ->Id()
+                  ->AsIdentifier()
+                  ->Variable();
+  }
+
+  checker::ScopeContext scopeCtx(checker, func_->Scope());
+
+  auto *signatureInfo =
+      checker->Allocator()->New<checker::SignatureInfo>(checker->Allocator());
+  checker->CheckFunctionParameterDeclarations(func_->Params(), signatureInfo);
+
+  auto *signature = checker->Allocator()->New<checker::Signature>(
+      signatureInfo, checker->GlobalResolvingReturnType());
+  checker::Type *funcType = checker->CreateFunctionTypeWithSignature(signature);
+
+  if (funcVar && !funcVar->TsType()) {
+    funcVar->SetTsType(funcType);
+  }
+
+  CHECK_NOT_NULL(signature);
+  signature->SetReturnType(checker->HandleFunctionReturn(func_));
+
+  func_->Body()->Check(checker);
+
+  return funcType;
 }
 
-checker::Type *FunctionExpression::Check(checker::Checker *checker) const
-{
-    binder::Variable *funcVar = nullptr;
-
-    if (func_->Parent()->Parent() && func_->Parent()->Parent()->IsVariableDeclarator() &&
-        func_->Parent()->Parent()->AsVariableDeclarator()->Id()->IsIdentifier()) {
-        funcVar = func_->Parent()->Parent()->AsVariableDeclarator()->Id()->AsIdentifier()->Variable();
-    }
-
-    checker::ScopeContext scopeCtx(checker, func_->Scope());
-
-    auto *signatureInfo = checker->Allocator()->New<checker::SignatureInfo>(checker->Allocator());
-    checker->CheckFunctionParameterDeclarations(func_->Params(), signatureInfo);
-
-    auto *signature =
-        checker->Allocator()->New<checker::Signature>(signatureInfo, checker->GlobalResolvingReturnType());
-    checker::Type *funcType = checker->CreateFunctionTypeWithSignature(signature);
-
-    if (funcVar && !funcVar->TsType()) {
-        funcVar->SetTsType(funcType);
-    }
-
-    CHECK_NOT_NULL(signature);
-    signature->SetReturnType(checker->HandleFunctionReturn(func_));
-
-    func_->Body()->Check(checker);
-
-    return funcType;
+void FunctionExpression::UpdateSelf(const NodeUpdater &cb,
+                                    [[maybe_unused]] binder::Binder *binder) {
+  func_ = std::get<ir::AstNode *>(cb(func_))->AsScriptFunction();
 }
 
-void FunctionExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    func_ = std::get<ir::AstNode *>(cb(func_))->AsScriptFunction();
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

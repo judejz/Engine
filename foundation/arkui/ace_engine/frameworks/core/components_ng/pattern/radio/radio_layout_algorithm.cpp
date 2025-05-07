@@ -99,7 +99,7 @@ void RadioLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
         childConstraint.maxSize.SetSizeT(contentSize);
         childConstraint.percentReference.SetSizeT(contentSize);
     }
-    for (auto &&child : layoutWrapper->GetAllChildrenWithBuild()) {
+    for (auto&& child : layoutWrapper->GetAllChildrenWithBuild()) {
         child->Measure(childConstraint);
     }
     PerformMeasureSelf(layoutWrapper);

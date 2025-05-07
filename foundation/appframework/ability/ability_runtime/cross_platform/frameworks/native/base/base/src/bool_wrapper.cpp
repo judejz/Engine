@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Boolean, Object, IBoolean);
-ErrCode Boolean::GetValue(bool &value) /* [out] */
+ErrCode Boolean::GetValue(bool& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -26,9 +26,9 @@ ErrCode Boolean::GetValue(bool &value) /* [out] */
     return ERR_OK;
 }
 
-bool Boolean::Equals(IObject &other) /* [in] */
+bool Boolean::Equals(IObject& other) /* [in] */
 {
-    Boolean *otherObj = static_cast<Boolean *>(IBoolean::Query(&other));
+    Boolean* otherObj = static_cast<Boolean*>(IBoolean::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -43,14 +43,14 @@ sptr<IBoolean> Boolean::Box(bool value) /* [in] */
     return object;
 }
 
-bool Boolean::Unbox(IBoolean *object) /* [in] */
+bool Boolean::Unbox(IBoolean* object) /* [in] */
 {
     bool value = false;
     object->GetValue(value);
     return value;
 }
 
-sptr<IBoolean> Boolean::Parse(const std::string &str) /* [in] */
+sptr<IBoolean> Boolean::Parse(const std::string& str) /* [in] */
 {
     sptr<IBoolean> object;
     if (str == "true") {
@@ -60,5 +60,5 @@ sptr<IBoolean> Boolean::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

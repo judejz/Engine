@@ -36,8 +36,7 @@ public:
 
     static int32_t GetSessionId(const RefPtr<NG::FrameNode>& uiExtNode);
 
-    static void SetBindModalCallback(const RefPtr<NG::FrameNode>& uiExtNode,
-        std::function<void()>&& bindModalCallback);
+    static void SetBindModalCallback(const RefPtr<NG::FrameNode>& uiExtNode, std::function<void()>&& bindModalCallback);
 };
 
 } // namespace OHOS::Ace

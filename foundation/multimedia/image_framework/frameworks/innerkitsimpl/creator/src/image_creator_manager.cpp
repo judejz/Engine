@@ -17,26 +17,24 @@
 namespace OHOS {
 namespace Media {
 using namespace std;
-string ImageCreatorManager::SaveImageCreator(shared_ptr<ImageCreator> imageCreator)
-{
-    return creatorManager_.save(imageCreator);
+string
+ImageCreatorManager::SaveImageCreator(shared_ptr<ImageCreator> imageCreator) {
+  return creatorManager_.save(imageCreator);
 }
-sptr<IConsumerSurface> ImageCreatorManager::GetSurfaceByKeyId(string keyId)
-{
-    auto creator = GetImageCreatorByKeyId(keyId);
-    if (creator == nullptr) {
-        return nullptr;
-    }
-    return creator->GetCreatorSurface();
+sptr<IConsumerSurface> ImageCreatorManager::GetSurfaceByKeyId(string keyId) {
+  auto creator = GetImageCreatorByKeyId(keyId);
+  if (creator == nullptr) {
+    return nullptr;
+  }
+  return creator->GetCreatorSurface();
 }
-shared_ptr<ImageCreator> ImageCreatorManager::GetImageCreatorByKeyId(string keyId)
-{
-    return creatorManager_.get(keyId);
+shared_ptr<ImageCreator>
+ImageCreatorManager::GetImageCreatorByKeyId(string keyId) {
+  return creatorManager_.get(keyId);
 }
-void ImageCreatorManager::ReleaseCreatorById(string id)
-{
-    ImageCreatorManager& manager = ImageCreatorManager::getInstance();
-    manager.creatorManager_.release(id);
+void ImageCreatorManager::ReleaseCreatorById(string id) {
+  ImageCreatorManager &manager = ImageCreatorManager::getInstance();
+  manager.creatorManager_.release(id);
 }
 } // namespace Media
 } // namespace OHOS

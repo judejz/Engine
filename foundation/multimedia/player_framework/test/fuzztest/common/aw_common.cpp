@@ -13,17 +13,16 @@
  * limitations under the License.
  */
 
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <fcntl.h>
-#include <unistd.h>
-#include <iostream>
-#include <fstream>
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
 #include "aw_common.h"
-
+#include "directory_ex.h"
+#include "media_errors.h"
+#include "string_ex.h"
+#include <fcntl.h>
+#include <fstream>
+#include <iostream>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 using namespace std;
 using namespace OHOS;
@@ -33,31 +32,30 @@ using namespace PlayerTestParam;
 namespace OHOS {
 namespace Media {
 namespace PlayerTestParam {
-int32_t WriteDataToFile(const std::string &path, const std::uint8_t *data, std::size_t size)
-{
-    FILE *file = nullptr;
-    file = fopen(path.c_str(), "w+");
-    if (file == nullptr) {
-        return -1;
-    }
-    if (fwrite(data, 1, size, file) != size) {
-        (void)fclose(file);
-        return -1;
-    }
+int32_t WriteDataToFile(const std::string &path, const std::uint8_t *data,
+                        std::size_t size) {
+  FILE *file = nullptr;
+  file = fopen(path.c_str(), "w+");
+  if (file == nullptr) {
+    return -1;
+  }
+  if (fwrite(data, 1, size, file) != size) {
     (void)fclose(file);
-    return 0;
+    return -1;
+  }
+  (void)fclose(file);
+  return 0;
 }
 
-int32_t ProduceRandomNumberCrypt(void)
-{
-    int32_t r = 0;
-    int fd = open("/dev/random", O_RDONLY);
-    if (fd > 0) {
-        read(fd, &r, sizeof(int32_t));
-    }
-    close(fd);
-    return r;
+int32_t ProduceRandomNumberCrypt(void) {
+  int32_t r = 0;
+  int fd = open("/dev/random", O_RDONLY);
+  if (fd > 0) {
+    read(fd, &r, sizeof(int32_t));
+  }
+  close(fd);
+  return r;
 }
-}
-}
-}
+} // namespace PlayerTestParam
+} // namespace Media
+} // namespace OHOS

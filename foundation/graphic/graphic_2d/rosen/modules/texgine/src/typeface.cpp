@@ -17,8 +17,8 @@
 
 #include <hb.h>
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 #ifdef LOGGER_ENABLE_SCOPE
 #include "texgine/utils/trace.h"
 #endif
@@ -27,7 +27,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 #define DYNAMIC_FONT_WEIGHT 6
-std::unique_ptr<Typeface> Typeface::MakeFromFile(const std::string &filename)
+std::unique_ptr<Typeface> Typeface::MakeFromFile(const std::string& filename)
 {
     auto st = TexgineTypeface::MakeFromFile(filename.c_str());
     if (st == nullptr || st->GetTypeface() == nullptr) {
@@ -37,8 +37,7 @@ std::unique_ptr<Typeface> Typeface::MakeFromFile(const std::string &filename)
     return std::make_unique<Typeface>(st);
 }
 
-Typeface::Typeface(std::shared_ptr<TexgineTypeface> tf)
-    : typeface_(tf)
+Typeface::Typeface(std::shared_ptr<TexgineTypeface> tf) : typeface_(tf)
 {
     if (typeface_ != nullptr) {
         typeface_->GetFamilyName(&name_);
@@ -57,7 +56,7 @@ std::string Typeface::GetName()
     return name_.ToString();
 }
 
-bool Typeface::ParseCmap(const std::shared_ptr<CmapParser> &parser)
+bool Typeface::ParseCmap(const std::shared_ptr<CmapParser>& parser)
 {
     LOGEX_FUNC_LINE_DEBUG(DEBUG) << "Parse Cmap: " << GetName();
 #ifdef LOGGER_ENABLE_SCOPE
@@ -82,8 +81,8 @@ bool Typeface::ParseCmap(const std::shared_ptr<CmapParser> &parser)
         throw TEXGINE_EXCEPTION(API_FAILED);
     }
 
-    hblob_ = hb_blob_create(reinterpret_cast<const char *>(cmapData_.get()),
-        size, HB_MEMORY_MODE_WRITABLE, cmapData_.get(), nullptr);
+    hblob_ = hb_blob_create(
+        reinterpret_cast<const char*>(cmapData_.get()), size, HB_MEMORY_MODE_WRITABLE, cmapData_.get(), nullptr);
     if (hblob_ == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "hblob_ is nullptr";
         throw TEXGINE_EXCEPTION(API_FAILED);

@@ -13,64 +13,70 @@
  * limitations under the License.
  */
 
-#include "ecmascript/js_async_function.h"
-#include "ecmascript/js_generator_object.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/jobs/micro_job_queue.h"
+#include "ecmascript/js_async_function.h"
+#include "ecmascript/js_generator_object.h"
 #include "ecmascript/tests/test_helper.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class JSAsyncFunctionTest : public BaseTestWithScope<false> {
-};
+class JSAsyncFunctionTest : public BaseTestWithScope<false> {};
 
 /**
  * @tc.name: SetAsyncContext
- * @tc.desc: Call "NewJSAsyncAwaitStatusFunction" function to construct class JSAsyncAwaitStatusFunction object, calling
- *           "SetAsyncContext" function to set AsyncContext and check the AsyncContext is within expectations by calling
+ * @tc.desc: Call "NewJSAsyncAwaitStatusFunction" function to construct class
+ * JSAsyncAwaitStatusFunction object, calling "SetAsyncContext" function to set
+ * AsyncContext and check the AsyncContext is within expectations by calling
  *           "GetAsyncContext" function.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAsyncFunctionTest, SetAsyncContext)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAsyncFuncObject> asyncFuncObj = factory->NewJSAsyncFuncObject();
-    JSHandle<JSTaggedValue> asyncFuncObjVal(thread, asyncFuncObj->GetGeneratorContext());
+HWTEST_F_L0(JSAsyncFunctionTest, SetAsyncContext) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAsyncFuncObject> asyncFuncObj = factory->NewJSAsyncFuncObject();
+  JSHandle<JSTaggedValue> asyncFuncObjVal(thread,
+                                          asyncFuncObj->GetGeneratorContext());
 
-    JSHandle<JSAsyncAwaitStatusFunction> fulFunc =
-        factory->NewJSAsyncAwaitStatusFunction(MethodIndex::BUILTINS_PROMISE_HANDLER_ASYNC_AWAIT_FULFILLED);
-    fulFunc->SetAsyncContext(thread, asyncFuncObjVal);
-    EXPECT_EQ(JSTaggedValue::SameValue(fulFunc->GetAsyncContext(), asyncFuncObjVal.GetTaggedValue()), true);
+  JSHandle<JSAsyncAwaitStatusFunction> fulFunc =
+      factory->NewJSAsyncAwaitStatusFunction(
+          MethodIndex::BUILTINS_PROMISE_HANDLER_ASYNC_AWAIT_FULFILLED);
+  fulFunc->SetAsyncContext(thread, asyncFuncObjVal);
+  EXPECT_EQ(JSTaggedValue::SameValue(fulFunc->GetAsyncContext(),
+                                     asyncFuncObjVal.GetTaggedValue()),
+            true);
 
-    JSHandle<JSAsyncAwaitStatusFunction> rejFunc =
-        factory->NewJSAsyncAwaitStatusFunction(MethodIndex::BUILTINS_PROMISE_HANDLER_ASYNC_AWAIT_REJECTED);
-    rejFunc->SetAsyncContext(thread, asyncFuncObj->GetGeneratorContext());
-    EXPECT_EQ(JSTaggedValue::SameValue(rejFunc->GetAsyncContext(), asyncFuncObjVal.GetTaggedValue()), true);
+  JSHandle<JSAsyncAwaitStatusFunction> rejFunc =
+      factory->NewJSAsyncAwaitStatusFunction(
+          MethodIndex::BUILTINS_PROMISE_HANDLER_ASYNC_AWAIT_REJECTED);
+  rejFunc->SetAsyncContext(thread, asyncFuncObj->GetGeneratorContext());
+  EXPECT_EQ(JSTaggedValue::SameValue(rejFunc->GetAsyncContext(),
+                                     asyncFuncObjVal.GetTaggedValue()),
+            true);
 }
 
 /**
  * @tc.name: AsyncFunctionAwait
- * @tc.desc: Call "NewJSAsyncFuncObject" function to construct class JSAsyncFuncObject object, calling
- *           "AsyncFunctionAwait" function remove asyncContext and run execution context,but context is
- *           undefined so cannot execute, the promise is undefined.
+ * @tc.desc: Call "NewJSAsyncFuncObject" function to construct class
+ * JSAsyncFuncObject object, calling "AsyncFunctionAwait" function remove
+ * asyncContext and run execution context,but context is undefined so cannot
+ * execute, the promise is undefined.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAsyncFunctionTest, AsyncFunctionAwait)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSTaggedValue> valueHandle(thread, JSTaggedValue(33));
-    // asyncContext is undefined
-    JSHandle<JSAsyncFuncObject> asyncFuncObj = factory->NewJSAsyncFuncObject();
-    JSAsyncFunction::AsyncFunctionAwait(thread, asyncFuncObj, valueHandle);
+HWTEST_F_L0(JSAsyncFunctionTest, AsyncFunctionAwait) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSTaggedValue> valueHandle(thread, JSTaggedValue(33));
+  // asyncContext is undefined
+  JSHandle<JSAsyncFuncObject> asyncFuncObj = factory->NewJSAsyncFuncObject();
+  JSAsyncFunction::AsyncFunctionAwait(thread, asyncFuncObj, valueHandle);
 
-    // check AsyncPromise queue and queue cannot execute
-    auto microJobQueue = thread->GetCurrentEcmaContext()->GetMicroJobQueue();
-    EXPECT_FALSE(microJobQueue->GetPromiseJobQueue().IsUndefined());
-    // promiese is undefined.
-    EXPECT_TRUE(asyncFuncObj->GetPromise().IsUndefined());
+  // check AsyncPromise queue and queue cannot execute
+  auto microJobQueue = thread->GetCurrentEcmaContext()->GetMicroJobQueue();
+  EXPECT_FALSE(microJobQueue->GetPromiseJobQueue().IsUndefined());
+  // promiese is undefined.
+  EXPECT_TRUE(asyncFuncObj->GetPromise().IsUndefined());
 }
-}  // namespace panda::test
+} // namespace panda::test

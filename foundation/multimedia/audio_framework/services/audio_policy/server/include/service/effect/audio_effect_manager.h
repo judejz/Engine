@@ -16,50 +16,55 @@
 #ifndef ST_AUDIO_EFFECT_MANAGER_H
 #define ST_AUDIO_EFFECT_MANAGER_H
 
-#include "audio_policy_log.h"
 #include "audio_effect.h"
 #include "audio_effect_config_parser.h"
+#include "audio_policy_log.h"
 
 namespace OHOS {
 namespace AudioStandard {
 class AudioEffectManager {
 public:
-    explicit AudioEffectManager();
-    ~AudioEffectManager();
-    static AudioEffectManager& GetAudioEffectManager()
-    {
-        static AudioEffectManager audioEffectManager;
-        return audioEffectManager;
-    }
-    void EffectManagerInit();
-    void GetOriginalEffectConfig(OriginalEffectConfig &oriEffectConfig);
-    void GetAvailableEffects(std::vector<Effect> &availableEffects);
-    void UpdateAvailableEffects(std::vector<Effect> &newAvailableEffects);
-    void GetSupportedEffectConfig(SupportedEffectConfig &supportedEffectConfig);
-    void BuildAvailableAEConfig();
-    void SetMasterSinkAvailable();
-    void SetEffectChainManagerAvailable();
-    bool CanLoadEffectSinks();
-    void ConstructSceneTypeToEffectChainNameMap(std::unordered_map<std::string, std::string> &map);
-    void ConstructSceneTypeToEnhanceChainNameMap(std::unordered_map<std::string, std::string> &map);
-    int32_t QueryEffectManagerSceneMode(SupportedEffectConfig &supportedEffectConfig);
-private:
-    OriginalEffectConfig oriEffectConfig_;
-    std::vector<Effect> availableEffects_;
-    SupportedEffectConfig supportedEffectConfig_;
-    int32_t existDefault_ = 0;
-    bool isMasterSinkAvailable_ = false;
-    bool isEffectChainManagerAvailable_ = false;
-    std::vector<std::string> postSceneTypeSet_;
+  explicit AudioEffectManager();
+  ~AudioEffectManager();
+  static AudioEffectManager &GetAudioEffectManager() {
+    static AudioEffectManager audioEffectManager;
+    return audioEffectManager;
+  }
+  void EffectManagerInit();
+  void GetOriginalEffectConfig(OriginalEffectConfig &oriEffectConfig);
+  void GetAvailableEffects(std::vector<Effect> &availableEffects);
+  void UpdateAvailableEffects(std::vector<Effect> &newAvailableEffects);
+  void GetSupportedEffectConfig(SupportedEffectConfig &supportedEffectConfig);
+  void BuildAvailableAEConfig();
+  void SetMasterSinkAvailable();
+  void SetEffectChainManagerAvailable();
+  bool CanLoadEffectSinks();
+  void ConstructSceneTypeToEffectChainNameMap(
+      std::unordered_map<std::string, std::string> &map);
+  void ConstructSceneTypeToEnhanceChainNameMap(
+      std::unordered_map<std::string, std::string> &map);
+  int32_t
+  QueryEffectManagerSceneMode(SupportedEffectConfig &supportedEffectConfig);
 
-    void UpdateAvailableAEConfig(OriginalEffectConfig &aeConfig);
-    void UpdateEffectChains(std::vector<std::string> &availableLayout);
-    void UpdateDuplicateBypassMode(ProcessNew &preProcessNew);
-    void UpdateDuplicateMode(ProcessNew &preProcessNew);
-    void UpdateDuplicateDevice(ProcessNew &preProcessNew);
-    int32_t UpdateUnavailableEffectChains(std::vector<std::string> &availableLayout, ProcessNew &preProcessNew);
-    bool VerifySceneMappingItem(const SceneMappingItem &item);
+private:
+  OriginalEffectConfig oriEffectConfig_;
+  std::vector<Effect> availableEffects_;
+  SupportedEffectConfig supportedEffectConfig_;
+  int32_t existDefault_ = 0;
+  bool isMasterSinkAvailable_ = false;
+  bool isEffectChainManagerAvailable_ = false;
+  std::vector<std::string> postSceneTypeSet_;
+
+  void UpdateAvailableAEConfig(OriginalEffectConfig &aeConfig);
+  void UpdateEffectChains(std::vector<std::string> &availableLayout);
+  void UpdateDuplicateBypassMode(ProcessNew &preProcessNew);
+  void UpdateDuplicateMode(ProcessNew &preProcessNew);
+  void UpdateDuplicateDevice(ProcessNew &preProcessNew);
+  int32_t
+  UpdateUnavailableEffectChains(std::vector<std::string> &availableLayout,
+                                ProcessNew &preProcessNew);
+  bool VerifySceneMappingItem(const SceneMappingItem &item);
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 #endif // ST_AUDIO_EFFECT_MANAGER_H

@@ -32,8 +32,8 @@ void SliderPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     sliderContentModifier_->UpdateData(parameters_);
     auto reverse = paintProperty->GetReverseValue(false);
     if (paintProperty->GetDirectionValue(Axis::HORIZONTAL) == Axis::HORIZONTAL) {
-        auto isRTL = textDirection_ == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft() :
-                                                             textDirection_ == TextDirection::RTL;
+        auto isRTL = textDirection_ == TextDirection::AUTO ? AceApplicationInfo::GetInstance().IsRightToLeft()
+                                                           : textDirection_ == TextDirection::RTL;
         reverse = isRTL ? !reverse : reverse;
     }
 

@@ -31,43 +31,43 @@ using namespace panda::ecmascript::builtins;
 #define MAXBYTELEN sizeof(uint8_t)
 
 namespace OHOS {
-    void BuiltinsArrayBufferSetValueInBufferForByteFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        {
-            JsiFastNativeScope scope(vm);
-            JSThread *thread = vm->GetJSThread();
-            JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
+void BuiltinsArrayBufferSetValueInBufferForByteFuzzTest(const uint8_t *data,
+                                                        size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    JSThread *thread = vm->GetJSThread();
+    JSHandle<GlobalEnv> env = vm->GetGlobalEnv();
 
-            uint8_t input;
-            if (size <= 0) {
-                return;
-            }
-            if (size > MAXBYTELEN) {
-                size = MAXBYTELEN;
-            }
-            if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-                std::cout << "memcpy_s failed!";
-                UNREACHABLE();
-            }
-
-            JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
-            JSTaggedValue arrayBuffer =
-                BuiltinsArrayBuffer::AllocateArrayBuffer(thread, bufferConstructor, MAXBYTELEN);
-            JSHandle<JSTaggedValue> val(thread, JSTaggedValue(input));
-
-            BuiltinsArrayBuffer::SetValueInBuffer(thread, arrayBuffer, 0, DataViewType::UINT8, val, true);
-        }
-        JSNApi::DestroyJSVM(vm);
+    uint8_t input;
+    if (size <= 0) {
+      return;
     }
+    if (size > MAXBYTELEN) {
+      size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+      std::cout << "memcpy_s failed!";
+      UNREACHABLE();
+    }
+
+    JSHandle<JSTaggedValue> bufferConstructor = env->GetArrayBufferFunction();
+    JSTaggedValue arrayBuffer = BuiltinsArrayBuffer::AllocateArrayBuffer(
+        thread, bufferConstructor, MAXBYTELEN);
+    JSHandle<JSTaggedValue> val(thread, JSTaggedValue(input));
+
+    BuiltinsArrayBuffer::SetValueInBuffer(thread, arrayBuffer, 0,
+                                          DataViewType::UINT8, val, true);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::BuiltinsArrayBufferSetValueInBufferForByteFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::BuiltinsArrayBufferSetValueInBufferForByteFuzzTest(data, size);
+  return 0;
 }

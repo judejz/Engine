@@ -53,20 +53,20 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
+#include "core/components/common/properties/text_style_parser.h"
 #include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/components_ng/pattern/text_field/text_field_manager.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
-#include "core/components_ng/pattern/text_field/text_field_event_hub.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/gestures/gesture_info.h"
-#include "core/components/common/properties/text_style_parser.h"
 
 #undef private
 #undef protected
@@ -226,8 +226,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue004, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is NONE, BLACK, SOLID
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::NONE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::NONE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -268,8 +268,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue005, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, SOLID
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -310,8 +310,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue006, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, DOUBLE
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -352,8 +352,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue007, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, DOTTED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -394,8 +394,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue008, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, DASHED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -436,8 +436,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue009, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, WAVY
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -478,8 +478,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue010, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, INITIAL
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -520,8 +520,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue011, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is UNDERLINE, BLACK, INHERIT
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::UNDERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -562,8 +562,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue012, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, SOLID
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -604,8 +604,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue013, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, DOUBLE
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -646,8 +646,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue014, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, DOTTED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -688,8 +688,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue015, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, DASHED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -730,8 +730,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue016, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, WAVY
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -772,8 +772,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue017, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, INITIAL
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -814,8 +814,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue018, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is OVERLINE, BLACK, INHERIT
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::OVERLINE));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1150,8 +1150,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue026, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, SOLID
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1192,8 +1192,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue027, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, DOUBLE
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1234,8 +1234,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue028, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, DOTTED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1276,8 +1276,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue029, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, DASHED
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1318,8 +1318,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue030, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, WAVY
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1360,8 +1360,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue031, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, INITIAL
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1402,8 +1402,8 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue032, TestSize.Level1)
      * @tc.expected: check decoration in TextArea JSON is INHERIT, BLACK, INHERIT
      */
     EXPECT_TRUE(innerJson->Contains("type"));
-    EXPECT_TRUE(innerJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
+    EXPECT_TRUE(
+        innerJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::INHERIT));
     EXPECT_TRUE(innerJson->Contains("color"));
     EXPECT_TRUE(innerJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(innerJson->Contains("style"));
@@ -1478,4 +1478,4 @@ HWTEST_F(TextAreaDecorationUXTest, TextAreaToJsonValue034, TestSize.Level1)
      */
     EXPECT_EQ(json->GetString("lineHeight"), "3.00px");
 }
-}
+} // namespace OHOS::Ace::NG

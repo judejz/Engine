@@ -27,8 +27,9 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSpringAnimation::RSSpringAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& byValue) : RSPropertyAnimation(property)
+RSSpringAnimation::RSSpringAnimation(
+    std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
+    : RSPropertyAnimation(property)
 {
     isDelta_ = true;
     byValue_ = byValue;
@@ -119,7 +120,8 @@ void RSSpringAnimation::StartUIAnimation(const std::shared_ptr<RSRenderSpringAni
     auto& modifierManager = RSModifierManagerMap::Instance()->GetModifierManager(gettid());
     if (modifierManager == nullptr) {
         ROSEN_LOGE("RSSpringAnimation::StartUIAnimation: failed to get modifier manager, "
-            "animationId: %{public}" PRIu64 "!", GetId());
+                   "animationId: %{public}" PRIu64 "!",
+            GetId());
         return;
     }
 

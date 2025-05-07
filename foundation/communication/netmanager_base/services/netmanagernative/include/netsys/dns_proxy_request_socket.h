@@ -18,8 +18,8 @@
 
 #include "dns_config_client.h"
 #include <chrono>
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 #include <list>
 #include <map>
 #include <memory>

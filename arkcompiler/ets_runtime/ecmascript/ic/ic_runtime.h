@@ -16,11 +16,11 @@
 #ifndef ECMASCRIPT_IC_IC_RUNTIME_H
 #define ECMASCRIPT_IC_IC_RUNTIME_H
 
-#include "ecmascript/ic/profile_type_info.h"
 #include "ecmascript/accessor_data.h"
 #include "ecmascript/ecma_vm.h"
-#include "ecmascript/js_tagged_value.h"
+#include "ecmascript/ic/profile_type_info.h"
 #include "ecmascript/js_handle.h"
+#include "ecmascript/js_tagged_value.h"
 
 namespace panda::ecmascript {
 class ProfileTypeInfo;
@@ -29,72 +29,73 @@ class ObjectOperator;
 
 class ICRuntime {
 public:
-    ICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo, uint32_t slotId, ICKind kind)
-        : thread_(thread), icAccessor_(thread, profileTypeInfo, slotId, kind)
-    {
-    }
+  ICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo,
+            uint32_t slotId, ICKind kind)
+      : thread_(thread), icAccessor_(thread, profileTypeInfo, slotId, kind) {}
 
-    ~ICRuntime() = default;
+  ~ICRuntime() = default;
 
-    void UpdateLoadHandler(const ObjectOperator &op, JSHandle<JSTaggedValue> key, JSHandle<JSTaggedValue> receiver);
-    void UpdateLoadStringHandler(JSHandle<JSTaggedValue> receiver);
-    void UpdateTypedArrayHandler(JSHandle<JSTaggedValue> receiver);
-    void UpdateStoreHandler(const ObjectOperator &op, JSHandle<JSTaggedValue> key, JSHandle<JSTaggedValue> receiver);
+  void UpdateLoadHandler(const ObjectOperator &op, JSHandle<JSTaggedValue> key,
+                         JSHandle<JSTaggedValue> receiver);
+  void UpdateLoadStringHandler(JSHandle<JSTaggedValue> receiver);
+  void UpdateTypedArrayHandler(JSHandle<JSTaggedValue> receiver);
+  void UpdateStoreHandler(const ObjectOperator &op, JSHandle<JSTaggedValue> key,
+                          JSHandle<JSTaggedValue> receiver);
 
-    JSThread *GetThread() const
-    {
-        return thread_;
-    }
+  JSThread *GetThread() const { return thread_; }
 
-    void UpdateReceiverHClass(JSHandle<JSTaggedValue> receiverHClass)
-    {
-        receiverHClass_ = receiverHClass;
-    }
+  void UpdateReceiverHClass(JSHandle<JSTaggedValue> receiverHClass) {
+    receiverHClass_ = receiverHClass;
+  }
 
-    ICKind GetICKind() const
-    {
-        return icAccessor_.GetKind();
-    }
+  ICKind GetICKind() const { return icAccessor_.GetKind(); }
 
-    void TraceIC(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key) const;
+  void TraceIC(JSHandle<JSTaggedValue> receiver,
+               JSHandle<JSTaggedValue> key) const;
 
 protected:
-    JSThread *thread_;
-    JSHandle<JSTaggedValue> receiverHClass_{};
-    ProfileTypeAccessor icAccessor_;
+  JSThread *thread_;
+  JSHandle<JSTaggedValue> receiverHClass_{};
+  ProfileTypeAccessor icAccessor_;
 };
 
 class LoadICRuntime : public ICRuntime {
 public:
-    LoadICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo, uint32_t slotId, ICKind kind)
-        : ICRuntime(thread, profileTypeInfo, slotId, kind)
-    {
-    }
+  LoadICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo,
+                uint32_t slotId, ICKind kind)
+      : ICRuntime(thread, profileTypeInfo, slotId, kind) {}
 
-    ~LoadICRuntime() = default;
+  ~LoadICRuntime() = default;
 
-    JSTaggedValue LoadMiss(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
-    JSTaggedValue LoadValueMiss(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
-    JSTaggedValue LoadTypedArrayValueMiss(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
+  JSTaggedValue LoadMiss(JSHandle<JSTaggedValue> receiver,
+                         JSHandle<JSTaggedValue> key);
+  JSTaggedValue LoadValueMiss(JSHandle<JSTaggedValue> receiver,
+                              JSHandle<JSTaggedValue> key);
+  JSTaggedValue LoadTypedArrayValueMiss(JSHandle<JSTaggedValue> receiver,
+                                        JSHandle<JSTaggedValue> key);
+
 private:
-    JSTaggedValue LoadOrdinaryGet(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
-    JSTaggedValue LoadGetter(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key);
+  JSTaggedValue LoadOrdinaryGet(JSHandle<JSTaggedValue> receiver,
+                                JSHandle<JSTaggedValue> key);
+  JSTaggedValue LoadGetter(JSHandle<JSTaggedValue> receiver,
+                           JSHandle<JSTaggedValue> key);
 };
 
 class StoreICRuntime : public ICRuntime {
 public:
-    StoreICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo, uint32_t slotId, ICKind kind)
-        : ICRuntime(thread, profileTypeInfo, slotId, kind)
-    {
-    }
+  StoreICRuntime(JSThread *thread, JSHandle<ProfileTypeInfo> profileTypeInfo,
+                 uint32_t slotId, ICKind kind)
+      : ICRuntime(thread, profileTypeInfo, slotId, kind) {}
 
-    ~StoreICRuntime() = default;
+  ~StoreICRuntime() = default;
 
-    JSTaggedValue StoreMiss(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key,
-                                 JSHandle<JSTaggedValue> value);
-    JSTaggedValue StoreTypedArrayValueMiss(JSHandle<JSTaggedValue> receiver, JSHandle<JSTaggedValue> key,
-                                           JSHandle<JSTaggedValue> value);
+  JSTaggedValue StoreMiss(JSHandle<JSTaggedValue> receiver,
+                          JSHandle<JSTaggedValue> key,
+                          JSHandle<JSTaggedValue> value);
+  JSTaggedValue StoreTypedArrayValueMiss(JSHandle<JSTaggedValue> receiver,
+                                         JSHandle<JSTaggedValue> key,
+                                         JSHandle<JSTaggedValue> value);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_IC_IC_RUNTIME_H
+#endif // ECMASCRIPT_IC_IC_RUNTIME_H

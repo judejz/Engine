@@ -75,8 +75,7 @@ ProgressModifier::ProgressModifier(const ProgressAnimatableProperty& progressAni
       linearSweepEffect_(AceType::MakeRefPtr<PropertyBool>(false)),
       paintShadow_(AceType::MakeRefPtr<PropertyBool>(false)),
       progressStatus_(AceType::MakeRefPtr<PropertyInt>(static_cast<int32_t>(ProgressStatus::PROGRESSING))),
-      isItalic_(AceType::MakeRefPtr<PropertyBool>(false)),
-      smoothEffect_(AceType::MakeRefPtr<PropertyBool>(true)),
+      isItalic_(AceType::MakeRefPtr<PropertyBool>(false)), smoothEffect_(AceType::MakeRefPtr<PropertyBool>(true)),
       useContentModifier_(AceType::MakeRefPtr<PropertyBool>(false)),
       isRightToLeft_(AceType::MakeRefPtr<PropertyBool>(false))
 {
@@ -322,9 +321,7 @@ void ProgressModifier::StartRingLoadingTailAnimation()
     optionTail.SetCurve(curveTail);
     optionTail.SetIteration(isFormRender ? 1 : -1);
     AnimationUtils::Animate(
-        optionTail,
-        [&]() { trailingTailDate_->Set(ANGLE_360); },
-        nullptr,
+        optionTail, [&]() { trailingTailDate_->Set(ANGLE_360); }, nullptr,
         [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
             ContainerScope scope(id);
             auto modifier = weak.Upgrade();
@@ -412,9 +409,7 @@ void ProgressModifier::StartRingSweepingAnimationImpl(float date, float speed)
     option.SetIteration(isFormRender ? 1 : -1);
     option.SetDuration(time);
     AnimationUtils::Animate(
-        option,
-        [&]() { sweepingDate_->Set(date); },
-        nullptr,
+        option, [&]() { sweepingDate_->Set(date); }, nullptr,
         [weak = WeakClaim(this), id = Container::CurrentId(), speed]() {
             ContainerScope scope(id);
             auto modifier = weak.Upgrade();
@@ -436,9 +431,8 @@ void ProgressModifier::StartContinuousSweepingAnimation(float currentDate, float
         return;
     }
 
-    if (NearEqual(valueBackup_, maxValue_->Get()) &&
-        (ProgressType(progressType_->Get()) == ProgressType::LINEAR ||
-        ProgressType(progressType_->Get()) == ProgressType::RING)) {
+    if (NearEqual(valueBackup_, maxValue_->Get()) && (ProgressType(progressType_->Get()) == ProgressType::LINEAR ||
+                                                         ProgressType(progressType_->Get()) == ProgressType::RING)) {
         return;
     }
 
@@ -450,8 +444,7 @@ void ProgressModifier::StartContinuousSweepingAnimation(float currentDate, float
     option.SetCurve(motion);
     option.SetDuration(time);
     AnimationUtils::Animate(
-        option,
-        [&]() { sweepingDate_->Set(newDate); },
+        option, [&]() { sweepingDate_->Set(newDate); },
         [weak = WeakClaim(this), id = Container::CurrentId(), speed]() {
             ContainerScope scope(id);
             auto modifier = weak.Upgrade();
@@ -581,9 +574,7 @@ void ProgressModifier::StartLinearSweepingAnimationImpl(float date, float speed)
     option.SetIteration(isFormRender ? 1 : -1);
     option.SetDuration(time);
     AnimationUtils::Animate(
-        option,
-        [&]() { sweepingDate_->Set(date); },
-        nullptr,
+        option, [&]() { sweepingDate_->Set(date); }, nullptr,
         [weak = WeakClaim(this), id = Container::CurrentId(), speed]() {
             ContainerScope scope(id);
             auto modifier = weak.Upgrade();
@@ -720,8 +711,7 @@ void ProgressModifier::PaintLinear(RSCanvas& canvas, const OffsetF& offset, cons
         CHECK_NULL_VOID(!NearEqual(barLength, 0.0));
         double dateLength = std::min(barLength * value_->Get() / maxValue_->Get(), barLength);
         canvas.AttachBrush(brush);
-        canvas.DrawRoundRect(
-            { { offset.GetX(), offset.GetY(), contentSize.Width() + offset.GetX(),
+        canvas.DrawRoundRect({ { offset.GetX(), offset.GetY(), contentSize.Width() + offset.GetX(),
                                    strokeWidth_->Get() + offset.GetY() },
             radius, radius });
         canvas.DetachBrush();
@@ -751,8 +741,7 @@ void ProgressModifier::PaintLinear(RSCanvas& canvas, const OffsetF& offset, cons
         CHECK_NULL_VOID(!NearEqual(barLength, 0.0));
         double dateLength = std::min(barLength * value_->Get() / maxValue_->Get(), barLength);
         canvas.AttachBrush(brush);
-        canvas.DrawRoundRect(
-            { { offset.GetX(), offset.GetY(), strokeWidth_->Get() + offset.GetX(),
+        canvas.DrawRoundRect({ { offset.GetX(), offset.GetY(), strokeWidth_->Get() + offset.GetX(),
                                    contentSize.Height() + offset.GetY() },
             radius, radius });
         canvas.DetachBrush();
@@ -765,9 +754,8 @@ void ProgressModifier::PaintLinear(RSCanvas& canvas, const OffsetF& offset, cons
 #else
         RSRecordingPath path;
 #endif
-        path.AddRoundRect(
-            { offset.GetX(), offset.GetY(), strokeWidth_->Get() + offset.GetX(),
-              dateLength + offset.GetY() + radius * INT32_TWO },
+        path.AddRoundRect({ offset.GetX(), offset.GetY(), strokeWidth_->Get() + offset.GetX(),
+                              dateLength + offset.GetY() + radius * INT32_TWO },
             radius, radius);
         canvas.DrawPath(path);
         canvas.DetachBrush();
@@ -814,15 +802,11 @@ void ProgressModifier::PaintLinearSweeping(
 
     RSRect rect(leftTopX, leftTopY, rightBottomX, rightBottomY);
 #ifndef USE_ROSEN_DRAWING
-    brush.SetShaderEffect(RSShaderEffect::CreateLinearGradient(
-        ToRSPoint(PointF(leftTopX, leftTopY)),
-        ToRSPoint(PointF(rightBottomX, rightBottomY)),
-        colors, pos, RSTileMode::CLAMP));
+    brush.SetShaderEffect(RSShaderEffect::CreateLinearGradient(ToRSPoint(PointF(leftTopX, leftTopY)),
+        ToRSPoint(PointF(rightBottomX, rightBottomY)), colors, pos, RSTileMode::CLAMP));
 #else
-    brush.SetShaderEffect(RSRecordingShaderEffect::CreateLinearGradient(
-        ToRSPoint(PointF(leftTopX, leftTopY)),
-        ToRSPoint(PointF(rightBottomX, rightBottomY)),
-        colors, pos, RSTileMode::CLAMP));
+    brush.SetShaderEffect(RSRecordingShaderEffect::CreateLinearGradient(ToRSPoint(PointF(leftTopX, leftTopY)),
+        ToRSPoint(PointF(rightBottomX, rightBottomY)), colors, pos, RSTileMode::CLAMP));
 #endif
     canvas.Save();
     canvas.ClipPath(path, RSClipOp::INTERSECT, true);
@@ -1061,8 +1045,8 @@ void ProgressModifier::PaintBeginHalf(RSCanvas& canvas, RSBrush& brush, const Ri
     RSPath beginPath;
     RSPath path;
 #ifndef USE_ROSEN_DRAWING
-    brush.SetShaderEffect(RSShaderEffect::CreateSweepGradient(ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())),
-        colors, pos, RSTileMode::CLAMP, 0, angle, nullptr));
+    brush.SetShaderEffect(RSShaderEffect::CreateSweepGradient(
+        ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos, RSTileMode::CLAMP, 0, angle, nullptr));
 #else
     brush.SetShaderEffect(RSRecordingShaderEffect::CreateSweepGradient(
         ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos, RSTileMode::CLAMP, 0, angle, nullptr));
@@ -1181,14 +1165,12 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
     float startSweepAngle = date - ANGLE_45 - additionalAngle;
 #ifndef USE_ROSEN_DRAWING
     pen.SetShaderEffect(RSShaderEffect::CreateSweepGradient(
-        ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos,
-        RSTileMode::CLAMP, 0, ANGLE_45, nullptr));
+        ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos, RSTileMode::CLAMP, 0, ANGLE_45, nullptr));
 
     RSPath path;
 #else
     pen.SetShaderEffect(RSRecordingShaderEffect::CreateSweepGradient(
-        ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos,
-        RSTileMode::CLAMP, 0, ANGLE_45, nullptr));
+        ToRSPoint(PointF(centerPt.GetX(), centerPt.GetY())), colors, pos, RSTileMode::CLAMP, 0, ANGLE_45, nullptr));
 
     RSRecordingPath path;
 #endif
@@ -1200,16 +1182,15 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
     if (LessOrEqual(startSweepAngle, ANGLE_90)) {
         path.MoveTo(centerPt.GetX(), centerPt.GetY() - radius + halfThickness);
         path.ArcTo(centerPt.GetX() - halfThickness, centerPt.GetY() - radius - halfThickness,
-            centerPt.GetX() + halfThickness, centerPt.GetY() - radius + halfThickness,
-            ANGLE_90, ANGLE_180);
+            centerPt.GetX() + halfThickness, centerPt.GetY() - radius + halfThickness, ANGLE_90, ANGLE_180);
         if (GreatNotEqual(angleArc + additionalAngle * INT32_TWO, ANGLE_360)) {
             path.ArcTo(centerPt.GetX() - radius - halfThickness, centerPt.GetY() - radius - halfThickness,
-                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness,
-                -ANGLE_90, ANGLE_180);
+                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness, -ANGLE_90,
+                ANGLE_180);
             path.LineTo(centerPt.GetX(), centerPt.GetY() + radius - halfThickness);
             path.ArcTo(centerPt.GetX() - radius + halfThickness, centerPt.GetY() - radius + halfThickness,
-                centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness,
-                ANGLE_90, -ANGLE_180);
+                centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness, ANGLE_90,
+                -ANGLE_180);
 #ifndef USE_ROSEN_DRAWING
             RSPath path2;
             RSPath path3;
@@ -1224,16 +1205,16 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
             path.Op(path, path3, RSPathOp::DIFFERENCE);
         } else if (GreatNotEqual(angleArc, ANGLE_180)) {
             path.ArcTo(centerPt.GetX() - radius - halfThickness, centerPt.GetY() - radius - halfThickness,
-                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness,
-                -ANGLE_90, ANGLE_180);
+                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness, -ANGLE_90,
+                ANGLE_180);
             path.LineTo(centerPt.GetX(), centerPt.GetY() + radius - halfThickness);
             path.ArcTo(centerPt.GetX() - radius + halfThickness, centerPt.GetY() - radius + halfThickness,
-                centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness,
-                ANGLE_90, -ANGLE_180);
+                centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness, ANGLE_90,
+                -ANGLE_180);
         } else {
             path.ArcTo(centerPt.GetX() - radius - halfThickness, centerPt.GetY() - radius - halfThickness,
-                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness,
-                -ANGLE_90, angleArc);
+                centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness, -ANGLE_90,
+                angleArc);
             path.ArcTo(halfThickness, halfThickness, 0.0f, RSPathDirection::CW_DIRECTION,
                 centerPt.GetX() + sinPointInside, centerPt.GetY() - cosPointInside);
             path.ArcTo(centerPt.GetX() - radius + halfThickness, centerPt.GetY() - radius + halfThickness,
@@ -1244,13 +1225,12 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
         path.MoveTo(centerPt.GetX() + radius - halfThickness, centerPt.GetY());
         path.LineTo(centerPt.GetX() + radius + halfThickness, centerPt.GetY());
         path.ArcTo(centerPt.GetX() - radius - halfThickness, centerPt.GetY() - radius - halfThickness,
-            centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness,
-            0, angleArc - ANGLE_90);
-        path.ArcTo(halfThickness, halfThickness, 0.0f, RSPathDirection::CW_DIRECTION,
-            centerPt.GetX() + sinPointInside, centerPt.GetY() - cosPointInside);
+            centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness, 0, angleArc - ANGLE_90);
+        path.ArcTo(halfThickness, halfThickness, 0.0f, RSPathDirection::CW_DIRECTION, centerPt.GetX() + sinPointInside,
+            centerPt.GetY() - cosPointInside);
         path.ArcTo(centerPt.GetX() - radius + halfThickness, centerPt.GetY() - radius + halfThickness,
-            centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness,
-            angleArc - ANGLE_90, -angleArc + ANGLE_90);
+            centerPt.GetX() + radius - halfThickness, centerPt.GetY() + radius - halfThickness, angleArc - ANGLE_90,
+            -angleArc + ANGLE_90);
     }
 
     canvas.Save();
@@ -1260,14 +1240,13 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
     canvas.Rotate(rotateAngle, centerPt.GetX(), centerPt.GetY());
     canvas.AttachPen(pen);
     canvas.DrawArc(
-        { centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius },
-        0, ANGLE_45);
+        { centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius }, 0,
+        ANGLE_45);
     canvas.DetachPen();
     canvas.Restore();
 }
 
-void ProgressModifier::GenerateRingSweepingGradientInfo(
-    std::vector<RSColorQuad>& colors, std::vector<float>& pos) const
+void ProgressModifier::GenerateRingSweepingGradientInfo(std::vector<RSColorQuad>& colors, std::vector<float>& pos) const
 {
     Gradient gradient;
     Color sweepingColorBase = Color::WHITE;
@@ -1366,8 +1345,7 @@ void ProgressModifier::PaintScaleRing(RSCanvas& canvas, const OffsetF& offset, c
     RSRecordingPath path;
 #endif
     pen.SetWidth(widthOfLine);
-    path.AddRoundRect(
-        { 0, 0, widthOfLine, lengthOfScale }, widthOfLine / INT32_TWO, widthOfLine / INT32_TWO,
+    path.AddRoundRect({ 0, 0, widthOfLine, lengthOfScale }, widthOfLine / INT32_TWO, widthOfLine / INT32_TWO,
         RSPathDirection::CW_DIRECTION);
     pen.SetAntiAlias(true);
     pen.SetCapStyle(ToRSCapStyle(LineCap::ROUND));
@@ -1475,10 +1453,9 @@ void ProgressModifier::PaintCapsule(RSCanvas& canvas, const OffsetF& offset, con
     canvas.DetachBrush();
     canvas.AttachPen(pen);
     if (!NearZero(borderWidth)) {
-        canvas.DrawRoundRect(
-            { { offsetXBig, offsetYBig, contentSize.Width() - borderWidth + offsetXBig,
-                contentSize.Height() - borderWidth + offsetYBig },
-                radiusBig, radiusBig });
+        canvas.DrawRoundRect({ { offsetXBig, offsetYBig, contentSize.Width() - borderWidth + offsetXBig,
+                                   contentSize.Height() - borderWidth + offsetYBig },
+            radiusBig, radiusBig });
     }
     canvas.DetachPen();
     brush.SetColor(ToRSColor((color_->Get())));
@@ -1566,33 +1543,28 @@ void ProgressModifier::PaintVerticalCapsule(RSCanvas& canvas, const OffsetF& off
     canvas.DetachBrush();
     canvas.AttachPen(pen);
     if (!NearZero(borderWidth)) {
-        canvas.DrawRoundRect(
-            { { offsetXBig, offsetYBig, contentSize.Width() - borderWidth + offsetXBig,
-                contentSize.Height() - borderWidth + offsetYBig },
-                radiusBig, radiusBig });
+        canvas.DrawRoundRect({ { offsetXBig, offsetYBig, contentSize.Width() - borderWidth + offsetXBig,
+                                   contentSize.Height() - borderWidth + offsetYBig },
+            radiusBig, radiusBig });
     }
     canvas.DetachPen();
     brush.SetColor(ToRSColor((color_->Get())));
     canvas.AttachBrush(brush);
-    path.AddArc(
-        { offsetX, offsetY, contentSize.Width() + offsetX, contentSize.Width() + offsetY }, 0, -ANGLE_180);
+    path.AddArc({ offsetX, offsetY, contentSize.Width() + offsetX, contentSize.Width() + offsetY }, 0, -ANGLE_180);
     if (LessNotEqual(progressWidth, radius)) {
         // startAngle:180  sweepAngle:180
-        path.AddArc(
-            { offsetX, offsetY + progressWidth, contentSize.Width() + offsetX,
+        path.AddArc({ offsetX, offsetY + progressWidth, contentSize.Width() + offsetX,
                         contentSize.Width() - progressWidth + offsetY },
             ANGLE_180, ANGLE_180);
     } else if (GreatNotEqual(progressWidth, contentSize.Height() - radius)) {
         path.AddRect(
             { offsetX, offsetY + radius, contentSize.Width() + offsetX, contentSize.Height() - radius + offsetY });
         // startAngle:180  sweepAngle:-180
-        path.AddArc(
-            { offsetX, offsetY + (contentSize.Height() - radius) * FLOAT_TWO_ZERO - progressWidth,
+        path.AddArc({ offsetX, offsetY + (contentSize.Height() - radius) * FLOAT_TWO_ZERO - progressWidth,
                         contentSize.Width() + offsetX, progressWidth + offsetY },
             ANGLE_180, -ANGLE_180);
     } else {
-        path.AddRect(
-            { offsetX, radius + offsetY, offsetX + contentSize.Width(), progressWidth + offsetY });
+        path.AddRect({ offsetX, radius + offsetY, offsetX + contentSize.Width(), progressWidth + offsetY });
     }
     canvas.DrawPath(path);
     canvas.DetachBrush();
@@ -1665,8 +1637,7 @@ void ProgressModifier::PaintCapsuleLightSweep(
     canvas.AttachBrush(brush);
     if (isVertical) {
         canvas.DrawRect(
-            { offsetX, offsetY + endPos - SWEEP_WIDTH.ConvertToPx(),
-            offsetX + contentSize.Width(), offsetY + endPos });
+            { offsetX, offsetY + endPos - SWEEP_WIDTH.ConvertToPx(), offsetX + contentSize.Width(), offsetY + endPos });
     } else {
         if (!isRightToLeft_->Get()) {
             canvas.DrawRect({ offsetX + endPos - SWEEP_WIDTH.ConvertToPx(), offsetY, offsetX + endPos,
@@ -1740,22 +1711,22 @@ void ProgressModifier::PaintScaleRingForApiNine(RSCanvas& canvas, const OffsetF&
     RSPen pen;
     RSPath path;
     pen.SetWidth(widthOfLine);
-    path.AddRoundRect({
-        0, 0, widthOfLine, lengthOfScale }, widthOfLine / 2, widthOfLine / 2, RSPathDirection::CW_DIRECTION);
+    path.AddRoundRect(
+        { 0, 0, widthOfLine, lengthOfScale }, widthOfLine / 2, widthOfLine / 2, RSPathDirection::CW_DIRECTION);
     pen.SetAntiAlias(true);
     pen.SetCapStyle(ToRSCapStyle(LineCap::ROUND));
     pen.SetPathEffect(RSPathEffect::CreatePathDashEffect(path, pathDistance, 0.0f, RSPathDashStyle::ROTATE));
     pen.SetColor(ToRSColor(bgColor_->Get()));
     canvas.AttachPen(pen);
-    canvas.DrawArc({
-        centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius },
+    canvas.DrawArc(
+        { centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius },
         ANGLE_270, ANGLE_360);
     canvas.DetachPen();
     pen.SetColor(ToRSColor((color_->Get())));
     canvas.AttachPen(pen);
     double angle = (value_->Get() / maxValue_->Get()) * ANGLE_360;
-    canvas.DrawArc({
-        centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius },
+    canvas.DrawArc(
+        { centerPt.GetX() - radius, centerPt.GetY() - radius, centerPt.GetX() + radius, centerPt.GetY() + radius },
         ANGLE_270, angle);
     canvas.DetachPen();
 }
@@ -1771,23 +1742,23 @@ void ProgressModifier::PaintCapsuleForApiNine(RSCanvas& canvas, const OffsetF& o
     brush.SetColor(ToRSColor(bgColor_->Get()));
     RSPath path;
     canvas.AttachBrush(brush);
-    canvas.DrawRoundRect({ { offsetX, offsetY, frameSize.Width() + offsetX, frameSize.Height() + offsetY },
-        radius, radius });
+    canvas.DrawRoundRect(
+        { { offsetX, offsetY, frameSize.Width() + offsetX, frameSize.Height() + offsetY }, radius, radius });
     canvas.DetachBrush();
     brush.SetColor(ToRSColor(color_->Get()));
     canvas.AttachBrush(brush);
     path.AddArc({ offsetX, offsetY, 2 * radius + offsetX, frameSize.Height() + offsetY }, ANGLE_90, ANGLE_180);
     if (LessNotEqual(progressWidth, radius)) {
         // startAngle:270  sweepAngle:-180
-        path.AddArc({
-            offsetX + progressWidth, offsetY, 2 * radius - progressWidth + offsetX, frameSize.Height() + offsetY },
+        path.AddArc(
+            { offsetX + progressWidth, offsetY, 2 * radius - progressWidth + offsetX, frameSize.Height() + offsetY },
             ANGLE_270, -ANGLE_180);
     } else if (GreatNotEqual(progressWidth, frameSize.Width() - radius)) {
-        path.AddRect({ offsetX + radius, offsetY, frameSize.Width() + offsetX - radius,
-            frameSize.Height() + offsetY });
+        path.AddRect({ offsetX + radius, offsetY, frameSize.Width() + offsetX - radius, frameSize.Height() + offsetY });
         // startAngle:270  sweepAngle:180
         path.AddArc({ offsetX + (frameSize.Width() - radius) * 2.0 - progressWidth, offsetY, offsetX + progressWidth,
-            frameSize.Height() + offsetY }, ANGLE_270, ANGLE_180);
+                        frameSize.Height() + offsetY },
+            ANGLE_270, ANGLE_180);
     } else {
         path.AddRect({ radius + offsetX, offsetY, progressWidth + offsetX, frameSize.Height() + offsetY });
     }
@@ -1807,8 +1778,8 @@ void ProgressModifier::PaintVerticalCapsuleForApiNine(
     brush.SetColor(ToRSColor(bgColor_->Get()));
     RSPath path;
     canvas.AttachBrush(brush);
-    canvas.DrawRoundRect({ {
-        offsetX, offsetY, frameSize.Width() + offsetX, frameSize.Height() + offsetY }, radius, radius });
+    canvas.DrawRoundRect(
+        { { offsetX, offsetY, frameSize.Width() + offsetX, frameSize.Height() + offsetY }, radius, radius });
     canvas.DetachBrush();
     brush.SetColor(ToRSColor((color_->Get())));
     canvas.AttachBrush(brush);
@@ -1819,11 +1790,11 @@ void ProgressModifier::PaintVerticalCapsuleForApiNine(
                         frameSize.Width() - progressWidth + offsetY },
             ANGLE_180, ANGLE_180);
     } else if (GreatNotEqual(progressWidth, frameSize.Height() - radius)) {
-        path.AddRect({
-            offsetX, offsetY + radius, frameSize.Width() + offsetX, frameSize.Height() - radius + offsetY });
+        path.AddRect({ offsetX, offsetY + radius, frameSize.Width() + offsetX, frameSize.Height() - radius + offsetY });
         // startAngle:180  sweepAngle:-180
         path.AddArc({ offsetX, offsetY + (frameSize.Height() - radius) * 2.0 - progressWidth,
-            frameSize.Width() + offsetX, progressWidth + offsetY }, ANGLE_180, -ANGLE_180);
+                        frameSize.Width() + offsetX, progressWidth + offsetY },
+            ANGLE_180, -ANGLE_180);
     } else {
         path.AddRect({ offsetX, radius + offsetY, offsetX + frameSize.Width(), progressWidth + offsetY });
     }

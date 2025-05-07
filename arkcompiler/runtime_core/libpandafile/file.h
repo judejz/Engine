@@ -233,7 +233,8 @@ public:
         ASSERT(index_header != nullptr);
         auto class_idx_size = index_header->class_idx_size * EntityId::GetSize();
         THROW_IF(index_header->class_idx_off > header->file_size || class_idx_size > header->file_size ||
-            index_header->class_idx_off > header->file_size - class_idx_size, "index_header is invalid");
+                     index_header->class_idx_off > header->file_size - class_idx_size,
+                 "index_header is invalid");
         auto sp = file.SubSpan(index_header->class_idx_off, index_header->class_idx_size * EntityId::GetSize());
         return Span(reinterpret_cast<const EntityId *>(sp.data()), index_header->class_idx_size);
     }
@@ -252,7 +253,8 @@ public:
         ASSERT(index_header != nullptr);
         auto method_idx_size = index_header->method_idx_size * EntityId::GetSize();
         THROW_IF(index_header->method_idx_off > header->file_size || method_idx_size > header->file_size ||
-            index_header->method_idx_off > header->file_size - method_idx_size, "index_header is invalid");
+                     index_header->method_idx_off > header->file_size - method_idx_size,
+                 "index_header is invalid");
         auto sp = file.SubSpan(index_header->method_idx_off, index_header->method_idx_size * EntityId::GetSize());
         return Span(reinterpret_cast<const EntityId *>(sp.data()), index_header->method_idx_size);
     }
@@ -271,7 +273,8 @@ public:
         ASSERT(index_header != nullptr);
         auto field_idx_size = index_header->field_idx_size * EntityId::GetSize();
         THROW_IF(index_header->field_idx_off > header->file_size || field_idx_size > header->file_size ||
-            index_header->field_idx_off > header->file_size - field_idx_size, "index_header is invalid");
+                     index_header->field_idx_off > header->file_size - field_idx_size,
+                 "index_header is invalid");
         auto sp = file.SubSpan(index_header->field_idx_off, index_header->field_idx_size * EntityId::GetSize());
         return Span(reinterpret_cast<const EntityId *>(sp.data()), index_header->field_idx_size);
     }
@@ -290,7 +293,8 @@ public:
         ASSERT(index_header != nullptr);
         auto proto_idx_size = index_header->proto_idx_size * EntityId::GetSize();
         THROW_IF(index_header->proto_idx_off > header->file_size || proto_idx_size > header->file_size ||
-            index_header->proto_idx_off > header->file_size - proto_idx_size, "index_header is invalid");
+                     index_header->proto_idx_off > header->file_size - proto_idx_size,
+                 "index_header is invalid");
         auto sp = file.SubSpan(index_header->proto_idx_off, index_header->proto_idx_size * EntityId::GetSize());
         return Span(reinterpret_cast<const EntityId *>(sp.data()), index_header->proto_idx_size);
     }

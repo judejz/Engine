@@ -16,9 +16,9 @@
 #ifndef AUDIO_CAPTURER_ADAPTER_IMPL_H
 #define AUDIO_CAPTURER_ADAPTER_IMPL_H
 
-#include "audio_capturer_adapter.h"
-
 #include <unordered_set>
+
+#include "audio_capturer_adapter.h"
 #if defined(NWEB_AUDIO_ENABLE)
 #include "audio_capturer.h"
 #endif
@@ -55,14 +55,13 @@ public:
 
     bool Release() override;
 
-    int32_t SetCapturerReadCallback(
-        std::shared_ptr<AudioCapturerReadCallbackAdapter> callbck) override;
+    int32_t SetCapturerReadCallback(std::shared_ptr<AudioCapturerReadCallbackAdapter> callbck) override;
 
     int32_t GetBufferDesc(std::shared_ptr<BufferDescAdapter> bufferDesc) override;
 
     int32_t Enqueue(const std::shared_ptr<BufferDescAdapter> bufferDesc) override;
 
-    int32_t GetFrameCount(uint32_t &frameCount) override;
+    int32_t GetFrameCount(uint32_t& frameCount) override;
 
     int64_t GetAudioTime() override;
 
@@ -81,6 +80,6 @@ private:
     std::unique_ptr<AudioCapturer> audio_capturer_;
 #endif
 };
-}  // namespace OHOS::NWeb
+} // namespace OHOS::NWeb
 
 #endif // AUDIO_CAPTURER_ADAPTER_IMPL_H

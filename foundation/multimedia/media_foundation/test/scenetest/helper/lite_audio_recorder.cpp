@@ -22,60 +22,37 @@ class IRecorderEngine {};
 namespace OHOS::Media::Test {
 class TestRecorderImpl : public TestRecorder {
 public:
-    explicit TestRecorderImpl(std::unique_ptr<IRecorderEngine> recorder) {}
-    int32_t Configure(const AudioRecordSource& recordSource) override;
-    int32_t Prepare() override;
-    int32_t Start() override;
-    int32_t Pause() override;
-    int32_t Resume() override;
-    int32_t Stop() override;
-    int32_t GetRecordedFile(std::string& path) override;
+  explicit TestRecorderImpl(std::unique_ptr<IRecorderEngine> recorder) {}
+  int32_t Configure(const AudioRecordSource &recordSource) override;
+  int32_t Prepare() override;
+  int32_t Start() override;
+  int32_t Pause() override;
+  int32_t Resume() override;
+  int32_t Stop() override;
+  int32_t GetRecordedFile(std::string &path) override;
 };
 
-std::unique_ptr<TestRecorder> TestRecorder::CreateAudioRecorder()
-{
-    return nullptr;
+std::unique_ptr<TestRecorder> TestRecorder::CreateAudioRecorder() {
+  return nullptr;
 }
 
-std::string TestRecorder::GetOutputDir()
-{
-    return "";
+std::string TestRecorder::GetOutputDir() { return ""; }
+
+int32_t TestRecorderImpl::Configure(const AudioRecordSource &recordSource) {
+  return -1;
 }
 
-int32_t TestRecorderImpl::Configure(const AudioRecordSource& recordSource)
-{
-    return -1;
-}
+int32_t TestRecorderImpl::Prepare() { return -1; }
 
-int32_t TestRecorderImpl::Prepare()
-{
-    return -1;
-}
+int32_t TestRecorderImpl::Start() { return -1; }
 
-int32_t TestRecorderImpl::Start()
-{
-    return -1;
-}
+int32_t TestRecorderImpl::Pause() { return -1; }
 
-int32_t TestRecorderImpl::Pause()
-{
-    return -1;
-}
+int32_t TestRecorderImpl::Resume() { return -1; }
 
-int32_t TestRecorderImpl::Resume()
-{
-    return -1;
-}
-
-int32_t TestRecorderImpl::Stop()
-{
-    return -1;
-}
+int32_t TestRecorderImpl::Stop() { return -1; }
 
 // The file in output dir is the latest recorded file.
-int32_t TestRecorderImpl::GetRecordedFile(std::string& path)
-{
-    return 0;
-}
-}
+int32_t TestRecorderImpl::GetRecordedFile(std::string &path) { return 0; }
+} // namespace OHOS::Media::Test
 #endif

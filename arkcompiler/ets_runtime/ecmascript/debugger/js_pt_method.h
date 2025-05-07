@@ -24,51 +24,38 @@
 namespace panda::ecmascript::tooling {
 class PtMethod {
 public:
-    PtMethod(const JSPandaFile *jsPandaFile, EntityId methodId, bool isNative)
-        : jsPandaFile_(jsPandaFile), methodId_(methodId), isNative_(isNative)
-    {
-    }
-    ~PtMethod() = default;
+  PtMethod(const JSPandaFile *jsPandaFile, EntityId methodId, bool isNative)
+      : jsPandaFile_(jsPandaFile), methodId_(methodId), isNative_(isNative) {}
+  ~PtMethod() = default;
 
-    const JSPandaFile *GetJSPandaFile() const
-    {
-        return jsPandaFile_;
-    }
+  const JSPandaFile *GetJSPandaFile() const { return jsPandaFile_; }
 
-    EntityId GetMethodId() const
-    {
-        return methodId_;
-    }
+  EntityId GetMethodId() const { return methodId_; }
 
-    bool IsNativeMethod() const
-    {
-        return isNative_;
-    }
+  bool IsNativeMethod() const { return isNative_; }
 
-    bool operator==(const PtMethod &method) const
-    {
-        return methodId_ == method.methodId_ &&
-               jsPandaFile_ == method.jsPandaFile_;
-    }
+  bool operator==(const PtMethod &method) const {
+    return methodId_ == method.methodId_ && jsPandaFile_ == method.jsPandaFile_;
+  }
 
-    uint32_t GetCodeSize() const
-    {
-        if (jsPandaFile_ == nullptr) {
-            return 0;
-        }
-        panda_file::MethodDataAccessor mda(*(jsPandaFile_->GetPandaFile()), methodId_);
-        auto codeId = mda.GetCodeId().value();
-        if (!codeId.IsValid()) {
-            return 0;
-        }
-        panda_file::CodeDataAccessor cda(*(jsPandaFile_->GetPandaFile()), codeId);
-        return cda.GetCodeSize();
+  uint32_t GetCodeSize() const {
+    if (jsPandaFile_ == nullptr) {
+      return 0;
     }
+    panda_file::MethodDataAccessor mda(*(jsPandaFile_->GetPandaFile()),
+                                       methodId_);
+    auto codeId = mda.GetCodeId().value();
+    if (!codeId.IsValid()) {
+      return 0;
+    }
+    panda_file::CodeDataAccessor cda(*(jsPandaFile_->GetPandaFile()), codeId);
+    return cda.GetCodeSize();
+  }
 
 private:
-    const JSPandaFile *jsPandaFile_ {nullptr};
-    panda_file::File::EntityId methodId_ {0};
-    bool isNative_ {false};
+  const JSPandaFile *jsPandaFile_{nullptr};
+  panda_file::File::EntityId methodId_{0};
+  bool isNative_{false};
 };
-}  // namespace panda::ecmascript::tooling
+} // namespace panda::ecmascript::tooling
 #endif // ECMASCRIPT_DEBUGGER_JS_PT_METHOD_H

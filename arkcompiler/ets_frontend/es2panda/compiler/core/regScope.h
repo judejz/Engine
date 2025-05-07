@@ -16,12 +16,12 @@
 #ifndef ES2PANDA_COMPILER_CORE_REG_SCOPE_H
 #define ES2PANDA_COMPILER_CORE_REG_SCOPE_H
 
-#include <macros.h>
 #include <binder/scope.h>
+#include <macros.h>
 
 namespace panda::es2panda::ir {
 class AstNode;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
@@ -30,65 +30,65 @@ class PandaGen;
 
 class RegScope {
 public:
-    explicit RegScope(PandaGen *pg);
-    NO_COPY_SEMANTIC(RegScope);
-    NO_MOVE_SEMANTIC(RegScope);
-    ~RegScope();
+  explicit RegScope(PandaGen *pg);
+  NO_COPY_SEMANTIC(RegScope);
+  NO_MOVE_SEMANTIC(RegScope);
+  ~RegScope();
 
-    void *operator new(size_t) = delete;
-    void *operator new[](size_t) = delete;
+  void *operator new(size_t) = delete;
+  void *operator new[](size_t) = delete;
 
 protected:
-    void DebuggerCloseScope();
+  void DebuggerCloseScope();
 
-    PandaGen *pg_;
-    uint32_t regBase_;
-    uint32_t insStartIndex_ {0};
+  PandaGen *pg_;
+  uint32_t regBase_;
+  uint32_t insStartIndex_{0};
 };
 
 class LocalRegScope : public RegScope {
 public:
-    explicit LocalRegScope(PandaGen *pg, binder::Scope *scope);
-    explicit LocalRegScope(PandaGen *pg);
-    NO_COPY_SEMANTIC(LocalRegScope);
-    NO_MOVE_SEMANTIC(LocalRegScope);
-    ~LocalRegScope() noexcept;
+  explicit LocalRegScope(PandaGen *pg, binder::Scope *scope);
+  explicit LocalRegScope(PandaGen *pg);
+  NO_COPY_SEMANTIC(LocalRegScope);
+  NO_MOVE_SEMANTIC(LocalRegScope);
+  ~LocalRegScope() noexcept;
 
-    void *operator new(size_t) = delete;
-    void *operator new[](size_t) = delete;
+  void *operator new(size_t) = delete;
+  void *operator new[](size_t) = delete;
 
 private:
-    binder::Scope *prevScope_ {};
+  binder::Scope *prevScope_{};
 };
 
 class LoopRegScope : public RegScope {
 public:
-    explicit LoopRegScope(PandaGen *pg, binder::LoopScope *scope);
-    NO_COPY_SEMANTIC(LoopRegScope);
-    NO_MOVE_SEMANTIC(LoopRegScope);
-    ~LoopRegScope();
+  explicit LoopRegScope(PandaGen *pg, binder::LoopScope *scope);
+  NO_COPY_SEMANTIC(LoopRegScope);
+  NO_MOVE_SEMANTIC(LoopRegScope);
+  ~LoopRegScope();
 
-    void *operator new(size_t) = delete;
-    void *operator new[](size_t) = delete;
+  void *operator new(size_t) = delete;
+  void *operator new[](size_t) = delete;
 
 private:
-    binder::Scope *prevScope_ {};
+  binder::Scope *prevScope_{};
 };
 
 class FunctionRegScope : public RegScope {
 public:
-    explicit FunctionRegScope(PandaGen *pg);
-    NO_COPY_SEMANTIC(FunctionRegScope);
-    NO_MOVE_SEMANTIC(FunctionRegScope);
-    ~FunctionRegScope() noexcept;
+  explicit FunctionRegScope(PandaGen *pg);
+  NO_COPY_SEMANTIC(FunctionRegScope);
+  NO_MOVE_SEMANTIC(FunctionRegScope);
+  ~FunctionRegScope() noexcept;
 
-    void *operator new(size_t) = delete;
-    void *operator new[](size_t) = delete;
+  void *operator new(size_t) = delete;
+  void *operator new[](size_t) = delete;
 
 private:
-    EnvScope *envScope_;
+  EnvScope *envScope_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

@@ -22,30 +22,32 @@
 
 namespace panda::ecmascript {
 class EcmaVM;
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
 namespace OHOS::ArkCompiler::Toolchain {
 using EcmaVM = panda::ecmascript::EcmaVM;
-using DebuggerPostTask = std::function<void(std::function<void()>&&)>;
+using DebuggerPostTask = std::function<void(std::function<void()> &&)>;
 
 #if __cplusplus
 extern "C" {
 #endif
 
-bool StartDebug(const std::string& componentName, void* vm, bool isDebugMode,
-    int32_t instanceId, const DebuggerPostTask& debuggerPostTask, int port);
+bool StartDebug(const std::string &componentName, void *vm, bool isDebugMode,
+                int32_t instanceId, const DebuggerPostTask &debuggerPostTask,
+                int port);
 
 bool StartDebugForSocketpair(int tid, int socketfd);
 
-bool InitializeDebuggerForSocketpair(void* vm);
+bool InitializeDebuggerForSocketpair(void *vm);
 
-void StopDebug(void* vm);
+void StopDebug(void *vm);
 
-void StopOldDebug(int tid, const std::string& componentName);
+void StopOldDebug(int tid, const std::string &componentName);
 
-void WaitForDebugger(void* vm);
+void WaitForDebugger(void *vm);
 
-void StoreDebuggerInfo(int tid, void* vm, const DebuggerPostTask& debuggerPostTask);
+void StoreDebuggerInfo(int tid, void *vm,
+                       const DebuggerPostTask &debuggerPostTask);
 
 #if __cplusplus
 }
@@ -53,21 +55,21 @@ void StoreDebuggerInfo(int tid, void* vm, const DebuggerPostTask& debuggerPostTa
 
 class Inspector {
 public:
-    Inspector() = default;
-    ~Inspector() = default;
+  Inspector() = default;
+  ~Inspector() = default;
 
-    void OnMessage(std::string&& msg);
+  void OnMessage(std::string &&msg);
 #if defined(OHOS_PLATFORM)
-    uint64_t GetThreadOrTaskId();
+  uint64_t GetThreadOrTaskId();
 #endif // defined(OHOS_PLATFORM)
 
-    static constexpr int32_t DELAY_CHECK_DISPATCH_STATUS = 100;
+  static constexpr int32_t DELAY_CHECK_DISPATCH_STATUS = 100;
 
-    pthread_t tid_ = 0;
-    int tidForSocketPair_ = 0;
-    void* vm_ = nullptr;
-    std::unique_ptr<WsServer> websocketServer_;
-    DebuggerPostTask debuggerPostTask_;
+  pthread_t tid_ = 0;
+  int tidForSocketPair_ = 0;
+  void *vm_ = nullptr;
+  std::unique_ptr<WsServer> websocketServer_;
+  DebuggerPostTask debuggerPostTask_;
 };
 } // namespace OHOS::ArkCompiler::Toolchain
 

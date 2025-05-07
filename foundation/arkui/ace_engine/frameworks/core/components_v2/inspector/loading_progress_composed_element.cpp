@@ -21,10 +21,9 @@
 
 namespace OHOS::Ace::V2 {
 namespace {
-const std::unordered_map<std::string,
-    std::function<std::string(const LoadingProgressComposedElement&)>> CREATE_JSON_MAP {
-    { "color", [](const LoadingProgressComposedElement& inspector) { return inspector.GetProgressColor(); } }
-};
+const std::unordered_map<std::string, std::function<std::string(const LoadingProgressComposedElement&)>>
+    CREATE_JSON_MAP { { "color",
+        [](const LoadingProgressComposedElement& inspector) { return inspector.GetProgressColor(); } } };
 }
 
 void LoadingProgressComposedElement::Dump()

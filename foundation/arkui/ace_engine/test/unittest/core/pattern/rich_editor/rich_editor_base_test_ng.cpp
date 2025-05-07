@@ -326,7 +326,7 @@ HWTEST_F(RichEditorBaseTestNg, RichEditorModel010, TestSize.Level1)
     // add symbol
     SymbolSpanOptions symbolSpanOptions;
     symbolSpanOptions.symbolId = SYMBOL_ID;
-    auto richEditorController =  richEditorPattern->GetRichEditorController();
+    auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
     richEditorController->AddSymbolSpan(symbolSpanOptions);
     richEditorPattern->HandleOnSelectAll();
@@ -513,7 +513,7 @@ HWTEST_F(RichEditorBaseTestNg, RichEditorModel014, TestSize.Level1)
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<WordBreak>(info[0].wordBreak), WordBreak::BREAK_ALL);
-    
+
     // test paragraph style wordBreak value of WordBreak.BREAK_WORD
     style.wordBreak = WordBreak::BREAK_WORD;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
@@ -612,25 +612,25 @@ HWTEST_F(RichEditorBaseTestNg, RichEditorModel017, TestSize.Level1)
     ASSERT_NE(richEditorController, nullptr);
     TextSpanOptions options;
     options.value = INIT_VALUE_1;
- 
+
     // test paragraph  style linebreakstrategy default value
     richEditorController->AddTextSpan(options);
     auto info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::GREEDY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.GREEDY
     struct UpdateParagraphStyle style;
     style.lineBreakStrategy = LineBreakStrategy::GREEDY;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::GREEDY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.HIGH_QUALITY
     style.lineBreakStrategy = LineBreakStrategy::HIGH_QUALITY;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::HIGH_QUALITY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.BALANCED
     style.lineBreakStrategy = LineBreakStrategy::BALANCED;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
@@ -1052,9 +1052,7 @@ HWTEST_F(RichEditorBaseTestNg, PreventDefault001, TestSize.Level1)
     // add imageSpan
     ClearSpan();
     ImageSpanOptions imageSpanOptions;
-    GestureEventFunc callback2 = [](GestureEvent& info) {
-        info.SetPreventDefault(true);
-    };
+    GestureEventFunc callback2 = [](GestureEvent& info) { info.SetPreventDefault(true); };
     imageSpanOptions.userGestureOption.onClick = callback2;
     richEditorController->AddImageSpan(imageSpanOptions);
 
@@ -1074,17 +1072,17 @@ HWTEST_F(RichEditorBaseTestNg, PreventDefault001, TestSize.Level1)
  */
 HWTEST_F(RichEditorBaseTestNg, NeedSoftKeyboard001, TestSize.Level1)
 {
-        /**
-         * @tc.step: step1. Get frameNode and pattern.
-         */
-        ASSERT_NE(richEditorNode_, nullptr);
-        auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-        ASSERT_NE(richEditorPattern, nullptr);
+    /**
+     * @tc.step: step1. Get frameNode and pattern.
+     */
+    ASSERT_NE(richEditorNode_, nullptr);
+    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+    ASSERT_NE(richEditorPattern, nullptr);
 
-        /**
-         * @tc.steps: step2. Test whether rich editor need soft keyboard.
-         */
-        EXPECT_TRUE(richEditorPattern->NeedSoftKeyboard());
+    /**
+     * @tc.steps: step2. Test whether rich editor need soft keyboard.
+     */
+    EXPECT_TRUE(richEditorPattern->NeedSoftKeyboard());
 }
 
 /**
@@ -1810,9 +1808,7 @@ HWTEST_F(RichEditorBaseTestNg, RichEditorEventHub003, TestSize.Level1)
      */
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
-    auto func = [](bool value) {
-        g_isOnEditChangeCalled = value;
-    };
+    auto func = [](bool value) { g_isOnEditChangeCalled = value; };
     richEditorModel.SetOnEditingChange(std::move(func));
 
     auto richEditorNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
@@ -2196,8 +2192,8 @@ HWTEST_F(RichEditorBaseTestNg, ParagraphManager009, TestSize.Level1)
     int32_t extent = 0;
     CaretMetricsF caretCaretMetric;
     TextAffinity textAffinity = TextAffinity::DOWNSTREAM;
-    bool caretMetrics = richEditorPattern->paragraphs_.CalcCaretMetricsByPosition(extent, caretCaretMetric,
-        textAffinity);
+    bool caretMetrics =
+        richEditorPattern->paragraphs_.CalcCaretMetricsByPosition(extent, caretCaretMetric, textAffinity);
     EXPECT_EQ(caretMetrics, false);
 }
 

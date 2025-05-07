@@ -17,6 +17,7 @@
 #define OHOS_IPC_IPC_OBJECT_STUB_H
 
 #include <list>
+
 #include "ipc_object_proxy.h"
 #include "iremote_object.h"
 
@@ -34,7 +35,7 @@ public:
         OBJECT_TYPE_JAVASCRIPT,
     };
 
-    explicit IPCObjectStub(const std::u16string &descriptor = std::u16string());
+    explicit IPCObjectStub(const std::u16string& descriptor = std::u16string());
     ~IPCObjectStub();
 
     bool IsProxyObject() const override
@@ -44,19 +45,19 @@ public:
 
     int32_t GetObjectRefCount() override;
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override;
+    int Dump(int fd, const std::vector<std::u16string>& args) override;
 
-    virtual int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    virtual int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
-    void OnFirstStrongRef(const void *objectId) override;
+    void OnFirstStrongRef(const void* objectId) override;
 
-    void OnLastStrongRef(const void *objectId) override;
+    void OnLastStrongRef(const void* objectId) override;
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient) override;
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override;
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient) override;
 
     int GetCallingPid();
 
@@ -70,28 +71,28 @@ public:
 
     uint64_t GetFirstFullTokenID();
 
-    virtual int OnRemoteDump(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    virtual int OnRemoteDump(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
-    virtual int32_t ProcessProto(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    virtual int32_t ProcessProto(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
     virtual int GetObjectType() const;
 
 #ifndef CONFIG_IPC_SINGLE
-    int32_t InvokerThread(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int32_t NoticeServiceDie(MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int32_t InvokerDataBusThread(MessageParcel &data, MessageParcel &reply);
-    int32_t AddAuthInfo(MessageParcel &data, MessageParcel &reply, uint32_t code);
+    int32_t InvokerThread(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int32_t NoticeServiceDie(MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int32_t InvokerDataBusThread(MessageParcel& data, MessageParcel& reply);
+    int32_t AddAuthInfo(MessageParcel& data, MessageParcel& reply, uint32_t code);
 
 private:
-    int GetPidUid(MessageParcel &data, MessageParcel &reply);
+    int GetPidUid(MessageParcel& data, MessageParcel& reply);
     std::string GetSessionName();
-    int32_t GetSessionNameForPidUid(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int32_t GetGrantedSessionName(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
+    int32_t GetSessionNameForPidUid(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int32_t GetGrantedSessionName(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
     std::string CreateSessionName(int uid, int pid);
     bool IsSamgrCall();
 #endif
 private:
-    bool IsDeviceIdIllegal(const std::string &deviceID);
+    bool IsDeviceIdIllegal(const std::string& deviceID);
 };
 } // namespace OHOS
 #endif // OHOS_IPC_IPC_OBJECT_STUB_H

@@ -17,15 +17,12 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LOCATION_BUTTON_LOCATION_COMMON_H
 
 #include <cstdint>
+
 #include "base/geometry/dimension.h"
 #include "core/components_ng/pattern/security_component/security_component_common.h"
 
 namespace OHOS::Ace {
-enum class LocationButtonIconStyle : int32_t {
-    ICON_NULL = -1,
-    ICON_FULL_FILLED = 0,
-    ICON_LINE = 1
-};
+enum class LocationButtonIconStyle : int32_t { ICON_NULL = -1, ICON_FULL_FILLED = 0, ICON_LINE = 1 };
 
 enum class LocationButtonLocationDescription : int32_t {
     TEXT_NULL = -1,

@@ -36,6 +36,6 @@ private:
 
     std::unordered_map<int32_t, uint32_t> convertMap_;
 };
-}  // namespace content
+} // namespace OHOS::NWeb
 
-#endif  // SOC_PERF_CLIENT_ADAPTER_IMPL_H
+#endif // SOC_PERF_CLIENT_ADAPTER_IMPL_H

@@ -27,8 +27,8 @@ class NetDetectionCallbackTest : public NetDetectionCallbackStub {
 public:
     NetDetectionCallbackTest();
     ~NetDetectionCallbackTest() override;
-    int32_t OnNetDetectionResultChanged(
-        NetDetectionResultCode detectionResult, const std::string &urlRedirect) override;
+    int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
+                                        const std::string &urlRedirect) override;
 
     void WaitFor(int timeoutSecond);
 

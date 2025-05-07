@@ -16,13 +16,7 @@
 #include "properties.h"
 
 namespace OHOS::HiviewDFX {
-bool IsDebugOn()
-{
-    return false;
-}
+bool IsDebugOn() { return false; }
 
-bool IsPrivateSwitchOn()
-{
-    return true;
-}
+bool IsPrivateSwitchOn() { return true; }
 } // namespace OHOS::HiviewDFX

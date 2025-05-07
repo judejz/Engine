@@ -29,7 +29,7 @@ public:
      * @brief This method will be called when the scope trace starts.
      * @param proc The process name for scope tracking.
      */
-    static void Start(const std::string &proc);
+    static void Start(const std::string& proc);
 
     /*
      * @brief End the scope tracking
@@ -41,7 +41,7 @@ public:
      * @param key The proc what you what appned that counts to trace content
      * @param val The count of the key
      */
-    static void Count(const std::string &key, int val);
+    static void Count(const std::string& key, int val);
 
     /*
      * @brief Disable the trace
@@ -51,7 +51,7 @@ public:
 
 class ScopedTrace {
 public:
-    ScopedTrace(const std::string &proc)
+    ScopedTrace(const std::string& proc)
     {
 #ifdef LOGGER_ENABLE_SCOPE
         Trace::Start(proc);

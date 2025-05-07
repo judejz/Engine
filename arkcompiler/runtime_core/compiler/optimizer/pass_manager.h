@@ -48,7 +48,7 @@ public:
     }
 
     template <typename T, typename... Args>
-    static ArenaVector<T> Instantiate(ArenaAllocator *allocator, Args &&... args)
+    static ArenaVector<T> Instantiate(ArenaAllocator *allocator, Args &&...args)
     {
         ArenaVector<T> vec(allocator->Adapter());
         vec.reserve(sizeof...(Types));
@@ -69,8 +69,7 @@ public:
     static constexpr size_t SIZE = sizeof...(Types);
 };
 
-using PredefinedAnalyses =
-    PassTypeList<LivenessAnalyzer, LoopAnalyzer, DominatorsTree, Rpo, LinearOrder>;
+using PredefinedAnalyses = PassTypeList<LivenessAnalyzer, LoopAnalyzer, DominatorsTree, Rpo, LinearOrder>;
 }  // namespace details
 
 class PassManager {

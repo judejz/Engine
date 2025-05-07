@@ -15,38 +15,38 @@
 #ifndef COMMUNICATIONNETSTACK_NETSTACK_TIMIMG_H
 #define COMMUNICATIONNETSTACK_NETSTACK_TIMIMG_H
 
-#include <map>
 #include <ctime>
+#include <map>
 
 namespace OHOS::NetStack::Timing {
 
 class Timer {
 public:
-    const char* timerName_ = nullptr;
-    Timer();
-    void Start(time_t time);
-    void Start();
-    void Stop();
-    double Elapsed() const;
+  const char *timerName_ = nullptr;
+  Timer();
+  void Start(time_t time);
+  void Start();
+  void Stop();
+  double Elapsed() const;
 
 private:
-    time_t startTime_ = 0;
-    time_t endTime_ = 0;
+  time_t startTime_ = 0;
+  time_t endTime_ = 0;
 };
 
 class TimerMap {
 public:
-    Timer& RecieveTimer(const char *const type);
+  Timer &RecieveTimer(const char *const type);
 
 private:
-    std::map<const char *const, Timer> timerMap_;
+  std::map<const char *const, Timer> timerMap_;
 };
 
 class TimeUtils {
 public:
-    static time_t GetNowTimeMicroseconds();
+  static time_t GetNowTimeMicroseconds();
 
-    static double Microseconds2Milliseconds(time_t microseconds);
+  static double Microseconds2Milliseconds(time_t microseconds);
 };
 } // namespace OHOS::NetStack::Timing
 #endif /* COMMUNICATIONNETSTACK_NETSTACK_TIMING_H */

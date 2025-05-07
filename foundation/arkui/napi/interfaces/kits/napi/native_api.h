@@ -43,27 +43,17 @@
 
 NAPI_EXTERN napi_status napi_fatal_exception(napi_env env, napi_value err);
 
+NAPI_EXTERN napi_status napi_create_string_utf16(napi_env env, const char16_t* str, size_t length, napi_value* result);
 
-NAPI_EXTERN napi_status napi_create_string_utf16(napi_env env,
-                                                 const char16_t* str,
-                                                 size_t length,
-                                                 napi_value* result);
+NAPI_EXTERN napi_status
+napi_get_value_string_utf16(napi_env env, napi_value value, char16_t* buf, size_t bufsize, size_t* result);
 
-NAPI_EXTERN napi_status napi_get_value_string_utf16(napi_env env,
-                                                    napi_value value,
-                                                    char16_t* buf,
-                                                    size_t bufsize,
-                                                    size_t* result);
-
-NAPI_EXTERN napi_status napi_type_tag_object(napi_env env,
-                                             napi_value value,
-                                             const napi_type_tag* type_tag);
+NAPI_EXTERN napi_status napi_type_tag_object(napi_env env, napi_value value, const napi_type_tag* type_tag);
 
 NAPI_EXTERN napi_status napi_check_object_type_tag(napi_env env,
                                                    napi_value value,
                                                    const napi_type_tag* type_tag,
                                                    bool* result);
-
 
 NAPI_INNER_EXTERN napi_status napi_adjust_external_memory(napi_env env,
                                                           int64_t change_in_bytes,
@@ -101,21 +91,17 @@ NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env,
                                                              void* hint);
 NAPI_EXTERN napi_status napi_run_event_loop(napi_env env, napi_event_mode mode);
 NAPI_EXTERN napi_status napi_stop_event_loop(napi_env env);
-NAPI_EXTERN napi_status napi_create_ark_runtime(napi_env *env);
-NAPI_EXTERN napi_status napi_destroy_ark_runtime(napi_env *env);
+NAPI_EXTERN napi_status napi_create_ark_runtime(napi_env* env);
+NAPI_EXTERN napi_status napi_destroy_ark_runtime(napi_env* env);
 
-NAPI_EXTERN napi_status napi_serialize(napi_env env,
-                                       napi_value object,
-                                       napi_value transfer_list,
-                                       napi_value clone_list,
-                                       void** result);
+NAPI_EXTERN napi_status
+napi_serialize(napi_env env, napi_value object, napi_value transfer_list, napi_value clone_list, void** result);
 NAPI_EXTERN napi_status napi_deserialize(napi_env env, void* buffer, napi_value* object);
 NAPI_EXTERN napi_status napi_delete_serialization_data(napi_env env, void* buffer);
 NAPI_EXTERN napi_status napi_is_concurrent_function(napi_env env, napi_value value, bool* result);
 
-
 NAPI_EXTERN napi_status napi_call_threadsafe_function_with_priority(napi_threadsafe_function func,
-                                                                    void *data,
+                                                                    void* data,
                                                                     napi_task_priority priority,
                                                                     bool isTail);
 NAPI_EXTERN napi_status napi_create_map(napi_env env, napi_value* result);
@@ -155,8 +141,10 @@ NAPI_EXTERN napi_status napi_create_sendable_object_with_properties(napi_env env
                                                                     napi_value* result);
 NAPI_EXTERN napi_status napi_create_sendable_array(napi_env env, napi_value* result);
 NAPI_EXTERN napi_status napi_create_sendable_array_with_length(napi_env env, size_t length, napi_value* result);
-NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env, size_t byte_length,
-                                                         void** data, napi_value* result);
+NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env,
+                                                         size_t byte_length,
+                                                         void** data,
+                                                         napi_value* result);
 NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env,
                                                         napi_typedarray_type type,
                                                         size_t length,

@@ -25,36 +25,42 @@ namespace Media {
 
 class AVBufferQueueProducer : public virtual IRemoteBroker {
 public:
-    virtual uint32_t GetQueueSize() = 0;
-    virtual Status SetQueueSize(uint32_t size) = 0;
+  virtual uint32_t GetQueueSize() = 0;
+  virtual Status SetQueueSize(uint32_t size) = 0;
 
-    virtual Status RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-                                 const AVBufferConfig& config, int32_t timeoutMs) = 0;
-    virtual Status PushBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) = 0;
-    virtual Status ReturnBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) = 0;
+  virtual Status RequestBuffer(std::shared_ptr<AVBuffer> &outBuffer,
+                               const AVBufferConfig &config,
+                               int32_t timeoutMs) = 0;
+  virtual Status PushBuffer(const std::shared_ptr<AVBuffer> &inBuffer,
+                            bool available) = 0;
+  virtual Status ReturnBuffer(const std::shared_ptr<AVBuffer> &inBuffer,
+                              bool available) = 0;
 
-    virtual Status AttachBuffer(std::shared_ptr<AVBuffer>& inBuffer, bool isFilled) = 0;
-    virtual Status DetachBuffer(const std::shared_ptr<AVBuffer>& outBuffer) = 0;
+  virtual Status AttachBuffer(std::shared_ptr<AVBuffer> &inBuffer,
+                              bool isFilled) = 0;
+  virtual Status DetachBuffer(const std::shared_ptr<AVBuffer> &outBuffer) = 0;
 
-    virtual Status SetBufferFilledListener(sptr<IBrokerListener>& listener) = 0;
-    virtual Status RemoveBufferFilledListener(sptr<IBrokerListener>& listener) = 0;
-    virtual Status SetBufferAvailableListener(sptr<IProducerListener>& listener) = 0;
-    virtual Status Clear() = 0;
-    DECLARE_INTERFACE_DESCRIPTOR(u"Media.AVBufferQueueProducer");
+  virtual Status SetBufferFilledListener(sptr<IBrokerListener> &listener) = 0;
+  virtual Status
+  RemoveBufferFilledListener(sptr<IBrokerListener> &listener) = 0;
+  virtual Status
+  SetBufferAvailableListener(sptr<IProducerListener> &listener) = 0;
+  virtual Status Clear() = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"Media.AVBufferQueueProducer");
 
 protected:
-    enum: uint32_t {
-        PRODUCER_GET_QUEUE_SIZE = 0,
-        PRODUCER_SET_QUEUE_SIZE = 1,
-        PRODUCER_REQUEST_BUFFER = 2,
-        PRODUCER_PUSH_BUFFER = 3,
-        PRODUCER_RETURN_BUFFER = 4,
-        PRODUCER_ATTACH_BUFFER = 5,
-        PRODUCER_DETACH_BUFFER = 6,
-        PRODUCER_SET_FILLED_LISTENER = 7,
-        PRODUCER_REMOVE_FILLED_LISTENER = 8,
-        PRODUCER_SET_AVAILABLE_LISTENER = 9
-    };
+  enum : uint32_t {
+    PRODUCER_GET_QUEUE_SIZE = 0,
+    PRODUCER_SET_QUEUE_SIZE = 1,
+    PRODUCER_REQUEST_BUFFER = 2,
+    PRODUCER_PUSH_BUFFER = 3,
+    PRODUCER_RETURN_BUFFER = 4,
+    PRODUCER_ATTACH_BUFFER = 5,
+    PRODUCER_DETACH_BUFFER = 6,
+    PRODUCER_SET_FILLED_LISTENER = 7,
+    PRODUCER_REMOVE_FILLED_LISTENER = 8,
+    PRODUCER_SET_AVAILABLE_LISTENER = 9
+  };
 };
 
 } // namespace Media

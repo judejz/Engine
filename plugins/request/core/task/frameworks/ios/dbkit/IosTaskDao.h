@@ -17,6 +17,7 @@
 
 #import <Foundation/Foundation.h>
 #include <string>
+
 #include "constant.h"
 
 namespace OHOS::Plugin::Request {
@@ -25,11 +26,11 @@ public:
     IosTaskDao() = default;
     virtual ~IosTaskDao();
 
-    static int64_t CreateTask(const Config &config);
+    static int64_t CreateTask(const Config& config);
     static int32_t RemoveTask(int64_t taskId);
-    static int32_t QueryTaskInfo(int64_t taskId, const std::string &token, TaskInfo &info);
-    static int32_t Search(const Filter &filter, std::vector<std::string> &taskIdList);
-    static int32_t UpdateDB(const TaskInfo &info);
+    static int32_t QueryTaskInfo(int64_t taskId, const std::string& token, TaskInfo& info);
+    static int32_t Search(const Filter& filter, std::vector<std::string>& taskIdList);
+    static int32_t UpdateDB(const TaskInfo& info);
 };
 } // namespace OHOS::Plugin::Request
 #endif // PLUGINS_REQUEST_IOS_TASKADAPTER_H

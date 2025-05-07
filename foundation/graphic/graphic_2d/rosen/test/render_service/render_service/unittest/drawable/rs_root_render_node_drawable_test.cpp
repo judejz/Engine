@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "drawable/rs_root_render_node_drawable.h"
 #include "pipeline/rs_root_render_node.h"
 
@@ -48,4 +49,4 @@ HWTEST(RSRootRenderNodeDrawableTest, CreateRootRenderNodeDrawable, TestSize.Leve
     auto drawable = RSRootRenderNodeDrawable::OnGenerate(renderNode);
     ASSERT_NE(drawable, nullptr);
 }
-}
+} // namespace OHOS::Rosen

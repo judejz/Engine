@@ -19,8 +19,8 @@
 #include "draw/paint.h"
 #include "draw/pen.h"
 #include "effect/filter.h"
-#include "utils/scalar.h"
 #include "text/hm_symbol.h"
+#include "utils/scalar.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -56,29 +56,29 @@ struct CmdListHandle {
 };
 
 struct GroupInfoHandle {
-    std::pair<uint32_t, size_t> vec1 = {0, 0};
-    std::pair<uint32_t, size_t> vec2 = {0, 0};
+    std::pair<uint32_t, size_t> vec1 = { 0, 0 };
+    std::pair<uint32_t, size_t> vec2 = { 0, 0 };
 };
 
 struct RenderGroupHandle {
-    std::pair<uint32_t, size_t> infos = {0, 0};
+    std::pair<uint32_t, size_t> infos = { 0, 0 };
     DrawingSColor color;
 };
 
 struct SymbolLayersHandle {
     uint32_t id = 0;
-    std::pair<uint32_t, size_t> layers = {0, 0};
-    std::pair<uint32_t, size_t> groups = {0, 0};
+    std::pair<uint32_t, size_t> layers = { 0, 0 };
+    std::pair<uint32_t, size_t> groups = { 0, 0 };
 };
 
 struct LatticeHandle {
-    std::pair<uint32_t, size_t> fXDivs = {0, 0};
-    std::pair<uint32_t, size_t> fYDivs = {0, 0};
-    std::pair<uint32_t, size_t> fRectTypes = {0, 0};
+    std::pair<uint32_t, size_t> fXDivs = { 0, 0 };
+    std::pair<uint32_t, size_t> fYDivs = { 0, 0 };
+    std::pair<uint32_t, size_t> fRectTypes = { 0, 0 };
     int fXCount = 0;
     int fYCount = 0;
-    std::pair<uint32_t, size_t> fBounds = {0, 0};
-    std::pair<uint32_t, size_t> fColors = {0, 0};
+    std::pair<uint32_t, size_t> fBounds = { 0, 0 };
+    std::pair<uint32_t, size_t> fColors = { 0, 0 };
 };
 
 struct SymbolOpHandle {

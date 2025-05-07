@@ -16,9 +16,9 @@
 #include <gtest/gtest.h>
 #include <string>
 #define HST_LOG_TAG "Task"
-#include "osal/task/task.h"
 #include "common/log.h"
 #include "osal/task/pipeline_threadpool.h"
+#include "osal/task/task.h"
 
 using namespace std;
 using namespace testing::ext;
@@ -30,36 +30,35 @@ namespace Media {
 namespace TaskInnerFuncUT {
 class TaskInnerFuncUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
 
-    Mutex mutex_;
-    std::atomic<bool> isStop_{false};
-    std::string modifyMsg_ = "";
-    std::string groupId_ = "";
+  Mutex mutex_;
+  std::atomic<bool> isStop_{false};
+  std::string modifyMsg_ = "";
+  std::string groupId_ = "";
 };
 
 void TaskInnerFuncUnitTest::SetUpTestCase(void) {}
 
 void TaskInnerFuncUnitTest::TearDownTestCase(void) {}
 
-void TaskInnerFuncUnitTest::SetUp(void)
-{
-    std::cout << "[SetUp]: SetUp!!!, test: ";
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
-    std::string testName = testInfo_->name();
-    std::cout << testName << std::endl;
+void TaskInnerFuncUnitTest::SetUp(void) {
+  std::cout << "[SetUp]: SetUp!!!, test: ";
+  const ::testing::TestInfo *testInfo_ =
+      ::testing::UnitTest::GetInstance()->current_test_info();
+  std::string testName = testInfo_->name();
+  std::cout << testName << std::endl;
 }
 
-void TaskInnerFuncUnitTest::TearDown(void)
-{
-    PipeLineThreadPool::GetInstance().DestroyThread(groupId_);
-    std::cout << "[TearDown]: over!!!" << std::endl;
+void TaskInnerFuncUnitTest::TearDown(void) {
+  PipeLineThreadPool::GetInstance().DestroyThread(groupId_);
+  std::cout << "[TearDown]: over!!!" << std::endl;
 }
 
 /**
@@ -67,32 +66,31 @@ void TaskInnerFuncUnitTest::TearDown(void)
  * @tc.desc: Pause_Pause_Stop_Stop
  * @tc.type: FUNC
  */
-HWTEST_F(TaskInnerFuncUnitTest, Pause_Pause_Stop_Stop, TestSize.Level1)
-{
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask");
-    AutoLock lock(mutex_);
-    task->RegisterJob([]() {
-        bool runningState =true;
-        int count = 0;
-        while (runningState) {
-            count++;
-            sleep(1);
-            if (count > 10){ //10 second
-                runningState = false;
-            }
-        }
-        return 0;
-    });
-    task->Start();
-    sleep(1);
-    task->Pause();
-    sleep(1);
-    task->Pause();
-    sleep(1);
-    task->PauseAsync();
-    task->Stop();
-    task->Stop();
-    ASSERT_EQ(false, task->IsTaskRunning());
+HWTEST_F(TaskInnerFuncUnitTest, Pause_Pause_Stop_Stop, TestSize.Level1) {
+  std::shared_ptr<Task> task = std::make_shared<Task>("workTask");
+  AutoLock lock(mutex_);
+  task->RegisterJob([]() {
+    bool runningState = true;
+    int count = 0;
+    while (runningState) {
+      count++;
+      sleep(1);
+      if (count > 10) { // 10 second
+        runningState = false;
+      }
+    }
+    return 0;
+  });
+  task->Start();
+  sleep(1);
+  task->Pause();
+  sleep(1);
+  task->Pause();
+  sleep(1);
+  task->PauseAsync();
+  task->Stop();
+  task->Stop();
+  ASSERT_EQ(false, task->IsTaskRunning());
 }
 
 /**
@@ -100,26 +98,25 @@ HWTEST_F(TaskInnerFuncUnitTest, Pause_Pause_Stop_Stop, TestSize.Level1)
  * @tc.desc: UpdateTop No SubmitJob
  * @tc.type: FUNC
  */
-HWTEST_F(TaskInnerFuncUnitTest, UpdateTop_Empty_MsgQueue, TestSize.Level1)
-{
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
-    AutoLock lock(mutex_);
-    task->RegisterJob([]() {
-        bool runningState =true;
-        int count = 0;
-        while (runningState) {
-            count++;
-            sleep(1);
-            if (count > 10){ //10 second
-                runningState = false;
-            }
-        }
-        return 0;
-    });
-    task->Start();
-    sleep(1);
-    ASSERT_EQ(true, task->IsTaskRunning());
+HWTEST_F(TaskInnerFuncUnitTest, UpdateTop_Empty_MsgQueue, TestSize.Level1) {
+  std::shared_ptr<Task> task = std::make_shared<Task>(
+      "workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
+  AutoLock lock(mutex_);
+  task->RegisterJob([]() {
+    bool runningState = true;
+    int count = 0;
+    while (runningState) {
+      count++;
+      sleep(1);
+      if (count > 10) { // 10 second
+        runningState = false;
+      }
+    }
+    return 0;
+  });
+  task->Start();
+  sleep(1);
+  ASSERT_EQ(true, task->IsTaskRunning());
 }
 
 /**
@@ -127,29 +124,28 @@ HWTEST_F(TaskInnerFuncUnitTest, UpdateTop_Empty_MsgQueue, TestSize.Level1)
  * @tc.desc: UpdateTop jobQueue no empty, state is not start
  * @tc.type: FUNC
  */
-HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJob_UpdateTop, TestSize.Level1)
-{
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
-    std::function<int64_t()> job = []() {
-        bool runningState =true;
-        int count = 0;
-        while (runningState) {
-            count++;
-            sleep(1);
-            if (count > 10){ //10 second
-                runningState = false;
-            }
-        }
-        return 0;
-    };
-    AutoLock lock(mutex_);
-    task->RegisterJob(job);
-    task->SubmitJob(job, -1, false);
-    task->Start();
-    task->Stop();
-    sleep(1);
-    ASSERT_EQ(false, task->IsTaskRunning());
+HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJob_UpdateTop, TestSize.Level1) {
+  std::shared_ptr<Task> task = std::make_shared<Task>(
+      "workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
+  std::function<int64_t()> job = []() {
+    bool runningState = true;
+    int count = 0;
+    while (runningState) {
+      count++;
+      sleep(1);
+      if (count > 10) { // 10 second
+        runningState = false;
+      }
+    }
+    return 0;
+  };
+  AutoLock lock(mutex_);
+  task->RegisterJob(job);
+  task->SubmitJob(job, -1, false);
+  task->Start();
+  task->Stop();
+  sleep(1);
+  ASSERT_EQ(false, task->IsTaskRunning());
 }
 
 /**
@@ -157,29 +153,28 @@ HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJob_UpdateTop, TestSize.Level1)
  * @tc.desc: UpdateTop jobQueue no empty, state is not start
  * @tc.type: FUNC
  */
-HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJobOnce_UpdateTop, TestSize.Level1)
-{
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
-    std::function<int64_t()> job = []() {
-        bool runningState =true;
-        int count = 0;
-        while (runningState) {
-            count++;
-            sleep(1);
-            if (count > 10){ //10 second
-                runningState = false;
-            }
-        }
-        return 0;
-    };
-    AutoLock lock(mutex_);
-    task->RegisterJob(job);
-    task->SubmitJobOnce(job, -1, false);
-    task->Start();
-    task->Stop();
-    sleep(1);
-    ASSERT_EQ(false, task->IsTaskRunning());
+HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJobOnce_UpdateTop, TestSize.Level1) {
+  std::shared_ptr<Task> task = std::make_shared<Task>(
+      "workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
+  std::function<int64_t()> job = []() {
+    bool runningState = true;
+    int count = 0;
+    while (runningState) {
+      count++;
+      sleep(1);
+      if (count > 10) { // 10 second
+        runningState = false;
+      }
+    }
+    return 0;
+  };
+  AutoLock lock(mutex_);
+  task->RegisterJob(job);
+  task->SubmitJobOnce(job, -1, false);
+  task->Start();
+  task->Stop();
+  sleep(1);
+  ASSERT_EQ(false, task->IsTaskRunning());
 }
 } // namespace TaskInnerFuncUT
 } // namespace Media

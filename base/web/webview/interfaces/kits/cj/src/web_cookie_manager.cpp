@@ -14,6 +14,7 @@
  */
 
 #include "web_cookie_manager.h"
+
 #include "nweb_cookie_manager.h"
 #include "nweb_helper.h"
 #include "web_errors.h"
@@ -21,7 +22,7 @@
 namespace OHOS {
 namespace NWeb {
 const int DEFAULT_VALUE = -1;
-std::string WebCookieManager::CjGetCookie(const std::string &url, bool incognitoMode, int32_t& errCode)
+std::string WebCookieManager::CjGetCookie(const std::string& url, bool incognitoMode, int32_t& errCode)
 {
     std::string cookieContent = "";
     std::shared_ptr<NWebCookieManager> cookieManager = NWebHelper::Instance().GetCookieManager();
@@ -108,5 +109,5 @@ void WebCookieManager::CjDeleteSessionCookie()
         cookieManager->DeleteSessionCookies(nullptr);
     }
 }
-}
-}
+} // namespace NWeb
+} // namespace OHOS

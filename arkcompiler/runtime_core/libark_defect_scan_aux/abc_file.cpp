@@ -74,8 +74,7 @@ std::unique_ptr<const AbcFile> AbcFile::Open(std::string_view abc_filename)
 bool AbcFile::IsModule(std::string_view record_name) const
 {
     if (IsMergeAbc() && record_name == "") {
-        LOG(FATAL, DEFECT_SCAN_AUX) <<
-            "For merge abc, need to specify record name to check if it has module info";
+        LOG(FATAL, DEFECT_SCAN_AUX) << "For merge abc, need to specify record name to check if it has module info";
     }
     return GetModuleRecordByName(std::string(record_name)) != nullptr;
 }
@@ -137,8 +136,8 @@ const Function *AbcFile::GetExportFunctionByExportName(std::string_view export_f
     }
 
     if (IsMergeAbc() && record_name == "") {
-        LOG(FATAL, DEFECT_SCAN_AUX) <<
-            "Failed to GetExportFunctionByExportName from merge abc, need to specify record name";
+        LOG(FATAL, DEFECT_SCAN_AUX)
+            << "Failed to GetExportFunctionByExportName from merge abc, need to specify record name";
     }
     std::string inter_func_name = GetLocalNameByExportName(export_func_name, record_name);
     auto export_func_list = export_func_list_;
@@ -175,16 +174,15 @@ const Class *AbcFile::GetClassByName(std::string_view class_name) const
     return GetClassByNameImpl(class_name);
 }
 
-const Class *AbcFile::GetExportClassByExportName(std::string_view export_class_name,
-                                                 std::string_view record_name) const
+const Class *AbcFile::GetExportClassByExportName(std::string_view export_class_name, std::string_view record_name) const
 {
     if (!IsModule(record_name)) {
         return nullptr;
     }
 
     if (IsMergeAbc() && record_name == "") {
-        LOG(FATAL, DEFECT_SCAN_AUX) <<
-            "Failed to GetExportClassByExportName from merge abc, need to specify record name";
+        LOG(FATAL, DEFECT_SCAN_AUX)
+            << "Failed to GetExportClassByExportName from merge abc, need to specify record name";
     }
     if (!IsMergeAbc()) {
         record_name = std::string(MODULE_CLASS);
@@ -263,7 +261,7 @@ std::string AbcFile::GetImportNameByExportName(std::string_view export_name, std
         record_name = std::string(MODULE_CLASS);
     }
     auto module_record = GetModuleRecordByName(std::string(record_name));
-    return  module_record->GetImportNameByExportName(export_name);
+    return module_record->GetImportNameByExportName(export_name);
 }
 
 std::string AbcFile::GetModuleNameByExportName(std::string_view export_name, std::string_view record_name) const

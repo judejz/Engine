@@ -21,38 +21,37 @@
 namespace panda::ecmascript {
 static constexpr int32_t MILLI_TO_MICRO = 1000;
 
-void HeapTrackerSample::Run()
-{
-    while (!isInterrupt_) {
-        snapshot_->RecordSampleTime();
-        if (stream_ != nullptr) {
-            snapshot_->PushHeapStat(stream_);
-        }
-        usleep(timeInterval_ * MILLI_TO_MICRO);
+void HeapTrackerSample::Run() {
+  while (!isInterrupt_) {
+    snapshot_->RecordSampleTime();
+    if (stream_ != nullptr) {
+      snapshot_->PushHeapStat(stream_);
     }
+    usleep(timeInterval_ * MILLI_TO_MICRO);
+  }
 }
 
-void HeapTracker::AllocationEvent(TaggedObject *address, size_t size)
-{
-    if (snapshot_ == nullptr || address == nullptr || prevAllocation_ == address) {
-        return;
+void HeapTracker::AllocationEvent(TaggedObject *address, size_t size) {
+  if (snapshot_ == nullptr || address == nullptr ||
+      prevAllocation_ == address) {
+    return;
+  }
+  prevAllocation_ = address;
+  Node *node = snapshot_->AddNode(address, size);
+  if (node != nullptr && snapshot_->trackAllocations()) {
+    int selfSize = static_cast<int>(node->GetSelfSize());
+    int sequenceId = static_cast<int>(node->GetId());
+    int traceId = snapshot_->AddTraceNode(sequenceId, selfSize);
+    if (traceId != -1) {
+      node->SetTraceId(static_cast<uint64_t>(traceId));
     }
-    prevAllocation_ = address;
-    Node *node = snapshot_->AddNode(address, size);
-    if (node != nullptr && snapshot_->trackAllocations()) {
-        int selfSize = static_cast<int>(node->GetSelfSize());
-        int sequenceId = static_cast<int>(node->GetId());
-        int traceId = snapshot_->AddTraceNode(sequenceId, selfSize);
-        if (traceId != -1) {
-            node->SetTraceId(static_cast<uint64_t>(traceId));
-        }
-    }
+  }
 }
 
-void HeapTracker::MoveEvent(uintptr_t address, TaggedObject *forwardAddress, size_t size)
-{
-    if (snapshot_ != nullptr) {
-        snapshot_->MoveNode(address, forwardAddress, size);
-    }
+void HeapTracker::MoveEvent(uintptr_t address, TaggedObject *forwardAddress,
+                            size_t size) {
+  if (snapshot_ != nullptr) {
+    snapshot_->MoveNode(address, forwardAddress, size);
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

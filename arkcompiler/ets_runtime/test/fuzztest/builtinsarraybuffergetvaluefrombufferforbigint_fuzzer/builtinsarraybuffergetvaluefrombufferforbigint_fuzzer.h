@@ -16,6 +16,7 @@
 #ifndef BUILTINSARRAYBUFFERGETVALUEFROMBUFFERFORBIGINT_FUZZER_H
 #define BUILTINSARRAYBUFFERGETVALUEFROMBUFFERFORBIGINT_FUZZER_H
 
-#define FUZZ_PROJECT_NAME "builtinsarraybuffergetvaluefrombufferforbigint_fuzzer"
+#define FUZZ_PROJECT_NAME                                                      \
+  "builtinsarraybuffergetvaluefrombufferforbigint_fuzzer"
 
 #endif

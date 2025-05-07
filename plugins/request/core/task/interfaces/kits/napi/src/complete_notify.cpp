@@ -14,16 +14,15 @@
  */
 
 #include "complete_notify.h"
-#include "task_info_json.h"
+
 #include "log.h"
 #include "napi_utils.h"
-
+#include "task_info_json.h"
 
 namespace OHOS::Plugin::Request {
 CompleteNotify::CompleteNotify(napi_env env, napi_value cb, Version version, Action action)
     : JsNotify(env, cb, version, action)
-{
-}
+{}
 
 void CompleteNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
 {
@@ -50,4 +49,4 @@ void CompleteNotify::HandleCallback(napi_env env, napi_value cb, const std::stri
     }
     REQUEST_HILOGI("CompleteNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

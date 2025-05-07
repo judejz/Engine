@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "loadwithdataandbaseurl_fuzzer"
 #endif /* TEST_FUZZTEST_LOADWITHDATAANDBASEURL_FUZZER_H */
-

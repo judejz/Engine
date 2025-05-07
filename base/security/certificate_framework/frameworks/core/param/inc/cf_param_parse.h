@@ -22,7 +22,8 @@
 extern "C" {
 #endif
 
-int32_t CfConstructParamSetOut(const CfParam *params, uint32_t cnt, CfParamSet **out);
+int32_t CfConstructParamSetOut(const CfParam *params, uint32_t cnt,
+                               CfParamSet **out);
 
 int32_t CfConstructArrayParamSetOut(const CfBlobArray *array, CfParamSet **out);
 

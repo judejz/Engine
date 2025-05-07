@@ -16,19 +16,19 @@
 #include "assemblyTypeProto.h"
 
 namespace panda::proto {
-void Type::Serialize(const panda::pandasm::Type type, protoPanda::Type &protoType)
-{
-    protoType.set_componentname(type.GetComponentName());
-    protoType.set_rank(type.GetRank());
-    protoType.set_name(type.GetName());
-    protoType.set_typeid_(static_cast<uint32_t>(type.GetId()));
+void Type::Serialize(const panda::pandasm::Type type,
+                     protoPanda::Type &protoType) {
+  protoType.set_componentname(type.GetComponentName());
+  protoType.set_rank(type.GetRank());
+  protoType.set_name(type.GetName());
+  protoType.set_typeid_(static_cast<uint32_t>(type.GetId()));
 }
 
 panda::pandasm::Type &Type::Deserialize(const protoPanda::Type &protoType,
-                                        panda::ArenaAllocator *allocator)
-{
-    auto *type = allocator->New<panda::pandasm::Type>(protoType.componentname(), protoType.rank());
-    CHECK_NOT_NULL(type);
-    return *type;
+                                        panda::ArenaAllocator *allocator) {
+  auto *type = allocator->New<panda::pandasm::Type>(protoType.componentname(),
+                                                    protoType.rank());
+  CHECK_NOT_NULL(type);
+  return *type;
 }
-} // panda::proto
+} // namespace panda::proto

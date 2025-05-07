@@ -60,10 +60,10 @@ public:
     static CodecableValue UnMarshallingCompositeList(BridgeBinaryUnmarshaller* pendingBuffer);
     static void MarshallingCompositeList(const CodecableList& value, BridgeBinaryMarshaller* pendingBuffer);
 
-    template <typename T>
+    template<typename T>
     static CodecableValue UnMarshallingVector(BridgeBinaryUnmarshaller* pendingBuffer);
-    template <typename T>
+    template<typename T>
     static void MarshallingVector(const std::vector<T>& vector, BridgeBinaryMarshaller* pendingBuffer);
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

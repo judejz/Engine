@@ -22,11 +22,11 @@
 #include "ecmascript/common.h"
 
 namespace panda::ecmascript::filesystem {
-bool CreateDirectory(const std::string& path);
-bool Exists(const std::string& path);
+bool CreateDirectory(const std::string &path);
+bool Exists(const std::string &path);
 std::string TempDirectoryPath();
-std::size_t FileSize(const std::string& path);
-bool RemoveAll(const std::string& path);
-PUBLIC_API void CreateEmptyFile(const std::string& fileName);
-} // namespace panda::ecmascript::base
+std::size_t FileSize(const std::string &path);
+bool RemoveAll(const std::string &path);
+PUBLIC_API void CreateEmptyFile(const std::string &fileName);
+} // namespace panda::ecmascript::filesystem
 #endif // ECMASCRIPT_BASE_FILESYSTEM_H

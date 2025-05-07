@@ -25,13 +25,13 @@ using namespace testing::ext;
 
 class VirtualDeviceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 
-    const std::string DEVICE = "Virtual Mouse";
-    const uint16_t BUS_TYPE = BUS_USB;
-    const uint16_t VENDOR_ID = 0x93a;
-    const uint16_t PRODUCT_ID = 0x2510;
+  const std::string DEVICE = "Virtual Mouse";
+  const uint16_t BUS_TYPE = BUS_USB;
+  const uint16_t VENDOR_ID = 0x93a;
+  const uint16_t PRODUCT_ID = 0x2510;
 };
 
 /**
@@ -40,12 +40,11 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_mouse, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "mouse";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_mouse, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "mouse";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -54,12 +53,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_mouse, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_keyboard, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "keyboard";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_keyboard, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "keyboard";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -68,12 +66,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_keyboard, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_knob, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "knob";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_knob, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "knob";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -82,12 +79,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_knob, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_joystick, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "joystick";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_joystick, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "joystick";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -96,12 +92,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_joystick, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackball, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "trackball";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackball, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "trackball";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -110,12 +105,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackball, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_remotecontrol, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "remotecontrol";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_remotecontrol, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "remotecontrol";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -124,12 +118,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_remotecontrol, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackpad, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "trackpad";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackpad, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "trackpad";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -138,12 +131,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_trackpad, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_gamepad, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "gamepad";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_gamepad, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "gamepad";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -152,12 +144,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_gamepad, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchpad, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "touchpad";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchpad, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "touchpad";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -166,12 +157,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchpad, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchscreen, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "touchscreen";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchscreen, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "touchscreen";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -180,12 +170,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_touchscreen, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CreateHandle_phone, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceType = "phone";
-    auto ret = device.CreateHandle(deviceType);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CreateHandle_phone, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceType = "phone";
+  auto ret = device.CreateHandle(deviceType);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -194,12 +183,11 @@ HWTEST_F(VirtualDeviceTest, Test_CreateHandle_phone, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_AddDevice_false01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceName = "";
-    auto ret = device.AddDevice(deviceName);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_AddDevice_false01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceName = "";
+  auto ret = device.AddDevice(deviceName);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -208,12 +196,11 @@ HWTEST_F(VirtualDeviceTest, Test_AddDevice_false01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_AddDevice_true, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceName = "mouse";
-    auto ret = device.AddDevice(deviceName);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_AddDevice_true, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceName = "mouse";
+  auto ret = device.AddDevice(deviceName);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -222,12 +209,11 @@ HWTEST_F(VirtualDeviceTest, Test_AddDevice_true, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_AddDevice_false02, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string deviceName = "falseName";
-    auto ret = device.AddDevice(deviceName);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_AddDevice_false02, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string deviceName = "falseName";
+  auto ret = device.AddDevice(deviceName);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -236,15 +222,14 @@ HWTEST_F(VirtualDeviceTest, Test_AddDevice_false02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_CloseDevice_false02, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> fileList;
-    std::string fileName = "falseArgv";
-    fileList.push_back("close ");
-    fileList.push_back("falseArgv ");
-    auto ret = device.CloseDevice(fileName, fileList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_CloseDevice_false02, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> fileList;
+  std::string fileName = "falseArgv";
+  fileList.push_back("close ");
+  fileList.push_back("falseArgv ");
+  auto ret = device.CloseDevice(fileName, fileList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -253,14 +238,13 @@ HWTEST_F(VirtualDeviceTest, Test_CloseDevice_false02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("list");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("list");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -269,15 +253,14 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse02, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("list ");
-    argvList.push_back("falseArgv");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse02, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("list ");
+  argvList.push_back("falseArgv");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -286,15 +269,14 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_listfalse02, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_addFalse, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("start ");
-    argvList.push_back("falseArgv");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_addFalse, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("start ");
+  argvList.push_back("falseArgv");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -303,15 +285,14 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_addFalse, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_addTrue, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("start");
-    argvList.push_back("mouse");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_addTrue, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("start");
+  argvList.push_back("mouse");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_TRUE(ret);
 }
 
 /**
@@ -320,15 +301,14 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_addTrue, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeFalse01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("close ");
-    argvList.push_back("falsePid");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeFalse01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("close ");
+  argvList.push_back("falsePid");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -337,20 +317,22 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeFalse01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeTrue01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::string symbolFileTest;
-    symbolFileTest.append(g_folderPath).append("1111111").append("_").append("testDevice");
-    std::ofstream flagFile;
-    flagFile.open(symbolFileTest.c_str());
-    flagFile.close(symbolFileTest.c_str());
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("close ");
-    argvList.push_back("1111111");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeTrue01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::string symbolFileTest;
+  symbolFileTest.append(g_folderPath)
+      .append("1111111")
+      .append("_")
+      .append("testDevice");
+  std::ofstream flagFile;
+  flagFile.open(symbolFileTest.c_str());
+  flagFile.close(symbolFileTest.c_str());
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("close ");
+  argvList.push_back("1111111");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -359,15 +341,14 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_closeTrue01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_mkdirFalse01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("close ");
-    argvList.push_back("falsePid");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_mkdirFalse01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("close ");
+  argvList.push_back("falsePid");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -376,14 +357,13 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_mkdirFalse01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_FindDevice_False01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    std::vector<std::string> argvList;
-    argvList.push_back("binName ");
-    argvList.push_back("falseArgv ");
-    auto ret = device.CommandBranch(argvList);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_FindDevice_False01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  std::vector<std::string> argvList;
+  argvList.push_back("binName ");
+  argvList.push_back("falseArgv ");
+  auto ret = device.CommandBranch(argvList);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -392,11 +372,10 @@ HWTEST_F(VirtualDeviceTest, Test_FindDevice_False01, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_DoIoctl_false, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    auto ret = device.DoIoctl(-1, UI_SET_KEYBIT, KEY_POWER);
-    EXPECT_FALSE(ret);
+HWTEST_F(VirtualDeviceTest, Test_DoIoctl_false, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  auto ret = device.DoIoctl(-1, UI_SET_KEYBIT, KEY_POWER);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -405,11 +384,10 @@ HWTEST_F(VirtualDeviceTest, Test_DoIoctl_false, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(VirtualDeviceTest, Test_SetUp_01, TestSize.Level1)
-{
-    VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
-    auto ret = device.SetUp();
-    EXPECT_TRUE(ret);
+HWTEST_F(VirtualDeviceTest, Test_SetUp_01, TestSize.Level1) {
+  VirtualDevice device(DEVICE, BUS_TYPE, VENDOR_ID, PRODUCT_ID);
+  auto ret = device.SetUp();
+  EXPECT_TRUE(ret);
 }
 } // namespace MMI
 } // namespace OHOS

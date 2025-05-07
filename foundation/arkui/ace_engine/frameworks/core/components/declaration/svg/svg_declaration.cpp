@@ -55,9 +55,7 @@ bool SvgDeclaration::SetSpecializedValue(const std::pair<std::string, std::strin
 {
     static const LinearMapNode<void (*)(const std::string&, SvgDeclaration&)> attrs[] = {
         { DOM_SVG_MIRROR,
-            [](const std::string& val, SvgDeclaration& declaration) {
-                declaration.SetAutoMirror(val == "true");
-            } },
+            [](const std::string& val, SvgDeclaration& declaration) { declaration.SetAutoMirror(val == "true"); } },
         { DOM_SVG_HEIGHT,
             [](const std::string& val, SvgDeclaration& declaration) {
                 declaration.SetHeight(declaration.ParseDimension(val));
@@ -84,18 +82,12 @@ bool SvgDeclaration::SetSpecializedValue(const std::pair<std::string, std::strin
                     declaration.SetViewBox(Rect(viewBox[0], viewBox[1], viewBox[2], viewBox[3]));
                 }
             } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgDeclaration& declaration) {
-                declaration.SetWidth(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgDeclaration& declaration) { declaration.SetWidth(declaration.ParseDimension(val)); } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

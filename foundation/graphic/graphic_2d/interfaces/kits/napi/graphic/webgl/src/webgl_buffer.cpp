@@ -14,8 +14,8 @@
  */
 
 #include "webgl/webgl_buffer.h"
-#include "context/webgl_rendering_context_base.h"
 
+#include "context/webgl_rendering_context_base.h"
 #include "napi/n_class.h"
 #include "napi/n_func_arg.h"
 #include "napi/n_val.h"

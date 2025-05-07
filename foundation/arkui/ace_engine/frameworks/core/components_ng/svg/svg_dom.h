@@ -51,8 +51,7 @@ public:
     void SetSmoothEdge(float value) override;
     void SetColorFilter(const std::optional<ImageColorFilter>& colorFilter) override;
 
-    void DrawImage(
-        RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) override;
+    void DrawImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) override;
 
     SizeF GetContainerSize() const override;
     void SetContainerSize(const SizeF& containerSize) override {}

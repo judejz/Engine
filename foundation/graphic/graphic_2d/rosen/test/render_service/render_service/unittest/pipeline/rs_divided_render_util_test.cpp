@@ -15,8 +15,9 @@
 
 #include "gtest/gtest.h"
 #include "limit_number.h"
-#include "pipeline/rs_divided_render_util.h"
 #include "rs_test_util.h"
+
+#include "pipeline/rs_divided_render_util.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -49,7 +50,7 @@ HWTEST_F(RSDividedRenderUtilTest, CreateBufferDrawParam001, TestSize.Level1)
     RSSurfaceRenderNodeConfig config;
     std::shared_ptr<RSSurfaceRenderNode> node = std::make_shared<RSSurfaceRenderNode>(config);
     node->InitRenderParams();
-    Drawing::Matrix matrix  = Drawing::Matrix();
+    Drawing::Matrix matrix = Drawing::Matrix();
     matrix.SetMatrix(1, 0, 0, 0, 1, 0, 0, 0, 1);
     auto param = RSDividedRenderUtil::CreateBufferDrawParam(*node, true);
     ASSERT_EQ(matrix, param.matrix);
@@ -85,4 +86,4 @@ HWTEST_F(RSDividedRenderUtilTest, CreateBufferDrawParam002, TestSize.Level1)
     param = RSDividedRenderUtil::CreateBufferDrawParam(*node, false, false);
     ASSERT_NE(nullptr, param.buffer);
 }
-}
+} // namespace OHOS::Rosen

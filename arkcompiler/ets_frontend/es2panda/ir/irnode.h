@@ -30,62 +30,57 @@
 
 namespace panda::es2panda::ir {
 class AstNode;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::pandasm {
 struct Ins;
-}  // namespace panda::pandasm
+} // namespace panda::pandasm
 
 namespace panda::es2panda::compiler {
 
 enum class OperandKind {
-    // the least significant bit indicates vreg
-    // the second bit indicates src or dst
-    SRC_VREG,
-    DST_VREG,
-    SRC_DST_VREG,
-    IMM,
-    ID,
-    STRING_ID,
-    LABEL
+  // the least significant bit indicates vreg
+  // the second bit indicates src or dst
+  SRC_VREG,
+  DST_VREG,
+  SRC_DST_VREG,
+  IMM,
+  ID,
+  STRING_ID,
+  LABEL
 };
 
 class FormatItem {
 public:
-    constexpr FormatItem(OperandKind kind, uint32_t bitwidth) : kind_(kind), bitwidth_(bitwidth) {}
+  constexpr FormatItem(OperandKind kind, uint32_t bitwidth)
+      : kind_(kind), bitwidth_(bitwidth) {}
 
-    OperandKind Kind() const
-    {
-        return kind_;
-    };
+  OperandKind Kind() const { return kind_; };
 
-    bool constexpr IsVReg() const
-    {
-        return kind_ == OperandKind::SRC_VREG || kind_ == OperandKind::DST_VREG || kind_ == OperandKind::SRC_DST_VREG;
-    }
+  bool constexpr IsVReg() const {
+    return kind_ == OperandKind::SRC_VREG || kind_ == OperandKind::DST_VREG ||
+           kind_ == OperandKind::SRC_DST_VREG;
+  }
 
-    uint32_t Bitwidth() const
-    {
-        return bitwidth_;
-    };
+  uint32_t Bitwidth() const { return bitwidth_; };
 
 private:
-    OperandKind kind_;
-    uint32_t bitwidth_;
+  OperandKind kind_;
+  uint32_t bitwidth_;
 };
 
 class Format {
 public:
-    constexpr Format(const FormatItem *item, size_t size) : item_(item), size_(size) {}
+  constexpr Format(const FormatItem *item, size_t size)
+      : item_(item), size_(size) {}
 
-    panda::Span<const FormatItem> GetFormatItem() const
-    {
-        return panda::Span<const FormatItem>(item_, size_);
-    }
+  panda::Span<const FormatItem> GetFormatItem() const {
+    return panda::Span<const FormatItem>(item_, size_);
+  }
 
 private:
-    const FormatItem *item_;
-    size_t size_;
+  const FormatItem *item_;
+  size_t size_;
 };
 
 using Formats = panda::Span<const Format>;
@@ -94,7 +89,8 @@ using VReg = uint16_t;
 class Label;
 class IRNode;
 
-using Operand = std::variant<compiler::VReg, double, int64_t, util::StringView, Label *>;
+using Operand =
+    std::variant<compiler::VReg, double, int64_t, util::StringView, Label *>;
 
 #define FIRST_NODE_OF_FUNCTION (reinterpret_cast<ir::AstNode *>(0x1))
 
@@ -104,43 +100,37 @@ using IcSizeType = uint32_t;
 
 class IRNode {
 public:
-    explicit IRNode(const ir::AstNode *node) : node_(node) {};
-    virtual ~IRNode() = default;
+  explicit IRNode(const ir::AstNode *node) : node_(node){};
+  virtual ~IRNode() = default;
 
-    NO_COPY_SEMANTIC(IRNode);
-    NO_MOVE_SEMANTIC(IRNode);
+  NO_COPY_SEMANTIC(IRNode);
+  NO_MOVE_SEMANTIC(IRNode);
 
-    const ir::AstNode *Node() const
-    {
-        return node_;
-    }
+  const ir::AstNode *Node() const { return node_; }
 
-    static constexpr auto MAX_REG_OPERAND = 5;
+  static constexpr auto MAX_REG_OPERAND = 5;
 
-    virtual Formats GetFormats() const = 0;
-    virtual size_t Registers([[maybe_unused]] std::array<VReg *, MAX_REG_OPERAND> *regs) = 0;
-    virtual size_t Registers([[maybe_unused]] std::array<const VReg *, MAX_REG_OPERAND> *regs) const = 0;
-    virtual void Transform(panda::pandasm::Ins *ins) const = 0;
-    virtual ICSlot SetIcSlot(IcSizeType currentSlot) = 0;
-    virtual bool InlineCacheEnabled() = 0;
-    virtual ICSlot GetIcSlot() = 0;
-    virtual bool oneByteSlotOnly() = 0;
-    virtual uint8_t IcSlots() = 0;
+  virtual Formats GetFormats() const = 0;
+  virtual size_t
+  Registers([[maybe_unused]] std::array<VReg *, MAX_REG_OPERAND> *regs) = 0;
+  virtual size_t
+  Registers([[maybe_unused]] std::array<const VReg *, MAX_REG_OPERAND> *regs)
+      const = 0;
+  virtual void Transform(panda::pandasm::Ins *ins) const = 0;
+  virtual ICSlot SetIcSlot(IcSizeType currentSlot) = 0;
+  virtual bool InlineCacheEnabled() = 0;
+  virtual ICSlot GetIcSlot() = 0;
+  virtual bool oneByteSlotOnly() = 0;
+  virtual uint8_t IcSlots() = 0;
 
-    virtual bool IsRangeInst() const
-    {
-        return false;
-    }
+  virtual bool IsRangeInst() const { return false; }
 
-    virtual int64_t RangeRegsCount()
-    {
-        return 0;
-    }
+  virtual int64_t RangeRegsCount() { return 0; }
 
 private:
-    const ir::AstNode *node_;
+  const ir::AstNode *node_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

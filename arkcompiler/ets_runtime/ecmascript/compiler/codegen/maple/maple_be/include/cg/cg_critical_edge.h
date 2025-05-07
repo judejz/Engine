@@ -22,17 +22,18 @@
 namespace maplebe {
 class CriticalEdge {
 public:
-    CriticalEdge(CGFunc &func, MemPool &mem) : cgFunc(&func), alloc(&mem), criticalEdges(alloc.Adapter()) {}
+  CriticalEdge(CGFunc &func, MemPool &mem)
+      : cgFunc(&func), alloc(&mem), criticalEdges(alloc.Adapter()) {}
 
-    ~CriticalEdge() = default;
+  ~CriticalEdge() = default;
 
-    void CollectCriticalEdges();
-    void SplitCriticalEdges();
+  void CollectCriticalEdges();
+  void SplitCriticalEdges();
 
 private:
-    CGFunc *cgFunc;
-    MapleAllocator alloc;
-    MapleVector<std::pair<BB *, BB *>> criticalEdges;
+  CGFunc *cgFunc;
+  MapleAllocator alloc;
+  MapleVector<std::pair<BB *, BB *>> criticalEdges;
 };
 
 MAPLE_FUNC_PHASE_DECLARE(CgCriticalEdge, maplebe::CGFunc)

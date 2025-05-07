@@ -27,10 +27,10 @@ namespace Resource {
  * All error codes are negative values.
  */
 enum InnerState {
-    OK                  = 0,
-    UNKNOWN_ERROR       = -1,
-    SYS_ERROR           = -2,
-    OBJ_NOT_FOUND       = -3,
+  OK = 0,
+  UNKNOWN_ERROR = -1,
+  SYS_ERROR = -2,
+  OBJ_NOT_FOUND = -3,
 };
 } // namespace Resource
 } // namespace Global

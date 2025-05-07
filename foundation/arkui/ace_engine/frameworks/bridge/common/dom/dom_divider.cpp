@@ -39,7 +39,7 @@ bool DOMDivider::SetSpecializedStyle(const std::pair<std::string, std::string>& 
 {
     static const LinearMapNode<void (*)(const std::string&, DOMDivider&)> driverStyleOperators[] = {
         { DOM_COLOR, [](const std::string& val,
-                     DOMDivider& divider) { divider.dividerChild_->SetDividerColor(divider.ParseColor(val)); } },
+                         DOMDivider& divider) { divider.dividerChild_->SetDividerColor(divider.ParseColor(val)); } },
         { DOM_DIVIDER_LINE_CAP,
             [](const std::string& val, DOMDivider& divider) {
                 if (val == "butt") {

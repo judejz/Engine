@@ -36,13 +36,13 @@ public:
     }
 };
 
-NWebEnhanceSurfaceAdapter &NWebEnhanceSurfaceAdapter::Instance()
+NWebEnhanceSurfaceAdapter& NWebEnhanceSurfaceAdapter::Instance()
 {
     static NWebEnhanceSurfaceAdapter surfaceAdapter;
     return surfaceAdapter;
 }
 
-std::shared_ptr<NWebCreateInfoImpl> NWebEnhanceSurfaceAdapter::GetCreateInfo(void *enhanceSurfaceInfo,
+std::shared_ptr<NWebCreateInfoImpl> NWebEnhanceSurfaceAdapter::GetCreateInfo(void* enhanceSurfaceInfo,
     std::shared_ptr<NWebEngineInitArgs> initArgs, uint32_t width, uint32_t height, bool incognitoMode)
 {
     std::shared_ptr<NWebCreateInfoImpl> createInfo = std::make_shared<NWebCreateInfoImpl>();

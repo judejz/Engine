@@ -69,15 +69,15 @@ public:
                 if (skip_try_catch && HasTryCatch(*pfile, mda.GetCodeId().value())) {
                     return;
                 }
-                
+
                 ArenaAllocator allocator {SpaceType::SPACE_TYPE_COMPILER};
                 ArenaAllocator local_allocator {SpaceType::SPACE_TYPE_COMPILER, nullptr, true};
 
-                auto method_ptr = reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(
-                    mda.GetMethodId().GetOffset());
+                auto method_ptr =
+                    reinterpret_cast<compiler::RuntimeInterface::MethodPtr>(mda.GetMethodId().GetOffset());
                 panda::BytecodeOptimizerRuntimeAdapter adapter(mda.GetPandaFile());
                 auto *graph = allocator.New<Graph>(&allocator, &local_allocator, Arch::NONE, method_ptr, &adapter,
-                                                    false, nullptr, true, true);
+                                                   false, nullptr, true, true);
                 graph->RunPass<panda::compiler::IrBuilder>();
 
                 auto method_name = std::string(utf::Mutf8AsCString(pfile->GetStringData(mda.GetNameId()).data));
@@ -91,6 +91,6 @@ public:
     }
 };
 
-} // namespace panda::compiler
+}  // namespace panda::compiler
 
 #endif  // GRAPH_TEST_H

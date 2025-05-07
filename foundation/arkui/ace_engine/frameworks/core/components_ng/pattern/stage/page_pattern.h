@@ -41,7 +41,6 @@ using DynamicPageSizeCallback = std::function<void(const SizeF& size)>;
  */
 using PageVisibilityChangeCallback = std::function<void(bool)>;
 
-
 enum class RouterPageState {
     ABOUT_TO_APPEAR = 0,
     ABOUT_TO_DISAPPEAR = 1,

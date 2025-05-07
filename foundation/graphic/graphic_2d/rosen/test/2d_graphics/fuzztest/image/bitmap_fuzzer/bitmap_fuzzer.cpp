@@ -20,8 +20,9 @@
 #include <securec.h>
 
 #include "get_object.h"
-#include "image/bitmap.h"
+
 #include "draw/color.h"
+#include "image/bitmap.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -61,8 +62,8 @@ bool BitmapFuzzTest002(const uint8_t* data, size_t size)
     int imageInfoHeight = GetObject<int>();
     uint32_t colorType = GetObject<uint32_t>();
     uint32_t alphaType = GetObject<uint32_t>();
-    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight,
-        static_cast<ColorType>(colorType % COLORTYPE_SIZE), static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
+    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight, static_cast<ColorType>(colorType % COLORTYPE_SIZE),
+        static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
     int32_t stride = GetObject<int32_t>();
     bitmap.Build(imageInfo, stride);
     bitmap.GetRowBytes();
@@ -93,8 +94,8 @@ bool BitmapFuzzTest003(const uint8_t* data, size_t size)
     int imageInfoHeight = GetObject<int>();
     uint32_t colorType = GetObject<uint32_t>();
     uint32_t alphaType = GetObject<uint32_t>();
-    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight,
-        static_cast<ColorType>(colorType % COLORTYPE_SIZE), static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
+    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight, static_cast<ColorType>(colorType % COLORTYPE_SIZE),
+        static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
     int32_t width = GetObject<int32_t>() % MAX_ARRAY_SIZE;
     int32_t height = GetObject<int32_t>() % MAX_ARRAY_SIZE;
     int32_t srcX = GetObject<int32_t>() % width;
@@ -107,7 +108,7 @@ bool BitmapFuzzTest003(const uint8_t* data, size_t size)
     size_t dstRowBytes = GetObject<size_t>();
     bitmap.ReadPixels(imageInfo, pixels, dstRowBytes, srcX, srcY);
     if (pixels != nullptr) {
-        delete[]  pixels;
+        delete[] pixels;
         pixels = nullptr;
     }
     return true;
@@ -132,7 +133,7 @@ bool BitmapFuzzTest004(const uint8_t* data, size_t size)
     bitmap.SetPixels(pixels);
     bitmap.GetPixels();
     if (pixels != nullptr) {
-        delete[]  pixels;
+        delete[] pixels;
         pixels = nullptr;
     }
     return true;
@@ -173,8 +174,8 @@ bool BitmapFuzzTest006(const uint8_t* data, size_t size)
     int imageInfoHeight = GetObject<int>();
     uint32_t colorType = GetObject<uint32_t>();
     uint32_t alphaType = GetObject<uint32_t>();
-    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight,
-        static_cast<ColorType>(colorType % COLORTYPE_SIZE), static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
+    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight, static_cast<ColorType>(colorType % COLORTYPE_SIZE),
+        static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
     bitmap.SetInfo(imageInfo);
     bitmap.GetImageInfo();
     bitmap.GetPixmap();
@@ -195,8 +196,8 @@ bool BitmapFuzzTest007(const uint8_t* data, size_t size)
     int imageInfoHeight = GetObject<int>();
     uint32_t colorType = GetObject<uint32_t>();
     uint32_t alphaType = GetObject<uint32_t>();
-    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight,
-        static_cast<ColorType>(colorType % COLORTYPE_SIZE), static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
+    ImageInfo imageInfo = ImageInfo(imageInfoWidth, imageInfoHeight, static_cast<ColorType>(colorType % COLORTYPE_SIZE),
+        static_cast<AlphaType>(alphaType % ALPHATYPE_SIZE));
     int32_t width = GetObject<int32_t>() % MAX_ARRAY_SIZE;
     int32_t height = GetObject<int32_t>() % MAX_ARRAY_SIZE;
     uint32_t size_pix = width * height;

@@ -28,13 +28,13 @@
 
 namespace panda::ecmascript {
 enum class MemAlignment : uint8_t {
-    MEM_ALIGN_OBJECT = 8,
-    MEM_ALIGN_REGION = 16,
+  MEM_ALIGN_OBJECT = 8,
+  MEM_ALIGN_REGION = 16,
 };
 
 enum class MemAlignmentLog2 : uint8_t {
-    MEM_ALIGN_OBJECT_LOG2 = 3,
-    MEM_ALIGN_REGION_LOG2 = 4,
+  MEM_ALIGN_OBJECT_LOG2 = 3,
+  MEM_ALIGN_REGION_LOG2 = 4,
 };
 
 static constexpr size_t INITIAL_REGULAR_OBJECT_CAPACITY = 1024_MB;
@@ -47,9 +47,9 @@ static constexpr size_t MIN_MEM_POOL_CAPACITY = 64_MB;
 static constexpr size_t MAX_MEM_POOL_CAPACITY = 1536_MB;
 
 #if defined(PANDA_TARGET_32)
-    static constexpr size_t MAX_GLOBAL_NATIVE_LIMIT = 512_MB;
+static constexpr size_t MAX_GLOBAL_NATIVE_LIMIT = 512_MB;
 #else
-    static constexpr size_t MAX_GLOBAL_NATIVE_LIMIT = 2048_MB;
+static constexpr size_t MAX_GLOBAL_NATIVE_LIMIT = 2048_MB;
 #endif
 
 static constexpr size_t MIN_OLD_SPACE_LIMIT = 2_MB;
@@ -76,7 +76,8 @@ static constexpr double DEFAULT_CAPACITY_RATE = 0.6;
 // They will never be moved to huge object space. So we take half of a regular
 // region as the border of regular objects.
 static constexpr size_t MAX_32BIT_OBJECT_SPACE_SIZE = 1_GB;
-static constexpr size_t MAX_REGULAR_HEAP_OBJECT_SIZE = DEFAULT_REGION_SIZE * 2 / 3;
+static constexpr size_t MAX_REGULAR_HEAP_OBJECT_SIZE =
+    DEFAULT_REGION_SIZE * 2 / 3;
 // internal allocator
 static constexpr size_t CHUNK_ALIGN_SIZE = 4_KB;
 static constexpr size_t MIN_CHUNK_AREA_SIZE = 4_KB;
@@ -100,30 +101,26 @@ static constexpr size_t IDLE_SPACE_SIZE_MIN_INC_STEP_FULL = 1_MB;
 
 using TaggedType = uint64_t;
 static constexpr uint32_t TAGGED_TYPE_SIZE = sizeof(TaggedType);
-static constexpr uint32_t TAGGED_TYPE_SIZE_LOG = base::MathHelper::GetIntLog2(TAGGED_TYPE_SIZE);
+static constexpr uint32_t TAGGED_TYPE_SIZE_LOG =
+    base::MathHelper::GetIntLog2(TAGGED_TYPE_SIZE);
 constexpr size_t HEAD_SIZE = TaggedObject::TaggedObjectSize();
 
-template<typename T>
-constexpr inline bool IsAligned(T value, size_t alignment)
-{
-    return (value & (alignment - 1U)) == 0;
+template <typename T>
+constexpr inline bool IsAligned(T value, size_t alignment) {
+  return (value & (alignment - 1U)) == 0;
 }
 
-template<typename T>
-inline T AlignDown(T x, size_t alignment)
-{
-    ASSERT(std::is_integral<T>::value);
-    // alignment must be a power of two.
-    ASSERT(alignment != 0 && ((alignment & (alignment - 1U)) == 0));
-    return x & ~(alignment - 1U);
+template <typename T> inline T AlignDown(T x, size_t alignment) {
+  ASSERT(std::is_integral<T>::value);
+  // alignment must be a power of two.
+  ASSERT(alignment != 0 && ((alignment & (alignment - 1U)) == 0));
+  return x & ~(alignment - 1U);
 }
 
-template<typename T>
-inline T AlignUp(T x, size_t alignment)
-{
-    ASSERT(std::is_integral<T>::value && (x + alignment) > 0);
-    return AlignDown<T>(static_cast<T>(x + alignment - 1U), alignment);
+template <typename T> inline T AlignUp(T x, size_t alignment) {
+  ASSERT(std::is_integral<T>::value && (x + alignment) > 0);
+  return AlignDown<T>(static_cast<T>(x + alignment - 1U), alignment);
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_MEM_H
+#endif // ECMASCRIPT_MEM_MEM_H

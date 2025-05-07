@@ -21,54 +21,54 @@
 #include "boot_animation_utils.h"
 
 namespace OHOS {
-    namespace {
-        const uint8_t* g_data = nullptr;
-        size_t g_size = 0;
-        size_t g_pos;
-    }
+namespace {
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
+} // namespace
 
-    /*
-    * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
-    * tips: only support basic type
-    */
-    template<class T>
-    T GetData()
-    {
-        T object {};
-        size_t objectSize = sizeof(object);
-        if (g_data == nullptr || objectSize > g_size - g_pos) {
-            return object;
-        }
-        errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
-        if (ret != EOK) {
-            return {};
-        }
-        g_pos += objectSize;
+/*
+ * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
+ * tips: only support basic type
+ */
+template<class T>
+T GetData()
+{
+    T object {};
+    size_t objectSize = sizeof(object);
+    if (g_data == nullptr || objectSize > g_size - g_pos) {
         return object;
     }
-
-    void BootAnimationUtilsFuzzerTest()
-    {
-        // get data
-        bool isEnabled = GetData<bool>();
-        BootAnimationUtils::SetBootAnimationSoundEnabled(isEnabled);
-        BootAnimationUtils::GetBootAnimationSoundEnabled();
+    errno_t ret = memcpy_s(&object, objectSize, g_data + g_pos, objectSize);
+    if (ret != EOK) {
+        return {};
     }
-
-    bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
-    {
-        if (data == nullptr) {
-            return false;
-        }
-        // initialize
-        g_data = data;
-        g_size = size;
-        g_pos = 0;
-
-        BootAnimationUtilsFuzzerTest();
-        return true;
-    }
+    g_pos += objectSize;
+    return object;
 }
+
+void BootAnimationUtilsFuzzerTest()
+{
+    // get data
+    bool isEnabled = GetData<bool>();
+    BootAnimationUtils::SetBootAnimationSoundEnabled(isEnabled);
+    BootAnimationUtils::GetBootAnimationSoundEnabled();
+}
+
+bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
+{
+    if (data == nullptr) {
+        return false;
+    }
+    // initialize
+    g_data = data;
+    g_size = size;
+    g_pos = 0;
+
+    BootAnimationUtilsFuzzerTest();
+    return true;
+}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -77,4 +77,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }
-

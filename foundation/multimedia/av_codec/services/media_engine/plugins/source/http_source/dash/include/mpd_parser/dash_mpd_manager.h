@@ -16,8 +16,8 @@
 #ifndef DASH_MPD_MANAGER_H
 #define DASH_MPD_MANAGER_H
 
-#include <cstdint>
 #include "dash_mpd_def.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace Media {
@@ -25,33 +25,33 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashMpdManager {
 public:
-    DashMpdManager() = default;
-    DashMpdManager(DashMpdInfo *mpdInfo, const std::string &mpdUrl);
-    ~DashMpdManager() = default;
+  DashMpdManager() = default;
+  DashMpdManager(DashMpdInfo *mpdInfo, const std::string &mpdUrl);
+  ~DashMpdManager() = default;
 
 public:
-    void Reset();
-    void SetMpdInfo(DashMpdInfo *mpdInfo, const std::string &mpdUrl);
-    DashMpdInfo *GetMpdInfo();
-    DashPeriodInfo *GetFirstPeriod();
-    DashPeriodInfo *GetNextPeriod(const DashPeriodInfo *periodInfo);
-    TimeBase &GetTimeBase();
+  void Reset();
+  void SetMpdInfo(DashMpdInfo *mpdInfo, const std::string &mpdUrl);
+  DashMpdInfo *GetMpdInfo();
+  DashPeriodInfo *GetFirstPeriod();
+  DashPeriodInfo *GetNextPeriod(const DashPeriodInfo *periodInfo);
+  TimeBase &GetTimeBase();
 
-    // update mpd
-    void Update(DashMpdInfo *mpdInfo);
-    void SetTimeBase(time_t server, time_t client);
-    void GetBaseUrlList(std::list<std::string> &baseUrlList);
-    std::string GetBaseUrl();
-    void GetDuration(uint32_t *duration);
-    const DashList<DashPeriodInfo *> &GetPeriods() const;
-    void MakeBaseUrl(std::string &mpdUrlBase, std::string &urlSchem);
+  // update mpd
+  void Update(DashMpdInfo *mpdInfo);
+  void SetTimeBase(time_t server, time_t client);
+  void GetBaseUrlList(std::list<std::string> &baseUrlList);
+  std::string GetBaseUrl();
+  void GetDuration(uint32_t *duration);
+  const DashList<DashPeriodInfo *> &GetPeriods() const;
+  void MakeBaseUrl(std::string &mpdUrlBase, std::string &urlSchem);
 
 private:
-    DashMpdInfo *mpdInfo_{nullptr};
-    std::string mpdUrl_;
+  DashMpdInfo *mpdInfo_{nullptr};
+  std::string mpdUrl_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_MPD_MANAGER_H

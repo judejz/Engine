@@ -27,27 +27,30 @@ namespace OHOS {
 namespace UDMF {
 class TypeDescriptorNapi {
 public:
-    static void NewInstance(napi_env env, std::shared_ptr<TypeDescriptor> in, napi_value &out);
-    static napi_value BelongsTo(napi_env env, napi_callback_info info);
-    static napi_value IsLowerLevelType(napi_env env, napi_callback_info info);
-    static napi_value IsHigherLevelType(napi_env env, napi_callback_info info);
-    static napi_value Equals(napi_env env, napi_callback_info info);
-    static napi_value Constructor(napi_env env);
+  static void NewInstance(napi_env env, std::shared_ptr<TypeDescriptor> in,
+                          napi_value &out);
+  static napi_value BelongsTo(napi_env env, napi_callback_info info);
+  static napi_value IsLowerLevelType(napi_env env, napi_callback_info info);
+  static napi_value IsHigherLevelType(napi_env env, napi_callback_info info);
+  static napi_value Equals(napi_env env, napi_callback_info info);
+  static napi_value Constructor(napi_env env);
 
-    std::shared_ptr<TypeDescriptor> value_;
+  std::shared_ptr<TypeDescriptor> value_;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static TypeDescriptorNapi *GetDescriptorNapi(napi_env env, napi_callback_info info,
-                                                 std::shared_ptr<ContextBase> &ctxt);
-    static napi_value GetTypeId(napi_env env, napi_callback_info info);
-    static napi_value GetBelongingToTypes(napi_env env, napi_callback_info info);
-    static napi_value GetDescription(napi_env env, napi_callback_info info);
-    static napi_value GetIconFile(napi_env env, napi_callback_info info);
-    static napi_value GetReferenceURL(napi_env env, napi_callback_info info);
-    static napi_value GetFilenameExtensions(napi_env env, napi_callback_info info);
-    static napi_value GetMimeTypes(napi_env env, napi_callback_info info);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static TypeDescriptorNapi *
+  GetDescriptorNapi(napi_env env, napi_callback_info info,
+                    std::shared_ptr<ContextBase> &ctxt);
+  static napi_value GetTypeId(napi_env env, napi_callback_info info);
+  static napi_value GetBelongingToTypes(napi_env env, napi_callback_info info);
+  static napi_value GetDescription(napi_env env, napi_callback_info info);
+  static napi_value GetIconFile(napi_env env, napi_callback_info info);
+  static napi_value GetReferenceURL(napi_env env, napi_callback_info info);
+  static napi_value GetFilenameExtensions(napi_env env,
+                                          napi_callback_info info);
+  static napi_value GetMimeTypes(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

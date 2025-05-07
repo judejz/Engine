@@ -19,39 +19,39 @@
 #include <set>
 #include <unordered_map>
 #include <vector>
-#include "unicode/numberformatter.h"
-#include "unicode/locid.h"
-#include "unicode/numfmt.h"
-#include "unicode/unum.h"
+
+#include "locale_info.h"
+#include "measure_data.h"
+#include "number_utils.h"
+#include "number_utypes.h"
+#include "unicode/currunit.h"
 #include "unicode/decimfmt.h"
+#include "unicode/fmtable.h"
 #include "unicode/localebuilder.h"
-#include "unicode/numsys.h"
+#include "unicode/locid.h"
 #include "unicode/measfmt.h"
 #include "unicode/measunit.h"
 #include "unicode/measure.h"
-#include "unicode/currunit.h"
-#include "unicode/fmtable.h"
+#include "unicode/numberformatter.h"
+#include "unicode/numfmt.h"
+#include "unicode/numsys.h"
 #include "unicode/reldatefmt.h"
 #include "unicode/uformattedvalue.h"
-#include "unicode/ures.h"
-#include "unicode/unum.h"
 #include "unicode/ulocdata.h"
+#include "unicode/unum.h"
 #include "unicode/ureldatefmt.h"
-#include "number_utils.h"
-#include "number_utypes.h"
-#include "locale_info.h"
-#include "measure_data.h"
+#include "unicode/ures.h"
 
 namespace OHOS {
 namespace Global {
 namespace I18n {
 class RelativeTimeFormat {
 public:
-    RelativeTimeFormat(const std::vector<std::string> &localeTag, std::map<std::string, std::string> &configs);
+    RelativeTimeFormat(const std::vector<std::string>& localeTag, std::map<std::string, std::string>& configs);
     virtual ~RelativeTimeFormat();
-    std::string Format(double number, const std::string &unit);
-    void FormatToParts(double number, const std::string &unit, std::vector<std::vector<std::string>> &timeVector);
-    void GetResolvedOptions(std::map<std::string, std::string> &map);
+    std::string Format(double number, const std::string& unit);
+    void FormatToParts(double number, const std::string& unit, std::vector<std::vector<std::string>>& timeVector);
+    void GetResolvedOptions(std::map<std::string, std::string>& map);
 
 private:
     icu::Locale locale;
@@ -66,12 +66,12 @@ private:
     static std::unordered_map<std::string, URelativeDateTimeUnit> relativeUnits;
     static std::unordered_map<std::string, UDateRelativeDateTimeFormatterStyle> relativeFormatStyle;
     static std::unordered_map<std::string, std::string> defaultFormatStyle;
-    void InsertInfo(std::vector<std::vector<std::string>> &timeVector, const std::string &unit, bool isInteger,
-        const std::string &value);
-    void ProcessIntegerField(const std::map<size_t, size_t> &indexMap,
-        std::vector<std::vector<std::string>> &timeVector, size_t &startIndex, const std::string &unit,
-        const std::string &result);
-    void ParseConfigs(std::map<std::string, std::string> &configs);
+    void InsertInfo(std::vector<std::vector<std::string>>& timeVector, const std::string& unit, bool isInteger,
+        const std::string& value);
+    void ProcessIntegerField(const std::map<size_t, size_t>& indexMap,
+        std::vector<std::vector<std::string>>& timeVector, size_t& startIndex, const std::string& unit,
+        const std::string& result);
+    void ParseConfigs(std::map<std::string, std::string>& configs);
     void SetDefaultStyle();
 };
 } // namespace I18n

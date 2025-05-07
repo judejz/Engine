@@ -31,35 +31,36 @@ struct SourcePlugin;
 
 class Source : public Base {
 public:
-    Source(const Source &) = delete;
-    Source operator=(const Source &) = delete;
-    ~Source() override = default;
+  Source(const Source &) = delete;
+  Source operator=(const Source &) = delete;
+  ~Source() override = default;
 
-    Status SetSource(std::shared_ptr<MediaSource> source);
+  Status SetSource(std::shared_ptr<MediaSource> source);
 
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen);
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen);
 
-    Status GetSize(uint64_t& size);
+  Status GetSize(uint64_t &size);
 
-    Seekable GetSeekable();
+  Seekable GetSeekable();
 
-    Status SeekToPos(int64_t offset);
-	
-    Status SeekToTime(int64_t offset);
-	
-    Status GetDuration(int64_t& duration);
+  Status SeekToPos(int64_t offset);
 
-    Status GetBitRates(std::vector<uint32_t>& bitRates);
+  Status SeekToTime(int64_t offset);
 
-    Status SelectBitRate(uint32_t bitRate);
+  Status GetDuration(int64_t &duration);
 
-private:
-    friend class PluginManager;
+  Status GetBitRates(std::vector<uint32_t> &bitRates);
 
-    Source(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<SourcePlugin> plugin);
+  Status SelectBitRate(uint32_t bitRate);
 
 private:
-    std::shared_ptr<SourcePlugin> source_;
+  friend class PluginManager;
+
+  Source(uint32_t pkgVer, uint32_t apiVer,
+         std::shared_ptr<SourcePlugin> plugin);
+
+private:
+  std::shared_ptr<SourcePlugin> source_;
 };
 } // namespace Plugin
 } // namespace Media

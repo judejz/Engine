@@ -105,15 +105,13 @@ void RosenRenderBadge::DrawCircleBadge(RSCanvas* canvas, const Offset& offset)
     brush.SetAntiAlias(true);
 
     auto circleSize = badge_->GetBadgeCircleSize();
-    badgeCircleDiameter_ = badge_->IsBadgeCircleSizeDefined() ?
-        (circleSize.IsValid() ? NormalizeToPx(circleSize) : 0) : NormalizeToPx(CIRCLE_BADGE_SIZE);
+    badgeCircleDiameter_ = badge_->IsBadgeCircleSizeDefined() ? (circleSize.IsValid() ? NormalizeToPx(circleSize) : 0)
+                                                              : NormalizeToPx(CIRCLE_BADGE_SIZE);
     badgeCircleRadius_ = badgeCircleDiameter_ / 2;
     double boundaryStartX = 0.0;
     double boundaryStartY = 0.0;
     RSRoundRect rRect(
-        RSRect(0, 0,
-            static_cast<RSScalar>(badgeCircleDiameter_),
-            static_cast<RSScalar>(badgeCircleDiameter_)),
+        RSRect(0, 0, static_cast<RSScalar>(badgeCircleDiameter_), static_cast<RSScalar>(badgeCircleDiameter_)),
         badgeCircleRadius_, badgeCircleRadius_);
     if (!badge_->IsPositionXy()) {
         auto badgePosition = badge_->GetBadgePosition();
@@ -210,8 +208,7 @@ void RosenRenderBadge::DrawNumericalBadge(RSCanvas* canvas, const Offset& offset
             badgeCircleRadius_ = badgeCircleDiameter_ / 2;
         }
     }
-    RSRoundRect rRect(RSRect(0, 0, static_cast<RSScalar>(badgeWidth_),
-                                        static_cast<RSScalar>(badgeHeight_)),
+    RSRoundRect rRect(RSRect(0, 0, static_cast<RSScalar>(badgeWidth_), static_cast<RSScalar>(badgeHeight_)),
         badgeCircleRadius_, badgeCircleRadius_);
     double boundaryStartX = 0.0;
     double boundaryStartY = 0.0;
@@ -266,8 +263,7 @@ Size RosenRenderBadge::CalculateTextSize(
 #ifndef USE_ROSEN_DRAWING
 void RosenRenderBadge::RenderBadgeBoundary(SkCanvas* canvas, double startX, double startY, double width, double height)
 #else
-void RosenRenderBadge::RenderBadgeBoundary(
-    RSCanvas* canvas, double startX, double startY, double width, double height)
+void RosenRenderBadge::RenderBadgeBoundary(RSCanvas* canvas, double startX, double startY, double width, double height)
 #endif
 {
     if (SystemProperties::GetDebugBoundaryEnabled()) {
@@ -295,8 +291,8 @@ void RosenRenderBadge::SetBoundaryForNumericalBadge(
     if (!badge_->IsPositionXy()) {
         auto badgePosition = badge_->GetBadgePosition();
         if (badgePosition == BadgePosition::RIGHT_TOP) {
-            textInitialOffset_ = Offset(
-                width_ - badgeCircleDiameter_ + NormalizeToPx(2.0_vp), 0 - NormalizeToPx(2.0_vp));
+            textInitialOffset_ =
+                Offset(width_ - badgeCircleDiameter_ + NormalizeToPx(2.0_vp), 0 - NormalizeToPx(2.0_vp));
 #ifndef USE_ROSEN_DRAWING
             rRect.offset(offset.GetX() + textInitialOffset_.GetX(), offset.GetY() + textInitialOffset_.GetY());
 #else

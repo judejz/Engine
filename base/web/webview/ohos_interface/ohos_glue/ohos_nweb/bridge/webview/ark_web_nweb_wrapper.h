@@ -1147,11 +1147,8 @@ public:
      * @return ture if succuess request snapshot to renderer.
      */
     /*--ark web()--*/
-    bool WebPageSnapshot(const char* id,
-                         ArkPixelUnit type,
-                         int width,
-                         int height,
-                         const WebSnapshotCallback callback) override;
+    bool WebPageSnapshot(
+        const char* id, ArkPixelUnit type, int width, int height, const WebSnapshotCallback callback) override;
 
     /**
      * @brief Notify that system configuration changed.
@@ -1183,8 +1180,7 @@ public:
      * @param pressedCodes pressedCodes value.
      */
     /*--ark web()--*/
-    bool WebSendKeyEvent(int32_t key_code, int32_t key_action,
-        const std::vector<int32_t>& pressedCodes) override;
+    bool WebSendKeyEvent(int32_t key_code, int32_t key_action, const std::vector<int32_t>& pressedCodes) override;
 
     /**
      * @brief Set grant file access dirs.
@@ -1197,11 +1193,8 @@ public:
      * @brief Send mouse wheel event.
      */
     /*--ark web()--*/
-    void WebSendMouseWheelEvent(double x,
-                                double y,
-                                double delta_x,
-                                double delta_y,
-                                const std::vector<int32_t>& pressedCodes) override;
+    void WebSendMouseWheelEvent(
+        double x, double y, double delta_x, double delta_y, const std::vector<int32_t>& pressedCodes) override;
 
     /**
      * @brief Send touchpad fling event.
@@ -1213,11 +1206,8 @@ public:
      * @param pressedCodes pressed codes.
      */
     /*--ark web()--*/
-    void WebSendTouchpadFlingEvent(double x,
-                                   double y,
-                                   double vx,
-                                   double vy,
-                                   const std::vector<int32_t>& pressedCodes) override;
+    void WebSendTouchpadFlingEvent(
+        double x, double y, double vx, double vy, const std::vector<int32_t>& pressedCodes) override;
 
     /**
      * @brief Set url trust list with error message.
@@ -1253,11 +1243,9 @@ public:
      * @param permission String: allow list
      */
     /*--ark web()--*/
-    void RegisterArkJSfunction(const std::string& object_name,
-                               const std::vector<std::string>& method_list,
-                               const std::vector<std::string>& async_method_list,
-                               const int32_t object_id,
-                               const std::string& permission) override;
+    void RegisterArkJSfunction(const std::string& object_name, const std::vector<std::string>& method_list,
+        const std::vector<std::string>& async_method_list, const int32_t object_id,
+        const std::string& permission) override;
 
     /**
      * @brief set the callback of the autofill event.
@@ -1280,8 +1268,8 @@ public:
      * @param actionArguments Data related to the current action.
      */
     /*--ark web()--*/
-    void PerformAction(int64_t accessibilityId, uint32_t action,
-        const std::map<std::string, std::string>& actionArguments) override;
+    void PerformAction(
+        int64_t accessibilityId, uint32_t action, const std::map<std::string, std::string>& actionArguments) override;
 
     /**
      * Scroll to the position.
@@ -1322,9 +1310,9 @@ public:
     bool ScrollByWithResult(float delta_x, float delta_y) override;
 
     /**
-    * @brief on autofill cancel.
-    * @param fillContent fillContent.
-    */
+     * @brief on autofill cancel.
+     * @param fillContent fillContent.
+     */
     /*--ark web()--*/
     void OnAutofillCancel(const std::string& fillContent) override;
 
@@ -1340,6 +1328,7 @@ public:
      */
     /*--ark web()--*/
     void SetSurfaceDensity(const double& density) override;
+
 private:
     ArkWebRefPtr<ArkWebNWeb> ark_web_nweb_;
 };

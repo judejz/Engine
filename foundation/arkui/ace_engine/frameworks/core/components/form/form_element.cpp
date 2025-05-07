@@ -100,8 +100,7 @@ void FormElement::InitEvent(const RefPtr<FormComponent>& component)
     }
 
     if (!component->GetOnUninstallEvent().IsEmpty()) {
-        onUninstallEvent_ =
-            AceAsyncEvent<void(const std::string&)>::Create(component->GetOnUninstallEvent(), context_);
+        onUninstallEvent_ = AceAsyncEvent<void(const std::string&)>::Create(component->GetOnUninstallEvent(), context_);
     }
 
     if (!component->GetOnRouterEvent().IsEmpty()) {
@@ -266,76 +265,82 @@ void FormElement::Prepare(const WeakPtr<Element>& parent)
                 auto element = weak.Upgrade();
                 auto uiTaskExecutor = SingleTaskExecutor::Make(
                     element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-                uiTaskExecutor.PostTask([id, path, module, data, imageDataMap, formJsInfo, weak,
-                                        instanceID, frontendType, uiSyntax] {
-                    ContainerScope scope(instanceID);
-                    auto form = weak.Upgrade();
-                    if (form) {
-                        auto container = form->GetSubContainer();
-                        if (container) {
-                            container->SetWindowConfig(
-                                { formJsInfo.formWindow.designWidth, formJsInfo.formWindow.autoDesignWidth });
-                            container->RunCard(id, path, module, data, imageDataMap,
-                                               formJsInfo.formSrc, frontendType, uiSyntax);
+                uiTaskExecutor.PostTask(
+                    [id, path, module, data, imageDataMap, formJsInfo, weak, instanceID, frontendType, uiSyntax] {
+                        ContainerScope scope(instanceID);
+                        auto form = weak.Upgrade();
+                        if (form) {
+                            auto container = form->GetSubContainer();
+                            if (container) {
+                                container->SetWindowConfig(
+                                    { formJsInfo.formWindow.designWidth, formJsInfo.formWindow.autoDesignWidth });
+                                container->RunCard(
+                                    id, path, module, data, imageDataMap, formJsInfo.formSrc, frontendType, uiSyntax);
+                            }
                         }
-                    }
-                }, "ArkUIFormAcquireAndRunCard");
+                    },
+                    "ArkUIFormAcquireAndRunCard");
             });
-        formManagerBridge_->AddFormUpdateCallback([weak = WeakClaim(this), instanceID](int64_t id, std::string data,
-            std::map<std::string, sptr<AppExecFwk::FormAshmem>> imageDataMap) {
-            ContainerScope scope(instanceID);
-            auto element = weak.Upgrade();
-            auto uiTaskExecutor = SingleTaskExecutor::Make(
-                element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-            uiTaskExecutor.PostTask([id, data, imageDataMap, weak, instanceID] {
+        formManagerBridge_->AddFormUpdateCallback(
+            [weak = WeakClaim(this), instanceID](
+                int64_t id, std::string data, std::map<std::string, sptr<AppExecFwk::FormAshmem>> imageDataMap) {
                 ContainerScope scope(instanceID);
-                auto form = weak.Upgrade();
-                if (form) {
-                    if (form->ISAllowUpdate()) {
-                        form->GetSubContainer()->UpdateCard(data, imageDataMap);
-                    }
-                }
-            }, "ArkUIFormUpdateCard");
-        });
+                auto element = weak.Upgrade();
+                auto uiTaskExecutor = SingleTaskExecutor::Make(
+                    element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+                uiTaskExecutor.PostTask(
+                    [id, data, imageDataMap, weak, instanceID] {
+                        ContainerScope scope(instanceID);
+                        auto form = weak.Upgrade();
+                        if (form) {
+                            if (form->ISAllowUpdate()) {
+                                form->GetSubContainer()->UpdateCard(data, imageDataMap);
+                            }
+                        }
+                    },
+                    "ArkUIFormUpdateCard");
+            });
         formManagerBridge_->AddFormErrorCallback(
             [weak = WeakClaim(this), instanceID](std::string code, std::string msg) {
                 ContainerScope scope(instanceID);
                 auto element = weak.Upgrade();
                 auto uiTaskExecutor = SingleTaskExecutor::Make(
                     element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-                uiTaskExecutor.PostTask([code, msg, weak, instanceID] {
-                    ContainerScope scope(instanceID);
-                    auto form = weak.Upgrade();
-                    if (form) {
-                        form->HandleOnErrorEvent(code, msg);
-                    }
-
-                    auto render = form->GetRenderNode();
-                    if (!render) {
-                        LOGE("remove card from screen fail, due to could not get card render node");
-                        return;
-                    }
-                    auto renderForm = AceType::DynamicCast<RenderForm>(render);
-                    if (renderForm) {
-                        renderForm->RemoveChildren();
-                    }
-                }, "ArkUIFormRemoveCard");
-            });
-        formManagerBridge_->AddFormUninstallCallback(
-            [weak = WeakClaim(this), instanceID](int64_t formId) {
-                ContainerScope scope(instanceID);
-                auto element = weak.Upgrade();
-                auto uiTaskExecutor = SingleTaskExecutor::Make(
-                    element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
                 uiTaskExecutor.PostTask(
-                    [formId, weak, instanceID] {
+                    [code, msg, weak, instanceID] {
                         ContainerScope scope(instanceID);
                         auto form = weak.Upgrade();
                         if (form) {
-                            form->HandleOnUninstallEvent(formId);
+                            form->HandleOnErrorEvent(code, msg);
                         }
-                    }, "ArkUIFormUninstall");
+
+                        auto render = form->GetRenderNode();
+                        if (!render) {
+                            LOGE("remove card from screen fail, due to could not get card render node");
+                            return;
+                        }
+                        auto renderForm = AceType::DynamicCast<RenderForm>(render);
+                        if (renderForm) {
+                            renderForm->RemoveChildren();
+                        }
+                    },
+                    "ArkUIFormRemoveCard");
             });
+        formManagerBridge_->AddFormUninstallCallback([weak = WeakClaim(this), instanceID](int64_t formId) {
+            ContainerScope scope(instanceID);
+            auto element = weak.Upgrade();
+            auto uiTaskExecutor = SingleTaskExecutor::Make(
+                element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
+            uiTaskExecutor.PostTask(
+                [formId, weak, instanceID] {
+                    ContainerScope scope(instanceID);
+                    auto form = weak.Upgrade();
+                    if (form) {
+                        form->HandleOnUninstallEvent(formId);
+                    }
+                },
+                "ArkUIFormUninstall");
+        });
     }
 }
 
@@ -411,13 +416,15 @@ void FormElement::CreateCardContainer()
         auto element = weak.Upgrade();
         auto uiTaskExecutor =
             SingleTaskExecutor::Make(element->GetContext().Upgrade()->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-        uiTaskExecutor.PostTask([id, weak] {
-            auto form = weak.Upgrade();
-            if (form) {
-                LOGI("card id:%{public}" PRId64, id);
-                form->HandleOnAcquireEvent(id);
-            }
-        }, "ArkUIFormAcquire");
+        uiTaskExecutor.PostTask(
+            [id, weak] {
+                auto form = weak.Upgrade();
+                if (form) {
+                    LOGI("card id:%{public}" PRId64, id);
+                    form->HandleOnAcquireEvent(id);
+                }
+            },
+            "ArkUIFormAcquire");
     });
 }
 

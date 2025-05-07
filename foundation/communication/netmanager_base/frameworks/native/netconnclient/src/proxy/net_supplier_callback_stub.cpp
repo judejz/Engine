@@ -131,7 +131,7 @@ int32_t NetSupplierCallbackStub::OnReleaseNetwork(MessageParcel &data, MessagePa
 }
 
 int32_t NetSupplierCallbackStub::RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-    const NetRequest &netrequest)
+                                                const NetRequest &netrequest)
 {
     if (callback_ != nullptr) {
         auto startTime = std::chrono::steady_clock::now();

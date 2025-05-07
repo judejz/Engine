@@ -21,12 +21,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -34,67 +34,42 @@ class Expression;
 
 class TSModuleDeclaration : public Statement {
 public:
-    explicit TSModuleDeclaration(binder::TSModuleScope *scope, Expression *name, Statement *body, bool declare,
-                                 bool global, bool isInstantiated = true)
-        : Statement(AstNodeType::TS_MODULE_DECLARATION),
-          scope_(scope),
-          name_(name),
-          body_(body),
-          declare_(declare),
-          global_(global),
-          isInstantiated_(isInstantiated)
-    {
-    }
+  explicit TSModuleDeclaration(binder::TSModuleScope *scope, Expression *name,
+                               Statement *body, bool declare, bool global,
+                               bool isInstantiated = true)
+      : Statement(AstNodeType::TS_MODULE_DECLARATION), scope_(scope),
+        name_(name), body_(body), declare_(declare), global_(global),
+        isInstantiated_(isInstantiated) {}
 
-    binder::TSModuleScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::TSModuleScope *Scope() const { return scope_; }
 
-    const Expression *Name() const
-    {
-        return name_;
-    }
+  const Expression *Name() const { return name_; }
 
-    const Statement *Body() const
-    {
-        return body_;
-    }
+  const Statement *Body() const { return body_; }
 
-    Statement *Body()
-    {
-        return body_;
-    }
+  Statement *Body() { return body_; }
 
-    bool Declare() const
-    {
-        return declare_;
-    }
+  bool Declare() const { return declare_; }
 
-    bool Global() const
-    {
-        return global_;
-    }
+  bool Global() const { return global_; }
 
-    bool IsInstantiated() const
-    {
-        return isInstantiated_;
-    }
+  bool IsInstantiated() const { return isInstantiated_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
 
 private:
-    binder::TSModuleScope *scope_;
-    Expression *name_;
-    Statement *body_;
-    bool declare_;
-    bool global_;
-    bool isInstantiated_;
+  binder::TSModuleScope *scope_;
+  Expression *name_;
+  Statement *body_;
+  bool declare_;
+  bool global_;
+  bool isInstantiated_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

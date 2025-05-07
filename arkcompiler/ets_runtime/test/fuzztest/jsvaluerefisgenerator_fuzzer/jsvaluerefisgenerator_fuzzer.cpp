@@ -22,44 +22,49 @@
 #include "ecmascript/js_generator_object.h"
 #include "ecmascript/js_hclass.h"
 #include "ecmascript/js_tagged_value.h"
-#include "ecmascript/object_factory.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/napi/jsnapi_helper.h"
+#include "ecmascript/object_factory.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void IsGeneratorObjectFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    {
-        JsiFastNativeScope scope(vm);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        ObjectFactory *factory = vm->GetFactory();
-        auto env = vm->GetGlobalEnv();
-        JSHandle<JSTaggedValue> genFunc = env->GetGeneratorFunctionFunction();
-        JSHandle<JSGeneratorObject> genObjHandleVal = factory->NewJSGeneratorObject(genFunc);
-        JSHandle<JSHClass> hclass = JSHandle<JSHClass>::Cast(env->GetGeneratorFunctionClass());
-        JSHandle<JSFunction> generatorFunc = JSHandle<JSFunction>::Cast(factory->NewJSObject(hclass));
-        JSFunction::InitializeJSFunction(vm->GetJSThread(), generatorFunc, FunctionKind::GENERATOR_FUNCTION);
-        JSHandle<JSTaggedValue> genObjTagHandleVal = JSHandle<JSTaggedValue>::Cast(genObjHandleVal);
-        Local<JSValueRef> genObjectRef = JSNApiHelper::ToLocal<GeneratorObjectRef>(genObjTagHandleVal);
-        genObjectRef->IsGeneratorObject(vm);
+void IsGeneratorObjectFuzzTest([[maybe_unused]] const uint8_t *data,
+                               size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  {
+    JsiFastNativeScope scope(vm);
+    if (size <= 0) {
+      LOG_ECMA(ERROR) << "illegal input!";
+      return;
     }
-    JSNApi::DestroyJSVM(vm);
+    ObjectFactory *factory = vm->GetFactory();
+    auto env = vm->GetGlobalEnv();
+    JSHandle<JSTaggedValue> genFunc = env->GetGeneratorFunctionFunction();
+    JSHandle<JSGeneratorObject> genObjHandleVal =
+        factory->NewJSGeneratorObject(genFunc);
+    JSHandle<JSHClass> hclass =
+        JSHandle<JSHClass>::Cast(env->GetGeneratorFunctionClass());
+    JSHandle<JSFunction> generatorFunc =
+        JSHandle<JSFunction>::Cast(factory->NewJSObject(hclass));
+    JSFunction::InitializeJSFunction(vm->GetJSThread(), generatorFunc,
+                                     FunctionKind::GENERATOR_FUNCTION);
+    JSHandle<JSTaggedValue> genObjTagHandleVal =
+        JSHandle<JSTaggedValue>::Cast(genObjHandleVal);
+    Local<JSValueRef> genObjectRef =
+        JSNApiHelper::ToLocal<GeneratorObjectRef>(genObjTagHandleVal);
+    genObjectRef->IsGeneratorObject(vm);
+  }
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::IsGeneratorObjectFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::IsGeneratorObjectFuzzTest(data, size);
+  return 0;
 }

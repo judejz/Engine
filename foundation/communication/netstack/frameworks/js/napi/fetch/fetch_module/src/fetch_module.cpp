@@ -17,26 +17,27 @@
 
 #include "fetch_async_work.h"
 #include "fetch_exec.h"
-#include "netstack_log.h"
 #include "module_template.h"
+#include "netstack_log.h"
 
 namespace OHOS::NetStack::Fetch {
-napi_value FetchModule::InitFetchModule(napi_env env, napi_value exports)
-{
-    std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_FUNCTION(FUNCTION_FETCH, Fetch),
-    };
-    NapiUtils::DefineProperties(env, exports, properties);
+napi_value FetchModule::InitFetchModule(napi_env env, napi_value exports) {
+  std::initializer_list<napi_property_descriptor> properties = {
+      DECLARE_NAPI_FUNCTION(FUNCTION_FETCH, Fetch),
+  };
+  NapiUtils::DefineProperties(env, exports, properties);
 
-    return exports;
+  return exports;
 }
 
-napi_value FetchModule::Fetch(napi_env env, napi_callback_info info)
-{
-    NETSTACK_LOGI("FetchModule::Fetch is called");
-    return ModuleTemplate::Interface<FetchContext>(
-        env, info, FUNCTION_FETCH, [](napi_env, napi_value, FetchContext *) -> bool { return FetchExec::Initialize(); },
-        FetchAsyncWork::ExecFetch, FetchAsyncWork::FetchCallback);
+napi_value FetchModule::Fetch(napi_env env, napi_callback_info info) {
+  NETSTACK_LOGI("FetchModule::Fetch is called");
+  return ModuleTemplate::Interface<FetchContext>(
+      env, info, FUNCTION_FETCH,
+      [](napi_env, napi_value, FetchContext *) -> bool {
+        return FetchExec::Initialize();
+      },
+      FetchAsyncWork::ExecFetch, FetchAsyncWork::FetchCallback);
 }
 
 NAPI_MODULE(fetch, FetchModule::InitFetchModule)

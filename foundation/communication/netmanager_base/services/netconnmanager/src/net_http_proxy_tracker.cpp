@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <regex>
 #include "net_http_proxy_tracker.h"
+#include <regex>
 
 #include "base64_utils.h"
 #include "net_datashare_utils.h"

@@ -42,9 +42,10 @@ public:
     {
         return uniqueId_;
     }
+
 private:
     int32_t uniqueId_;
 };
-}
+} // namespace OHOS::Plugin
 
 #endif // PLUGIN_WEB_WEBVIEW_WEBVIEW_ASYNC_WORK_CALLBACK_H

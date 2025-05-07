@@ -14,6 +14,7 @@
  */
 
 #include "platform/common/rs_event_manager.h"
+
 #include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
@@ -42,8 +43,7 @@ void RSEventManager::DumpDetectorParam(std::shared_ptr<RSBaseEventDetector> dete
     }
     const auto& paramList = detectorPtr->GetParamList();
     for (const auto& item : paramList) {
-        std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() +
-            "." + item.first + ": ";
+        std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() + "." + item.first + ": ";
         dumpString.append(paraName + item.second + "\n");
     }
 }
@@ -55,12 +55,10 @@ void RSEventManager::DumpEventIntervalMs(std::shared_ptr<RSBaseEventDetector> de
         return;
     }
     if (eventStateList_.count(detectorPtr->GetStringId()) == 0) {
-        RS_LOGD("RSEventManager::DumpEventIntervalMs detector:%s is not in list",
-            detectorPtr->GetStringId().c_str());
+        RS_LOGD("RSEventManager::DumpEventIntervalMs detector:%s is not in list", detectorPtr->GetStringId().c_str());
         return;
     }
-    std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() +
-        ".eventIntervalMs" + ": ";
+    std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() + ".eventIntervalMs" + ": ";
     dumpString.append(paraName + std::to_string(eventStateList_[detectorPtr->GetStringId()].eventIntervalMs) + "\n");
 }
 
@@ -86,8 +84,7 @@ void RSEventManager::UpdateDetectorParam(std::shared_ptr<RSBaseEventDetector> de
     }
     const auto& paramList = detectorPtr->GetParamList();
     for (const auto& item : paramList) {
-        std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() +
-            "." + item.first;
+        std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() + "." + item.first;
         RS_LOGD("RSEventManager::UpdateDetectorParam paraName: %{public}s", paraName.c_str());
         detectorPtr->SetParam(item.first, RSSystemProperties::GetRSEventProperty(paraName));
     }
@@ -100,12 +97,10 @@ void RSEventManager::UpdateEventIntervalMs(std::shared_ptr<RSBaseEventDetector> 
         return;
     }
     if (eventStateList_.count(detectorPtr->GetStringId()) == 0) {
-        RS_LOGD("RSEventManager::UpdateEventIntervalMs detector:%s is not in list",
-            detectorPtr->GetStringId().c_str());
+        RS_LOGD("RSEventManager::UpdateEventIntervalMs detector:%s is not in list", detectorPtr->GetStringId().c_str());
         return;
     }
-    std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() +
-        ".eventIntervalMs";
+    std::string paraName = "rosen.RsDFXEvent." + detectorPtr->GetStringId() + ".eventIntervalMs";
     RS_LOGD("RSEventManager::UpdateEventIntervalMs paraName: %{public}s", paraName.c_str());
     int valueInt = atoi(RSSystemProperties::GetRSEventProperty(paraName).c_str());
     if (valueInt <= 0 || valueInt > 1000000) { // 1000000 ms ->1000s
@@ -150,14 +145,9 @@ void RSEventManager::AddEvent(const std::shared_ptr<RSBaseEventDetector>& detect
             RS_LOGD("RSEventManager::AddEvent %{public}s failed ", detectorPtr->GetStringId().c_str());
             return;
         }
-        detectorPtr->AddEventReportCallback([this](const RSSysEventMsg& eventMsg) {
-            this->EventReport(eventMsg);
-            });
+        detectorPtr->AddEventReportCallback([this](const RSSysEventMsg& eventMsg) { this->EventReport(eventMsg); });
         eventDetectorList_[detectorPtr->GetStringId()] = detectorWeakPtr;
-        RSEventState state = {
-            eventIntervalMs,
-            0
-        };
+        RSEventState state = { eventIntervalMs, 0 };
         eventStateList_[detectorPtr->GetStringId()] = state;
         RS_LOGD("RSEventManager::AddEvent %{public}s success ", detectorPtr->GetStringId().c_str());
     }
@@ -184,28 +174,19 @@ void RSEventManager::EventReport(const RSSysEventMsg& eventMsg)
     }
     RSEventState& state = eventStateList_[eventMsg.stringId];
     uint64_t currentTimeMs = RSEventTimer::GetSysTimeMs();
-    if (currentTimeMs > state.prevEventTimeStampMs&&
-    	currentTimeMs - state.prevEventTimeStampMs > static_cast<uint64_t>(state.eventIntervalMs)) {
-            if (eventMsg.pid != -1) {
-                HiSysEventWrite(
-                    OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC,
-                    eventMsg.stringId,
-                    eventMsg.eventType,
-                    "PID", eventMsg.pid,
-                    "UID", eventMsg.uid,
-                    "BUNDLE_NAME", eventMsg.bundleName,
-                    "ABILITY_NAME", eventMsg.abilityName,
-                    "MSG", eventMsg.msg);
-            } else {
-                HiSysEventWrite(
-                    OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC,
-                    eventMsg.stringId,
-                    eventMsg.eventType,
-                    "MSG", eventMsg.msg);
-            }
-            state.prevEventTimeStampMs = currentTimeMs;
-            RS_LOGD("RSEventManager::EventReport %{public}s success ", eventMsg.stringId.c_str());
+    if (currentTimeMs > state.prevEventTimeStampMs &&
+        currentTimeMs - state.prevEventTimeStampMs > static_cast<uint64_t>(state.eventIntervalMs)) {
+        if (eventMsg.pid != -1) {
+            HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "PID",
+                eventMsg.pid, "UID", eventMsg.uid, "BUNDLE_NAME", eventMsg.bundleName, "ABILITY_NAME",
+                eventMsg.abilityName, "MSG", eventMsg.msg);
+        } else {
+            HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, eventMsg.stringId, eventMsg.eventType, "MSG",
+                eventMsg.msg);
+        }
+        state.prevEventTimeStampMs = currentTimeMs;
+        RS_LOGD("RSEventManager::EventReport %{public}s success ", eventMsg.stringId.c_str());
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

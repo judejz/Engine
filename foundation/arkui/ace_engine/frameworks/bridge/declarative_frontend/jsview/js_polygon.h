@@ -23,6 +23,7 @@ namespace OHOS::Ace::Framework {
 
 class JSPolygon : public JSShapeAbstract {
     DECLARE_ACE_TYPE(JSPolygon, JSShapeAbstract);
+
 public:
     static void JSBind(BindingTarget globalObj);
     static void Create(const JSCallbackInfo& info);

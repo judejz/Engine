@@ -20,16 +20,18 @@ namespace panda::ecmascript {
 class JSThread;
 class JSObjectResizingStrategy {
 public:
-    static constexpr int PROPERTIES_GROW_SIZE = 4;
-    JSObjectResizingStrategy() = default;
-    virtual ~JSObjectResizingStrategy() = default;
-    virtual void UpdateGrowStep(JSThread *thread, uint32_t step = PROPERTIES_GROW_SIZE) = 0;
+  static constexpr int PROPERTIES_GROW_SIZE = 4;
+  JSObjectResizingStrategy() = default;
+  virtual ~JSObjectResizingStrategy() = default;
+  virtual void UpdateGrowStep(JSThread *thread,
+                              uint32_t step = PROPERTIES_GROW_SIZE) = 0;
 };
 
 class ThroughputJSObjectResizingStrategy : public JSObjectResizingStrategy {
 public:
-    virtual void UpdateGrowStep(JSThread *thread, uint32_t step = PROPERTIES_GROW_SIZE) override;
+  virtual void UpdateGrowStep(JSThread *thread,
+                              uint32_t step = PROPERTIES_GROW_SIZE) override;
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSOBJECT_RESIZING_STRATEGY_H
+#endif // ECMASCRIPT_JSOBJECT_RESIZING_STRATEGY_H

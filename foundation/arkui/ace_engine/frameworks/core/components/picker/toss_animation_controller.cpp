@@ -29,7 +29,6 @@ constexpr double ZERO_SPEED = 0.5;
 
 } // namespace
 
-
 void TossAnimationController::SetStart(double y)
 {
     if (toss_) {
@@ -118,8 +117,7 @@ double TossAnimationController::GetCurrentTime() const
 
     double sec = static_cast<double>(tv.tv_sec);
     double msec = static_cast<double>(tv.tv_usec / 1000.0); // usec / 1000 is msec
-    return (sec * 1000 + msec); // sec * 1000 is msec
+    return (sec * 1000 + msec);                             // sec * 1000 is msec
 }
 
 } // namespace OHOS::Ace
-

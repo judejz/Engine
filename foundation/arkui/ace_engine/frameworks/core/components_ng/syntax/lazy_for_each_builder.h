@@ -39,7 +39,7 @@
 namespace OHOS::Ace::NG {
 
 typedef struct OperationInfo {
-    OperationInfo():node(nullptr) {}
+    OperationInfo() : node(nullptr) {}
     int32_t changeCount = 0;
     int32_t fromDiffTo = 0;
     std::string key;
@@ -103,25 +103,25 @@ public:
     void RepairDatasetItems(std::map<int32_t, LazyForEachChild>& cachedTemp,
         std::map<int32_t, LazyForEachChild>& expiringTempItem_, std::map<int32_t, int32_t>& indexChangedMap);
 
-    void RepairMoveOrExchange(std::map<int32_t, LazyForEachChild>& expiringTempItem_,
-        OperationInfo& info, LazyForEachChild& child, int32_t index, int32_t changedIndex);
+    void RepairMoveOrExchange(std::map<int32_t, LazyForEachChild>& expiringTempItem_, OperationInfo& info,
+        LazyForEachChild& child, int32_t index, int32_t changedIndex);
 
     void CollectIndexChangedCount(std::map<int32_t, int32_t>& indexChangedMap);
 
     bool ClassifyOperation(V2::Operation& operation, int32_t& initialIndex,
         std::map<int32_t, LazyForEachChild>& cachedTemp, std::map<int32_t, LazyForEachChild>& expiringTemp);
-    
+
     bool ValidateIndex(int32_t index, const std::string& type);
 
     void OperateAdd(V2::Operation& operation, int32_t& initialIndex);
 
     void OperateDelete(V2::Operation& operation, int32_t& initialIndex);
 
-    void OperateMove(V2::Operation& operation, int32_t& initialIndex,
-        std::map<int32_t, LazyForEachChild>& cachedTemp, std::map<int32_t, LazyForEachChild>& expiringTemp);
+    void OperateMove(V2::Operation& operation, int32_t& initialIndex, std::map<int32_t, LazyForEachChild>& cachedTemp,
+        std::map<int32_t, LazyForEachChild>& expiringTemp);
 
-    void OperateChange(V2::Operation& operation, int32_t& initialIndex,
-        std::map<int32_t, LazyForEachChild>& cachedTemp, std::map<int32_t, LazyForEachChild>& expiringTemp);
+    void OperateChange(V2::Operation& operation, int32_t& initialIndex, std::map<int32_t, LazyForEachChild>& cachedTemp,
+        std::map<int32_t, LazyForEachChild>& expiringTemp);
 
     std::map<int32_t, LazyForEachChild>::iterator FindItem(int32_t index,
         std::map<int32_t, LazyForEachChild>& cachedTemp, std::map<int32_t, LazyForEachChild>& expiringTemp);
@@ -235,7 +235,7 @@ public:
         bool needBuild = false;
         for (auto& [index, node] : cachedItems_) {
             if ((index < count) && ((start <= end && start <= index && end >= index) ||
-                (start > end && (index <= end || index >= start)))) {
+                                       (start > end && (index <= end || index >= start)))) {
                 if (node.second) {
                     auto frameNode = AceType::DynamicCast<FrameNode>(node.second->GetFrameChildByIndex(0, true));
                     if (frameNode) {
@@ -339,8 +339,7 @@ public:
     {
         for (int32_t i = 1; i <= cacheCount_; i++) {
             if (isLoop_) {
-                if ((startIndex_ <= endIndex_ && endIndex_ + i < count) ||
-                    startIndex_ > endIndex_ + i) {
+                if ((startIndex_ <= endIndex_ && endIndex_ + i < count) || startIndex_ > endIndex_ + i) {
                     idleIndexes.emplace(endIndex_ + i);
                 } else if ((endIndex_ + i) % count < startIndex_) {
                     idleIndexes.emplace((endIndex_ + i) % count);
@@ -353,8 +352,7 @@ public:
         }
         for (int32_t i = 1; i <= cacheCount_; i++) {
             if (isLoop_) {
-                if ((startIndex_ <= endIndex_ && startIndex_ >= i) ||
-                    startIndex_ > endIndex_ + i) {
+                if ((startIndex_ <= endIndex_ && startIndex_ >= i) || startIndex_ > endIndex_ + i) {
                     idleIndexes.emplace(startIndex_ - i);
                 } else if ((startIndex_ - i + count) % count > endIndex_) {
                     idleIndexes.emplace((startIndex_ - i + count) % count);
@@ -367,8 +365,8 @@ public:
         }
     }
 
-    bool PreBuildByIndex(int32_t index, std::unordered_map<std::string, LazyForEachCacheChild>& cache,
-        int64_t deadline, const std::optional<LayoutConstraintF>& itemConstraint, bool canRunLongPredictTask)
+    bool PreBuildByIndex(int32_t index, std::unordered_map<std::string, LazyForEachCacheChild>& cache, int64_t deadline,
+        const std::optional<LayoutConstraintF>& itemConstraint, bool canRunLongPredictTask)
     {
         if (GetSysTimestamp() > deadline) {
             if (!DeleteExpiringItemImmediately()) {
@@ -418,8 +416,8 @@ public:
 
     bool PreBuild(int64_t deadline, const std::optional<LayoutConstraintF>& itemConstraint, bool canRunLongPredictTask);
 
-    void ProcessCachedIndex(std::unordered_map<std::string, LazyForEachCacheChild>& cache,
-        std::set<int32_t>& idleIndexes)
+    void ProcessCachedIndex(
+        std::unordered_map<std::string, LazyForEachCacheChild>& cache, std::set<int32_t>& idleIndexes)
     {
         auto expiringIter = expiringItem_.begin();
         while (expiringIter != expiringItem_.end()) {
@@ -586,6 +584,7 @@ public:
     }
 
     void GetAllItems(std::vector<UINode*>& items);
+
 protected:
     virtual int32_t OnGetTotalCount() = 0;
 
@@ -598,9 +597,8 @@ protected:
 
     virtual LazyForEachChild OnGetChildByIndex(
         int32_t index, std::unordered_map<std::string, LazyForEachCacheChild>& cachedItems) = 0;
-    
-    virtual LazyForEachChild OnGetChildByIndexNew(int32_t index,
-        std::map<int32_t, LazyForEachChild>& cachedItems,
+
+    virtual LazyForEachChild OnGetChildByIndexNew(int32_t index, std::map<int32_t, LazyForEachChild>& cachedItems,
         std::unordered_map<std::string, LazyForEachCacheChild>& expiringItems) = 0;
 
     virtual void OnExpandChildrenOnInitialInNG() = 0;
@@ -611,8 +609,8 @@ protected:
 
     virtual void NotifyDataAdded(size_t index) = 0;
 
-    virtual void KeepRemovedItemInCache(NG::LazyForEachChild node,
-        std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) = 0;
+    virtual void KeepRemovedItemInCache(
+        NG::LazyForEachChild node, std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) = 0;
 
 private:
     void RecycleItemsOutOfBoundary();
@@ -623,12 +621,8 @@ private:
     std::list<std::pair<std::string, RefPtr<UINode>>> nodeList_;
     std::map<int32_t, OperationInfo> operationList_;
     enum class OP { ADD, DEL, CHANGE, MOVE, EXCHANGE, RELOAD };
-    std::map<std::string, OP> operationTypeMap = {{"add", OP::ADD},
-        {"delete", OP::DEL},
-        {"change", OP::CHANGE},
-        {"move", OP::MOVE},
-        {"exchange", OP::EXCHANGE},
-        {"reload", OP::RELOAD}};
+    std::map<std::string, OP> operationTypeMap = { { "add", OP::ADD }, { "delete", OP::DEL }, { "change", OP::CHANGE },
+        { "move", OP::MOVE }, { "exchange", OP::EXCHANGE }, { "reload", OP::RELOAD } };
     std::list<int32_t> outOfBoundaryNodes_;
     std::optional<std::pair<int32_t, int32_t>> moveFromTo_;
 

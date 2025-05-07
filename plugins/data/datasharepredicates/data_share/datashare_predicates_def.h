@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-
 #ifndef DATASHARE_PREDICATES_DEF_H
 #define DATASHARE_PREDICATES_DEF_H
 
 #include <string>
 #include <vector>
+
 #include "datashare_predicates_object.h"
 #include "datashare_predicates_objects.h"
 namespace OHOS {

@@ -26,27 +26,30 @@ namespace ACELite {
 
 class FetchModule final : public MemoryHeap {
 public:
-    ACE_DISALLOW_COPY_AND_MOVE(FetchModule);
+  ACE_DISALLOW_COPY_AND_MOVE(FetchModule);
 
-    FetchModule() = default;
+  FetchModule() = default;
 
-    ~FetchModule() = default;
+  ~FetchModule() = default;
 
-    static JSIValue StringToArrayBuffer(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
+  static JSIValue StringToArrayBuffer(const JSIValue thisVal,
+                                      const JSIValue *args, uint8_t argsNum);
 
-    static JSIValue Fetch(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
+  static JSIValue Fetch(const JSIValue thisVal, const JSIValue *args,
+                        uint8_t argsNum);
 
 public:
-    static const char *const HTTP_API_KEY_FETCH;
-    static const char *const HTTP_API_KEY_STRING_TO_ARRAY_BUFFER;
+  static const char *const HTTP_API_KEY_FETCH;
+  static const char *const HTTP_API_KEY_STRING_TO_ARRAY_BUFFER;
 
 private:
-    static bool JsObjectToRequestData(JSIValue options, RequestData *req);
-    static void GetNameValue(JSIValue nv, std::map<std::string, std::string> &map);
-    static void GetRequestBody(JSIValue options, RequestData *requestData);
-    static void ParseExtraData(JSIValue options, RequestData *requestData);
-    static std::string GetMethodFromOptions(JSIValue options);
-    static std::string GetResponseTypeFromOptions(JSIValue options);
+  static bool JsObjectToRequestData(JSIValue options, RequestData *req);
+  static void GetNameValue(JSIValue nv,
+                           std::map<std::string, std::string> &map);
+  static void GetRequestBody(JSIValue options, RequestData *requestData);
+  static void ParseExtraData(JSIValue options, RequestData *requestData);
+  static std::string GetMethodFromOptions(JSIValue options);
+  static std::string GetResponseTypeFromOptions(JSIValue options);
 };
 } // namespace ACELite
 } // namespace OHOS

@@ -58,6 +58,7 @@ public:
     explicit WebGLTransformFeedback() : transformFeedback_(0) {};
     WebGLTransformFeedback(napi_env env, napi_value exports) : NExporter(env, exports), transformFeedback_(0) {};
     ~WebGLTransformFeedback() {};
+
 private:
     uint32_t transformFeedback_;
     GLenum target_ { 0 };

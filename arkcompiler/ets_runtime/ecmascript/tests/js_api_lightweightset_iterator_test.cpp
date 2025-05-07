@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "ecmascript/js_api/js_api_lightweightset.h"
 #include "ecmascript/containers/containers_private.h"
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_api/js_api_lightweightset.h"
 #include "ecmascript/js_api/js_api_lightweightset_iterator.h"
 #include "ecmascript/js_function.h"
 #include "ecmascript/js_handle.h"
@@ -33,10 +33,9 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class JSAPILightWeightSetIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPILightWeightSet *CreateLightWeightSet()
-    {
-        return EcmaContainerCommon::CreateLightWeightSet(thread);
-    }
+  JSAPILightWeightSet *CreateLightWeightSet() {
+    return EcmaContainerCommon::CreateLightWeightSet(thread);
+  }
 };
 
 /**
@@ -46,37 +45,46 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPILightWeightSetIteratorTest, SpecailReturnOfNextCreateLightWeightSetIterator)
-{
-    JSHandle<JSAPILightWeightSet> jsLightWeightSet(thread, CreateLightWeightSet());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPILightWeightSetIterator> lightWeightSetIterator = factory->NewJSAPILightWeightSetIterator(
-        jsLightWeightSet, IterationKind::KEY);
-    lightWeightSetIterator->SetIteratedLightWeightSet(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPILightWeightSetIteratorTest,
+            SpecailReturnOfNextCreateLightWeightSetIterator) {
+  JSHandle<JSAPILightWeightSet> jsLightWeightSet(thread,
+                                                 CreateLightWeightSet());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPILightWeightSetIterator> lightWeightSetIterator =
+      factory->NewJSAPILightWeightSetIterator(jsLightWeightSet,
+                                              IterationKind::KEY);
+  lightWeightSetIterator->SetIteratedLightWeightSet(thread,
+                                                    JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPILightWeightSetIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result =
+        JSAPILightWeightSetIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(lightWeightSetIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(lightWeightSetIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPILightWeightSetIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result =
+        JSAPILightWeightSetIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 }
-}  // namespace panda::test
+} // namespace panda::test

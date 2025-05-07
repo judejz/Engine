@@ -26,26 +26,24 @@ using namespace panda::ecmascript;
 #endif
 
 namespace OHOS {
-void JSValueRefIntegerValueFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<JSValueRef> globalObject = NumberRef::New(vm, 0xffffffffffff);
-    int64_t i64 = globalObject->IntegerValue(vm);
-    UNUSED(i64);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIntegerValueFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<JSValueRef> globalObject = NumberRef::New(vm, 0xffffffffffff);
+  int64_t i64 = globalObject->IntegerValue(vm);
+  UNUSED(i64);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIntegerValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIntegerValueFuzzTest(data, size);
+  return 0;
 }

@@ -14,10 +14,13 @@
  */
 
 #include "rs_vsync_client_ohos.h"
+
 #include <string>
+
+#include "sandbox_utils.h"
+
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
-#include "sandbox_utils.h"
 
 namespace OHOS {
 namespace Rosen {

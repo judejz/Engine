@@ -21,35 +21,26 @@
 namespace OHOS {
 namespace ImagePlugin {
 enum class OutputStreamType : int32_t {
-    UNKNOWN = 0,
-    BUFFER_PACKER = 1,
-    FILE_PACKER = 2,
-    OSTREAM_PACKER = 3,
+  UNKNOWN = 0,
+  BUFFER_PACKER = 1,
+  FILE_PACKER = 2,
+  OSTREAM_PACKER = 3,
 };
 
 class OutputDataStream {
 public:
-    virtual ~OutputDataStream() {}
-    virtual bool Write(const uint8_t *buffer, uint32_t size) = 0;
-    virtual void Flush() {}
-    // False means no limit, true needs return act capicity by size
-    virtual bool GetCapicity(size_t &size)
-    {
-        return false;
-    }
-    virtual bool GetCurrentSize(size_t &size)
-    {
-        return false;
-    }
+  virtual ~OutputDataStream() {}
+  virtual bool Write(const uint8_t *buffer, uint32_t size) = 0;
+  virtual void Flush() {}
+  // False means no limit, true needs return act capicity by size
+  virtual bool GetCapicity(size_t &size) { return false; }
+  virtual bool GetCurrentSize(size_t &size) { return false; }
 
-    virtual uint8_t* GetAddr() const
-    {
-        return nullptr;
-    }
+  virtual uint8_t *GetAddr() const { return nullptr; }
 
-    virtual void SetOffset(uint32_t offset) {}
+  virtual void SetOffset(uint32_t offset) {}
 
-    virtual OutputStreamType GetType() { return OutputStreamType::UNKNOWN; }
+  virtual OutputStreamType GetType() { return OutputStreamType::UNKNOWN; }
 };
 } // namespace ImagePlugin
 } // namespace OHOS

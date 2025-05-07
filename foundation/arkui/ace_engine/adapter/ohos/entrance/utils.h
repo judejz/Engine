@@ -18,15 +18,15 @@
 
 #include <string>
 
-#include "base/log/log.h"
 #include "base/geometry/rect.h"
+#include "base/log/log.h"
 #include "core/common/asset_manager_impl.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
 namespace OHOS::Rosen {
-    class AvoidArea;
-    struct DMRect;
-}
+class AvoidArea;
+struct DMRect;
+} // namespace OHOS::Rosen
 namespace OHOS::Ace {
 
 std::string GetStringFromFile(const std::string& packagePathStr, const std::string& fileName);

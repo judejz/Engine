@@ -55,10 +55,8 @@ public:
     MOCK_METHOD1(GetLineMetrics, TextLineMetrics(size_t lineNumber));
     MOCK_METHOD1(GetGlyphPositionAtCoordinate, PositionWithAffinity(const Offset& offset));
     MOCK_METHOD2(GetGlyphIndexByCoordinate, int32_t(const Offset& offset, bool isSelectionPos));
-    MOCK_METHOD3(ComputeOffsetForCaretDownstream, bool(int32_t extent, CaretMetricsF& result,
-        bool needLineHighest));
-    MOCK_METHOD3(ComputeOffsetForCaretUpstream, bool(int32_t extent, CaretMetricsF& result,
-        bool needLineHighest));
+    MOCK_METHOD3(ComputeOffsetForCaretDownstream, bool(int32_t extent, CaretMetricsF& result, bool needLineHighest));
+    MOCK_METHOD3(ComputeOffsetForCaretUpstream, bool(int32_t extent, CaretMetricsF& result, bool needLineHighest));
     MOCK_METHOD3(GetRectsForRange, void(int32_t start, int32_t end, std::vector<RectF>& selectedRects));
     MOCK_METHOD3(GetTightRectsForRange, void(int32_t start, int32_t end, std::vector<RectF>& selectedRects));
     MOCK_METHOD3(Paint, void(RSCanvas& canvas, float x, float y));
@@ -84,7 +82,7 @@ public:
         LineMetrics lineMetrics;
         return lineMetrics;
     }
-    
+
     bool GetLineMetricsByCoordinate(const Offset& offset, LineMetrics& lineMetrics) override
     {
         return true;

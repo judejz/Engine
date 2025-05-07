@@ -14,71 +14,65 @@
  */
 
 #include "playerseek_fuzzer.h"
-#include <iostream>
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
+#include "media_errors.h"
+#include "string_ex.h"
 #include "ui/rs_surface_node.h"
 #include "window_option.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-PlayerSeekFuzzer::PlayerSeekFuzzer()
-{
-}
+PlayerSeekFuzzer::PlayerSeekFuzzer() {}
 
-PlayerSeekFuzzer::~PlayerSeekFuzzer()
-{
-}
+PlayerSeekFuzzer::~PlayerSeekFuzzer() {}
 
 namespace OHOS {
 namespace Media {
-bool PlayerSeekFuzzer::FuzzSeek(uint8_t* data, size_t size)
-{
-    player_ = OHOS::Media::PlayerFactory::CreatePlayer();
-    if (player_ == nullptr) {
-        cout << "player_ is null" << endl;
-        return false;
-    }
-    std::shared_ptr<TestPlayerCallback> cb = std::make_shared<TestPlayerCallback>();
-    int32_t ret = player_->SetPlayerCallback(cb);
-    if (ret != 0) {
-        cout << "SetPlayerCallback fail" << endl;
-    }
-    const string path = "/data/test/media/H264_AAC.mp4";
-    SetFdSource(path);
-    sptr<Surface> producerSurface = nullptr;
-    producerSurface = GetVideoSurface();
-    player_->SetVideoSurface(producerSurface);
-    player_->PrepareAsync();
+bool PlayerSeekFuzzer::FuzzSeek(uint8_t *data, size_t size) {
+  player_ = OHOS::Media::PlayerFactory::CreatePlayer();
+  if (player_ == nullptr) {
+    cout << "player_ is null" << endl;
+    return false;
+  }
+  std::shared_ptr<TestPlayerCallback> cb =
+      std::make_shared<TestPlayerCallback>();
+  int32_t ret = player_->SetPlayerCallback(cb);
+  if (ret != 0) {
+    cout << "SetPlayerCallback fail" << endl;
+  }
+  const string path = "/data/test/media/H264_AAC.mp4";
+  SetFdSource(path);
+  sptr<Surface> producerSurface = nullptr;
+  producerSurface = GetVideoSurface();
+  player_->SetVideoSurface(producerSurface);
+  player_->PrepareAsync();
+  sleep(1);
+  player_->Play();
+  if (size >= sizeof(int32_t)) {
+    int32_t data_ = *reinterpret_cast<int32_t *>(data);
+    player_->Seek(data_, SEEK_NEXT_SYNC);
     sleep(1);
-    player_->Play();
-    if (size >= sizeof(int32_t)) {
-        int32_t data_ = *reinterpret_cast<int32_t *>(data);
-        player_->Seek(data_, SEEK_NEXT_SYNC);
-        sleep(1);
-    }
-    player_->Release();
-    return true;
+  }
+  player_->Release();
+  return true;
 }
-}
+} // namespace Media
 
-bool FuzzPlayerSeek(uint8_t* data, size_t size)
-{
-    auto player = std::make_unique<PlayerSeekFuzzer>();
-    if (player == nullptr) {
-        return true;
-    }
-    return player->FuzzSeek(data, size);
+bool FuzzPlayerSeek(uint8_t *data, size_t size) {
+  auto player = std::make_unique<PlayerSeekFuzzer>();
+  if (player == nullptr) {
+    return true;
+  }
+  return player->FuzzSeek(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    FuzzPlayerSeek(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  FuzzPlayerSeek(data, size);
+  return 0;
 }

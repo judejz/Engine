@@ -16,30 +16,30 @@
 #include "ecmascript/byte_array.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
-#include "ecmascript/tests/test_helper.h"
 #include "ecmascript/js_dataview.h"
-
+#include "ecmascript/tests/test_helper.h"
 
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class ByteArrayTest : public BaseTestWithScope<false> {
-};
+class ByteArrayTest : public BaseTestWithScope<false> {};
 
 /**
  * @tc.name: ComputeSize / GetData
- * @tc.desc: Compute the bytesize of bytearray in memory and get the pointer of Onheap data.
+ * @tc.desc: Compute the bytesize of bytearray in memory and get the pointer of
+ * Onheap data.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(ByteArrayTest, ComputeSizeAndGetData)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<ByteArray> byteArray = factory->NewByteArray(5, 8);
-    EXPECT_EQ(ByteArray::ComputeSize(8, 0), 16U);
-    EXPECT_EQ(ByteArray::ComputeSize(16, 4), 80U);
-    uintptr_t dataPointer = reinterpret_cast<uintptr_t>(byteArray.GetTaggedValue().GetTaggedObject()) + 32;
-    EXPECT_EQ(byteArray->GetData(2), reinterpret_cast<void *>(dataPointer));
+HWTEST_F_L0(ByteArrayTest, ComputeSizeAndGetData) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<ByteArray> byteArray = factory->NewByteArray(5, 8);
+  EXPECT_EQ(ByteArray::ComputeSize(8, 0), 16U);
+  EXPECT_EQ(ByteArray::ComputeSize(16, 4), 80U);
+  uintptr_t dataPointer = reinterpret_cast<uintptr_t>(
+                              byteArray.GetTaggedValue().GetTaggedObject()) +
+                          32;
+  EXPECT_EQ(byteArray->GetData(2), reinterpret_cast<void *>(dataPointer));
 }
 
 /**
@@ -48,13 +48,13 @@ HWTEST_F_L0(ByteArrayTest, ComputeSizeAndGetData)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(ByteArrayTest, SetAndGet)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    uint32_t value = 4294967295;
-    JSTaggedType val = JSTaggedValue(value).GetRawData();
-    JSHandle<ByteArray> byteArray = factory->NewByteArray(3, sizeof(value));
-    byteArray->Set(thread, 1, DataViewType::UINT32, val, 2);
-    EXPECT_EQ(byteArray->Get(thread, 1, DataViewType::UINT32, 2), JSTaggedValue(value));
+HWTEST_F_L0(ByteArrayTest, SetAndGet) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  uint32_t value = 4294967295;
+  JSTaggedType val = JSTaggedValue(value).GetRawData();
+  JSHandle<ByteArray> byteArray = factory->NewByteArray(3, sizeof(value));
+  byteArray->Set(thread, 1, DataViewType::UINT32, val, 2);
+  EXPECT_EQ(byteArray->Get(thread, 1, DataViewType::UINT32, 2),
+            JSTaggedValue(value));
 }
-}  // namespace panda::ecmascript
+} // namespace panda::test

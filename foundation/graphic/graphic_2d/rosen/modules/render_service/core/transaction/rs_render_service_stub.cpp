@@ -21,8 +21,7 @@ namespace OHOS {
 namespace Rosen {
 class RSConnectionTokenProxy : public IRemoteProxy<RSIConnectionToken> {
 public:
-    explicit RSConnectionTokenProxy(const sptr<IRemoteObject>& impl)
-        : IRemoteProxy<RSIConnectionToken>(impl) {}
+    explicit RSConnectionTokenProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<RSIConnectionToken>(impl) {}
     virtual ~RSConnectionTokenProxy() noexcept = default;
 
 private:
@@ -36,7 +35,8 @@ int RSRenderServiceStub::OnRemoteRequest(
     auto accessCount = securityUtils_.GetCodeAccessCounter(code);
     if (!securityManager_.IsAccessTimesRestricted(code, accessCount)) {
         RS_LOGE("RSRenderServiceStub::OnRemoteRequest This Function[ID=%{public}u] invoke times:%{public}d"
-            "by pid[%{public}d]", code, accessCount, GetCallingPid());
+                "by pid[%{public}d]",
+            code, accessCount, GetCallingPid());
         return ERR_INVALID_STATE;
     }
 #endif
@@ -76,7 +76,7 @@ int RSRenderServiceStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSRenderServiceStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSRenderServiceStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIRenderServiceInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

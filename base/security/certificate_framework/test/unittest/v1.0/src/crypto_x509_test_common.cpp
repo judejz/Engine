@@ -19,6 +19,7 @@
 #include <openssl/x509v3.h>
 
 #include "cert_crl_common.h"
+#include "certificate_openssl_class.h"
 #include "certificate_openssl_common.h"
 #include "cf_blob.h"
 #include "cf_log.h"
@@ -27,7 +28,6 @@
 #include "securec.h"
 #include "x509_certificate.h"
 #include "x509_certificate_openssl.h"
-#include "certificate_openssl_class.h"
 
 #define CONSTRUCT_CERTPOLICY_DATA_SIZE 1
 
@@ -46,15 +46,11 @@ Certificate:
         Version: 3 (0x2)
         Serial Number: 272 (0x110)
         Signature Algorithm: sha256WithRSAEncryption
-        Issuer: C = CN, ST = BJ, L = BJ, O = HD, OU = dev, CN = ca, emailAddress = ca@cryptoframework.com
-        Validity
-            Not Before: Aug 19 12:49:06 2022 GMT
-            Not After : Aug 16 12:49:06 2032 GMT
-        Subject: C = CN, ST = BJ, L = BJ, O = HD, OU = dev, CN = ca, emailAddress = ca@cryptoframework.com
-        Subject Public Key Info:
-            Public Key Algorithm: rsaEncryption
-                RSA Public-Key: (2048 bit)
-                Modulus:
+        Issuer: C = CN, ST = BJ, L = BJ, O = HD, OU = dev, CN = ca, emailAddress
+= ca@cryptoframework.com Validity Not Before: Aug 19 12:49:06 2022 GMT Not After
+: Aug 16 12:49:06 2032 GMT Subject: C = CN, ST = BJ, L = BJ, O = HD, OU = dev,
+CN = ca, emailAddress = ca@cryptoframework.com Subject Public Key Info: Public
+Key Algorithm: rsaEncryption RSA Public-Key: (2048 bit) Modulus:
                     00:9f:29:d0:85:84:ed:6c:30:6e:d0:13:83:e0:1b:
                     61:08:f7:dd:63:41:06:4b:54:fb:f0:15:7f:e4:e5:
                     d5:a0:1a:e1:33:9e:5b:6f:d9:01:17:38:b1:dc:0b:
@@ -111,14 +107,16 @@ Certificate:
 const int g_testSelfSignedCaCertSize = sizeof(g_testSelfSignedCaCert);
 
 const int g_testSubjectAndIssuerNameDerDataSize =
-    sizeof(g_testSubjectAndIssuerNameDerData) / sizeof(g_testSubjectAndIssuerNameDerData[0]);
+    sizeof(g_testSubjectAndIssuerNameDerData) /
+    sizeof(g_testSubjectAndIssuerNameDerData[0]);
 
 const int g_testPublicKeyDerDataSize = sizeof(g_testPublicKeyDerData);
 
 const int g_crlDerDataSize = sizeof(g_crlDerData);
 
 const int g_testCrlSubAndIssNameDerDataSize =
-    sizeof(g_testCrlSubAndIssNameDerData) / sizeof(g_testCrlSubAndIssNameDerData[0]);
+    sizeof(g_testCrlSubAndIssNameDerData) /
+    sizeof(g_testCrlSubAndIssNameDerData[0]);
 
 const int g_testErrorCertSize = sizeof(g_testErrorCert);
 
@@ -134,310 +132,334 @@ const int g_testCrlWhichEntryWithExtSize = sizeof(g_testCrlWhichEntryWithExt);
 
 const int g_testCertChainPemSize = sizeof(g_testCertChainPem) / sizeof(char);
 
-const int g_testCertChainPem163Size = sizeof(g_testCertChainPem163) / sizeof(char);
+const int g_testCertChainPem163Size =
+    sizeof(g_testCertChainPem163) / sizeof(char);
 
-const int g_testOcspResponderCertSize = sizeof(g_testOcspResponderCert) / sizeof(char);
+const int g_testOcspResponderCertSize =
+    sizeof(g_testOcspResponderCert) / sizeof(char);
 
-const int g_testCertChainPemMidSize = sizeof(g_testCertChainPemMid) / sizeof(char);
+const int g_testCertChainPemMidSize =
+    sizeof(g_testCertChainPemMid) / sizeof(char);
 
-const int g_testCertChainPemMidCRLSize = sizeof(g_testCertChainPemMidCRL) / sizeof(char);
+const int g_testCertChainPemMidCRLSize =
+    sizeof(g_testCertChainPemMidCRL) / sizeof(char);
 
-const int g_testCertChainPemRootSize = sizeof(g_testCertChainPemRoot) / sizeof(char);
+const int g_testCertChainPemRootSize =
+    sizeof(g_testCertChainPemRoot) / sizeof(char);
 
-const int g_testCertChainPemRoot163Size = sizeof(g_testCertChainPemRoot163) / sizeof(char);
+const int g_testCertChainPemRoot163Size =
+    sizeof(g_testCertChainPemRoot163) / sizeof(char);
 
-const int g_testCertChainPemNoRootSize = sizeof(g_testCertChainPemNoRoot) / sizeof(char);
+const int g_testCertChainPemNoRootSize =
+    sizeof(g_testCertChainPemNoRoot) / sizeof(char);
 
-const int g_testCertChainPemNoRootHasPubKeySize = sizeof(g_testCertChainPemNoRootHasPubKey) / sizeof(char);
+const int g_testCertChainPemNoRootHasPubKeySize =
+    sizeof(g_testCertChainPemNoRootHasPubKey) / sizeof(char);
 
-const int g_testCertChainPemNoRootLastSize = sizeof(g_testCertChainPemNoRootLast) / sizeof(char);
+const int g_testCertChainPemNoRootLastSize =
+    sizeof(g_testCertChainPemNoRootLast) / sizeof(char);
 
-const int g_testChainDataP7bSize = sizeof(g_testChainDataP7b) / sizeof(g_testChainDataP7b[0]);
+const int g_testChainDataP7bSize =
+    sizeof(g_testChainDataP7b) / sizeof(g_testChainDataP7b[0]);
 
-const int g_testChainDataDerSize = sizeof(g_testChainDataDer) / sizeof(g_testChainDataDer[0]);
+const int g_testChainDataDerSize =
+    sizeof(g_testChainDataDer) / sizeof(g_testChainDataDer[0]);
 
 const int g_testChainPubkeyPemRootDataSize =
-    sizeof(g_testChainPubkeyPemRootData) / sizeof(g_testChainPubkeyPemRootData[0]);
+    sizeof(g_testChainPubkeyPemRootData) /
+    sizeof(g_testChainPubkeyPemRootData[0]);
 
 const int g_testChainPubkeyPemRootHasPubKeySize =
-    sizeof(g_testChainPubkeyPemRootHasPubKey) / sizeof(g_testChainPubkeyPemRootHasPubKey[0]);
+    sizeof(g_testChainPubkeyPemRootHasPubKey) /
+    sizeof(g_testChainPubkeyPemRootHasPubKey[0]);
 
 const int g_testChainSubjectPemRootDataSize =
-    sizeof(g_testChainSubjectPemRootData) / sizeof(g_testChainSubjectPemRootData[0]);
+    sizeof(g_testChainSubjectPemRootData) /
+    sizeof(g_testChainSubjectPemRootData[0]);
 
 const int g_testChainSubjectPemOtherSubjectDataSize =
-    sizeof(g_testChainSubjectPemOtherSubjectData) / sizeof(g_testChainSubjectPemOtherSubjectData[0]);
+    sizeof(g_testChainSubjectPemOtherSubjectData) /
+    sizeof(g_testChainSubjectPemOtherSubjectData[0]);
 
 const int g_testIssuerCertSize = sizeof(g_testIssuerCert);
 
-const int g_testCertChainPemDisorderSize = sizeof(g_testCertChainPemDisorder) / sizeof(char);
+const int g_testCertChainPemDisorderSize =
+    sizeof(g_testCertChainPemDisorder) / sizeof(char);
 
 const int g_testChainPubkeyPemNoRootLastSize =
-    sizeof(g_testChainPubkeyPemNoRootLast) / sizeof(g_testChainPubkeyPemNoRootLast[0]);
+    sizeof(g_testChainPubkeyPemNoRootLast) /
+    sizeof(g_testChainPubkeyPemNoRootLast[0]);
 
 const int g_testChainSubjectPemNoRootLastUpSize =
-    sizeof(g_testChainSubjectPemNoRootLastUp) / sizeof(g_testChainSubjectPemNoRootLastUp[0]);
+    sizeof(g_testChainSubjectPemNoRootLastUp) /
+    sizeof(g_testChainSubjectPemNoRootLastUp[0]);
 
 const int g_testChainPubkeyPemNoRootLastUpSize =
-    sizeof(g_testChainPubkeyPemNoRootLastUp) / sizeof(g_testChainPubkeyPemNoRootLastUp[0]);
+    sizeof(g_testChainPubkeyPemNoRootLastUp) /
+    sizeof(g_testChainPubkeyPemNoRootLastUp[0]);
 
 const int g_testChainSubjectPemNoRootLastSize =
-    sizeof(g_testChainSubjectPemNoRootLast) / sizeof(g_testChainSubjectPemNoRootLast[0]);
+    sizeof(g_testChainSubjectPemNoRootLast) /
+    sizeof(g_testChainSubjectPemNoRootLast[0]);
 
-const CfEncodingBlob g_crlDerInStream = { const_cast<uint8_t *>(g_crlDerData), sizeof(g_crlDerData), CF_FORMAT_DER };
+const CfEncodingBlob g_crlDerInStream = {const_cast<uint8_t *>(g_crlDerData),
+                                         sizeof(g_crlDerData), CF_FORMAT_DER};
 
-const CfEncodingBlob g_invalidCrlDerInStream = { const_cast<uint8_t *>(g_crlDerData), sizeof(g_crlDerData),
-    (enum CfEncodingFormat)(-1) };
+const CfEncodingBlob g_invalidCrlDerInStream = {
+    const_cast<uint8_t *>(g_crlDerData), sizeof(g_crlDerData),
+    (enum CfEncodingFormat)(-1)};
 
-const CfEncodingBlob g_inStreamCrl = { reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrl)), sizeof(g_testCrl),
-    CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamCrl = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrl)),
+    sizeof(g_testCrl), CF_FORMAT_PEM};
 
 const CfEncodingBlob g_crlWithoutExtPemInStream = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrlWithoutExts)), sizeof(g_testCrlWithoutExts), CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrlWithoutExts)),
+    sizeof(g_testCrlWithoutExts), CF_FORMAT_PEM};
 
-const CfEncodingBlob g_crlWithBignumSerialInStream = { reinterpret_cast<uint8_t *>(
-                                                           const_cast<char *>(g_testCrlWithBignumSerial)),
-    sizeof(g_testCrlWithBignumSerial), CF_FORMAT_PEM };
+const CfEncodingBlob g_crlWithBignumSerialInStream = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrlWithBignumSerial)),
+    sizeof(g_testCrlWithBignumSerial), CF_FORMAT_PEM};
 
-const CfEncodingBlob g_crlWhichEntryWithExtInStream = { reinterpret_cast<uint8_t *>(
-                                                            const_cast<char *>(g_testCrlWhichEntryWithExt)),
-    sizeof(g_testCrlWhichEntryWithExt), CF_FORMAT_PEM };
+const CfEncodingBlob g_crlWhichEntryWithExtInStream = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCrlWhichEntryWithExt)),
+    sizeof(g_testCrlWhichEntryWithExt), CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamCert = { reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCert)), sizeof(g_testCert),
-    CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamCert = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCert)),
+    sizeof(g_testCert), CF_FORMAT_PEM};
 
 const CfEncodingBlob g_inStreamSelfSignedCaCert = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testSelfSignedCaCert)), g_testSelfSignedCaCertSize, CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testSelfSignedCaCert)),
+    g_testSelfSignedCaCertSize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamIssuerCert = { reinterpret_cast<uint8_t *>(const_cast<char *>(g_testIssuerCert)),
-    sizeof(g_testIssuerCert), CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamIssuerCert = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testIssuerCert)),
+    sizeof(g_testIssuerCert), CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainDataP7b = { const_cast<uint8_t *>(g_testChainDataP7b), g_testChainDataP7bSize,
-    CF_FORMAT_PKCS7 };
+const CfEncodingBlob g_inStreamChainDataP7b = {
+    const_cast<uint8_t *>(g_testChainDataP7b), g_testChainDataP7bSize,
+    CF_FORMAT_PKCS7};
 
-const CfEncodingBlob g_inStreamChainDataDer = { const_cast<uint8_t *>(g_testChainDataDer), g_testChainDataDerSize,
-    CF_FORMAT_DER };
+const CfEncodingBlob g_inStreamChainDataDer = {
+    const_cast<uint8_t *>(g_testChainDataDer), g_testChainDataDerSize,
+    CF_FORMAT_DER};
 
-const CfEncodingBlob g_inStreamChainDataPem = { reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPem)),
-    g_testCertChainPemSize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainDataPem = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPem)),
+    g_testCertChainPemSize, CF_FORMAT_PEM};
 
 const CfEncodingBlob g_inStreamChainDataPem163 = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPem163)), g_testCertChainPem163Size, CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPem163)),
+    g_testCertChainPem163Size, CF_FORMAT_PEM};
 
 const CfEncodingBlob g_inStreamOcspResponderCert = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testOcspResponderCert)), g_testOcspResponderCertSize, CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testOcspResponderCert)),
+    g_testOcspResponderCertSize, CF_FORMAT_PEM};
 
 const CfEncodingBlob g_inStreamChainDataPemMid = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemMid)), g_testCertChainPemMidSize, CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemMid)),
+    g_testCertChainPemMidSize, CF_FORMAT_PEM};
 
 const CfEncodingBlob g_inStreamChainDataPemRoot = {
-    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemRoot)), g_testCertChainPemRootSize, CF_FORMAT_PEM
-};
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemRoot)),
+    g_testCertChainPemRootSize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainDataPemRoot163 = { reinterpret_cast<uint8_t *>(
-                                                           const_cast<char *>(g_testCertChainPemRoot163)),
-    g_testCertChainPemRoot163Size, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainDataPemRoot163 = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemRoot163)),
+    g_testCertChainPemRoot163Size, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainDataPemNoRoot = { reinterpret_cast<uint8_t *>(
-                                                          const_cast<char *>(g_testCertChainPemNoRoot)),
-    g_testCertChainPemNoRootSize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainDataPemNoRoot = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemNoRoot)),
+    g_testCertChainPemNoRootSize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainDataPemMidCRL = { reinterpret_cast<uint8_t *>(
-                                                          const_cast<char *>(g_testCertChainPemMidCRL)),
-    g_testCertChainPemMidCRLSize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainDataPemMidCRL = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemMidCRL)),
+    g_testCertChainPemMidCRLSize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainPemNoRootHasPubKey = { reinterpret_cast<uint8_t *>(
-                                                               const_cast<char *>(g_testCertChainPemNoRootHasPubKey)),
-    g_testCertChainPemNoRootHasPubKeySize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainPemNoRootHasPubKey = {
+    reinterpret_cast<uint8_t *>(
+        const_cast<char *>(g_testCertChainPemNoRootHasPubKey)),
+    g_testCertChainPemNoRootHasPubKeySize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainPemNoRootLast = { reinterpret_cast<uint8_t *>(
-                                                          const_cast<char *>(g_testCertChainPemNoRootLast)),
-    g_testCertChainPemNoRootLastSize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainPemNoRootLast = {
+    reinterpret_cast<uint8_t *>(
+        const_cast<char *>(g_testCertChainPemNoRootLast)),
+    g_testCertChainPemNoRootLastSize, CF_FORMAT_PEM};
 
-const CfEncodingBlob g_inStreamChainDataPemDisorder = { reinterpret_cast<uint8_t *>(
-                                                            const_cast<char *>(g_testCertChainPemDisorder)),
-    g_testCertChainPemDisorderSize, CF_FORMAT_PEM };
+const CfEncodingBlob g_inStreamChainDataPemDisorder = {
+    reinterpret_cast<uint8_t *>(const_cast<char *>(g_testCertChainPemDisorder)),
+    g_testCertChainPemDisorderSize, CF_FORMAT_PEM};
 
-const char *GetInvalidCertClass(void)
-{
-    return "INVALID_CERT_CLASS";
+const char *GetInvalidCertClass(void) { return "INVALID_CERT_CLASS"; }
+
+const char *GetInvalidCrlClass(void) { return "INVALID_CRL_CLASS"; }
+
+SubAltNameArray *ConstructSubAltNameArrayData() {
+  SubAltNameArray *newSANArr =
+      static_cast<SubAltNameArray *>(CfMalloc(sizeof(SubAltNameArray), 0));
+  if (newSANArr == nullptr) {
+    CF_LOG_E("Failed to allocate newSANArr memory!");
+    return nullptr;
+  }
+
+  newSANArr->count = TEST_SUBJECT_ALTERNATIVE_NAMES_SIZE;
+  newSANArr->data = static_cast<SubjectAlternaiveNameData *>(
+      CfMalloc(newSANArr->count * sizeof(SubjectAlternaiveNameData), 0));
+  if (newSANArr->data == nullptr) {
+    CF_LOG_E("Failed to allocate data memory!");
+    CfFree(newSANArr);
+    return nullptr;
+  }
+
+  for (uint32_t i = 0; i < newSANArr->count; i++) {
+    newSANArr->data[i].type = (CfGeneralNameType)GEN_DNS;
+    newSANArr->data[i].name.data =
+        const_cast<uint8_t *>(g_testSubjectAlternativeNames[i].data);
+    newSANArr->data[i].name.size = g_testSubjectAlternativeNames[i].size;
+  }
+
+  return newSANArr;
 }
 
-const char *GetInvalidCrlClass(void)
-{
-    return "INVALID_CRL_CLASS";
+CfArray *ConstructCertPolicyData() {
+  CfArray *newBlobArr = static_cast<CfArray *>(CfMalloc(sizeof(CfArray), 0));
+  if (newBlobArr == nullptr) {
+    CF_LOG_E("Failed to allocate newBlobArr memory!");
+    return nullptr;
+  }
+
+  newBlobArr->count = CONSTRUCT_CERTPOLICY_DATA_SIZE;
+  newBlobArr->format = CF_FORMAT_DER;
+  newBlobArr->data =
+      static_cast<CfBlob *>(CfMalloc(newBlobArr->count * sizeof(CfBlob), 0));
+  if (newBlobArr->data == nullptr) {
+    CF_LOG_E("Failed to allocate data memory!");
+    CfFree(newBlobArr);
+    return nullptr;
+  }
+
+  newBlobArr->data[0].data = const_cast<uint8_t *>(g_testCertPolicy);
+  newBlobArr->data[0].size = sizeof(g_testCertPolicy);
+
+  return newBlobArr;
 }
 
-SubAltNameArray *ConstructSubAltNameArrayData()
-{
-    SubAltNameArray *newSANArr = static_cast<SubAltNameArray *>(CfMalloc(sizeof(SubAltNameArray), 0));
-    if (newSANArr == nullptr) {
-        CF_LOG_E("Failed to allocate newSANArr memory!");
-        return nullptr;
-    }
+const char *GetValidCrlClass(void) { return X509_CRL_OPENSSL_CLASS; }
 
-    newSANArr->count = TEST_SUBJECT_ALTERNATIVE_NAMES_SIZE;
-    newSANArr->data =
-        static_cast<SubjectAlternaiveNameData *>(CfMalloc(newSANArr->count * sizeof(SubjectAlternaiveNameData), 0));
-    if (newSANArr->data == nullptr) {
-        CF_LOG_E("Failed to allocate data memory!");
-        CfFree(newSANArr);
-        return nullptr;
-    }
-
-    for (uint32_t i = 0; i < newSANArr->count; i++) {
-        newSANArr->data[i].type = (CfGeneralNameType)GEN_DNS;
-        newSANArr->data[i].name.data = const_cast<uint8_t *>(g_testSubjectAlternativeNames[i].data);
-        newSANArr->data[i].name.size = g_testSubjectAlternativeNames[i].size;
-    }
-
-    return newSANArr;
+const char *GetValidX509CertificateClass(void) {
+  return HCF_X509_CERTIFICATE_CLASS;
 }
 
-CfArray *ConstructCertPolicyData()
-{
-    CfArray *newBlobArr = static_cast<CfArray *>(CfMalloc(sizeof(CfArray), 0));
-    if (newBlobArr == nullptr) {
-        CF_LOG_E("Failed to allocate newBlobArr memory!");
-        return nullptr;
-    }
-
-    newBlobArr->count = CONSTRUCT_CERTPOLICY_DATA_SIZE;
-    newBlobArr->format = CF_FORMAT_DER;
-    newBlobArr->data = static_cast<CfBlob *>(CfMalloc(newBlobArr->count * sizeof(CfBlob), 0));
-    if (newBlobArr->data == nullptr) {
-        CF_LOG_E("Failed to allocate data memory!");
-        CfFree(newBlobArr);
-        return nullptr;
-    }
-
-    newBlobArr->data[0].data = const_cast<uint8_t *>(g_testCertPolicy);
-    newBlobArr->data[0].size = sizeof(g_testCertPolicy);
-
-    return newBlobArr;
+void FreeTrustAnchor(HcfX509TrustAnchor *&trustAnchor) {
+  if (trustAnchor == nullptr) {
+    return;
+  }
+  CfBlobFree(&trustAnchor->CAPubKey);
+  CfBlobFree(&trustAnchor->CASubject);
+  CfObjDestroy(trustAnchor->CACert);
+  trustAnchor->CACert = nullptr;
+  CfFree(trustAnchor);
+  trustAnchor = nullptr;
 }
 
-const char *GetValidCrlClass(void)
-{
-    return X509_CRL_OPENSSL_CLASS;
+void BuildAnchorArr(const CfEncodingBlob &certInStream,
+                    HcfX509TrustAnchorArray &trustAnchorArray) {
+  HcfX509TrustAnchor *anchor = static_cast<HcfX509TrustAnchor *>(
+      CfMalloc(sizeof(HcfX509TrustAnchor), 0));
+  ASSERT_NE(anchor, nullptr);
+
+  (void)HcfX509CertificateCreate(&certInStream, &anchor->CACert);
+  trustAnchorArray.data = static_cast<HcfX509TrustAnchor **>(
+      CfMalloc(1 * sizeof(HcfX509TrustAnchor *), 0));
+  ASSERT_NE(trustAnchorArray.data, nullptr);
+  trustAnchorArray.data[0] = anchor;
+  trustAnchorArray.count = 1;
 }
 
-const char *GetValidX509CertificateClass(void)
-{
-    return HCF_X509_CERTIFICATE_CLASS;
+void FreeTrustAnchorArr(HcfX509TrustAnchorArray &trustAnchorArray) {
+  for (uint32_t i = 0; i < trustAnchorArray.count; ++i) {
+    HcfX509TrustAnchor *anchor = trustAnchorArray.data[i];
+    FreeTrustAnchor(anchor);
+  }
+  CfFree(trustAnchorArray.data);
+  trustAnchorArray.data = nullptr;
+  trustAnchorArray.count = 0;
 }
 
-void FreeTrustAnchor(HcfX509TrustAnchor *&trustAnchor)
-{
-    if (trustAnchor == nullptr) {
-        return;
-    }
-    CfBlobFree(&trustAnchor->CAPubKey);
-    CfBlobFree(&trustAnchor->CASubject);
-    CfObjDestroy(trustAnchor->CACert);
-    trustAnchor->CACert = nullptr;
-    CfFree(trustAnchor);
-    trustAnchor = nullptr;
-}
+void BuildCollectionArr(const CfEncodingBlob *certInStream,
+                        const CfEncodingBlob *crlInStream,
+                        HcfCertCRLCollectionArray &certCRLCollections) {
+  CfResult ret = CF_SUCCESS;
+  HcfX509CertificateArray *certArray = nullptr;
+  if (certInStream != nullptr) {
+    certArray = static_cast<HcfX509CertificateArray *>(
+        CfMalloc(sizeof(HcfX509CertificateArray), 0));
+    ASSERT_NE(certArray, nullptr);
 
-void BuildAnchorArr(const CfEncodingBlob &certInStream, HcfX509TrustAnchorArray &trustAnchorArray)
-{
-    HcfX509TrustAnchor *anchor = static_cast<HcfX509TrustAnchor *>(CfMalloc(sizeof(HcfX509TrustAnchor), 0));
-    ASSERT_NE(anchor, nullptr);
+    HcfX509Certificate *x509CertObj = nullptr;
+    (void)HcfX509CertificateCreate(certInStream, &x509CertObj);
+    ASSERT_NE(x509CertObj, nullptr);
 
-    (void)HcfX509CertificateCreate(&certInStream, &anchor->CACert);
-    trustAnchorArray.data = static_cast<HcfX509TrustAnchor **>(CfMalloc(1 * sizeof(HcfX509TrustAnchor *), 0));
-    ASSERT_NE(trustAnchorArray.data, nullptr);
-    trustAnchorArray.data[0] = anchor;
-    trustAnchorArray.count = 1;
-}
+    certArray->data = static_cast<HcfX509Certificate **>(
+        CfMalloc(1 * sizeof(HcfX509Certificate *), 0));
+    ASSERT_NE(certArray->data, nullptr);
+    certArray->data[0] = x509CertObj;
+    certArray->count = 1;
+  }
 
-void FreeTrustAnchorArr(HcfX509TrustAnchorArray &trustAnchorArray)
-{
-    for (uint32_t i = 0; i < trustAnchorArray.count; ++i) {
-        HcfX509TrustAnchor *anchor = trustAnchorArray.data[i];
-        FreeTrustAnchor(anchor);
-    }
-    CfFree(trustAnchorArray.data);
-    trustAnchorArray.data = nullptr;
-    trustAnchorArray.count = 0;
-}
+  HcfX509CrlArray *crlArray = nullptr;
+  if (crlInStream != nullptr) {
+    crlArray =
+        static_cast<HcfX509CrlArray *>(CfMalloc(sizeof(HcfX509CrlArray), 0));
+    ASSERT_NE(crlArray, nullptr);
 
-void BuildCollectionArr(const CfEncodingBlob *certInStream, const CfEncodingBlob *crlInStream,
-    HcfCertCRLCollectionArray &certCRLCollections)
-{
-    CfResult ret = CF_SUCCESS;
-    HcfX509CertificateArray *certArray = nullptr;
-    if (certInStream != nullptr) {
-        certArray = static_cast<HcfX509CertificateArray *>(CfMalloc(sizeof(HcfX509CertificateArray), 0));
-        ASSERT_NE(certArray, nullptr);
-
-        HcfX509Certificate *x509CertObj = nullptr;
-        (void)HcfX509CertificateCreate(certInStream, &x509CertObj);
-        ASSERT_NE(x509CertObj, nullptr);
-
-        certArray->data = static_cast<HcfX509Certificate **>(CfMalloc(1 * sizeof(HcfX509Certificate *), 0));
-        ASSERT_NE(certArray->data, nullptr);
-        certArray->data[0] = x509CertObj;
-        certArray->count = 1;
-    }
-
-    HcfX509CrlArray *crlArray = nullptr;
-    if (crlInStream != nullptr) {
-        crlArray = static_cast<HcfX509CrlArray *>(CfMalloc(sizeof(HcfX509CrlArray), 0));
-        ASSERT_NE(crlArray, nullptr);
-
-        HcfX509Crl *x509Crl = nullptr;
-        ret = HcfX509CrlCreate(crlInStream, &x509Crl);
-        ASSERT_EQ(ret, CF_SUCCESS);
-        ASSERT_NE(x509Crl, nullptr);
-
-        crlArray->data = static_cast<HcfX509Crl **>(CfMalloc(1 * sizeof(HcfX509Crl *), 0));
-        ASSERT_NE(crlArray->data, nullptr);
-        crlArray->data[0] = x509Crl;
-        crlArray->count = 1;
-    }
-
-    HcfCertCrlCollection *x509CertCrlCollection = nullptr;
-    ret = HcfCertCrlCollectionCreate(certArray, crlArray, &x509CertCrlCollection);
+    HcfX509Crl *x509Crl = nullptr;
+    ret = HcfX509CrlCreate(crlInStream, &x509Crl);
     ASSERT_EQ(ret, CF_SUCCESS);
-    ASSERT_NE(x509CertCrlCollection, nullptr);
+    ASSERT_NE(x509Crl, nullptr);
 
-    certCRLCollections.data = static_cast<HcfCertCrlCollection **>(CfMalloc(1 * sizeof(HcfCertCrlCollection *), 0));
-    ASSERT_NE(certCRLCollections.data, nullptr);
-    certCRLCollections.data[0] = x509CertCrlCollection;
-    certCRLCollections.count = 1;
+    crlArray->data =
+        static_cast<HcfX509Crl **>(CfMalloc(1 * sizeof(HcfX509Crl *), 0));
+    ASSERT_NE(crlArray->data, nullptr);
+    crlArray->data[0] = x509Crl;
+    crlArray->count = 1;
+  }
 
-    FreeCertArrayData(certArray);
-    CfFree(certArray);
-    FreeCrlArrayData(crlArray);
-    CfFree(crlArray);
+  HcfCertCrlCollection *x509CertCrlCollection = nullptr;
+  ret = HcfCertCrlCollectionCreate(certArray, crlArray, &x509CertCrlCollection);
+  ASSERT_EQ(ret, CF_SUCCESS);
+  ASSERT_NE(x509CertCrlCollection, nullptr);
+
+  certCRLCollections.data = static_cast<HcfCertCrlCollection **>(
+      CfMalloc(1 * sizeof(HcfCertCrlCollection *), 0));
+  ASSERT_NE(certCRLCollections.data, nullptr);
+  certCRLCollections.data[0] = x509CertCrlCollection;
+  certCRLCollections.count = 1;
+
+  FreeCertArrayData(certArray);
+  CfFree(certArray);
+  FreeCrlArrayData(crlArray);
+  CfFree(crlArray);
 }
 
-void FreeCertCrlCollectionArr(HcfCertCRLCollectionArray &certCRLCollections)
-{
-    for (uint32_t i = 0; i < certCRLCollections.count; ++i) {
-        HcfCertCrlCollection *collection = certCRLCollections.data[i];
-        CfObjDestroy(collection);
-    }
-    CfFree(certCRLCollections.data);
-    certCRLCollections.data = nullptr;
-    certCRLCollections.count = 0;
+void FreeCertCrlCollectionArr(HcfCertCRLCollectionArray &certCRLCollections) {
+  for (uint32_t i = 0; i < certCRLCollections.count; ++i) {
+    HcfCertCrlCollection *collection = certCRLCollections.data[i];
+    CfObjDestroy(collection);
+  }
+  CfFree(certCRLCollections.data);
+  certCRLCollections.data = nullptr;
+  certCRLCollections.count = 0;
 }
 
-void FreeValidateResult(HcfX509CertChainValidateResult &result)
-{
-    if (result.entityCert != nullptr) {
-        CfObjDestroy(result.entityCert);
-        result.entityCert = nullptr;
-    }
+void FreeValidateResult(HcfX509CertChainValidateResult &result) {
+  if (result.entityCert != nullptr) {
+    CfObjDestroy(result.entityCert);
+    result.entityCert = nullptr;
+  }
 
-    if (result.trustAnchor != nullptr) {
-        FreeTrustAnchor(result.trustAnchor);
-    }
+  if (result.trustAnchor != nullptr) {
+    FreeTrustAnchor(result.trustAnchor);
+  }
 }

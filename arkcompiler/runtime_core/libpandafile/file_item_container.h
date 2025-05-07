@@ -71,7 +71,7 @@ public:
     LineNumberProgramItem *CreateLineNumberProgramItem();
 
     template <class T, class... Args>
-    T *CreateItem(Args &&... args)
+    T *CreateItem(Args &&...args)
     {
         static_assert(!std::is_same_v<T, StringItem>, "Use GetOrCreateStringItem to create StringItem");
         static_assert(!std::is_same_v<T, ClassItem>, "Use GetOrCreateClassItem to create ClassItem");
@@ -88,8 +88,8 @@ public:
 
         std::unique_ptr<T> ptr = nullptr;
         if constexpr (std::is_same_v<T, ForeignFieldItem> || std::is_same_v<T, ForeignMethodItem> ||
-            std::is_same_v<T, ScalarValueItem> || std::is_same_v<T, ArrayValueItem> ||
-            std::is_same_v<T, LiteralArrayItem>) {
+                      std::is_same_v<T, ScalarValueItem> || std::is_same_v<T, ArrayValueItem> ||
+                      std::is_same_v<T, LiteralArrayItem>) {
             ptr = std::make_unique<T>(std::forward<Args>(args)..., this);
         } else {
             ptr = std::make_unique<T>(std::forward<Args>(args)...);

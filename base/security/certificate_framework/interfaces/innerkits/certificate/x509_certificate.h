@@ -25,101 +25,108 @@
 typedef struct HcfX509Certificate HcfX509Certificate;
 
 struct HcfX509Certificate {
-    /** HcfCX509Certificate inherit HcfCertificate. */
-    HcfCertificate base;
+  /** HcfCX509Certificate inherit HcfCertificate. */
+  HcfCertificate base;
 
-    /** Check whether the certificate is valid at the given time.
-     * time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
-    */
-    CfResult (*checkValidityWithDate)(HcfX509Certificate *self, const char *date);
+  /** Check whether the certificate is valid at the given time.
+   * time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
+   */
+  CfResult (*checkValidityWithDate)(HcfX509Certificate *self, const char *date);
 
-    /** Get version number from certificate. */
-    long (*getVersion)(HcfX509Certificate *self);
+  /** Get version number from certificate. */
+  long (*getVersion)(HcfX509Certificate *self);
 
-    /** Get serial number from certificate. */
-    CfResult (*getSerialNumber)(HcfX509Certificate *self, CfBlob *out);
+  /** Get serial number from certificate. */
+  CfResult (*getSerialNumber)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get issuer distinguished name from certificate. */
-    CfResult (*getIssuerName)(HcfX509Certificate *self, CfBlob *out);
+  /** Get issuer distinguished name from certificate. */
+  CfResult (*getIssuerName)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get subject distinguished name from certificate. */
-    CfResult (*getSubjectName)(HcfX509Certificate *self, CfBlob *out);
+  /** Get subject distinguished name from certificate. */
+  CfResult (*getSubjectName)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get the not before time within the validity period of the certificate.
-     * time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
-     */
-    CfResult (*getNotBeforeTime)(HcfX509Certificate *self, CfBlob *outDate);
+  /** Get the not before time within the validity period of the certificate.
+   * time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
+   */
+  CfResult (*getNotBeforeTime)(HcfX509Certificate *self, CfBlob *outDate);
 
-    /** Get the not after time within the validity period of the certificate.
-     *  time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
-     */
-    CfResult (*getNotAfterTime)(HcfX509Certificate *self, CfBlob *outDate);
+  /** Get the not after time within the validity period of the certificate.
+   *  time format： YYMMDDHHMMSSZ or YYYYMMDDHHMMSSZ
+   */
+  CfResult (*getNotAfterTime)(HcfX509Certificate *self, CfBlob *outDate);
 
-    /** Get signature value from certificate. */
-    CfResult (*getSignature)(HcfX509Certificate *self, CfBlob *sigOut);
+  /** Get signature value from certificate. */
+  CfResult (*getSignature)(HcfX509Certificate *self, CfBlob *sigOut);
 
-    /** Get signature algorithm name from certificate. */
-    CfResult (*getSignatureAlgName)(HcfX509Certificate *self, CfBlob *outName);
+  /** Get signature algorithm name from certificate. */
+  CfResult (*getSignatureAlgName)(HcfX509Certificate *self, CfBlob *outName);
 
-    /** Get signature algorithm oid from certificate. */
-    CfResult (*getSignatureAlgOid)(HcfX509Certificate *self, CfBlob *out);
+  /** Get signature algorithm oid from certificate. */
+  CfResult (*getSignatureAlgOid)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get the DER encoded signature algorithm parameters from the signature algorithm of the certificate. */
-    CfResult (*getSignatureAlgParams)(HcfX509Certificate *self, CfBlob *sigAlgParamsOut);
+  /** Get the DER encoded signature algorithm parameters from the signature
+   * algorithm of the certificate. */
+  CfResult (*getSignatureAlgParams)(HcfX509Certificate *self,
+                                    CfBlob *sigAlgParamsOut);
 
-    /** Get a Boolean array representing the bits of keyuse extension.
-     * The key usage extension defines the purpose of the key. */
-    CfResult (*getKeyUsage)(HcfX509Certificate *self, CfBlob *boolArr);
+  /** Get a Boolean array representing the bits of keyuse extension.
+   * The key usage extension defines the purpose of the key. */
+  CfResult (*getKeyUsage)(HcfX509Certificate *self, CfBlob *boolArr);
 
-    /** Get a const string list that represents the object identifier of the extkeyusage. */
-    CfResult (*getExtKeyUsage)(HcfX509Certificate *self, CfArray *keyUsageOut);
+  /** Get a const string list that represents the object identifier of the
+   * extkeyusage. */
+  CfResult (*getExtKeyUsage)(HcfX509Certificate *self, CfArray *keyUsageOut);
 
-    /** Get the path length of the certificate constraint from the key extensions(BasicConstraints).
-     * The BasicConstraints identify whether the issuer of the certificate is CA and the depth of the cert chain.
-     * Only when CA is set to true, pathLenConstraint is meaningful.
-     */
-    int32_t (*getBasicConstraints)(HcfX509Certificate *self);
+  /** Get the path length of the certificate constraint from the key
+   * extensions(BasicConstraints). The BasicConstraints identify whether the
+   * issuer of the certificate is CA and the depth of the cert chain. Only when
+   * CA is set to true, pathLenConstraint is meaningful.
+   */
+  int32_t (*getBasicConstraints)(HcfX509Certificate *self);
 
-    /** Get subject alternative name from certificate. */
-    CfResult (*getSubjectAltNames)(HcfX509Certificate *self, CfArray *outName);
+  /** Get subject alternative name from certificate. */
+  CfResult (*getSubjectAltNames)(HcfX509Certificate *self, CfArray *outName);
 
-    /** Get issuer alternative name from certificate. */
-    CfResult (*getIssuerAltNames)(HcfX509Certificate *self, CfArray *outName);
+  /** Get issuer alternative name from certificate. */
+  CfResult (*getIssuerAltNames)(HcfX509Certificate *self, CfArray *outName);
 
-    /** Match the ceritificate with X509CertMatchParameters. */
-    CfResult (*match)(HcfX509Certificate *self, const HcfX509CertMatchParams *matchParams, bool *out);
+  /** Match the ceritificate with X509CertMatchParameters. */
+  CfResult (*match)(HcfX509Certificate *self,
+                    const HcfX509CertMatchParams *matchParams, bool *out);
 
-    /** Get CRL distribution points URI from certificate. */
-    CfResult (*getCRLDistributionPointsURI)(HcfX509Certificate *self, CfArray *outURI);
+  /** Get CRL distribution points URI from certificate. */
+  CfResult (*getCRLDistributionPointsURI)(HcfX509Certificate *self,
+                                          CfArray *outURI);
 
-    /** Get the string of ceritificate. */
-    CfResult (*toString)(HcfX509Certificate *self, CfBlob *out);
+  /** Get the string of ceritificate. */
+  CfResult (*toString)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get the hashCode of ceritificate. */
-    CfResult (*hashCode)(HcfX509Certificate *self, CfBlob *out);
+  /** Get the hashCode of ceritificate. */
+  CfResult (*hashCode)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get the Entension Object of ceritificate. */
-    CfResult (*getExtensionsObject)(HcfX509Certificate *self, CfBlob *out);
+  /** Get the Entension Object of ceritificate. */
+  CfResult (*getExtensionsObject)(HcfX509Certificate *self, CfBlob *out);
 
-    /** Get subject distinguished name utf8 type from certificate. */
-    CfResult (*getSubjectNameEx)(HcfX509Certificate *self, CfEncodinigType encodingType, CfBlob *out);
+  /** Get subject distinguished name utf8 type from certificate. */
+  CfResult (*getSubjectNameEx)(HcfX509Certificate *self,
+                               CfEncodinigType encodingType, CfBlob *out);
 };
 
 typedef struct HcfX509CertificateArray HcfX509CertificateArray;
 struct HcfX509CertificateArray {
-    HcfX509Certificate **data;
-    uint32_t count;
+  HcfX509Certificate **data;
+  uint32_t count;
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-CfResult HcfX509CertificateCreate(const CfEncodingBlob *inStream, HcfX509Certificate **returnObj);
+CfResult HcfX509CertificateCreate(const CfEncodingBlob *inStream,
+                                  HcfX509Certificate **returnObj);
 
 #ifdef __cplusplus
 }
 #endif
 
 #endif // CF_X509_CERTIFICATE_H
-

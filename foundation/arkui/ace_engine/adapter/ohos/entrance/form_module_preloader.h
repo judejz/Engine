@@ -16,9 +16,10 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_FORM_MODULE_PRELOADER_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_FORM_MODULE_PRELOADER_H
 
+#include <map>
 #include <unordered_set>
 #include <vector>
-#include <map>
+
 #include "core/common/asset_manager_impl.h"
 
 namespace OHOS::Ace {
@@ -46,13 +47,12 @@ private:
     ~FormModulePreloader() = default;
 
     static bool ReadFormModuleList(const std::string& bundleName, std::unordered_set<std::string>& formModuleList,
-     const std::map<std::string, std::string>* hapPathMap, bool isReloadCondition);
+        const std::map<std::string, std::string>* hapPathMap, bool isReloadCondition);
 
     static bool ReadFileFromAssetManager(
         const RefPtr<AssetManager>& assetManager, const std::string& fileName, std::string& content);
 
-    static bool ParseComponentCollectionJson(
-        const std::string& bundleName, const std::string& content,
+    static bool ParseComponentCollectionJson(const std::string& bundleName, const std::string& content,
         std::unordered_set<std::string>& formModuleList, bool isReloadCondition);
 
     static bool IsFormEtsFilePath(const std::unordered_set<std::string>& formEtsFilePaths, std::string path);

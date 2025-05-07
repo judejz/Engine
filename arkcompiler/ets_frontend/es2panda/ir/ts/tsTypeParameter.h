@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,55 +33,38 @@ class Identifier;
 
 class TSTypeParameter : public Expression {
 public:
-    explicit TSTypeParameter(Identifier *name, Expression *constraint, Expression *defaultType,
-                             bool isTypeIn = false, bool isTypeOut = false)
-        : Expression(AstNodeType::TS_TYPE_PARAMETER),
-        name_(name),
-        constraint_(constraint),
-        defaultType_(defaultType),
-        isTypeIn_(isTypeIn),
-        isTypeOut_(isTypeOut)
-    {
-    }
+  explicit TSTypeParameter(Identifier *name, Expression *constraint,
+                           Expression *defaultType, bool isTypeIn = false,
+                           bool isTypeOut = false)
+      : Expression(AstNodeType::TS_TYPE_PARAMETER), name_(name),
+        constraint_(constraint), defaultType_(defaultType), isTypeIn_(isTypeIn),
+        isTypeOut_(isTypeOut) {}
 
-    const Identifier *Name() const
-    {
-        return name_;
-    }
+  const Identifier *Name() const { return name_; }
 
-    const Expression *Constraint() const
-    {
-        return constraint_;
-    }
+  const Expression *Constraint() const { return constraint_; }
 
-    const Expression *DefaultType() const
-    {
-        return defaultType_;
-    }
+  const Expression *DefaultType() const { return defaultType_; }
 
-    bool IsTypeIn() const
-    {
-        return isTypeIn_;
-    }
+  bool IsTypeIn() const { return isTypeIn_; }
 
-    bool IsTypeOut() const
-    {
-        return isTypeOut_;
-    }
+  bool IsTypeOut() const { return isTypeOut_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Identifier *name_;
-    Expression *constraint_;
-    Expression *defaultType_;
-    bool isTypeIn_;
-    bool isTypeOut_;
+  Identifier *name_;
+  Expression *constraint_;
+  Expression *defaultType_;
+  bool isTypeIn_;
+  bool isTypeOut_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

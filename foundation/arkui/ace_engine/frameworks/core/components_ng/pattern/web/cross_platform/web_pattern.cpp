@@ -29,13 +29,12 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
+#include "core/components_ng/pattern/web/cross_platform/web_delegate_cross.h"
 #include "core/components_ng/pattern/web/web_event_hub.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/base/utils/system_properties.h"
-
-#include "core/components_ng/pattern/web/cross_platform/web_delegate_cross.h"
 
 namespace OHOS::Ace::NG {
 
@@ -52,8 +51,8 @@ constexpr int32_t SIZE_GAP = 2;
 // web feature params
 const std::string VISIBLE_ACTIVE_ENABLE = "persist.web.visible_active_enable";
 const std::string MEMORY_LEVEL_ENABEL = "persist.web.memory_level_enable";
-const std::vector<int32_t> DEFAULT_HEIGHT_GEAR {7998, 7999, 8001, 8002, 8003};
-const std::vector<int32_t> DEFAULT_ORIGN_GEAR {0, 2000, 4000, 6000, 8000};
+const std::vector<int32_t> DEFAULT_HEIGHT_GEAR { 7998, 7999, 8001, 8002, 8003 };
+const std::vector<int32_t> DEFAULT_ORIGN_GEAR { 0, 2000, 4000, 6000, 8000 };
 
 WebPattern::WebPattern() = default;
 
@@ -234,8 +233,7 @@ void WebPattern::HandleMouseEvent(MouseInfo& info)
     mouseEventCallback(info);
 }
 
-void WebPattern::WebOnMouseEvent(const MouseInfo& info)
-{}
+void WebPattern::WebOnMouseEvent(const MouseInfo& info) {}
 
 Offset WebPattern::GetDragOffset() const
 {
@@ -882,9 +880,7 @@ void WebPattern::OnModifyDone()
 
     // Initialize scrollupdate listener
     if (renderMode_ == RenderMode::SYNC_RENDER) {
-        auto task = [this]() {
-            InitSlideUpdateListener();
-        };
+        auto task = [this]() { InitSlideUpdateListener(); };
         PostTaskToUI(std::move(task));
     }
     auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -1208,7 +1204,7 @@ void WebPattern::JavaScriptOnDocumentEnd(const ScriptItems& scriptItems)
 
 void WebPattern::OnOverScrollModeUpdate(int mode)
 {
-   // cross platform is not support now;
+    // cross platform is not support now;
 }
 
 void WebPattern::OnCopyOptionModeUpdate(int32_t mode)
@@ -1243,7 +1239,7 @@ bool WebPattern::Backward()
 
 void WebPattern::CalculateHorizontalDrawRect()
 {
-   // cross platform is not support now;
+    // cross platform is not support now;
 }
 
 void WebPattern::CalculateVerticalDrawRect()
@@ -1272,7 +1268,7 @@ void WebPattern::OnDefaultTextEncodingFormatUpdate(const std::string& value)
     // cross platform is not support now;
 }
 
-void  WebPattern::OnSelectionMenuOptionsUpdate(const WebMenuOptionsParam& webMenuOption)
+void WebPattern::OnSelectionMenuOptionsUpdate(const WebMenuOptionsParam& webMenuOption)
 {
     // cross platform is not support now;
 }
@@ -1307,9 +1303,8 @@ void WebPattern::OnKeyboardAvoidModeUpdate(const WebKeyboardAvoidMode& mode)
     // cross platform is not support now;
 }
 
-
-void WebPattern::UpdateEditMenuOptions(const NG::OnCreateMenuCallback&& onCreateMenuCallback,
-    const NG::OnMenuItemClickCallback&& onMenuItemClick)
+void WebPattern::UpdateEditMenuOptions(
+    const NG::OnCreateMenuCallback&& onCreateMenuCallback, const NG::OnMenuItemClickCallback&& onMenuItemClick)
 {
     // cross platform is not support now;
 }

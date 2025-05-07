@@ -21,15 +21,16 @@
 
 namespace OHOS {
 namespace Media {
-class MonitorClientObject : public std::enable_shared_from_this<MonitorClientObject> {
+class MonitorClientObject
+    : public std::enable_shared_from_this<MonitorClientObject> {
 public:
-    virtual ~MonitorClientObject() = default;
-    int32_t EnableMonitor();
-    int32_t DisableMonitor();
+  virtual ~MonitorClientObject() = default;
+  int32_t EnableMonitor();
+  int32_t DisableMonitor();
 
 protected:
-    bool monitorEnable_ = false;
-    std::mutex monitorMutex_;
+  bool monitorEnable_ = false;
+  std::mutex monitorMutex_;
 };
 } // namespace Media
 } // namespace OHOS

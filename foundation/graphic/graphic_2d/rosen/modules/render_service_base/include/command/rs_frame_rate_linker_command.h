@@ -31,8 +31,8 @@ enum RSFrameRateLinkerCommandType : uint16_t {
 class RSB_EXPORT RSFrameRateLinkerCommandHelper {
 public:
     static void Destroy(RSContext& context, FrameRateLinkerId id);
-    static void UpdateRange(RSContext& context, FrameRateLinkerId id, FrameRateRange range,
-        int32_t animatorExpectedFrameRate);
+    static void UpdateRange(
+        RSContext& context, FrameRateLinkerId id, FrameRateRange range, int32_t animatorExpectedFrameRate);
 };
 
 ADD_COMMAND(RSFrameRateLinkerDestroy,

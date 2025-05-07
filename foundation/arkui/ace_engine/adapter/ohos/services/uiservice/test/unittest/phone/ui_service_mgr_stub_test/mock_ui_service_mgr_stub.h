@@ -16,9 +16,8 @@
 #define MOCK_UI_SERVICE_MGR_STUB_H
 #include <memory>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock.h"
-
+#include "gtest/gtest.h"
 #include "ui_service_mgr_stub.h"
 #include "ui_service_stub.h"
 
@@ -28,7 +27,7 @@ int IPCObjectStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessagePa
     int TEST_RETVAL_ONREMOTEREQUEST = 1000;
     return TEST_RETVAL_ONREMOTEREQUEST;
 }
-}  // namespace OHOS
+} // namespace OHOS
 
 namespace OHOS {
 namespace Ace {
@@ -36,24 +35,23 @@ class MockUIServiceMgrStub : public UIServiceMgrStub {
 public:
     MOCK_METHOD2(RegisterCallBack, int(const AAFwk::Want& want, const sptr<IUIService>& uiService));
     MOCK_METHOD1(UnregisterCallBack, int(const AAFwk::Want& want));
-    MOCK_METHOD5(Push, int(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData));
+    MOCK_METHOD5(Push, int(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+                           const std::string& data, const std::string& extraData));
     MOCK_METHOD3(Request, int(const AAFwk::Want& want, const std::string& name, const std::string& data));
-    MOCK_METHOD4(ReturnRequest, int(const AAFwk::Want& want, const std::string& source,
-        const std::string& data,  const std::string& extraData));
+    MOCK_METHOD4(ReturnRequest,
+        int(const AAFwk::Want& want, const std::string& source, const std::string& data, const std::string& extraData));
 };
 
 class MockUIServiceStub : public Ace::UIServiceStub {
 public:
     MockUIServiceStub() = default;
     virtual ~MockUIServiceStub() = default;
-    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData));
-    MOCK_METHOD3(OnRequestCallBack, void(const AAFwk::Want& want, const std::string& name,
-        const std::string& data));
-    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source,
-        const std::string& data,  const std::string& extraData));
+    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+                                     const std::string& data, const std::string& extraData));
+    MOCK_METHOD3(OnRequestCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& data));
+    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source, const std::string& data,
+                                      const std::string& extraData));
 };
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS
 #endif /* MOCK_UI_SERVICE_MGR_STUB_H */

@@ -13,16 +13,16 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "securec.h"
 #include "asy_key_generator.h"
 #include "cipher.h"
 #include "cipher_rsa_openssl.h"
+#include "cstring"
 #include "detailed_rsa_key_params.h"
 #include "key_pair.h"
 #include "memory.h"
-#include "cstring"
 #include "openssl_common.h"
+#include "securec.h"
+#include <gtest/gtest.h>
 
 using namespace std;
 using namespace testing::ext;
@@ -30,10 +30,10 @@ using namespace testing::ext;
 namespace {
 class CryptoRsaCipherTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
 void CryptoRsaCipherTest::SetUpTestCase() {}
@@ -88,1814 +88,1794 @@ const char *g_rsaAlgName = "RSA";
 const char *g_mdName = "SHA256";
 const char *g_mgf1Name = "MGF1";
 
+} // namespace
+
+static void RemoveLastChar(const unsigned char *str, unsigned char *dest,
+                           uint32_t destLen) {
+  for (size_t i = 0; i < destLen; i++) {
+    dest[i] = str[i];
+  }
+  return;
 }
 
-static void RemoveLastChar(const unsigned char *str, unsigned char *dest, uint32_t destLen)
-{
-    for (size_t i = 0; i < destLen; i++) {
-        dest[i] = str[i];
-    }
-    return;
-}
-
-static void EndianSwap(unsigned char *pData, int startIndex, int length)
-{
-    int cnt = length / 2;
-    int start = startIndex;
-    int end  = startIndex + length - 1;
-    unsigned char tmp;
-    for (int i = 0; i < cnt; i++) {
-        tmp = pData[start + i];
-        pData[start + i] = pData[end - i];
-        pData[end - i] = tmp;
-    }
+static void EndianSwap(unsigned char *pData, int startIndex, int length) {
+  int cnt = length / 2;
+  int start = startIndex;
+  int end = startIndex + length - 1;
+  unsigned char tmp;
+  for (int i = 0; i < cnt; i++) {
+    tmp = pData[start + i];
+    pData[start + i] = pData[end - i];
+    pData[end - i] = tmp;
+  }
 }
 
 // 2048 defined the length of byte array
-static void GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN, HcfRsaCommParamsSpec *returnSpec)
-{
-    RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
-    }
-    returnSpec->n.data = dataN;
-    returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
-    returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
-    returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
-    return;
+static void
+GenerateRsa2048CorrectCommonKeySpec(unsigned char *dataN,
+                                    HcfRsaCommParamsSpec *returnSpec) {
+  RemoveLastChar(CORRECT_N, dataN, RSA_2048_N_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataN, 0, RSA_2048_N_BYTE_SIZE);
+  }
+  returnSpec->n.data = dataN;
+  returnSpec->n.len = RSA_2048_N_BYTE_SIZE;
+  returnSpec->base.algName = const_cast<char *>(g_rsaAlgName);
+  returnSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
+  return;
 }
 
-static void GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE, unsigned char *dataD,
-    HcfRsaKeyPairParamsSpec *returnPairSpec)
-{
-    HcfRsaCommParamsSpec rsaCommSpec = {};
-    GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
-    RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
-    RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
-    if (!IsBigEndian()) {
-        // the device is not big endian
-        EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
-        EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
-    }
-    returnPairSpec->pk.data = dataE;
-    returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
-    returnPairSpec->sk.data = dataD;
-    returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
-    returnPairSpec->base = rsaCommSpec;
-    returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
+static void
+GenerateRsa2048CorrectKeyPairSpec(unsigned char *dataN, unsigned char *dataE,
+                                  unsigned char *dataD,
+                                  HcfRsaKeyPairParamsSpec *returnPairSpec) {
+  HcfRsaCommParamsSpec rsaCommSpec = {};
+  GenerateRsa2048CorrectCommonKeySpec(dataN, &rsaCommSpec);
+  RemoveLastChar(CORRECT_E, dataE, RSA_2048_E_BYTE_SIZE);
+  RemoveLastChar(CORRECT_D, dataD, RSA_2048_D_BYTE_SIZE);
+  if (!IsBigEndian()) {
+    // the device is not big endian
+    EndianSwap(dataE, 0, RSA_2048_E_BYTE_SIZE);
+    EndianSwap(dataD, 0, RSA_2048_D_BYTE_SIZE);
+  }
+  returnPairSpec->pk.data = dataE;
+  returnPairSpec->pk.len = RSA_2048_E_BYTE_SIZE;
+  returnPairSpec->sk.data = dataD;
+  returnPairSpec->sk.len = RSA_2048_D_BYTE_SIZE;
+  returnPairSpec->base = rsaCommSpec;
+  returnPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
 }
 
-static HcfResult RsaCipherSpec(HcfCipher *cipher)
-{
-    uint8_t pSourceData[] = "123456\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
-    HcfResult res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
+static HcfResult RsaCipherSpec(HcfCipher *cipher) {
+  uint8_t pSourceData[] = "123456\0";
+  HcfBlob pSource = {.data = (uint8_t *)pSourceData,
+                     .len = strlen((char *)pSourceData)};
+  HcfResult res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    char *returnMdName = nullptr;
-    res = cipher->getCipherSpecString(cipher, OAEP_MD_NAME_STR, &returnMdName);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_mdName, returnMdName);
-    char *returnMgF1Name = nullptr;
-    res = cipher->getCipherSpecString(cipher, OAEP_MGF_NAME_STR, &returnMgF1Name);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_mgf1Name, returnMgF1Name);
-    char *returnMgf1MdName = nullptr;
-    res = cipher->getCipherSpecString(cipher, OAEP_MGF1_MD_STR, &returnMgf1MdName);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_STREQ(g_mdName, returnMgf1MdName);
+  char *returnMdName = nullptr;
+  res = cipher->getCipherSpecString(cipher, OAEP_MD_NAME_STR, &returnMdName);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_mdName, returnMdName);
+  char *returnMgF1Name = nullptr;
+  res = cipher->getCipherSpecString(cipher, OAEP_MGF_NAME_STR, &returnMgF1Name);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_mgf1Name, returnMgF1Name);
+  char *returnMgf1MdName = nullptr;
+  res =
+      cipher->getCipherSpecString(cipher, OAEP_MGF1_MD_STR, &returnMgf1MdName);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_STREQ(g_mdName, returnMgf1MdName);
 
-    HcfBlob pSourceReturn = {.data = nullptr, .len = 0};
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, &pSourceReturn);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    int resCmp = memcmp(pSourceReturn.data, pSourceData, pSourceReturn.len);
-    EXPECT_EQ(resCmp, HCF_SUCCESS);
+  HcfBlob pSourceReturn = {.data = nullptr, .len = 0};
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR,
+                                        &pSourceReturn);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  int resCmp = memcmp(pSourceReturn.data, pSourceData, pSourceReturn.len);
+  EXPECT_EQ(resCmp, HCF_SUCCESS);
 
-    HcfFree(pSourceReturn.data);
-    HcfFree(returnMdName);
-    HcfFree(returnMgF1Name);
-    HcfFree(returnMgf1MdName);
-    return res;
+  HcfFree(pSourceReturn.data);
+  HcfFree(returnMdName);
+  HcfFree(returnMgF1Name);
+  HcfFree(returnMgf1MdName);
+  return res;
 }
 
-static HcfResult RsaSpecpSource(HcfCipher *cipher, uint8_t *pSourceData, HcfBlob pSource)
-{
-    HcfBlob cleanP = { .data = nullptr, .len = 0 };
-    HcfBlob pSourceReturn = {.data = nullptr, .len = 0};
-    // test cipher psource set、get before init & set clean.
-    HcfResult res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, &pSourceReturn);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    int resCmp = memcmp(pSourceReturn.data, pSourceData, pSourceReturn.len);
-    EXPECT_EQ(resCmp, HCF_SUCCESS);
+static HcfResult RsaSpecpSource(HcfCipher *cipher, uint8_t *pSourceData,
+                                HcfBlob pSource) {
+  HcfBlob cleanP = {.data = nullptr, .len = 0};
+  HcfBlob pSourceReturn = {.data = nullptr, .len = 0};
+  // test cipher psource set、get before init & set clean.
+  HcfResult res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR,
+                                        &pSourceReturn);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  int resCmp = memcmp(pSourceReturn.data, pSourceData, pSourceReturn.len);
+  EXPECT_EQ(resCmp, HCF_SUCCESS);
 
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, cleanP);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, &pSourceReturn);
-    EXPECT_NE(res, HCF_SUCCESS) << "after clean, cannot get Psource";
+  res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, cleanP);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR,
+                                        &pSourceReturn);
+  EXPECT_NE(res, HCF_SUCCESS) << "after clean, cannot get Psource";
 
-    HcfBlob pSourceReturn2 = {.data = nullptr, .len = 0};
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, &pSourceReturn2);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    resCmp = memcmp(pSourceReturn2.data, pSourceData, pSourceReturn.len);
-    EXPECT_EQ(resCmp, 0);
-    HcfFree(pSourceReturn2.data);
-    HcfFree(pSourceReturn.data);
-    return res;
+  HcfBlob pSourceReturn2 = {.data = nullptr, .len = 0};
+  res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR,
+                                        &pSourceReturn2);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  resCmp = memcmp(pSourceReturn2.data, pSourceData, pSourceReturn.len);
+  EXPECT_EQ(resCmp, 0);
+  HcfFree(pSourceReturn2.data);
+  HcfFree(pSourceReturn.data);
+  return res;
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest90, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    EXPECT_NE(cipher->getAlgorithm, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest90, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  EXPECT_NE(cipher->getAlgorithm, nullptr);
+  HcfObjDestroy(cipher);
 }
-
 
 // HcfCipherCreate correct case: RSAXXX + padding
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest100, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest100, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest110, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest110, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest120, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest120, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest130, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest130, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest140, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest140, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest150, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA512|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest150, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA512|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest160, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest160, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest170, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest170, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest180, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_MD5", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest180, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_MD5", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest190, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA512", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest190, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA1|MGF1_SHA512", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest200, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA512|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest200, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA512|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest210, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA768|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest210, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA768|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest220, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest220, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest230, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA512|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest230, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA512|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest240, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA768|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest240, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA768|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest250, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest250, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest260, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA512|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest260, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA512|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest270, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA768|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest270, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA768|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest280, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    EXPECT_NE(cipher->base.getClass(), nullptr);
-    EXPECT_NE(cipher->base.destroy, nullptr);
-    EXPECT_NE(cipher->init, nullptr);
-    EXPECT_NE(cipher->update, nullptr);
-    EXPECT_NE(cipher->doFinal, nullptr);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest280, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  EXPECT_NE(cipher->base.getClass(), nullptr);
+  EXPECT_NE(cipher->base.destroy, nullptr);
+  EXPECT_NE(cipher->init, nullptr);
+  EXPECT_NE(cipher->update, nullptr);
+  EXPECT_NE(cipher->doFinal, nullptr);
+  HcfObjDestroy(cipher);
 }
 
 // HcfCipherCreate Incorrect case
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest300, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest300, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest310, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate(nullptr, &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest310, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate(nullptr, &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest320, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256|2111111111111111111111111111111111111111111111"
-        "111111111111123123", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest320, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256|"
+                        "2111111111111111111111111111111111111111111111"
+                        "111111111111123123",
+                        &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest330, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA333", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest330, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA333", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest340, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP111|SHA256|MGF1_SHA333", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest340, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP111|SHA256|MGF1_SHA333", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest350, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2111048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest350, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2111048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest360, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256111|MGF1_SHA256", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest360, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256111|MGF1_SHA256", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
 // Create Cipher without padding
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest370, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest370, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
 }
 
 // destroyCipher
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest400, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(cipher, nullptr);
-    HcfObjDestroy(cipher);
-    cipher = nullptr;
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest400, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA2048|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(cipher, nullptr);
+  HcfObjDestroy(cipher);
+  cipher = nullptr;
+  HcfObjDestroy(cipher);
 }
 
 // init correct case
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest500, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest500, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest501, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest501, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, (enum HcfCryptoMode)123, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, (enum HcfCryptoMode)123, (HcfKey *)keyPair->pubKey,
+                     nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest510, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest510, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
 // init incorrect case
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest600, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest600, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest610, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest610, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest620, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest620, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(nullptr, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(nullptr, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
 // incorrect case: use diff class, we ignore it in this version
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest630, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest630, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *aesCipher = nullptr;
-    res = HcfCipherCreate("AES128|ECB|PKCS7", &aesCipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *aesCipher = nullptr;
+  res = HcfCipherCreate("AES128|ECB|PKCS7", &aesCipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(aesCipher, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res =
+      cipher->init(aesCipher, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
-    HcfObjDestroy(aesCipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
+  HcfObjDestroy(aesCipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest640, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, nullptr, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest640, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, nullptr, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 }
 
 // correct case: update not support
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest700, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest700, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->update(cipher, &input, &encoutput);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(encoutput.data, nullptr);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->update(cipher, &input, &encoutput);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(encoutput.data, nullptr);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
 // dofinal correct case
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest800, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest800, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest810, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA4096|PRIMES_3", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest810, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA4096|PRIMES_3", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest820, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest820, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // incorrect case: algName out of boundary
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest830, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan[] = "this is rsa cipher test aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest830, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan[] =
+      "this is rsa cipher test "
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STRNE((char *)plan, (char *)decoutput.data);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STRNE((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-
 // Incorrect case: use OAEP pading without mgf1md
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest840, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest840, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
 
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPair);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
 // Incorrect case: use OAEP pading without md
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest845, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest845, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
 
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPair);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|MGF1_SHA256", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(cipher, nullptr);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|MGF1_SHA256", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(cipher, nullptr);
 }
 
 // Correct case: test genEncoded and convert key
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest850, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA1024", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest850, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA1024", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
-    HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
+  HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
+  res =
+      keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res =
+      keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfKeyPair *dupKeyPair = nullptr;
-    res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *dupKeyPair = nullptr;
+  res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob,
+                              &dupKeyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfObjDestroy(generator);
-    HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)dupKeyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res =
+      cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)dupKeyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)dupKeyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res =
+      cipher->init(cipher, DECRYPT_MODE, (HcfKey *)dupKeyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
-    HcfFree(pubKeyBlob.data);
-    HcfFree(priKeyBlob.data);
-    HcfObjDestroy(dupKeyPair);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
+  HcfFree(pubKeyBlob.data);
+  HcfFree(priKeyBlob.data);
+  HcfObjDestroy(dupKeyPair);
 }
 
 // correct case: test OAEP Plaintext boundary:
 // RSA_size - (md_result_len * mgf1md_result_len) - 2 = 128 - (32 + 32) - 2 = 62
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest860, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan1[] = "00112233445566778899aabbccddeeff0aaaaaaaaaaaaaaaaaaaaaaaaaa";
-    uint8_t plan2[] = "00112233445566778899aabbccddeeffaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-    uint8_t plan3[] = "00112233445566778899aabbccddeeff00112233445566778899aaaaaaaaaa";
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest860, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan1[] =
+      "00112233445566778899aabbccddeeff0aaaaaaaaaaaaaaaaaaaaaaaaaa";
+  uint8_t plan2[] =
+      "00112233445566778899aabbccddeeffaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  uint8_t plan3[] =
+      "00112233445566778899aabbccddeeff00112233445566778899aaaaaaaaaa";
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob encoutput1 = {.data = nullptr, .len = 0};
-    HcfBlob encoutput2 = {.data = nullptr, .len = 0};
-    HcfBlob encoutput3 = {.data = nullptr, .len = 0};
-    HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
-    HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
-    HcfBlob input3 = {.data = (uint8_t *)plan3, .len = strlen((char *)plan3)};
-    res = cipher->doFinal(cipher, &input1, &encoutput1);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input2, &encoutput2);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input3, &encoutput2);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob encoutput1 = {.data = nullptr, .len = 0};
+  HcfBlob encoutput2 = {.data = nullptr, .len = 0};
+  HcfBlob encoutput3 = {.data = nullptr, .len = 0};
+  HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
+  HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
+  HcfBlob input3 = {.data = (uint8_t *)plan3, .len = strlen((char *)plan3)};
+  res = cipher->doFinal(cipher, &input1, &encoutput1);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input2, &encoutput2);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input3, &encoutput2);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-
-    HcfObjDestroy(cipher);
-    HcfFree(encoutput1.data);
-    HcfFree(encoutput2.data);
-    HcfFree(encoutput3.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
+  HcfFree(encoutput1.data);
+  HcfFree(encoutput2.data);
+  HcfFree(encoutput3.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // correct case: test nopadding boundary < RSA_size(rsa)
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest870, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan1[] = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeffasdasdbccddeeff0011223344556600"
-        "1122334455111111111116";
-    uint8_t plan2[] = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeffasdasdbccddeeff0011223344556600"
-        "112233445511111111111611111111111";
-    
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest870, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan1[] = "00112233445566778899aabbccddeeff00112233445566778899aabbcc"
+                    "ddeeffasdasdbccddeeff0011223344556600"
+                    "1122334455111111111116";
+  uint8_t plan2[] = "00112233445566778899aabbccddeeff00112233445566778899aabbcc"
+                    "ddeeffasdasdbccddeeff0011223344556600"
+                    "112233445511111111111611111111111";
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|NoPadding", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob encoutput1 = {.data = nullptr, .len = 0};
-    HcfBlob encoutput2 = {.data = nullptr, .len = 0};
+  HcfBlob encoutput1 = {.data = nullptr, .len = 0};
+  HcfBlob encoutput2 = {.data = nullptr, .len = 0};
 
-    HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
-    HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
+  HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
+  HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
 
-    res = cipher->doFinal(cipher, &input1, &encoutput1);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input2, &encoutput2);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input1, &encoutput1);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input2, &encoutput2);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfObjDestroy(cipher);
-    HcfFree(encoutput1.data);
-    HcfFree(encoutput2.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
+  HcfFree(encoutput1.data);
+  HcfFree(encoutput2.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // correct case: test PKCS1 boundary < RSA_size(rsa) - 11
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest880, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    uint8_t plan1[] = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeffasdasdbccddeeff0011223344556600"
-        "1122334455111111111116";
-    uint8_t plan2[] = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeffasdasdbccddeeff0011223344556600"
-        "11223344551111111111161";
-    
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest880, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  uint8_t plan1[] = "00112233445566778899aabbccddeeff00112233445566778899aabbcc"
+                    "ddeeffasdasdbccddeeff0011223344556600"
+                    "1122334455111111111116";
+  uint8_t plan2[] = "00112233445566778899aabbccddeeff00112233445566778899aabbcc"
+                    "ddeeffasdasdbccddeeff0011223344556600"
+                    "11223344551111111111161";
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob encoutput1 = {.data = nullptr, .len = 0};
-    HcfBlob encoutput2 = {.data = nullptr, .len = 0};
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
-    HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
+  HcfBlob encoutput1 = {.data = nullptr, .len = 0};
+  HcfBlob encoutput2 = {.data = nullptr, .len = 0};
 
-    res = cipher->doFinal(cipher, &input1, &encoutput1);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input2, &encoutput2);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfBlob input1 = {.data = (uint8_t *)plan1, .len = strlen((char *)plan1)};
+  HcfBlob input2 = {.data = (uint8_t *)plan2, .len = strlen((char *)plan2)};
 
-    HcfObjDestroy(cipher);
-    HcfFree(encoutput1.data);
-    HcfFree(encoutput2.data);
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  res = cipher->doFinal(cipher, &input1, &encoutput1);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input2, &encoutput2);
+  EXPECT_NE(res, HCF_SUCCESS);
+
+  HcfObjDestroy(cipher);
+  HcfFree(encoutput1.data);
+  HcfFree(encoutput2.data);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest890, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest890, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init((HcfCipher *)generator, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->init((HcfCipher *)generator, ENCRYPT_MODE,
+                     (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
-    HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest900, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest900, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  uint8_t plan[] = "12312123123";
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->doFinal(cipher, &input, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest910, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest910, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  uint8_t plan[] = "12312123123";
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob blob;
-    res = cipher->doFinal((HcfCipher *)generator, &input, &blob);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfBlob blob;
+  res = cipher->doFinal((HcfCipher *)generator, &input, &blob);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest920, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA10|PK1", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest920, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA10|PK1", &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest930, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|"
-        "RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1", &cipher);
-    EXPECT_NE(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest930, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate(
+      "RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|"
+      "RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1|RSA1024|PKCS1",
+      &cipher);
+  EXPECT_NE(res, HCF_SUCCESS);
 }
 
 // incorrect : init Cipher twice
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest940, TestSize.Level0)
-{
-    HcfResult res = HCF_SUCCESS;
-    HcfAsyKeyGenerator *generator = nullptr;
-    res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest940, TestSize.Level0) {
+  HcfResult res = HCF_SUCCESS;
+  HcfAsyKeyGenerator *generator = nullptr;
+  res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
+  HcfObjDestroy(cipher);
 }
 
 // correct: test oaep pSource normal.
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest001, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfAsyKeyGenerator *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest001, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfAsyKeyGenerator *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, nullptr, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
-    
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    // remove 1024
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, nullptr, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  // remove 1024
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    // has1024
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  // has1024
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
+
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // test cipher by key generated by spec and set & get func after init.
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest002, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest002, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    // generator key type from generator's spec
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  // generator key type from generator's spec
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    // remove 1024
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  // remove 1024
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    // has1024
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  // has1024
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
+
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-// test in encrypt set pSource before init and in decrypt set pSource after init.
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest003, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+// test in encrypt set pSource before init and in decrypt set pSource after
+// init.
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest003, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    // test cipher encrypt psource set before cipher init.
-    uint8_t pSourceData[] = "123456\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  // test cipher encrypt psource set before cipher init.
+  uint8_t pSourceData[] = "123456\0";
+  HcfBlob pSource = {.data = (uint8_t *)pSourceData,
+                     .len = strlen((char *)pSourceData)};
+  res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    // test cipher decrypt psource set after init
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  // test cipher decrypt psource set after init
+  res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    // free decrpyt spec
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  // free decrpyt spec
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest005, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest005, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    // generator key type from generator's spec
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  // generator key type from generator's spec
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    // remove 1024
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  // remove 1024
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    // has1024
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  // has1024
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = RsaCipherSpec(cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  res = RsaCipherSpec(cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // double set test
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest004, TestSize.Level0)
-{
-    uint8_t plan[] = "This is cipher test.\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest004, TestSize.Level0) {
+  uint8_t plan[] = "This is cipher test.\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(generator, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(generator, nullptr);
 
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
-    EXPECT_NE(keyPair->priKey, nullptr);
-    EXPECT_NE(keyPair->pubKey, nullptr);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
+  EXPECT_NE(keyPair->priKey, nullptr);
+  EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t pSourceData[] = "123456\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
-    res = RsaSpecpSource(cipher, pSourceData, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  uint8_t pSourceData[] = "123456\0";
+  HcfBlob pSource = {.data = (uint8_t *)pSourceData,
+                     .len = strlen((char *)pSourceData)};
+  res = RsaSpecpSource(cipher, pSourceData, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    // decrypt set before init
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  // decrypt set before init
+  res =
+      cipher->setCipherSpecUint8Array(cipher, OAEP_MGF1_PSRC_UINT8ARR, pSource);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest007, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest007, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob pSource = { .data = nullptr, .len = 0 };
-    // self == nullptr
-    res = cipher->setCipherSpecUint8Array(nullptr, OAEP_MGF1_PSRC_UINT8ARR, pSource);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfBlob pSource = {.data = nullptr, .len = 0};
+  // self == nullptr
+  res = cipher->setCipherSpecUint8Array(nullptr, OAEP_MGF1_PSRC_UINT8ARR,
+                                        pSource);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    // free decrpyt spec
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  // free decrpyt spec
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest008, TestSize.Level0)
-{
-    uint8_t plan[] = "this is rsa cipher test!\0";
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest008, TestSize.Level0) {
+  uint8_t plan[] = "this is rsa cipher test!\0";
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
-    HcfBlob encoutput = {.data = nullptr, .len = 0};
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
+  HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+  HcfBlob encoutput = {.data = nullptr, .len = 0};
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
 
-    uint8_t pSourceData[] = "123456\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
-    // enum error
-    res = cipher->setCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, pSource);
-    EXPECT_NE(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &input, &encoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  uint8_t pSourceData[] = "123456\0";
+  HcfBlob pSource = {.data = (uint8_t *)pSourceData,
+                     .len = strlen((char *)pSourceData)};
+  // enum error
+  res = cipher->setCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, pSource);
+  EXPECT_NE(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &input, &encoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    // decrypt
-    HcfBlob decoutput = {.data = nullptr, .len = 0};
-    cipher = nullptr;
-    res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->doFinal(cipher, &encoutput, &decoutput);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  // decrypt
+  HcfBlob decoutput = {.data = nullptr, .len = 0};
+  cipher = nullptr;
+  res = HcfCipherCreate("RSA1024|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->doFinal(cipher, &encoutput, &decoutput);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+  EXPECT_STREQ((char *)plan, (char *)decoutput.data);
 
-    // free decrpyt spec
-    HcfFree(encoutput.data);
-    HcfFree(decoutput.data);
+  // free decrpyt spec
+  HcfFree(encoutput.data);
+  HcfFree(decoutput.data);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
 // get func exception
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest010, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest010, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecString(cipher, OAEP_MD_NAME_STR, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecString(cipher, OAEP_MD_NAME_STR, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest011, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest011, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecString(nullptr, OAEP_MD_NAME_STR, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecString(nullptr, OAEP_MD_NAME_STR, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest012, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest012, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    char *ret = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecString(cipher, OAEP_MGF1_PSRC_UINT8ARR, &ret);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(ret, nullptr);
+  HcfCipher *cipher = nullptr;
+  char *ret = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecString(cipher, OAEP_MGF1_PSRC_UINT8ARR, &ret);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(ret, nullptr);
 
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest014, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest014, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest015, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest015, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(nullptr, OAEP_MD_NAME_STR, nullptr);
-    EXPECT_NE(res, HCF_SUCCESS);
-    HcfObjDestroy(cipher);
+  HcfCipher *cipher = nullptr;
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(nullptr, OAEP_MD_NAME_STR, nullptr);
+  EXPECT_NE(res, HCF_SUCCESS);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
 
-HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest016, TestSize.Level0)
-{
-    HcfRsaKeyPairParamsSpec rsaPairSpec = {};
-    unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
-    unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
-    unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
-    GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
+HWTEST_F(CryptoRsaCipherTest, CryptoRsaCipherTest016, TestSize.Level0) {
+  HcfRsaKeyPairParamsSpec rsaPairSpec = {};
+  unsigned char dataN[RSA_2048_N_BYTE_SIZE] = {0};
+  unsigned char dataE[RSA_2048_E_BYTE_SIZE] = {0};
+  unsigned char dataD[RSA_2048_D_BYTE_SIZE] = {0};
+  GenerateRsa2048CorrectKeyPairSpec(dataN, dataE, dataD, &rsaPairSpec);
 
-    HcfAsyKeyGeneratorBySpec *generator = nullptr;
-    HcfResult res = HcfAsyKeyGeneratorBySpecCreate(reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    HcfKeyPair *keyPair = nullptr;
-    res = generator->generateKeyPair(generator, &keyPair);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    EXPECT_NE(keyPair, nullptr);
+  HcfAsyKeyGeneratorBySpec *generator = nullptr;
+  HcfResult res = HcfAsyKeyGeneratorBySpecCreate(
+      reinterpret_cast<HcfAsyKeyParamsSpec *>(&rsaPairSpec), &generator);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  HcfKeyPair *keyPair = nullptr;
+  res = generator->generateKeyPair(generator, &keyPair);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  EXPECT_NE(keyPair, nullptr);
 
-    HcfCipher *cipher = nullptr;
-    HcfBlob retBlob = { .data = nullptr, .len = 0 };
-    res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
-    EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->getCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, &retBlob);
-    EXPECT_NE(res, HCF_SUCCESS);
-    EXPECT_EQ(retBlob.data, nullptr);
+  HcfCipher *cipher = nullptr;
+  HcfBlob retBlob = {.data = nullptr, .len = 0};
+  res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
+  EXPECT_EQ(res, HCF_SUCCESS);
+  res = cipher->getCipherSpecUint8Array(cipher, OAEP_MD_NAME_STR, &retBlob);
+  EXPECT_NE(res, HCF_SUCCESS);
+  EXPECT_EQ(retBlob.data, nullptr);
 
-    HcfObjDestroy(cipher);
+  HcfObjDestroy(cipher);
 
-    HcfObjDestroy(keyPair);
-    HcfObjDestroy(generator);
+  HcfObjDestroy(keyPair);
+  HcfObjDestroy(generator);
 }
-}
+} // namespace

@@ -18,15 +18,15 @@
 #include "utils/string_helpers.h"
 
 namespace OHOS {
-    void VformatFuzzTest(const uint8_t* data, size_t size)
-    {
-        std::string text(data, data + size);
-        panda::helpers::string::Format("%s", text.c_str());
-    }
+void VformatFuzzTest(const uint8_t *data, size_t size)
+{
+    std::string text(data, data + size);
+    panda::helpers::string::Format("%s", text.c_str());
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::VformatFuzzTest(data, size);

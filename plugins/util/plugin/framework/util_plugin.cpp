@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "plugins/util/plugin/util.h"
 #include "../include/util_plugin.h"
+
+#include "plugins/util/plugin/util.h"
 
 namespace OHOS::Util {
 

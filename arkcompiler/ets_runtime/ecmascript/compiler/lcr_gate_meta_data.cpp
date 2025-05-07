@@ -13,36 +13,35 @@
  * limitations under the License.
  */
 
-#include "ecmascript/compiler/gate.h"
 #include "ecmascript/compiler/lcr_gate_meta_data.h"
+#include "ecmascript/compiler/gate.h"
 #include "ecmascript/compiler/gate_meta_data_builder.h"
 
 namespace panda::ecmascript::kungfu {
 
-std::string MachineTypeToStr(MachineType machineType)
-{
-    switch (machineType) {
-        case NOVALUE:
-            return "NOVALUE";
-        case ANYVALUE:
-            return "ANYVALUE";
-        case I1:
-            return "I1";
-        case I8:
-            return "I8";
-        case I16:
-            return "I16";
-        case I32:
-            return "I32";
-        case I64:
-            return "I64";
-        case F32:
-            return "F32";
-        case F64:
-            return "F64";
-        default:
-            return "???";
-    }
+std::string MachineTypeToStr(MachineType machineType) {
+  switch (machineType) {
+  case NOVALUE:
+    return "NOVALUE";
+  case ANYVALUE:
+    return "ANYVALUE";
+  case I1:
+    return "I1";
+  case I8:
+    return "I8";
+  case I16:
+    return "I16";
+  case I32:
+    return "I32";
+  case I64:
+    return "I64";
+  case F32:
+    return "F32";
+  case F64:
+    return "F64";
+  default:
+    return "???";
+  }
 }
 
-}
+} // namespace panda::ecmascript::kungfu

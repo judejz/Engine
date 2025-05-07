@@ -16,37 +16,34 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_ARGS_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_ARGS_H
 
-#include "args.h"
 #include "aarch64_cgfunc.h"
+#include "args.h"
 
 namespace maplebe {
 using namespace maple;
 
 class AArch64MoveRegArgs : public MoveRegArgs {
 public:
-    explicit AArch64MoveRegArgs(CGFunc &func) : MoveRegArgs(func)
-    {
-        aarFunc = static_cast<AArch64CGFunc *>(&func);
-    }
-    ~AArch64MoveRegArgs() override
-    {
-        aarFunc = nullptr;
-    }
-    void Run() override;
+  explicit AArch64MoveRegArgs(CGFunc &func) : MoveRegArgs(func) {
+    aarFunc = static_cast<AArch64CGFunc *>(&func);
+  }
+  ~AArch64MoveRegArgs() override { aarFunc = nullptr; }
+  void Run() override;
 
 private:
-    // gen param to stack
-    // call foo(var $a) -> str X0, [memOpnd]
-    void MoveRegisterArgs() const;
-    // gen param to preg
-    // call foo(%1) -> mov V201, X0
-    void MoveVRegisterArgs();
-    void MoveLocalRefVarToRefLocals(MIRSymbol &mirSym) const;
-    void LoadStackArgsToVReg(MIRSymbol &mirSym) const;
-    void MoveArgsToVReg(const CCLocInfo &ploc, MIRSymbol &mirSym) const;
-    Insn &CreateMoveArgsToVRegInsn(MOperator mOp, RegOperand &destOpnd, RegOperand &srcOpnd, PrimType primType) const;
+  // gen param to stack
+  // call foo(var $a) -> str X0, [memOpnd]
+  void MoveRegisterArgs() const;
+  // gen param to preg
+  // call foo(%1) -> mov V201, X0
+  void MoveVRegisterArgs();
+  void MoveLocalRefVarToRefLocals(MIRSymbol &mirSym) const;
+  void LoadStackArgsToVReg(MIRSymbol &mirSym) const;
+  void MoveArgsToVReg(const CCLocInfo &ploc, MIRSymbol &mirSym) const;
+  Insn &CreateMoveArgsToVRegInsn(MOperator mOp, RegOperand &destOpnd,
+                                 RegOperand &srcOpnd, PrimType primType) const;
 
-    AArch64CGFunc *aarFunc = nullptr;
+  AArch64CGFunc *aarFunc = nullptr;
 };
 } /* namespace maplebe */
 

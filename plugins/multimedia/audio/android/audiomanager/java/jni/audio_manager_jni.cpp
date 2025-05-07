@@ -29,15 +29,14 @@ using namespace OHOS::AudioStandard;
 namespace OHOS::Plugin {
 namespace {
 const char CLASS_NAME[] = "ohos/ace/plugin/audiomanager/AudioManagerPlugin";
-static const JNINativeMethod METHODS[] = {
-    { "nativeInit", "()V", reinterpret_cast<void*>(AudioManagerJni::NativeInit) },
+static const JNINativeMethod METHODS[] = { { "nativeInit", "()V",
+                                               reinterpret_cast<void*>(AudioManagerJni::NativeInit) },
     { "nativeOnAudioDeviceChanged", "(Z[Landroid/media/AudioDeviceInfo;)V",
         reinterpret_cast<void*>(AudioManagerJni::NativeOnAudioDeviceChanged) },
     { "nativeOnAudioRendererChanged", "(Ljava/util/List;)V",
         reinterpret_cast<void*>(AudioManagerJni::NativeOnAudioRendererChanged) },
     { "nativeOnAudioCapturerChanged", "(Ljava/util/List;)V",
-        reinterpret_cast<void *>(AudioManagerJni::NativeOnAudioCapturerChanged) }
-};
+        reinterpret_cast<void*>(AudioManagerJni::NativeOnAudioCapturerChanged) } };
 
 struct {
     jmethodID getVolume;
@@ -536,7 +535,7 @@ void AudioManagerJni::NativeOnAudioCapturerChanged(JNIEnv* env, jobject jobj, jo
 std::vector<std::unique_ptr<AudioRendererChangeInfo>> AudioManagerJni::GetAudioRendererChangeInfo(jobject jRendererConf)
 {
     std::vector<std::unique_ptr<AudioRendererChangeInfo>> infos;
-    
+
     auto env = ARKUI_X_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, infos);
 

@@ -20,52 +20,53 @@
 
 namespace panda::ecmascript {
 
-void SnapshotEnv::AddGlobalConstToMap()
-{
-    auto globalConst = const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
-    for (size_t index = 0; index < globalConst->GetConstantCount(); index++) {
-        JSTaggedValue objectValue = globalConst->GetGlobalConstantObject(index);
-        if (objectValue.IsHeapObject() && !objectValue.IsString()) {
-            rootObjectMap_.emplace(objectValue.GetRawData(), index);
-        }
+void SnapshotEnv::AddGlobalConstToMap() {
+  auto globalConst =
+      const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
+  for (size_t index = 0; index < globalConst->GetConstantCount(); index++) {
+    JSTaggedValue objectValue = globalConst->GetGlobalConstantObject(index);
+    if (objectValue.IsHeapObject() && !objectValue.IsString()) {
+      rootObjectMap_.emplace(objectValue.GetRawData(), index);
     }
+  }
 }
 
-JSTaggedType SnapshotEnv::RelocateRootObjectAddr(uint32_t index)
-{
-    auto globalConst = const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
-    size_t globalConstCount = globalConst->GetConstantCount();
-    if (index < globalConstCount) {
-        JSTaggedValue obj = globalConst->GetGlobalConstantObject(index);
-        return obj.GetRawData();
-    }
-    JSHandle<JSTaggedValue> value = vm_->GetGlobalEnv()->GetNoLazyEnvObjectByIndex(index - globalConstCount);
-    return value->GetRawData();
+JSTaggedType SnapshotEnv::RelocateRootObjectAddr(uint32_t index) {
+  auto globalConst =
+      const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
+  size_t globalConstCount = globalConst->GetConstantCount();
+  if (index < globalConstCount) {
+    JSTaggedValue obj = globalConst->GetGlobalConstantObject(index);
+    return obj.GetRawData();
+  }
+  JSHandle<JSTaggedValue> value =
+      vm_->GetGlobalEnv()->GetNoLazyEnvObjectByIndex(index - globalConstCount);
+  return value->GetRawData();
 }
 
-void SnapshotEnv::Iterate(const RootVisitor &v, VMRootVisitType type)
-{
-    if (multiThreadCheckValue_.exchange(JSThread::GetCurrentThreadId()) != 0) {
-        LOG_ECMA(FATAL) << "SnapshotEnv push multi-thread check fail, thread id: " << multiThreadCheckValue_;
+void SnapshotEnv::Iterate(const RootVisitor &v, VMRootVisitType type) {
+  if (multiThreadCheckValue_.exchange(JSThread::GetCurrentThreadId()) != 0) {
+    LOG_ECMA(FATAL) << "SnapshotEnv push multi-thread check fail, thread id: "
+                    << multiThreadCheckValue_;
+  }
+  if (type == VMRootVisitType::UPDATE_ROOT) {
+    // during update root, rootObjectMap_ key need update
+    std::unordered_map<JSTaggedType, uint32_t> rootObjectMap(
+        rootObjectMap_.size());
+    for (auto &it : rootObjectMap_) {
+      auto objectAddr = it.first;
+      ObjectSlot slot(reinterpret_cast<uintptr_t>(&objectAddr));
+      v(Root::ROOT_VM, slot);
+      rootObjectMap.emplace(slot.GetTaggedType(), it.second);
     }
-    if (type == VMRootVisitType::UPDATE_ROOT) {
-        // during update root, rootObjectMap_ key need update
-        std::unordered_map<JSTaggedType, uint32_t> rootObjectMap(rootObjectMap_.size());
-        for (auto &it : rootObjectMap_) {
-            auto objectAddr = it.first;
-            ObjectSlot slot(reinterpret_cast<uintptr_t>(&objectAddr));
-            v(Root::ROOT_VM, slot);
-            rootObjectMap.emplace(slot.GetTaggedType(), it.second);
-        }
-        std::swap(rootObjectMap_, rootObjectMap);
-        rootObjectMap.clear();
-    } else {
-        for (auto &it : rootObjectMap_) {
-            ObjectSlot slot(reinterpret_cast<uintptr_t>(&it));
-            v(Root::ROOT_VM, slot);
-        }
+    std::swap(rootObjectMap_, rootObjectMap);
+    rootObjectMap.clear();
+  } else {
+    for (auto &it : rootObjectMap_) {
+      ObjectSlot slot(reinterpret_cast<uintptr_t>(&it));
+      v(Root::ROOT_VM, slot);
     }
-    multiThreadCheckValue_ = 0;
+  }
+  multiThreadCheckValue_ = 0;
 }
-}  // namespace panda::ecmascript
-
+} // namespace panda::ecmascript

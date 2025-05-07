@@ -15,11 +15,11 @@
 #ifndef RDB_JS_NAPI_ERROR_H
 #define RDB_JS_NAPI_ERROR_H
 
+#include "logger.h"
+#include "rdb_errno.h"
 #include <map>
 #include <optional>
 #include <string>
-#include "logger.h"
-#include "rdb_errno.h"
 
 namespace OHOS {
 namespace RelationalStoreJsKit {
@@ -34,153 +34,129 @@ constexpr int E_NOT_STAGE_MODE = 14801001;
 constexpr int E_DATA_GROUP_ID_INVALID = 14801002;
 
 struct JsErrorCode {
-    int32_t status;
-    int32_t jsCode;
-    const char *message;
+  int32_t status;
+  int32_t jsCode;
+  const char *message;
 };
 const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode);
 
 #define RDB_REVT_NOTHING
 #define RDB_DO_NOTHING
 
-#define RDB_NAPI_ASSERT_BASE(env, assertion, error, retVal)                                                 \
-    do {                                                                                                    \
-        if (!(assertion)) {                                                                                 \
-            if ((error) == nullptr) {                                                                       \
-                LOG_ERROR("throw error: error message is empty");                                           \
-                napi_throw_error((env), nullptr, "error message is empty");                                 \
-                return retVal;                                                                              \
-            }                                                                                               \
-            LOG_ERROR("throw error: code = %{public}d , message = %{public}s", (error)->GetCode(),            \
-                (error)->GetMessage().c_str());                                                               \
-            napi_throw_error((env), std::to_string((error)->GetCode()).c_str(), (error)->GetMessage().c_str()); \
-            return retVal;                                                                                  \
-        }                                                                                                   \
-    } while (0)
+#define RDB_NAPI_ASSERT_BASE(env, assertion, error, retVal)                    \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      if ((error) == nullptr) {                                                \
+        LOG_ERROR("throw error: error message is empty");                      \
+        napi_throw_error((env), nullptr, "error message is empty");            \
+        return retVal;                                                         \
+      }                                                                        \
+      LOG_ERROR("throw error: code = %{public}d , message = %{public}s",       \
+                (error)->GetCode(), (error)->GetMessage().c_str());            \
+      napi_throw_error((env), std::to_string((error)->GetCode()).c_str(),      \
+                       (error)->GetMessage().c_str());                         \
+      return retVal;                                                           \
+    }                                                                          \
+  } while (0)
 
-#define RDB_NAPI_ASSERT(env, assertion, error) \
-    RDB_NAPI_ASSERT_BASE(env, assertion, error, nullptr)
+#define RDB_NAPI_ASSERT(env, assertion, error)                                 \
+  RDB_NAPI_ASSERT_BASE(env, assertion, error, nullptr)
 
-#define CHECK_RETURN_CORE(assertion, theCall, revt)      \
-    do {                                                 \
-        if (!(assertion)) {                              \
-            theCall;                                     \
-            return revt;                                 \
-        }                                                \
-    } while (0)
+#define CHECK_RETURN_CORE(assertion, theCall, revt)                            \
+  do {                                                                         \
+    if (!(assertion)) {                                                        \
+      theCall;                                                                 \
+      return revt;                                                             \
+    }                                                                          \
+  } while (0)
 
-#define CHECK_RETURN_SET_E(assertion, paramError) \
-    CHECK_RETURN_CORE(assertion, context->SetError(paramError), RDB_REVT_NOTHING)
+#define CHECK_RETURN_SET_E(assertion, paramError)                              \
+  CHECK_RETURN_CORE(assertion, context->SetError(paramError), RDB_REVT_NOTHING)
 
-#define CHECK_RETURN_SET(assertion, paramError) \
-    CHECK_RETURN_CORE(assertion, context->SetError(paramError), ERR)
+#define CHECK_RETURN_SET(assertion, paramError)                                \
+  CHECK_RETURN_CORE(assertion, context->SetError(paramError), ERR)
 
-#define CHECK_RETURN_NULL(assertion) \
-    CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, nullptr)
+#define CHECK_RETURN_NULL(assertion)                                           \
+  CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, nullptr)
 
-#define CHECK_RETURN_ERR(assertion) \
-    CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, ERR)
+#define CHECK_RETURN_ERR(assertion)                                            \
+  CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, ERR)
 
-#define CHECK_RETURN(assertion) \
-    CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, RDB_REVT_NOTHING)
+#define CHECK_RETURN(assertion)                                                \
+  CHECK_RETURN_CORE(assertion, RDB_REVT_NOTHING, RDB_REVT_NOTHING)
 
 class Error {
 public:
-    virtual ~Error(){};
-    virtual std::string GetMessage() = 0;
-    virtual int GetCode() = 0;
+  virtual ~Error(){};
+  virtual std::string GetMessage() = 0;
+  virtual int GetCode() = 0;
 };
 
 class InnerError : public Error {
 public:
-    InnerError(int code)
-    {
-        auto errorMsg = GetJsErrorCode(code);
-        if (errorMsg.has_value()) {
-            auto napiError = errorMsg.value();
-            code_ = napiError.jsCode;
-            msg_ = napiError.message;
-        } else {
-            code_ = E_INNER_ERROR;
-            msg_ = "Inner error. Inner code is " + std::to_string(code % E_INNER_ERROR);
-        }
+  InnerError(int code) {
+    auto errorMsg = GetJsErrorCode(code);
+    if (errorMsg.has_value()) {
+      auto napiError = errorMsg.value();
+      code_ = napiError.jsCode;
+      msg_ = napiError.message;
+    } else {
+      code_ = E_INNER_ERROR;
+      msg_ =
+          "Inner error. Inner code is " + std::to_string(code % E_INNER_ERROR);
     }
+  }
 
-    InnerError(const std::string &msg)
-    {
-        code_ = E_INNER_ERROR;
-        msg_ = std::string("Inner error. ") + msg;
-    }
+  InnerError(const std::string &msg) {
+    code_ = E_INNER_ERROR;
+    msg_ = std::string("Inner error. ") + msg;
+  }
 
-    std::string GetMessage() override
-    {
-        return msg_;
-    }
+  std::string GetMessage() override { return msg_; }
 
-    int GetCode() override
-    {
-        return code_;
-    }
+  int GetCode() override { return code_; }
+
 private:
-    int code_;
-    std::string msg_;
+  int code_;
+  std::string msg_;
 };
 
 class ParamError : public Error {
 public:
-    ParamError(const std::string &needed, const std::string &mustbe)
-    {
-        msg_ = "Parameter error. The " + needed + " must be " + mustbe;
-    };
+  ParamError(const std::string &needed, const std::string &mustbe) {
+    msg_ = "Parameter error. The " + needed + " must be " + mustbe;
+  };
 
-    ParamError(const std::string &errMsg)
-    {
-        msg_ = "Parameter error." + errMsg;
-    }
+  ParamError(const std::string &errMsg) { msg_ = "Parameter error." + errMsg; }
 
-    std::string GetMessage() override
-    {
-        return msg_;
-    };
+  std::string GetMessage() override { return msg_; };
 
-    int GetCode() override
-    {
-        return E_PARAM_ERROR;
-    };
+  int GetCode() override { return E_PARAM_ERROR; };
 
 private:
-    std::string msg_;
+  std::string msg_;
 };
 
 class NonSystemError : public Error {
 public:
-    NonSystemError()
-    {
-    }
-    std::string GetMessage() override
-    {
-        return "Permission verification failed, application which is not a system application uses system API.";
-    }
-    int GetCode() override
-    {
-        return E_NON_SYSTEM_APP_ERROR;
-    }
+  NonSystemError() {}
+  std::string GetMessage() override {
+    return "Permission verification failed, application which is not a system "
+           "application uses system API.";
+  }
+  int GetCode() override { return E_NON_SYSTEM_APP_ERROR; }
 };
 
 class ParamNumError : public Error {
 public:
-    ParamNumError(const std::string &wantNum) : wantNum(wantNum){};
-    std::string GetMessage() override
-    {
-        return "Parameter error. Need " + wantNum + " parameter(s)!";
-    };
-    int GetCode() override
-    {
-        return E_PARAM_ERROR;
-    };
+  ParamNumError(const std::string &wantNum) : wantNum(wantNum){};
+  std::string GetMessage() override {
+    return "Parameter error. Need " + wantNum + " parameter(s)!";
+  };
+  int GetCode() override { return E_PARAM_ERROR; };
 
 private:
-    std::string wantNum;
+  std::string wantNum;
 };
 } // namespace RelationalStoreJsKit
 } // namespace OHOS

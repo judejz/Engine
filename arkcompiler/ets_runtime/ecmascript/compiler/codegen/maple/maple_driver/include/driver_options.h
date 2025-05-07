@@ -21,28 +21,39 @@
 
 #include <string>
 
-static maplecl::OptionCategory &driverCategory = maplecl::CommandLine::GetCommandLine().defaultCategory;
+static maplecl::OptionCategory &driverCategory =
+    maplecl::CommandLine::GetCommandLine().defaultCategory;
 
-static maplecl::OptionCategory &clangCategory = maplecl::CommandLine::GetCommandLine().clangCategory;
-static maplecl::OptionCategory &hir2mplCategory = maplecl::CommandLine::GetCommandLine().hir2mplCategory;
-static maplecl::OptionCategory &mpl2mplCategory = maplecl::CommandLine::GetCommandLine().mpl2mplCategory;
-static maplecl::OptionCategory &meCategory = maplecl::CommandLine::GetCommandLine().meCategory;
-static maplecl::OptionCategory &cgCategory = maplecl::CommandLine::GetCommandLine().cgCategory;
-static maplecl::OptionCategory &asCategory = maplecl::CommandLine::GetCommandLine().asCategory;
-static maplecl::OptionCategory &ldCategory = maplecl::CommandLine::GetCommandLine().ldCategory;
+static maplecl::OptionCategory &clangCategory =
+    maplecl::CommandLine::GetCommandLine().clangCategory;
+static maplecl::OptionCategory &hir2mplCategory =
+    maplecl::CommandLine::GetCommandLine().hir2mplCategory;
+static maplecl::OptionCategory &mpl2mplCategory =
+    maplecl::CommandLine::GetCommandLine().mpl2mplCategory;
+static maplecl::OptionCategory &meCategory =
+    maplecl::CommandLine::GetCommandLine().meCategory;
+static maplecl::OptionCategory &cgCategory =
+    maplecl::CommandLine::GetCommandLine().cgCategory;
+static maplecl::OptionCategory &asCategory =
+    maplecl::CommandLine::GetCommandLine().asCategory;
+static maplecl::OptionCategory &ldCategory =
+    maplecl::CommandLine::GetCommandLine().ldCategory;
 
-static maplecl::OptionCategory &jbc2mplCategory = maplecl::CommandLine::GetCommandLine().jbc2mplCategory;
-static maplecl::OptionCategory &ipaCategory = maplecl::CommandLine::GetCommandLine().ipaCategory;
+static maplecl::OptionCategory &jbc2mplCategory =
+    maplecl::CommandLine::GetCommandLine().jbc2mplCategory;
+static maplecl::OptionCategory &ipaCategory =
+    maplecl::CommandLine::GetCommandLine().ipaCategory;
 
 namespace opts {
 
-/* ##################### BOOL Options ############################################################### */
+/* ##################### BOOL Options
+ * ############################################################### */
 
 extern maplecl::Option<bool> verbose;
 extern maplecl::Option<bool> genLMBC;
 extern maplecl::Option<bool> profileGen;
 extern maplecl::Option<bool> profileUse;
 
-}  // namespace opts
+} // namespace opts
 
 #endif /* MAPLE_DRIVER_INCLUDE_DRIVER_OPTIONS_H */

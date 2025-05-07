@@ -26,130 +26,131 @@
 namespace OHOS::NetStack::Http {
 class HttpCacheRequest {
 public:
-    HttpCacheRequest();
+  HttpCacheRequest();
 
-    ~HttpCacheRequest();
+  ~HttpCacheRequest();
 
-    void ParseRequestHeader(const std::map<std::string, std::string> &requestHeader);
+  void
+  ParseRequestHeader(const std::map<std::string, std::string> &requestHeader);
 
-    void SetRequestTime(const std::string &requestTime);
+  void SetRequestTime(const std::string &requestTime);
 
-    [[nodiscard]] time_t GetIfModifiedSince() const;
+  [[nodiscard]] time_t GetIfModifiedSince() const;
 
-    [[nodiscard]] time_t GetRequestTime() const;
+  [[nodiscard]] time_t GetRequestTime() const;
 
-    [[nodiscard]] time_t GetMaxAgeSeconds() const;
+  [[nodiscard]] time_t GetMaxAgeSeconds() const;
 
-    [[nodiscard]] time_t GetMaxStaleSeconds() const;
+  [[nodiscard]] time_t GetMaxStaleSeconds() const;
 
-    [[nodiscard]] time_t GetMinFreshSeconds() const;
+  [[nodiscard]] time_t GetMinFreshSeconds() const;
 
-    [[nodiscard]] bool IsNoCache() const;
+  [[nodiscard]] bool IsNoCache() const;
 
-    [[nodiscard]] bool IsNoStore() const;
+  [[nodiscard]] bool IsNoStore() const;
 
-    [[nodiscard]] bool IsNoTransform() const;
+  [[nodiscard]] bool IsNoTransform() const;
 
-    [[nodiscard]] bool IsOnlyIfCached() const;
+  [[nodiscard]] bool IsOnlyIfCached() const;
 
-    [[nodiscard]] std::string GetIfNoneMatch() const;
-
-private:
-    void ParseCacheControl(const std::string &cacheControl);
+  [[nodiscard]] std::string GetIfNoneMatch() const;
 
 private:
-    std::string requestTime_;
-    std::string ifModifiedSince_;
-    std::string ifNoneMatch_;
+  void ParseCacheControl(const std::string &cacheControl);
 
-    std::string maxAge_;
-    std::string maxStale_;
-    std::string minFresh_;
+private:
+  std::string requestTime_;
+  std::string ifModifiedSince_;
+  std::string ifNoneMatch_;
 
-    bool noCache_ = false;
-    bool noStore_ = false;
-    bool noTransform_ = false;
-    bool onlyIfCached_ = false;
+  std::string maxAge_;
+  std::string maxStale_;
+  std::string minFresh_;
+
+  bool noCache_ = false;
+  bool noStore_ = false;
+  bool noTransform_ = false;
+  bool onlyIfCached_ = false;
 };
-
 
 class HttpCacheResponse {
 public:
-    HttpCacheResponse();
+  HttpCacheResponse();
 
-    ~HttpCacheResponse();
+  ~HttpCacheResponse();
 
-    void ParseCacheResponseHeader(const std::map<std::string, std::string> &cacheResponseHeader);
+  void ParseCacheResponseHeader(
+      const std::map<std::string, std::string> &cacheResponseHeader);
 
-    [[nodiscard]] time_t GetDate() const;
+  [[nodiscard]] time_t GetDate() const;
 
-    [[nodiscard]] time_t GetExpires() const;
+  [[nodiscard]] time_t GetExpires() const;
 
-    [[nodiscard]] time_t GetLastModified() const;
+  [[nodiscard]] time_t GetLastModified() const;
 
-    [[nodiscard]] std::string GetLastModifiedStr() const;
+  [[nodiscard]] std::string GetLastModifiedStr() const;
 
-    [[nodiscard]] std::string GetDateStr() const;
+  [[nodiscard]] std::string GetDateStr() const;
 
-    [[nodiscard]] std::string GetEtag() const;
+  [[nodiscard]] std::string GetEtag() const;
 
-    [[nodiscard]] std::string GetAge() const;
+  [[nodiscard]] std::string GetAge() const;
 
-    [[nodiscard]] time_t GetAgeSeconds() const;
+  [[nodiscard]] time_t GetAgeSeconds() const;
 
-    [[nodiscard]] time_t GetResponseTime() const;
+  [[nodiscard]] time_t GetResponseTime() const;
 
-    [[nodiscard]] bool IsMustRevalidate() const;
+  [[nodiscard]] bool IsMustRevalidate() const;
 
-    [[nodiscard]] bool IsNoCache() const;
+  [[nodiscard]] bool IsNoCache() const;
 
-    [[nodiscard]] bool IsNoStore() const;
+  [[nodiscard]] bool IsNoStore() const;
 
-    [[nodiscard]] bool IsPublicCache() const;
+  [[nodiscard]] bool IsPublicCache() const;
 
-    [[nodiscard]] bool IsPrivateCache() const;
+  [[nodiscard]] bool IsPrivateCache() const;
 
-    [[nodiscard]] bool IsProxyRevalidate() const;
+  [[nodiscard]] bool IsProxyRevalidate() const;
 
-    [[nodiscard]] bool IsNoTransform() const;
+  [[nodiscard]] bool IsNoTransform() const;
 
-    [[nodiscard]] time_t GetMaxAgeSeconds() const;
+  [[nodiscard]] time_t GetMaxAgeSeconds() const;
 
-    [[nodiscard]] time_t GetSMaxAgeSeconds() const;
+  [[nodiscard]] time_t GetSMaxAgeSeconds() const;
 
-    [[nodiscard]] ResponseCode GetRespCode() const;
+  [[nodiscard]] ResponseCode GetRespCode() const;
 
-    void SetRespCode(ResponseCode respCode);
+  void SetRespCode(ResponseCode respCode);
 
-    void SetResponseTime(const std::string &responseTime);
+  void SetResponseTime(const std::string &responseTime);
 
-    void SetRequestTime(const std::string &requestTime);
+  void SetRequestTime(const std::string &requestTime);
 
-    [[nodiscard]] time_t GetRequestTime() const;
+  [[nodiscard]] time_t GetRequestTime() const;
 
 private:
-    void ParseCacheControl(const std::string &cacheControl);
+  void ParseCacheControl(const std::string &cacheControl);
 
-    std::string date_;
-    std::string expires_;
-    std::string lastModified_;
-    std::string etag_;
-    std::string age_;
-    std::string responseTime_;
-    std::string requestTime_;
+  std::string date_;
+  std::string expires_;
+  std::string lastModified_;
+  std::string etag_;
+  std::string age_;
+  std::string responseTime_;
+  std::string requestTime_;
 
-    bool mustRevalidate_;
-    bool noCache_;
-    bool noStore_;
-    bool publicCache_;
-    bool privateCache_;
-    bool proxyRevalidate_;
-    bool noTransform_;
+  bool mustRevalidate_;
+  bool noCache_;
+  bool noStore_;
+  bool publicCache_;
+  bool privateCache_;
+  bool proxyRevalidate_;
+  bool noTransform_;
 
-    std::string maxAge_;
-    std::string sMaxAge_;
+  std::string maxAge_;
+  std::string sMaxAge_;
 
-    ResponseCode respCode_;
+  ResponseCode respCode_;
 };
 } // namespace OHOS::NetStack::Http
 #endif // NET_HTTP_CACHE_REQUEST_H

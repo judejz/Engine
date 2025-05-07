@@ -17,6 +17,7 @@
 #define IRENDER_BACKEND_H
 
 #include <surface.h>
+
 #include "surface_base.h"
 
 class SkCanvas;
@@ -37,6 +38,6 @@ public:
     virtual SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
     virtual Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

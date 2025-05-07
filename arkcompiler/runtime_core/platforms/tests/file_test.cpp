@@ -70,4 +70,4 @@ HWTEST_F(FileTest, get_extended_file_path, testing::ext::TestSize.Level0)
     EXPECT_EQ(File::GetExtendedFilePath(longFilePath), expectLongFilePath);
 #endif
 }
-}  // namespace panda
+}  // namespace panda::os::file

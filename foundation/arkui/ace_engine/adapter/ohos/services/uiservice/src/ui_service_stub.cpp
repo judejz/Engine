@@ -28,8 +28,7 @@ UIServiceStub::~UIServiceStub()
     requestFuncMap_.clear();
 }
 
-int32_t UIServiceStub::OnRemoteRequest(
-    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
+int32_t UIServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::u16string descriptor = UIServiceStub::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
@@ -96,5 +95,5 @@ void UIServiceCallbackRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 UIServiceCallbackRecipient::UIServiceCallbackRecipient(RemoteDiedHandler handler) : handler_(handler) {}
 
 UIServiceCallbackRecipient::~UIServiceCallbackRecipient() = default;
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

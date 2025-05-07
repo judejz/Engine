@@ -21,65 +21,59 @@
 
 namespace panda::es2panda::compiler {
 
-ScopeContext::ScopeContext(PandaGen *pg, binder::Scope *newScope) : pg_(pg), prevScope_(pg_->scope_)
-{
-    pg_->scope_ = newScope;
+ScopeContext::ScopeContext(PandaGen *pg, binder::Scope *newScope)
+    : pg_(pg), prevScope_(pg_->scope_) {
+  pg_->scope_ = newScope;
 }
 
-ScopeContext::~ScopeContext()
-{
-    pg_->scope_ = prevScope_;
+ScopeContext::~ScopeContext() { pg_->scope_ = prevScope_; }
+
+void EnvScope::Initialize(PandaGen *pg) {
+  pg_ = pg;
+  prev_ = pg_->envScope_;
+  pg_->envScope_ = this;
 }
 
-void EnvScope::Initialize(PandaGen *pg)
-{
-    pg_ = pg;
-    prev_ = pg_->envScope_;
-    pg_->envScope_ = this;
+EnvScope::~EnvScope() {
+  if (!pg_) {
+    return;
+  }
+
+  pg_->envScope_ = prev_;
 }
 
-EnvScope::~EnvScope()
-{
-    if (!pg_) {
-        return;
-    }
+bool VariableEnvScope::InitVariableContext(PandaGen *pg,
+                                           binder::VariableScope *scope) {
+  if (!scope->NeedLexEnv()) {
+    return false;
+  }
 
-    pg_->envScope_ = prev_;
+  Initialize(pg);
+  pg_->NewLexicalEnv(scope->Node(), scope->LexicalSlots(), scope);
+  return true;
 }
 
-bool VariableEnvScope::InitVariableContext(PandaGen *pg, binder::VariableScope *scope)
-{
-    if (!scope->NeedLexEnv()) {
-        return false;
-    }
+void LoopEnvScope::CopyPerIterationCtx() {
+  if (!HasEnv()) {
+    return;
+  }
 
-    Initialize(pg);
-    pg_->NewLexicalEnv(scope->Node(), scope->LexicalSlots(), scope);
-    return true;
+  auto num = scope_->LexicalSlots();
+  RegScope rs(pg_);
+  std::vector<VReg> lexicals;
+  lexicals.reserve(num);
+  for (uint32_t i = 0; i < num; i++) {
+    VReg lexical = pg_->AllocReg();
+    pg_->LoadLexicalVar(scope_->Node(), 0, i);
+    pg_->StoreAccumulator(scope_->Node(), lexical);
+    lexicals.push_back(lexical);
+  }
+  pg_->PopLexEnv(scope_->Node());
+  pg_->NewLexicalEnv(scope_->Node(), num, scope_);
+
+  for (uint32_t i = 0; i < num; i++) {
+    pg_->StoreLexicalVar(scope_->Node(), 0, i, lexicals[i]);
+  }
 }
 
-void LoopEnvScope::CopyPerIterationCtx()
-{
-    if (!HasEnv()) {
-        return;
-    }
-
-    auto num = scope_->LexicalSlots();
-    RegScope rs(pg_);
-    std::vector<VReg> lexicals;
-    lexicals.reserve(num);
-    for (uint32_t i = 0; i < num; i++) {
-        VReg lexical = pg_->AllocReg();
-        pg_->LoadLexicalVar(scope_->Node(), 0, i);
-        pg_->StoreAccumulator(scope_->Node(), lexical);
-        lexicals.push_back(lexical);
-    }
-    pg_->PopLexEnv(scope_->Node());
-    pg_->NewLexicalEnv(scope_->Node(), num, scope_);
-
-    for (uint32_t i = 0; i < num; i++) {
-        pg_->StoreLexicalVar(scope_->Node(), 0, i, lexicals[i]);
-    }
-}
-
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

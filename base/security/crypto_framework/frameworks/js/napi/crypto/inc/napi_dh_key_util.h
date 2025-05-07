@@ -16,24 +16,25 @@
 #ifndef HCF_NAPI_DH_KEY_UTIL_H
 #define HCF_NAPI_DH_KEY_UTIL_H
 
-#include <cstdint>
 #include "dh_key_util.h"
 #include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiDHKeyUtil {
 public:
-    explicit NapiDHKeyUtil();
-    ~NapiDHKeyUtil();
-    
-    static napi_value JsGenDHCommonParamsSpec(napi_env env, napi_callback_info info);
-    static napi_value DHKeyUtilConstructor(napi_env env, napi_callback_info info);
-    static napi_value GenDHCommonParamSpec(napi_env env);
-    static void DefineNapiDHKeyUtilJSClass(napi_env env, napi_value exports);
+  explicit NapiDHKeyUtil();
+  ~NapiDHKeyUtil();
+
+  static napi_value JsGenDHCommonParamsSpec(napi_env env,
+                                            napi_callback_info info);
+  static napi_value DHKeyUtilConstructor(napi_env env, napi_callback_info info);
+  static napi_value GenDHCommonParamSpec(napi_env env);
+  static void DefineNapiDHKeyUtilJSClass(napi_env env, napi_value exports);
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

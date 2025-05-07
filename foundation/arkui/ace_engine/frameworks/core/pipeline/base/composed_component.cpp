@@ -20,7 +20,8 @@
 namespace OHOS::Ace {
 
 ComposedComponent::ComposedComponent(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-    : BaseComposedComponent(id, name), SingleChild(child) {}
+    : BaseComposedComponent(id, name), SingleChild(child)
+{}
 
 RefPtr<Element> ComposedComponent::CreateElement()
 {

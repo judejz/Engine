@@ -607,8 +607,7 @@ HWTEST_F(WaterFlowSegmentCommonTest, ChangeHeight001, TestSize.Level1)
     EXPECT_EQ(info_->startIndex_, 15);
 
     auto item = GetChildFrameNode(frameNode_, 14);
-    item->GetLayoutProperty()->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(100.0f), CalcLength(Dimension(300.0f))));
+    item->GetLayoutProperty()->UpdateUserDefinedIdealSize(CalcSize(CalcLength(100.0f), CalcLength(Dimension(300.0f))));
 
     UpdateCurrentOffset(100.0f);
     EXPECT_EQ(GetChildY(frameNode_, 15) - GetChildY(frameNode_, 14), 302.0f);

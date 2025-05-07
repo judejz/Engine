@@ -23,7 +23,7 @@
 namespace panda::ecmascript::tooling {
 // dummy class for test only
 class ProtocolHandler {};
-}
+} // namespace panda::ecmascript::tooling
 
 namespace panda::test {
 using namespace panda::ecmascript;
@@ -32,66 +32,64 @@ using ProtocolHandler = tooling::ProtocolHandler;
 
 class HotReloadManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
-        JSNApi::SetBundle(ecmaVm, false);
-        ecmaVm->GetJsDebuggerManager()->SetDebuggerHandler(new ProtocolHandler());
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(ecmaVm, thread, scope);
+    JSNApi::SetBundle(ecmaVm, false);
+    ecmaVm->GetJsDebuggerManager()->SetDebuggerHandler(new ProtocolHandler());
+  }
 
-    void TearDown() override
-    {
-        ecmaVm->GetJsDebuggerManager()->SetDebuggerHandler(nullptr);
-        TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
-    }
+  void TearDown() override {
+    ecmaVm->GetJsDebuggerManager()->SetDebuggerHandler(nullptr);
+    TestHelper::DestroyEcmaVMWithScope(ecmaVm, scope);
+  }
 
-    EcmaVM *ecmaVm {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *ecmaVm{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
-HWTEST_F_L0(HotReloadManagerTest, LoadAndUnload)
-{
-    std::string baseFileName = DEBUGGER_ABC_DIR "single_file/base/index.abc";
-    std::string patchFileName = DEBUGGER_ABC_DIR "single_file/patch/index.abc";
-    std::string sourceFile = DEBUGGER_JS_DIR "patch/index.js";
+HWTEST_F_L0(HotReloadManagerTest, LoadAndUnload) {
+  std::string baseFileName = DEBUGGER_ABC_DIR "single_file/base/index.abc";
+  std::string patchFileName = DEBUGGER_ABC_DIR "single_file/patch/index.abc";
+  std::string sourceFile = DEBUGGER_JS_DIR "patch/index.js";
 
-    const auto *hotReloadManager = ecmaVm->GetJsDebuggerManager()->GetHotReloadManager();
-    JSNApi::EnableUserUncaughtErrorHandler(ecmaVm);
+  const auto *hotReloadManager =
+      ecmaVm->GetJsDebuggerManager()->GetHotReloadManager();
+  JSNApi::EnableUserUncaughtErrorHandler(ecmaVm);
 
-    bool result = JSNApi::Execute(ecmaVm, baseFileName, "index");
-    EXPECT_TRUE(result);
+  bool result = JSNApi::Execute(ecmaVm, baseFileName, "index");
+  EXPECT_TRUE(result);
 
-    auto baseFile = JSPandaFileManager::GetInstance()->FindJSPandaFile(baseFileName.c_str());
-    EXPECT_TRUE(baseFile != nullptr);
-    EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(baseFile.get()) == baseFile.get());
+  auto baseFile =
+      JSPandaFileManager::GetInstance()->FindJSPandaFile(baseFileName.c_str());
+  EXPECT_TRUE(baseFile != nullptr);
+  EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(baseFile.get()) ==
+              baseFile.get());
 
-    auto res = JSNApi::LoadPatch(ecmaVm, patchFileName, baseFileName);
-    EXPECT_TRUE(res == PatchErrorCode::SUCCESS);
-    auto patchFile = JSPandaFileManager::GetInstance()->FindJSPandaFile(patchFileName.c_str());
-    EXPECT_TRUE(patchFile != nullptr);
-    EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(patchFile.get()) == baseFile.get());
+  auto res = JSNApi::LoadPatch(ecmaVm, patchFileName, baseFileName);
+  EXPECT_TRUE(res == PatchErrorCode::SUCCESS);
+  auto patchFile =
+      JSPandaFileManager::GetInstance()->FindJSPandaFile(patchFileName.c_str());
+  EXPECT_TRUE(patchFile != nullptr);
+  EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(patchFile.get()) ==
+              baseFile.get());
 
-    [[maybe_unused]] auto patchExtractors = hotReloadManager->GetPatchExtractors(sourceFile);
-    EXPECT_TRUE(!patchExtractors.empty());
+  [[maybe_unused]] auto patchExtractors =
+      hotReloadManager->GetPatchExtractors(sourceFile);
+  EXPECT_TRUE(!patchExtractors.empty());
 
-    Local<ObjectRef> exception = JSNApi::GetAndClearUncaughtException(ecmaVm);
-    result = JSNApi::IsQuickFixCausedException(ecmaVm, exception, patchFileName);
-    EXPECT_FALSE(result);
+  Local<ObjectRef> exception = JSNApi::GetAndClearUncaughtException(ecmaVm);
+  result = JSNApi::IsQuickFixCausedException(ecmaVm, exception, patchFileName);
+  EXPECT_FALSE(result);
 
-    res = JSNApi::UnloadPatch(ecmaVm, patchFileName);
-    EXPECT_TRUE(res == PatchErrorCode::SUCCESS);
-    EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(patchFile.get()) != baseFile.get());
-    EXPECT_TRUE(hotReloadManager->GetPatchExtractors(sourceFile).empty());
+  res = JSNApi::UnloadPatch(ecmaVm, patchFileName);
+  EXPECT_TRUE(res == PatchErrorCode::SUCCESS);
+  EXPECT_TRUE(hotReloadManager->GetBaseJSPandaFile(patchFile.get()) !=
+              baseFile.get());
+  EXPECT_TRUE(hotReloadManager->GetPatchExtractors(sourceFile).empty());
 }
-}  // namespace panda::test
+} // namespace panda::test

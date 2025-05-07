@@ -20,125 +20,120 @@
 #endif
 
 namespace maplebe {
-Insn *GenCfi::FindStackDefInsn(BB &bb) const
-{
-    FOR_BB_INSNS(insn, &bb)
-    {
-        if (insn->IsStackDef()) {
-            return insn;
-        }
+Insn *GenCfi::FindStackDefInsn(BB &bb) const {
+  FOR_BB_INSNS(insn, &bb) {
+    if (insn->IsStackDef()) {
+      return insn;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-Insn *GenCfi::FinsStackRevertInsn(BB &bb) const
-{
-    FOR_BB_INSNS_REV(insn, &bb)
-    {
-        if (insn->IsStackRevert()) {
-            return insn;
-        }
+Insn *GenCfi::FinsStackRevertInsn(BB &bb) const {
+  FOR_BB_INSNS_REV(insn, &bb) {
+    if (insn->IsStackRevert()) {
+      return insn;
     }
-    return nullptr;
+  }
+  return nullptr;
 }
 
-Insn *GenCfi::InsertCFIDefCfaOffset(BB &bb, Insn &insn, int32 &cfiOffset)
-{
-    cfiOffset = AddtoOffsetFromCFA(cfiOffset);
-    Insn &cfiInsn = cgFunc.GetInsnBuilder()
-                        ->BuildCfiInsn(cfi::OP_CFI_def_cfa_offset)
-                        .AddOpndChain(cgFunc.CreateCfiImmOperand(cfiOffset, k64BitSize));
-    (void)bb.InsertInsnAfter(insn, cfiInsn);
-    cgFunc.SetDbgCallFrameOffset(cfiOffset);
-    return &cfiInsn;
+Insn *GenCfi::InsertCFIDefCfaOffset(BB &bb, Insn &insn, int32 &cfiOffset) {
+  cfiOffset = AddtoOffsetFromCFA(cfiOffset);
+  Insn &cfiInsn =
+      cgFunc.GetInsnBuilder()
+          ->BuildCfiInsn(cfi::OP_CFI_def_cfa_offset)
+          .AddOpndChain(cgFunc.CreateCfiImmOperand(cfiOffset, k64BitSize));
+  (void)bb.InsertInsnAfter(insn, cfiInsn);
+  cgFunc.SetDbgCallFrameOffset(cfiOffset);
+  return &cfiInsn;
 }
 
-void GenCfi::GenerateStartDirective(BB &bb)
-{
-    Insn &startProcInsn = cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_startproc);
-    if (bb.GetFirstInsn() != nullptr) {
-        (void)bb.InsertInsnBefore(*bb.GetFirstInsn(), startProcInsn);
-    } else {
-        bb.AppendInsn(startProcInsn);
-    }
+void GenCfi::GenerateStartDirective(BB &bb) {
+  Insn &startProcInsn =
+      cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_startproc);
+  if (bb.GetFirstInsn() != nullptr) {
+    (void)bb.InsertInsnBefore(*bb.GetFirstInsn(), startProcInsn);
+  } else {
+    bb.AppendInsn(startProcInsn);
+  }
 }
 
-void GenCfi::GenerateEndDirective(BB &bb)
-{
-    bb.AppendInsn(cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_endproc));
+void GenCfi::GenerateEndDirective(BB &bb) {
+  bb.AppendInsn(cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_endproc));
 }
 
-void GenCfi::GenerateRegisterStateDirective(BB &bb)
-{
-    if (cg.GetMIRModule()->IsCModule()) {
-        return;
-    }
+void GenCfi::GenerateRegisterStateDirective(BB &bb) {
+  if (cg.GetMIRModule()->IsCModule()) {
+    return;
+  }
 
-    if (&bb == cgFunc.GetLastBB() || bb.GetNext() == nullptr) {
-        return;
-    }
+  if (&bb == cgFunc.GetLastBB() || bb.GetNext() == nullptr) {
+    return;
+  }
 
-    BB *nextBB = bb.GetNext();
-    do {
-        if (nextBB == cgFunc.GetLastBB() || !nextBB->IsEmpty()) {
-            break;
-        }
-        nextBB = nextBB->GetNext();
-    } while (nextBB != nullptr);
-
-    if (nextBB != nullptr && !nextBB->IsEmpty()) {
-        bb.InsertInsnBegin(cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_remember_state));
-        nextBB->InsertInsnBegin(cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_restore_state));
+  BB *nextBB = bb.GetNext();
+  do {
+    if (nextBB == cgFunc.GetLastBB() || !nextBB->IsEmpty()) {
+      break;
     }
+    nextBB = nextBB->GetNext();
+  } while (nextBB != nullptr);
+
+  if (nextBB != nullptr && !nextBB->IsEmpty()) {
+    bb.InsertInsnBegin(
+        cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_remember_state));
+    nextBB->InsertInsnBegin(
+        cgFunc.GetInsnBuilder()->BuildCfiInsn(cfi::OP_CFI_restore_state));
+  }
 }
 
-void GenCfi::InsertFirstLocation(BB &bb)
-{
-    MIRSymbol *fSym = GlobalTables::GetGsymTable().GetSymbolFromStidx(cgFunc.GetFunction().GetStIdx().Idx());
+void GenCfi::InsertFirstLocation(BB &bb) {
+  MIRSymbol *fSym = GlobalTables::GetGsymTable().GetSymbolFromStidx(
+      cgFunc.GetFunction().GetStIdx().Idx());
 
-    if (fSym == nullptr || !cg.GetCGOptions().WithLoc() || !cg.GetMIRModule()->IsCModule() ||
-        (fSym->GetSrcPosition().FileNum() == 0)) {
-        return;
-    }
+  if (fSym == nullptr || !cg.GetCGOptions().WithLoc() ||
+      !cg.GetMIRModule()->IsCModule() ||
+      (fSym->GetSrcPosition().FileNum() == 0)) {
+    return;
+  }
 
-    uint32 fileNum = fSym->GetSrcPosition().FileNum();
-    uint32 lineNum = fSym->GetSrcPosition().LineNum();
-    uint32 columnNum = fSym->GetSrcPosition().Column();
-    (void)(bb.InsertInsnBefore(*bb.GetFirstInsn(), cgFunc.BuildLocInsn(fileNum, lineNum, columnNum)));
+  uint32 fileNum = fSym->GetSrcPosition().FileNum();
+  uint32 lineNum = fSym->GetSrcPosition().LineNum();
+  uint32 columnNum = fSym->GetSrcPosition().Column();
+  (void)(bb.InsertInsnBefore(*bb.GetFirstInsn(),
+                             cgFunc.BuildLocInsn(fileNum, lineNum, columnNum)));
 }
 
-void GenCfi::Run()
-{
-    auto *startBB = cgFunc.GetFirstBB();
-    GenerateStartDirective(*startBB);
-    InsertFirstLocation(*startBB);
+void GenCfi::Run() {
+  auto *startBB = cgFunc.GetFirstBB();
+  GenerateStartDirective(*startBB);
+  InsertFirstLocation(*startBB);
 
-    if (cgFunc.GetHasProEpilogue()) {
-        FOR_ALL_BB(bb, &cgFunc)
-        {
-            auto *stackDefInsn = FindStackDefInsn(*bb);
-            if (stackDefInsn != nullptr) {
-                GenerateRegisterSaveDirective(*bb, *stackDefInsn);
-            }
-            auto *stackRevertInsn = FinsStackRevertInsn(*bb);
-            if (stackRevertInsn != nullptr) {
-                GenerateRegisterStateDirective(*bb);
-                GenerateRegisterRestoreDirective(*bb, *stackRevertInsn);
-            }
-        }
+  if (cgFunc.GetHasProEpilogue()) {
+    FOR_ALL_BB(bb, &cgFunc) {
+      auto *stackDefInsn = FindStackDefInsn(*bb);
+      if (stackDefInsn != nullptr) {
+        GenerateRegisterSaveDirective(*bb, *stackDefInsn);
+      }
+      auto *stackRevertInsn = FinsStackRevertInsn(*bb);
+      if (stackRevertInsn != nullptr) {
+        GenerateRegisterStateDirective(*bb);
+        GenerateRegisterRestoreDirective(*bb, *stackRevertInsn);
+      }
     }
+  }
 
-    GenerateEndDirective(*(cgFunc.GetLastBB()));
-    if (cgFunc.GetLastBB()->IsUnreachable()) {
-        cgFunc.SetExitBBLost(true);
-    }
+  GenerateEndDirective(*(cgFunc.GetLastBB()));
+  if (cgFunc.GetLastBB()->IsUnreachable()) {
+    cgFunc.SetExitBBLost(true);
+  }
 }
 
-bool CgGenCfi::PhaseRun(maplebe::CGFunc &f)
-{
-    GenCfi *genCfi = GetPhaseAllocator()->New<AArch64GenCfi>(f);
-    genCfi->Run();
-    return true;
+bool CgGenCfi::PhaseRun(maplebe::CGFunc &f) {
+  GenCfi *genCfi = GetPhaseAllocator()->New<AArch64GenCfi>(f);
+  genCfi->Run();
+  return true;
 }
 MAPLE_TRANSFORM_PHASE_REGISTER(CgGenCfi, gencfi)
 } /* namespace maplebe */

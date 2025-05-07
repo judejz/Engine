@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include "cert_mgr_adapter_impl.h"
+
 #include <vector>
 
-#include "cert_mgr_adapter_impl.h"
 #include "net_conn_client.h"
 #include "nweb_log.h"
 #include "securec.h"
@@ -24,15 +25,15 @@ using namespace OHOS::NWeb;
 
 namespace OHOS::NWeb {
 
-int32_t CertManagerAdapterImpl::InitCertList(struct CertList **cList)
+int32_t CertManagerAdapterImpl::InitCertList(struct CertList** cList)
 {
-    *cList = static_cast<struct CertList *>(malloc(sizeof(struct CertList)));
+    *cList = static_cast<struct CertList*>(malloc(sizeof(struct CertList)));
     if (*cList == nullptr) {
         return CMR_ERROR_MALLOC_FAIL;
     }
 
     uint32_t buffSize = MAX_COUNT_CERTIFICATE * sizeof(struct CertAbstract);
-    (*cList)->certAbstract = static_cast<struct CertAbstract *>(malloc(buffSize));
+    (*cList)->certAbstract = static_cast<struct CertAbstract*>(malloc(buffSize));
     if ((*cList)->certAbstract == nullptr) {
         free(*cList);
         *cList = nullptr;
@@ -44,13 +45,13 @@ int32_t CertManagerAdapterImpl::InitCertList(struct CertList **cList)
     return CM_SUCCESS;
 }
 
-int32_t CertManagerAdapterImpl::InitCertInfo(struct CertInfo *certInfo)
+int32_t CertManagerAdapterImpl::InitCertInfo(struct CertInfo* certInfo)
 {
     if (certInfo == nullptr) {
         return CMR_ERROR_MALLOC_FAIL;
     }
 
-    certInfo->certInfo.data = static_cast<uint8_t *>(malloc(MAX_LEN_CERTIFICATE));
+    certInfo->certInfo.data = static_cast<uint8_t*>(malloc(MAX_LEN_CERTIFICATE));
     if (certInfo->certInfo.data == nullptr) {
         return CMR_ERROR_MALLOC_FAIL;
     }
@@ -59,7 +60,7 @@ int32_t CertManagerAdapterImpl::InitCertInfo(struct CertInfo *certInfo)
     return CM_SUCCESS;
 }
 
-void CertManagerAdapterImpl::FreeCMBlobData(struct CmBlob *blob)
+void CertManagerAdapterImpl::FreeCMBlobData(struct CmBlob* blob)
 {
     if (blob == nullptr) {
         return;
@@ -72,7 +73,7 @@ void CertManagerAdapterImpl::FreeCMBlobData(struct CmBlob *blob)
     blob->size = 0;
 }
 
-void CertManagerAdapterImpl::FreeCertList(CertList *certList)
+void CertManagerAdapterImpl::FreeCertList(CertList* certList)
 {
     if (certList == nullptr) {
         return;
@@ -100,7 +101,7 @@ uint32_t CertManagerAdapterImpl::GetAppCertMaxSize()
 uint32_t CertManagerAdapterImpl::GetSytemRootCertSum()
 {
     uint32_t certSum = 0;
-    struct CertList *certList = nullptr;
+    struct CertList* certList = nullptr;
     int32_t ret = InitCertList(&certList);
     if (ret != CM_SUCCESS) {
         WVLOG_E("GetSytemRootCertSum, init cert list failed, ret = %{public}d ", ret);
@@ -123,7 +124,7 @@ uint32_t CertManagerAdapterImpl::GetSytemRootCertSum()
     return certSum;
 }
 
-int32_t CertManagerAdapterImpl::GetCertInfo(char *uri, struct CertInfo *certInfo, int32_t certType)
+int32_t CertManagerAdapterImpl::GetCertInfo(char* uri, struct CertInfo* certInfo, int32_t certType)
 {
     unsigned int len = sizeof(struct CertInfo);
     (void)memset_s(certInfo, len, 0, len);
@@ -134,7 +135,7 @@ int32_t CertManagerAdapterImpl::GetCertInfo(char *uri, struct CertInfo *certInfo
         return CM_FAILURE;
     }
 
-    struct CmBlob uriBlob = {strlen(uri) + 1, reinterpret_cast<uint8_t *>(uri)};
+    struct CmBlob uriBlob = { strlen(uri) + 1, reinterpret_cast<uint8_t*>(uri) };
 
     if (certType == CM_USER_TRUSTED_STORE) {
         ret = CmGetUserCertInfo(&uriBlob, certType, certInfo);
@@ -155,9 +156,9 @@ int32_t CertManagerAdapterImpl::GetCertInfo(char *uri, struct CertInfo *certInfo
     return CM_SUCCESS;
 }
 
-int32_t CertManagerAdapterImpl::GetCertDataBySubject(const char *subjectName, uint8_t* certData, int32_t certType)
+int32_t CertManagerAdapterImpl::GetCertDataBySubject(const char* subjectName, uint8_t* certData, int32_t certType)
 {
-    struct CertList *certList = nullptr;
+    struct CertList* certList = nullptr;
     int32_t ret = InitCertList(&certList);
     if (ret != CM_SUCCESS) {
         WVLOG_E("GetCertDataBySubject, init cert list failed, ret = %{public}d", ret);
@@ -180,7 +181,7 @@ int32_t CertManagerAdapterImpl::GetCertDataBySubject(const char *subjectName, ui
         return CM_FAILURE;
     }
 
-    char *uri = nullptr;
+    char* uri = nullptr;
     for (uint32_t i = 0; i < certList->certsCount; i++) {
         if (0 == strcmp(subjectName, certList->certAbstract[i].subjectName)) {
             uri = certList->certAbstract[i].uri;
@@ -215,7 +216,7 @@ int32_t CertManagerAdapterImpl::GetCertDataBySubject(const char *subjectName, ui
 
 int32_t CertManagerAdapterImpl::GetSytemRootCertData(uint32_t certCount, uint8_t* certData)
 {
-    struct CertList *certList = nullptr;
+    struct CertList* certList = nullptr;
     int32_t ret = InitCertList(&certList);
     if (ret != CM_SUCCESS) {
         WVLOG_E("GetSytemRootCertData, init cert list failed, ret = %{public}d ", ret);
@@ -248,8 +249,8 @@ int32_t CertManagerAdapterImpl::GetSytemRootCertData(uint32_t certCount, uint8_t
         return CM_FAILURE;
     }
 
-    char *uri = certList->certAbstract[certCount].uri;
-    struct CmBlob uriBlob = {strlen(uri) + 1, (uint8_t *)(uri)};
+    char* uri = certList->certAbstract[certCount].uri;
+    struct CmBlob uriBlob = { strlen(uri) + 1, (uint8_t*)(uri) };
 
     ret = CmGetCertInfo(&uriBlob, CM_SYSTEM_TRUSTED_STORE, &certInfo);
     if (ret != CM_SUCCESS) {
@@ -274,7 +275,7 @@ int32_t CertManagerAdapterImpl::GetSytemRootCertData(uint32_t certCount, uint8_t
 uint32_t CertManagerAdapterImpl::GetUserRootCertSum()
 {
     uint32_t certSum = 0;
-    struct CertList *certList = nullptr;
+    struct CertList* certList = nullptr;
     int32_t ret = InitCertList(&certList);
     if (ret != CM_SUCCESS) {
         WVLOG_E("GetUserRootCertSum, init cert list failed, ret = %{public}d ", ret);
@@ -299,7 +300,7 @@ uint32_t CertManagerAdapterImpl::GetUserRootCertSum()
 
 int32_t CertManagerAdapterImpl::GetUserRootCertData(uint32_t certCount, uint8_t* certData)
 {
-    struct CertList *certList = nullptr;
+    struct CertList* certList = nullptr;
     int32_t ret = InitCertList(&certList);
     if (ret != CM_SUCCESS) {
         WVLOG_E("GetUserRootCertData, init cert list, ret = %{public}d ", ret);
@@ -332,8 +333,8 @@ int32_t CertManagerAdapterImpl::GetUserRootCertData(uint32_t certCount, uint8_t*
         return CM_FAILURE;
     }
 
-    char *uri = certList->certAbstract[certCount].uri;
-    struct CmBlob uriBlob = {strlen(uri) + 1, (uint8_t *)(uri)};
+    char* uri = certList->certAbstract[certCount].uri;
+    struct CmBlob uriBlob = { strlen(uri) + 1, (uint8_t*)(uri) };
 
     ret = CmGetUserCertInfo(&uriBlob, CM_USER_TRUSTED_STORE, &certInfo);
     if (ret != CM_SUCCESS) {
@@ -360,7 +361,7 @@ int32_t CertManagerAdapterImpl::GetAppCert(uint8_t* uriData, uint8_t* certData, 
     struct Credential cred;
     (void)memset_s(&cred, sizeof(struct Credential), 0, sizeof(struct Credential));
     cred.credData.size = MAX_LEN_CERTIFICATE_CHAIN;
-    cred.credData.data = static_cast<uint8_t *>(malloc(MAX_LEN_CERTIFICATE_CHAIN));
+    cred.credData.data = static_cast<uint8_t*>(malloc(MAX_LEN_CERTIFICATE_CHAIN));
     if (cred.credData.data == nullptr) {
         WVLOG_E("GetAppCert, malloc failed");
         return CM_FAILURE;
@@ -388,11 +389,11 @@ int32_t CertManagerAdapterImpl::GetAppCert(uint8_t* uriData, uint8_t* certData, 
     return CM_SUCCESS;
 }
 
-int32_t CertManagerAdapterImpl::Sign(const uint8_t* uri, const uint8_t* certData, uint32_t certDataLen,
-    uint8_t* signData, uint32_t signDataLen)
+int32_t CertManagerAdapterImpl::Sign(
+    const uint8_t* uri, const uint8_t* certData, uint32_t certDataLen, uint8_t* signData, uint32_t signDataLen)
 {
     uint64_t handleValue = 0;
-    struct CmBlob handle = { sizeof(uint64_t), (uint8_t *)&handleValue };
+    struct CmBlob handle = { sizeof(uint64_t), (uint8_t*)&handleValue };
     const struct CmBlob keyUri = { strlen((char*)uri) + 1, (uint8_t*)uri };
     struct CmSignatureSpec spec = { CM_KEY_PURPOSE_SIGN, CM_PADDING_PSS, CM_DIGEST_SHA256 };
 
@@ -407,7 +408,7 @@ int32_t CertManagerAdapterImpl::Sign(const uint8_t* uri, const uint8_t* certData
         return CM_FAILURE;
     }
 
-    const struct CmBlob message = {certDataLen, const_cast<uint8_t *>(certData)};
+    const struct CmBlob message = { certDataLen, const_cast<uint8_t*>(certData) };
     ret = CmUpdate(&handle, &message);
     if (ret != CM_SUCCESS) {
         WVLOG_E("Sign, update failed, ret = %{public}d ", ret);
@@ -431,28 +432,22 @@ int32_t CertManagerAdapterImpl::Sign(const uint8_t* uri, const uint8_t* certData
     return CM_SUCCESS;
 }
 
-bool CertManagerAdapterImpl::GetTrustAnchorsForHostName(
-    const std::string& hostname, std::vector<std::string>& certs)
+bool CertManagerAdapterImpl::GetTrustAnchorsForHostName(const std::string& hostname, std::vector<std::string>& certs)
 {
-    int32_t ret = OHOS::NetManagerStandard::NetConnClient::GetInstance().
-        GetTrustAnchorsForHostName(hostname, certs);
+    int32_t ret = OHOS::NetManagerStandard::NetConnClient::GetInstance().GetTrustAnchorsForHostName(hostname, certs);
     if (ret != OHOS::NetManagerStandard::NETMANAGER_SUCCESS) {
-        WVLOG_E("GetTrustAnchorsForHostName for hostname:%{public}s failed",
-            hostname.c_str());
+        WVLOG_E("GetTrustAnchorsForHostName for hostname:%{public}s failed", hostname.c_str());
         return false;
     }
     return true;
 }
 
-bool CertManagerAdapterImpl::GetPinSetForHostName(
-    const std::string& hostname, std::vector<std::string>& pins)
+bool CertManagerAdapterImpl::GetPinSetForHostName(const std::string& hostname, std::vector<std::string>& pins)
 {
     std::string pinsString;
-    int32_t ret = OHOS::NetManagerStandard::NetConnClient::GetInstance().
-        GetPinSetForHostName(hostname, pinsString);
+    int32_t ret = OHOS::NetManagerStandard::NetConnClient::GetInstance().GetPinSetForHostName(hostname, pinsString);
     if (ret != OHOS::NetManagerStandard::NETMANAGER_SUCCESS) {
-        WVLOG_E("GetPinSetForHostName for hostname:%{public}s failed, ret:%{public}d",
-            hostname.c_str(), ret);
+        WVLOG_E("GetPinSetForHostName for hostname:%{public}s failed, ret:%{public}d", hostname.c_str(), ret);
         return false;
     }
 
@@ -470,4 +465,4 @@ bool CertManagerAdapterImpl::GetPinSetForHostName(
     pins.emplace_back(pinsString.substr(start));
     return true;
 }
-}
+} // namespace OHOS::NWeb

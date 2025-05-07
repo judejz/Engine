@@ -17,8 +17,5 @@
 
 namespace panda::test {
 
-bool MockEnableAotJitListHelper::IsEnabledByArkProfiler() const
-{
-    return true;
-}
-};
+bool MockEnableAotJitListHelper::IsEnabledByArkProfiler() const { return true; }
+}; // namespace panda::test

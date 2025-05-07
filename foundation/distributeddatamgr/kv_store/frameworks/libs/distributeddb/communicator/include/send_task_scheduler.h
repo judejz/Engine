@@ -16,92 +16,95 @@
 #ifndef SEND_TASK_SCHEDULER_H
 #define SEND_TASK_SCHEDULER_H
 
+#include "communicator_type_define.h"
+#include "macro_utils.h"
 #include <cstdint>
 #include <list>
 #include <map>
 #include <mutex>
 #include <string>
 #include <vector>
-#include "communicator_type_define.h"
-#include "macro_utils.h"
 
 namespace DistributedDB {
 enum class TargetPolicy {
-    NO_DELAY = 0,
-    DELAY = 1,
+  NO_DELAY = 0,
+  DELAY = 1,
 };
 
 class SerialBuffer; // Forward Declaration
 
 struct SendTask {
-    SerialBuffer *buffer = nullptr;
-    std::string dstTarget;
-    OnSendEnd onEnd;
-    uint32_t frameId = 0u;
-    bool isValid = true;
+  SerialBuffer *buffer = nullptr;
+  std::string dstTarget;
+  OnSendEnd onEnd;
+  uint32_t frameId = 0u;
+  bool isValid = true;
 };
 
 struct SendTaskInfo {
-    bool delayFlag = false;
-    Priority taskPrio = Priority::LOW;
+  bool delayFlag = false;
+  Priority taskPrio = Priority::LOW;
 };
 
 using TaskListByTarget = std::map<std::string, std::list<SendTask>>;
 
 class SendTaskScheduler {
 public:
-    SendTaskScheduler() = default; // Default constructor must be explicitly provided due to DISABLE_COPY_ASSIGN_MOVE
-    ~SendTaskScheduler();
+  SendTaskScheduler() = default; // Default constructor must be explicitly
+                                 // provided due to DISABLE_COPY_ASSIGN_MOVE
+  ~SendTaskScheduler();
 
-    DISABLE_COPY_ASSIGN_MOVE(SendTaskScheduler);
+  DISABLE_COPY_ASSIGN_MOVE(SendTaskScheduler);
 
-    void Initialize();
+  void Initialize();
 
-    // This method for consumer
-    void Finalize();
+  // This method for consumer
+  void Finalize();
 
-    // This method for producer, support multiple thread
-    int AddSendTaskIntoSchedule(const SendTask &inTask, Priority inPrio);
+  // This method for producer, support multiple thread
+  int AddSendTaskIntoSchedule(const SendTask &inTask, Priority inPrio);
 
-    // This method for consumer, not recommend for multiple thread
-    int ScheduleOutSendTask(SendTask &outTask, uint32_t &totalLength);
-    int ScheduleOutSendTask(SendTask &outTask, SendTaskInfo &outTaskInfo, uint32_t &totalLength);
+  // This method for consumer, not recommend for multiple thread
+  int ScheduleOutSendTask(SendTask &outTask, uint32_t &totalLength);
+  int ScheduleOutSendTask(SendTask &outTask, SendTaskInfo &outTaskInfo,
+                          uint32_t &totalLength);
 
-    // This method for consumer, call ScheduleOutSendTask at least one time before each calling this
-    int FinalizeLastScheduleTask();
+  // This method for consumer, call ScheduleOutSendTask at least one time before
+  // each calling this
+  int FinalizeLastScheduleTask();
 
-    // These two mothods influence the task that will be schedule out next time
-    int DelayTaskByTarget(const std::string &inTarget);
-    int NoDelayTaskByTarget(const std::string &inTarget);
+  // These two mothods influence the task that will be schedule out next time
+  int DelayTaskByTarget(const std::string &inTarget);
+  int NoDelayTaskByTarget(const std::string &inTarget);
 
-    uint32_t GetTotalTaskCount() const;
-    uint32_t GetNoDelayTaskCount() const;
+  uint32_t GetTotalTaskCount() const;
+  uint32_t GetNoDelayTaskCount() const;
 
-    void InvalidSendTask(const std::string &target);
+  void InvalidSendTask(const std::string &target);
 
 private:
-    int ScheduleDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
-    int ScheduleNoDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
+  int ScheduleDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
+  int ScheduleNoDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
 
-    mutable std::mutex overallMutex_;
-    uint32_t curTotalSizeByByte_ = 0;
-    uint32_t curTotalSizeByTask_ = 0;
-    uint32_t delayTaskCount_ = 0;
+  mutable std::mutex overallMutex_;
+  uint32_t curTotalSizeByByte_ = 0;
+  uint32_t curTotalSizeByTask_ = 0;
+  uint32_t delayTaskCount_ = 0;
 
-    std::vector<Priority> priorityOrder_;
-    std::map<Priority, uint32_t> extraCapacityInByteByPrio_;
-    std::map<std::string, TargetPolicy> policyMap_;
-    std::map<std::string, uint32_t> totalBytesByTarget_;
+  std::vector<Priority> priorityOrder_;
+  std::map<Priority, uint32_t> extraCapacityInByteByPrio_;
+  std::map<std::string, TargetPolicy> policyMap_;
+  std::map<std::string, uint32_t> totalBytesByTarget_;
 
-    std::map<Priority, uint32_t> taskCountByPrio_;
-    std::map<Priority, uint32_t> taskDelayCountByPrio_;
-    std::map<Priority, std::list<std::string>> taskOrderByPrio_;
-    std::map<Priority, TaskListByTarget> taskGroupByPrio_;
+  std::map<Priority, uint32_t> taskCountByPrio_;
+  std::map<Priority, uint32_t> taskDelayCountByPrio_;
+  std::map<Priority, std::list<std::string>> taskOrderByPrio_;
+  std::map<Priority, TaskListByTarget> taskGroupByPrio_;
 
-    bool scheduledFlag_ = false;
-    std::string lastScheduleTarget_;
-    Priority lastSchedulePriority_ = Priority::LOW;
+  bool scheduledFlag_ = false;
+  std::string lastScheduleTarget_;
+  Priority lastSchedulePriority_ = Priority::LOW;
 };
-}
+} // namespace DistributedDB
 
 #endif

@@ -21,16 +21,18 @@
 
 namespace OHOS {
 namespace AudioStandard {
-class NapiAudioRendererPolicyServiceDiedCallback : public AudioRendererPolicyServiceDiedCallback {
+class NapiAudioRendererPolicyServiceDiedCallback
+    : public AudioRendererPolicyServiceDiedCallback {
 public:
-    explicit NapiAudioRendererPolicyServiceDiedCallback(NapiAudioRenderer *rendererNapi);
-    virtual ~NapiAudioRendererPolicyServiceDiedCallback();
-    void OnAudioPolicyServiceDied() override;
+  explicit NapiAudioRendererPolicyServiceDiedCallback(
+      NapiAudioRenderer *rendererNapi);
+  virtual ~NapiAudioRendererPolicyServiceDiedCallback();
+  void OnAudioPolicyServiceDied() override;
 
 private:
-    std::mutex mutex_;
-    NapiAudioRenderer *rendererNapi_;
+  std::mutex mutex_;
+  NapiAudioRenderer *rendererNapi_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_AUDIO_RENDERER_POLICY_SERVICE_DIED_CALLBACK_H

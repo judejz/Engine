@@ -23,25 +23,25 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::base::utf_helper;
 
 namespace OHOS {
-    void StringRefUtf8LengthFuzzTest([[maybe_unused]]const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        if (size <= 0) {
-            LOG_ECMA(ERROR) << "illegal input!";
-            return;
-        }
-        Local<StringRef> res = StringRef::StringRef::NewFromUtf8(vm, (char*)data, (int)size);
-        res->Utf8Length(vm);
-        JSNApi::DestroyJSVM(vm);
-    }
+void StringRefUtf8LengthFuzzTest([[maybe_unused]] const uint8_t *data,
+                                 size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<StringRef> res =
+      StringRef::StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  res->Utf8Length(vm);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::StringRefUtf8LengthFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::StringRefUtf8LengthFuzzTest(data, size);
+  return 0;
 }

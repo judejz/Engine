@@ -259,10 +259,10 @@ RefPtr<NG::ImageData> ImageLoader::GetImageData(const ImageSourceInfo& src, cons
 bool NetworkImageLoader::DownloadImage(
     DownloadCallback&& downloadCallback, const std::string& src, bool sync, int32_t nodeId)
 {
-    return sync ? DownloadManager::GetInstance()->DownloadSync(std::move(downloadCallback),
-                                                               src, Container::CurrentId(), nodeId)
-                : DownloadManager::GetInstance()->DownloadAsync(std::move(downloadCallback),
-                                                                src, Container::CurrentId(), nodeId);
+    return sync ? DownloadManager::GetInstance()->DownloadSync(
+                      std::move(downloadCallback), src, Container::CurrentId(), nodeId)
+                : DownloadManager::GetInstance()->DownloadAsync(
+                      std::move(downloadCallback), src, Container::CurrentId(), nodeId);
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -744,7 +744,7 @@ RefPtr<NG::ImageData> DecodedDataProviderImageLoader::LoadDecodedImageData(
     void* pixmapMediaUniquePtr = dataProvider->GetDataProviderThumbnailResFromUri(src.GetSrc());
     auto pixmap = PixelMap::CreatePixelMapFromDataAbility(pixmapMediaUniquePtr);
     CHECK_NULL_RETURN(pixmap, nullptr);
-    
+
     TAG_LOGI(AceLogTag::ACE_IMAGE,
         "src=%{private}s, pixmap from Media width*height=%{public}d*%{public}d, ByteCount=%{public}d",
         src.ToString().c_str(), pixmap->GetWidth(), pixmap->GetHeight(), pixmap->GetByteCount());

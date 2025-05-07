@@ -20,6 +20,6 @@ namespace jit_debug {
 
 void RegisterStubAnToDebugger(const char *fileAddr);
 void UnregisterStubAnFromDebugger(const char *fileAddr);
-}
-}
+} // namespace jit_debug
+} // namespace panda::ecmascript
 #endif

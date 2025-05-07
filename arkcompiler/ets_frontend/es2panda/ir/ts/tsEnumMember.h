@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,37 +33,28 @@ class Expression;
 
 class TSEnumMember : public Statement {
 public:
-    explicit TSEnumMember(Expression *key, Expression *init)
-        : Statement(AstNodeType::TS_ENUM_MEMBER), key_(key), init_(init)
-    {
-    }
+  explicit TSEnumMember(Expression *key, Expression *init)
+      : Statement(AstNodeType::TS_ENUM_MEMBER), key_(key), init_(init) {}
 
-    const Expression *Key() const
-    {
-        return key_;
-    }
+  const Expression *Key() const { return key_; }
 
-    const Expression *Init() const
-    {
-        return init_;
-    }
+  const Expression *Init() const { return init_; }
 
-    Expression *Init()
-    {
-        return init_;
-    }
+  Expression *Init() { return init_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *key_;
-    Expression *init_;
+  Expression *key_;
+  Expression *init_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

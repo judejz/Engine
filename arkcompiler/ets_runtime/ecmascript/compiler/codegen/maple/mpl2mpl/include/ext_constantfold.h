@@ -21,20 +21,20 @@
 namespace maple {
 class ExtConstantFold {
 public:
-    explicit ExtConstantFold(MIRModule *mod) : mirModule(mod) {}
-    BaseNode *ExtFoldUnary(UnaryNode *node);
-    BaseNode *ExtFoldBinary(BinaryNode *node);
-    BaseNode *ExtFoldTernary(TernaryNode *node);
-    StmtNode *ExtSimplify(StmtNode *node);
-    BaseNode *ExtFold(BaseNode *node);
-    StmtNode *ExtSimplifyBlock(BlockNode *node);
-    StmtNode *ExtSimplifyIf(IfStmtNode *node);
-    StmtNode *ExtSimplifyDassign(DassignNode *node);
-    StmtNode *ExtSimplifyIassign(IassignNode *node);
-    StmtNode *ExtSimplifyWhile(WhileStmtNode *node);
-    BaseNode *DispatchFold(BaseNode *node);
+  explicit ExtConstantFold(MIRModule *mod) : mirModule(mod) {}
+  BaseNode *ExtFoldUnary(UnaryNode *node);
+  BaseNode *ExtFoldBinary(BinaryNode *node);
+  BaseNode *ExtFoldTernary(TernaryNode *node);
+  StmtNode *ExtSimplify(StmtNode *node);
+  BaseNode *ExtFold(BaseNode *node);
+  StmtNode *ExtSimplifyBlock(BlockNode *node);
+  StmtNode *ExtSimplifyIf(IfStmtNode *node);
+  StmtNode *ExtSimplifyDassign(DassignNode *node);
+  StmtNode *ExtSimplifyIassign(IassignNode *node);
+  StmtNode *ExtSimplifyWhile(WhileStmtNode *node);
+  BaseNode *DispatchFold(BaseNode *node);
 
-    MIRModule *mirModule;
+  MIRModule *mirModule;
 };
-}  // namespace maple
-#endif  // MPL2MPL_INCLUDE_EXTCONSTANTFOLD_H
+} // namespace maple
+#endif // MPL2MPL_INCLUDE_EXTCONSTANTFOLD_H

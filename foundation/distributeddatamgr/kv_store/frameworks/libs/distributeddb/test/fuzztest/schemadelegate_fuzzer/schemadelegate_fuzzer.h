@@ -15,14 +15,13 @@
 #ifndef SCHEMA_DELTEGATE_FUZZER_H
 #define SCHEMA_DELTEGATE_FUZZER_H
 
-#include <cstdint>
-#include <unistd.h>
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "schemadelegate_fuzzer"
 
 #endif // SCHEMA_DELTEGATE_FUZZER_H
-

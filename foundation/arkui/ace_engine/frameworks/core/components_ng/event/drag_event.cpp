@@ -49,7 +49,6 @@
 #include "core/components_ng/render/adapter/component_snapshot.h"
 #include "core/components_ng/render/render_context.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-
 #include "core/pipeline_ng/pipeline_context.h"
 
 #ifdef WEB_SUPPORTED
@@ -122,7 +121,7 @@ void DragEventActuator::StartDragTaskForWeb(const GestureEvent& info)
         actionStart_(gestureInfo);
     } else {
         TAG_LOGE(AceLogTag::ACE_WEB, "DragDrop start drag task for web failed,"
-            "because actionStart function is null");
+                                     "because actionStart function is null");
     }
 }
 
@@ -130,12 +129,12 @@ void DragEventActuator::StartLongPressActionForWeb()
 {
     if (!isReceivedLongPress_) {
         TAG_LOGW(AceLogTag::ACE_WEB, "DragDrop not received long press action,"
-            "don't start long press action for web");
+                                     "don't start long press action for web");
         return;
     }
     if (longPressUpdate_) {
         TAG_LOGI(AceLogTag::ACE_WEB, "DragDrop call long press update,"
-            "after update set false again");
+                                     "after update set false again");
         longPressUpdate_(longPressInfo_);
     } else {
         TAG_LOGE(AceLogTag::ACE_WEB, "DragDrop long press update null");
@@ -223,8 +222,8 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
         return;
     }
     auto focusHub = frameNode->GetFocusHub();
-    bool hasContextMenuUsingGesture = focusHub == nullptr
-                              ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
+    bool hasContextMenuUsingGesture =
+        focusHub == nullptr ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
     dragDropManager->SetPreDragStatus(PreDragStatus::ACTION_DETECTING_STATUS);
     auto actionStart = [containerId = Container::CurrentId(), weak = WeakClaim(this), this](GestureEvent& info) {
         TAG_LOGI(AceLogTag::ACE_DRAG, "Trigger drag action start.");
@@ -321,7 +320,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
             dragDropManager->ResetDragging();
             return;
         }
-       // Trigger drag start event set by user.
+        // Trigger drag start event set by user.
         CHECK_NULL_VOID(actuator->userCallback_);
         auto userActionStart = actuator->userCallback_->GetActionStartEventFunc();
         if (userActionStart) {
@@ -530,7 +529,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
     };
     longPressRecognizer_->SetOnActionUpdate(longPressUpdateValue);
     auto longPressUpdate = [weak = WeakClaim(this), hasContextMenuUsingGesture = hasContextMenuUsingGesture](
-                                GestureEvent& info) {
+                               GestureEvent& info) {
         TAG_LOGI(AceLogTag::ACE_DRAG, "Trigger long press for 800ms.");
         auto pipeline = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipeline);
@@ -540,7 +539,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
         if (overlayManager->GetHasPixelMap()) {
             return;
         }
-        
+
         auto dragDropManager = pipeline->GetDragDropManager();
         CHECK_NULL_VOID(dragDropManager);
         if (dragDropManager->IsAboutToPreview() || dragDropManager->IsDragging()) {
@@ -680,8 +679,8 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
                 actuator->PrepareFinalPixelMapForDragThroughTouch(dragPreviewInfo.pixelMap, false);
             } else if (dragPreviewInfo.customNode != nullptr) {
 #if defined(PIXEL_MAP_SUPPORTED)
-                auto callback = [id = Container::CurrentId(), pipeline, gestureHub, weak]
-                    (std::shared_ptr<Media::PixelMap> pixelMap, int32_t arg, std::function<void()>) {
+                auto callback = [id = Container::CurrentId(), pipeline, gestureHub, weak](
+                                    std::shared_ptr<Media::PixelMap> pixelMap, int32_t arg, std::function<void()>) {
                     ContainerScope scope(id);
                     if (pixelMap != nullptr) {
                         auto customPixelMap = PixelMap::CreatePixelMap(reinterpret_cast<void*>(&pixelMap));
@@ -701,8 +700,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
                 };
                 SnapshotParam param;
                 param.delay = CREATE_PIXELMAP_TIME;
-                OHOS::Ace::NG::ComponentSnapshot::Create(
-                    dragPreviewInfo.customNode, std::move(callback), true, param);
+                OHOS::Ace::NG::ComponentSnapshot::Create(dragPreviewInfo.customNode, std::move(callback), true, param);
                 gestureHub->PrintBuilderNode(dragPreviewInfo.customNode);
 #endif
             } else {
@@ -770,12 +768,12 @@ void DragEventActuator::HandleDragDampingMove(const Point& point, int32_t pointe
     CHECK_NULL_VOID(dragDropManager);
     auto overlayManager = pipeline->GetOverlayManager();
     CHECK_NULL_VOID(overlayManager);
-    if (dragDropManager->IsAboutToPreview() ||
-        dragDropManager->IsDragging() || !dragDropManager->IsSameDraggingPointer(pointerId)) {
+    if (dragDropManager->IsAboutToPreview() || dragDropManager->IsDragging() ||
+        !dragDropManager->IsSameDraggingPointer(pointerId)) {
         return;
     }
     auto startPoint = dragDropManager->GetDragDampStartPoint();
-    //get the number with VP unit
+    // get the number with VP unit
     auto distance = SystemProperties::GetDragStartPanDistanceThreshold();
     auto dragPanDistance = Dimension(distance, DimensionUnit::VP).ConvertToPx();
     auto dragStartDampingRatio = SystemProperties::GetDragStartDampingRatio();
@@ -790,9 +788,8 @@ void DragEventActuator::HandleDragDampingMove(const Point& point, int32_t pointe
     }
     // linear decrease for menu scale from 100% to 95% within drag damping range
     auto previewMenuSacle = 1.0f - delta.GetDistance() / (dragPanDistance * dragStartDampingRatio) * MENU_DRAG_SCALE;
-    auto updateOffset =
-        OffsetF(dragStartDampingRatio * point.GetX() + (1 - dragStartDampingRatio) * startPoint.GetX(),
-            dragStartDampingRatio * point.GetY() + (1 - dragStartDampingRatio) * startPoint.GetY());
+    auto updateOffset = OffsetF(dragStartDampingRatio * point.GetX() + (1 - dragStartDampingRatio) * startPoint.GetX(),
+        dragStartDampingRatio * point.GetY() + (1 - dragStartDampingRatio) * startPoint.GetY());
     if (isRedragStart && !isRedragStart_) {
         isRedragStart_ = true;
         SubwindowManager::GetInstance()->UpdateHideMenuOffsetNG(updateOffset, previewMenuSacle, true);
@@ -961,10 +958,10 @@ void DragEventActuator::CreatePreviewNode(const RefPtr<FrameNode>& frameNode, OH
     auto pixelMap = frameNode->GetPixelMap();
     CHECK_NULL_VOID(pixelMap);
     auto center = frameNode->GetPaintRectCenter();
-    auto frameOffset = OffsetF(center.GetX() - (pixelMap->GetWidth() / 2.0f),
-        center.GetY() - (pixelMap->GetHeight() / 2.0f));
+    auto frameOffset =
+        OffsetF(center.GetX() - (pixelMap->GetWidth() / 2.0f), center.GetY() - (pixelMap->GetHeight() / 2.0f));
     imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() {return AceType::MakeRefPtr<ImagePattern>(); });
+        []() { return AceType::MakeRefPtr<ImagePattern>(); });
     CHECK_NULL_VOID(imageNode);
     imageNode->SetDragPreviewOptions(frameNode->GetDragPreviewOption());
 
@@ -1092,7 +1089,6 @@ RefPtr<PixelMap> DragEventActuator::GetPreviewPixelMapByInspectorId(const std::s
     return GetScreenShotPixelMap(dragPreviewFrameNode);
 }
 
-
 /* Captures a screenshot of the specified frame node and encapsulates it in a PixelMap.
  *
  * @param frameNode A RefPtr reference to the frame node from which to capture the screenshot.
@@ -1179,8 +1175,8 @@ void DragEventActuator::SetPixelMap(const RefPtr<DragEventActuator>& actuator)
     }
     FlushSyncGeometryNodeTasks();
     auto focusHub = frameNode->GetFocusHub();
-    bool hasContextMenu = focusHub == nullptr
-                              ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
+    bool hasContextMenu =
+        focusHub == nullptr ? false : focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
     ShowPixelMapAnimation(imageNode, frameNode, hasContextMenu);
     TAG_LOGD(AceLogTag::ACE_DRAG, "DragEvent set pixelMap success.");
     SetPreviewDefaultAnimateProperty(imageNode);
@@ -1290,8 +1286,8 @@ std::optional<EffectOption> DragEventActuator::BrulStyleToEffection(const std::o
     auto saturation = (blurParam->saturation - 1) * ratio + 1.0;
     auto brightness = (blurParam->brightness - 1) * ratio + 1.0;
     Dimension dimen(radiusBlur);
-    EffectOption bgEffection = {dimen, saturation, brightness, maskColor,
-        blurStyleOp->adaptiveColor, blurStyleOp->blurOption};
+    EffectOption bgEffection = { dimen, saturation, brightness, maskColor, blurStyleOp->adaptiveColor,
+        blurStyleOp->blurOption };
     return std::optional<EffectOption>(bgEffection);
 }
 
@@ -1417,8 +1413,8 @@ void DragEventActuator::BindClickEvent(const RefPtr<FrameNode>& columnNode)
     }
 }
 
-void DragEventActuator::ShowPixelMapAnimation(const RefPtr<FrameNode>& imageNode,
-    const RefPtr<FrameNode>& frameNode, bool hasContextMenu)
+void DragEventActuator::ShowPixelMapAnimation(
+    const RefPtr<FrameNode>& imageNode, const RefPtr<FrameNode>& frameNode, bool hasContextMenu)
 {
     CHECK_NULL_VOID(imageNode);
     auto imageContext = imageNode->GetRenderContext();
@@ -1430,10 +1426,9 @@ void DragEventActuator::ShowPixelMapAnimation(const RefPtr<FrameNode>& imageNode
     AnimationOption option;
     option.SetDuration(PIXELMAP_ANIMATION_DURATION);
     option.SetCurve(Curves::SHARP);
-    option.SetOnFinishEvent([imageNode, frameNode]() {
-        DragEventActuator::SetImageNodeFinishAttr(frameNode, imageNode);
-    });
-    
+    option.SetOnFinishEvent(
+        [imageNode, frameNode]() { DragEventActuator::SetImageNodeFinishAttr(frameNode, imageNode); });
+
     AnimationUtils::Animate(
         option,
         [imageNode, hasContextMenu, weak = WeakClaim(RawPtr(frameNode))]() mutable {
@@ -1588,7 +1583,8 @@ void DragEventActuator::HideTextAnimation(bool startDrag, double globalX, double
     auto modifier = textDragPattern->GetOverlayModifier();
     CHECK_NULL_VOID(modifier);
     auto removeColumnNode = [id = Container::CurrentId(), startDrag, weakPattern = WeakPtr<TextDragBase>(pattern),
-            weakEvent = gestureEventHub_, weakModifier = WeakPtr<TextDragOverlayModifier>(modifier)] {
+                                weakEvent = gestureEventHub_,
+                                weakModifier = WeakPtr<TextDragOverlayModifier>(modifier)] {
         ContainerScope scope(id);
         if (!startDrag) {
             auto pattern = weakPattern.Upgrade();
@@ -1665,7 +1661,7 @@ void DragEventActuator::SetImageNodeInitAttr(const RefPtr<FrameNode>& frameNode,
     } else {
         imageContext->UpdateTransformScale({ 1.0f, 1.0f });
     }
-    
+
     // update shadow
     auto shadow = Shadow::CreateShadow(ShadowStyle::None);
     if (dragPreviewOption.options.shadow.has_value()) {
@@ -1673,18 +1669,17 @@ void DragEventActuator::SetImageNodeInitAttr(const RefPtr<FrameNode>& frameNode,
         shadow.SetColor(Color(0x00000000));
     }
     imageContext->UpdateBackShadow(shadow);
-    
+
     // update radius
     BorderRadiusProperty borderRadius;
     borderRadius.SetRadius(0.0_vp);
     imageContext->UpdateBorderRadius(borderRadius);
-    
+
     // update opacity
     imageContext->UpdateOpacity(1.0f);
 }
 
-void DragEventActuator::SetImageNodeFinishAttr(const RefPtr<FrameNode>& frameNode,
-    const RefPtr<FrameNode>& imageNode)
+void DragEventActuator::SetImageNodeFinishAttr(const RefPtr<FrameNode>& frameNode, const RefPtr<FrameNode>& imageNode)
 {
     CHECK_NULL_VOID(imageNode);
     CHECK_NULL_VOID(frameNode);
@@ -1831,7 +1826,7 @@ RefPtr<FrameNode> DragEventActuator::CreateGatherNode(const RefPtr<DragEventActu
     actuator->ClearGatherNodeChildrenInfo();
     auto geometryNode = stackNode->GetGeometryNode();
     CHECK_NULL_RETURN(geometryNode, nullptr);
-    geometryNode->SetFrameOffset({0.0f, 0.0f});
+    geometryNode->SetFrameOffset({ 0.0f, 0.0f });
 
     for (auto iter = children.rbegin(); iter != children.rend(); iter++) {
         auto itemFrameNode = (*iter);
@@ -1848,8 +1843,8 @@ RefPtr<FrameNode> DragEventActuator::CreateGatherNode(const RefPtr<DragEventActu
     return stackNode;
 }
 
-RefPtr<FrameNode> DragEventActuator::CreateImageNode(const RefPtr<FrameNode>& frameNode,
-    GatherNodeChildInfo& gatherNodeChildInfo)
+RefPtr<FrameNode> DragEventActuator::CreateImageNode(
+    const RefPtr<FrameNode>& frameNode, GatherNodeChildInfo& gatherNodeChildInfo)
 {
     auto context = frameNode->GetRenderContext();
     CHECK_NULL_RETURN(context, nullptr);
@@ -1864,9 +1859,9 @@ RefPtr<FrameNode> DragEventActuator::CreateImageNode(const RefPtr<FrameNode>& fr
         height = pixelMap->GetHeight();
     }
     auto offset = GetFloatImageOffset(frameNode, pixelMap);
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
-    
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        []() { return AceType::MakeRefPtr<ImagePattern>(); });
+
     imageNode->SetDragPreviewOptions(frameNode->GetDragPreviewOption());
     auto renderProps = imageNode->GetPaintProperty<ImageRenderProperty>();
     CHECK_NULL_RETURN(renderProps, nullptr);
@@ -1889,7 +1884,7 @@ RefPtr<FrameNode> DragEventActuator::CreateImageNode(const RefPtr<FrameNode>& fr
     clickEffectInfo.scaleNumber = SCALE_NUMBER;
     imageContext->UpdateClickEffectLevel(clickEffectInfo);
 
-    gatherNodeChildInfo = {imageNode, offset, width, height, width / 2.0f, height / 2.0f};
+    gatherNodeChildInfo = { imageNode, offset, width, height, width / 2.0f, height / 2.0f };
     return imageNode;
 }
 
@@ -2070,8 +2065,8 @@ void DragEventActuator::AddTouchListener(const TouchRestrict& touchRestrict)
         return;
     }
     auto focusHub = frameNode->GetFocusHub();
-    bool hasContextMenuUsingGesture = focusHub ?
-        focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU) : false;
+    bool hasContextMenuUsingGesture =
+        focusHub ? focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU) : false;
     auto touchTask = [hasContextMenuUsingGesture, weak = WeakClaim(this)](const TouchEventInfo& info) {
         auto actuator = weak.Upgrade();
         CHECK_NULL_VOID(actuator);
@@ -2085,7 +2080,7 @@ void DragEventActuator::AddTouchListener(const TouchRestrict& touchRestrict)
         } else if (info.GetTouches().front().GetTouchType() == TouchType::MOVE) {
             if (hasContextMenuUsingGesture) {
                 auto point = Point(info.GetTouches().front().GetGlobalLocation().GetX(),
-                                   info.GetTouches().front().GetGlobalLocation().GetY());
+                    info.GetTouches().front().GetGlobalLocation().GetY());
                 actuator->HandleDragDampingMove(point, info.GetTouches().front().GetFingerId());
             }
             actuator->HandleTouchMoveEvent();
@@ -2180,8 +2175,8 @@ RefPtr<FrameNode> DragEventActuator::GetFrameNode()
     return frameNode;
 }
 
-void DragEventActuator::PrepareShadowParametersForDragData(const RefPtr<FrameNode>& frameNode,
-    std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale)
+void DragEventActuator::PrepareShadowParametersForDragData(
+    const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale)
 {
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(arkExtraInfoJson);
@@ -2241,8 +2236,8 @@ std::optional<Shadow> DragEventActuator::GetDefaultShadow()
     return shadow;
 }
 
-void DragEventActuator::PrepareRadiusParametersForDragData(const RefPtr<FrameNode>& frameNode,
-    std::unique_ptr<JsonValue>& arkExtraInfoJson)
+void DragEventActuator::PrepareRadiusParametersForDragData(
+    const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson)
 {
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(arkExtraInfoJson);
@@ -2281,7 +2276,7 @@ void DragEventActuator::ShowPreviewBadgeAnimation(
     auto dragPreviewOptions = frameNode->GetDragPreviewOption();
     auto badgeNumber = dragPreviewOptions.GetCustomerBadgeNumber();
     int32_t childSize = badgeNumber.has_value() ? badgeNumber.value()
-                                            : static_cast<int32_t>(manager->GetGatherNodeChildrenInfo().size()) + 1;
+                                                : static_cast<int32_t>(manager->GetGatherNodeChildrenInfo().size()) + 1;
     auto textNode = CreateBadgeTextNode(frameNode, childSize, PIXELMAP_DRAG_SCALE_MULTIPLE, true);
     CHECK_NULL_VOID(textNode);
     auto column = manager->GetPixelMapNode();
@@ -2311,8 +2306,8 @@ RefPtr<FrameNode> DragEventActuator::CreateBadgeTextNode(
     auto width = pixelMap->GetWidth();
     auto height = pixelMap->GetHeight();
     auto offset = isUsePixelMapOffset ? GetFloatImageOffset(frameNode, pixelMap) : frameNode->GetPaintRectOffset();
-    double textOffsetX = offset.GetX() + width * (previewScale + 1) / 2 -
-        BADGE_RELATIVE_OFFSET.ConvertToPx() - (BADGE_RELATIVE_OFFSET.ConvertToPx() * badgeLength);
+    double textOffsetX = offset.GetX() + width * (previewScale + 1) / 2 - BADGE_RELATIVE_OFFSET.ConvertToPx() -
+                         (BADGE_RELATIVE_OFFSET.ConvertToPx() * badgeLength);
     double textOffsetY = offset.GetY() - height * (previewScale - 1) / 2 - BADGE_RELATIVE_OFFSET.ConvertToPx();
     textRenderContext->UpdatePosition(OffsetT<Dimension>(Dimension(textOffsetX), Dimension(textOffsetY)));
     textNode->MarkDirtyNode(NG::PROPERTY_UPDATE_MEASURE);
@@ -2360,7 +2355,7 @@ void DragEventActuator::SetResponseRegionFull()
     }
     auto gestureHub = gestureEventHub_.Upgrade();
     CHECK_NULL_VOID(gestureHub);
-    
+
     responseRegion_ = gestureHub->GetResponseRegion();
     DimensionRect hotZoneRegion;
 
@@ -2369,9 +2364,9 @@ void DragEventActuator::SetResponseRegionFull()
     auto renderContext = frameNode->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
     auto paintRect = renderContext->GetPaintRectWithoutTransform();
-    hotZoneRegion.SetOffset(DimensionOffset(Dimension(-paintRect.GetOffset().GetX()),
-        Dimension(-paintRect.GetOffset().GetY())));
-    
+    hotZoneRegion.SetOffset(
+        DimensionOffset(Dimension(-paintRect.GetOffset().GetX()), Dimension(-paintRect.GetOffset().GetY())));
+
     auto pipelineContext = frameNode->GetContextRefPtr();
     CHECK_NULL_VOID(pipelineContext);
     auto rootNode = pipelineContext->GetRootElement();
@@ -2405,7 +2400,7 @@ void DragEventActuator::PrepareFinalPixelMapForDragThroughTouch(RefPtr<PixelMap>
     auto windowScale = dragDropManager->GetWindowScale();
     float scale = windowScale * PIXELMAP_DRAG_SCALE_MULTIPLE;
 
-    auto task = [weak = WeakClaim(this), pixelMap, scale] () {
+    auto task = [weak = WeakClaim(this), pixelMap, scale]() {
         auto actuator = weak.Upgrade();
         CHECK_NULL_VOID(actuator);
         actuator->DoPixelMapScaleForDragThroughTouch(pixelMap, scale);

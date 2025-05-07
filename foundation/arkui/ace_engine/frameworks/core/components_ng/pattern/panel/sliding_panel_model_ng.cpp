@@ -65,11 +65,11 @@ void SlidingPanelModelNG::Create(bool isShow)
     auto layoutProperty = slidingPanelPattern->GetLayoutProperty<SlidingPanelLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     ACE_UPDATE_LAYOUT_PROPERTY(SlidingPanelLayoutProperty, PanelType,
-        layoutProperty->GetPanelTypeValue(PanelType::FOLDABLE_BAR));    // default value
+        layoutProperty->GetPanelTypeValue(PanelType::FOLDABLE_BAR)); // default value
     ACE_UPDATE_LAYOUT_PROPERTY(SlidingPanelLayoutProperty, HasDragBar,
-        layoutProperty->GetHasDragBarValue(true));                      // default value
+        layoutProperty->GetHasDragBarValue(true)); // default value
     ACE_UPDATE_LAYOUT_PROPERTY(SlidingPanelLayoutProperty, PanelMode,
-        layoutProperty->GetPanelModeValue(PanelMode::HALF));            // default value
+        layoutProperty->GetPanelModeValue(PanelMode::HALF)); // default value
     ACE_UPDATE_LAYOUT_PROPERTY(SlidingPanelLayoutProperty, IsShow, isShow);
 
     auto renderContext = columnNode->GetRenderContext();

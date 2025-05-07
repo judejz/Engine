@@ -18,8 +18,8 @@
 
 #include "include/core/SkImageFilter.h"
 
-#include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components/declaration/svg/svg_fe_declaration.h"
+#include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
 
 namespace OHOS::Ace::NG {
@@ -45,8 +45,7 @@ public:
         std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash);
 
     void GetImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash,
-        const Rect& effectFilterArea = {});
+        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash, const Rect& effectFilterArea = {});
 
     bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
 

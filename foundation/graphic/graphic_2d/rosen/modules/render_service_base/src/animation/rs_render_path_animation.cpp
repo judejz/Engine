@@ -15,11 +15,12 @@
 
 #include "animation/rs_render_path_animation.h"
 
+#include "rs_profiler.h"
+
 #include "animation/rs_value_estimator.h"
 #include "pipeline/rs_canvas_render_node.h"
 #include "platform/common/rs_log.h"
 #include "render/rs_path.h"
-#include "rs_profiler.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -27,9 +28,9 @@ RSRenderPathAnimation::RSRenderPathAnimation(AnimationId id, const PropertyId& p
     const std::shared_ptr<RSRenderPropertyBase>& originPosition,
     const std::shared_ptr<RSRenderPropertyBase>& startPosition,
     const std::shared_ptr<RSRenderPropertyBase>& endPosition, float originRotation,
-    const std::shared_ptr<RSPath>& animationPath) : RSRenderPropertyAnimation(id, propertyId, originPosition),
-    originRotation_(originRotation), startValue_(startPosition), endValue_(endPosition),
-    animationPath_(animationPath)
+    const std::shared_ptr<RSPath>& animationPath)
+    : RSRenderPropertyAnimation(id, propertyId, originPosition), originRotation_(originRotation),
+      startValue_(startPosition), endValue_(endPosition), animationPath_(animationPath)
 {}
 
 void RSRenderPathAnimation::DumpAnimationType(std::string& out) const
@@ -161,9 +162,9 @@ bool RSRenderPathAnimation::ParseParam(Parcel& parcel)
 
     int32_t rotationMode = 0;
     bool isNeedPath = true;
-    if (!(parcel.ReadFloat(originRotation_) && parcel.ReadFloat(beginFraction_) &&
-            parcel.ReadFloat(endFraction_) && RSMarshallingHelper::Unmarshalling(parcel, animationPath_) &&
-            parcel.ReadInt32(rotationMode) && parcel.ReadBool(isNeedPath) && parcel.ReadBool(needAddOrigin_))) {
+    if (!(parcel.ReadFloat(originRotation_) && parcel.ReadFloat(beginFraction_) && parcel.ReadFloat(endFraction_) &&
+            RSMarshallingHelper::Unmarshalling(parcel, animationPath_) && parcel.ReadInt32(rotationMode) &&
+            parcel.ReadBool(isNeedPath) && parcel.ReadBool(needAddOrigin_))) {
         ROSEN_LOGE("RSRenderPathAnimation::ParseParam, Parse PathAnimation Failed");
         return false;
     }

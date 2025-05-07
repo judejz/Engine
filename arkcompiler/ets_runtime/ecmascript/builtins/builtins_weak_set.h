@@ -22,14 +22,14 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsWeakSet : public base::BuiltinsBase {
 public:
-    // 23.4.1.1
-    static JSTaggedValue WeakSetConstructor(EcmaRuntimeCallInfo *argv);
-    // 23.4.3.1
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
-    // 23.4.3.3
-    static JSTaggedValue Delete(EcmaRuntimeCallInfo *argv);
-    // 23.4.3.4
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  // 23.4.1.1
+  static JSTaggedValue WeakSetConstructor(EcmaRuntimeCallInfo *argv);
+  // 23.4.3.1
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  // 23.4.3.3
+  static JSTaggedValue Delete(EcmaRuntimeCallInfo *argv);
+  // 23.4.3.4
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_SET_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_SET_H

@@ -15,9 +15,9 @@
 #ifndef NET_FIREWALL_CT_H
 #define NET_FIREWALL_CT_H
 
-#include "netfirewall_utils.h"
 #include "netfirewall_ct_def.h"
 #include "netfirewall_ct_map.h"
+#include "netfirewall_utils.h"
 
 #define READ_ONCE(x) (*(volatile typeof(x) *)&(x))
 #define WRITE_ONCE(x, v) (*(volatile typeof(x) *)&(x)) = (v)
@@ -66,7 +66,7 @@ static __always_inline bool is_seen_both_syns(const struct ct_entry *entry)
 }
 
 static __always_inline bool update_timeout_inner(struct ct_entry *entry, __u32 lifetime, enum ct_dir dir,
-    union tcp_flags flags)
+                                                 union tcp_flags flags)
 {
     __u32 now = bpf_ktime_get_ns() / NS_PER_SEC;
     __u8 last_seen_flags;
@@ -107,7 +107,7 @@ static __always_inline bool update_timeout_inner(struct ct_entry *entry, __u32 l
  *     and returns true. Otherwise returns false.
  */
 static __always_inline bool ct_update_timeout(struct ct_entry *entry, bool tcp, enum ct_dir dir,
-    union tcp_flags seen_flags)
+                                              union tcp_flags seen_flags)
 {
     __u32 timeout = NONTCP_CONN_TIMEOUT_SEC;
     bool syn = seen_flags.value & TCP_FLAG_SYN;
@@ -134,11 +134,9 @@ static __always_inline bool ct_update_timeout(struct ct_entry *entry, bool tcp, 
  */
 static __always_inline bool ct_create_entry(struct ct_tuple *tuple, struct __sk_buff *skb, const enum ct_dir dir)
 {
-    struct ct_entry entry = { 0 };
+    struct ct_entry entry = {0};
     bool is_tcp = (tuple->protocol == IPPROTO_TCP);
-    union tcp_flags seen_flags = {
-        .value = 0
-    };
+    union tcp_flags seen_flags = {.value = 0};
 
     seen_flags.value |= is_tcp ? TCP_FLAG_SYN : 0;
     ct_update_timeout(&entry, is_tcp, dir, seen_flags);
@@ -155,7 +153,7 @@ static __always_inline bool ct_create_entry(struct ct_tuple *tuple, struct __sk_
  * @return CT_NEW if not found, otherwise CT_RELATED, CT_REOPENED or CT_ESTABLISHED
  */
 static __always_inline enum ct_status ct_lookup_entry(struct __sk_buff *skb, const struct ct_tuple *tuple,
-    enum ct_dir dir)
+                                                      enum ct_dir dir)
 {
     struct ct_entry *entry = bpf_map_lookup_elem(&CT_MAP, tuple);
     if (entry) {

@@ -15,77 +15,79 @@
 
 #ifndef MAPLE_ME_INCLUDE_ME_SSA_UPDATE_H
 #define MAPLE_ME_INCLUDE_ME_SSA_UPDATE_H
-#include "me_function.h"
 #include "dominance.h"
+#include "me_function.h"
 #include "me_irmap.h"
 
 namespace maple {
-// When the number of osts is greater than kOstLimitSize, use RenameWithVectorStack object to update ssa, otherwise,
-// use RenameWithMapStack object to update ssa
+// When the number of osts is greater than kOstLimitSize, use
+// RenameWithVectorStack object to update ssa, otherwise, use RenameWithMapStack
+// object to update ssa
 constexpr size_t kOstLimitSize = 5000;
 
 class VersionStacks {
 public:
-    VersionStacks() = default;
-    virtual ~VersionStacks() = default;
+  VersionStacks() = default;
+  virtual ~VersionStacks() = default;
 
-    virtual std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx)
-    {
-        (void)idx;
-        DEBUG_ASSERT(false, "can not be here");
-        return nullptr;
-    }
+  virtual std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx) {
+    (void)idx;
+    DEBUG_ASSERT(false, "can not be here");
+    return nullptr;
+  }
 
-    virtual void InitRenameStack(OStIdx idx)
-    {
-        (void)idx;
-        DEBUG_ASSERT(false, "can not be here");
-    }
+  virtual void InitRenameStack(OStIdx idx) {
+    (void)idx;
+    DEBUG_ASSERT(false, "can not be here");
+  }
 
-    virtual void RecordCurrentStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize)
-    {
-        (void)origStackSize;
-        DEBUG_ASSERT(false, "can not be here");
-    }
+  virtual void RecordCurrentStackSize(
+      std::vector<std::pair<uint32, OStIdx>> &origStackSize) {
+    (void)origStackSize;
+    DEBUG_ASSERT(false, "can not be here");
+  }
 
-    virtual void RecoverStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize)
-    {
-        (void)origStackSize;
-        DEBUG_ASSERT(false, "can not be here");
-    }
+  virtual void
+  RecoverStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize) {
+    (void)origStackSize;
+    DEBUG_ASSERT(false, "can not be here");
+  }
 };
 
 class VectorVersionStacks : public VersionStacks {
 public:
-    VectorVersionStacks() = default;
-    virtual ~VectorVersionStacks() = default;
+  VectorVersionStacks() = default;
+  virtual ~VectorVersionStacks() = default;
 
-    std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx) override;
-    void InitRenameStack(OStIdx idx) override;
-    void RecordCurrentStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
-    void RecoverStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
+  std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx) override;
+  void InitRenameStack(OStIdx idx) override;
+  void RecordCurrentStackSize(
+      std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
+  void RecoverStackSize(
+      std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
 
-    void ResizeRenameStack(size_t size)
-    {
-        renameWithVectorStacks.resize(size);
-    }
+  void ResizeRenameStack(size_t size) { renameWithVectorStacks.resize(size); }
 
 private:
-    std::vector<std::unique_ptr<std::stack<ScalarMeExpr *>>> renameWithVectorStacks;
+  std::vector<std::unique_ptr<std::stack<ScalarMeExpr *>>>
+      renameWithVectorStacks;
 };
 
 class MapVersionStacks : public VersionStacks {
 public:
-    MapVersionStacks() : renameWithMapStacks(std::less<OStIdx>()) {}
-    virtual ~MapVersionStacks() = default;
+  MapVersionStacks() : renameWithMapStacks(std::less<OStIdx>()) {}
+  virtual ~MapVersionStacks() = default;
 
-    std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx) override;
-    void InitRenameStack(OStIdx idx) override;
-    void RecordCurrentStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
-    void RecoverStackSize(std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
+  std::stack<ScalarMeExpr *> *GetRenameStack(OStIdx idx) override;
+  void InitRenameStack(OStIdx idx) override;
+  void RecordCurrentStackSize(
+      std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
+  void RecoverStackSize(
+      std::vector<std::pair<uint32, OStIdx>> &origStackSize) override;
 
 private:
-    std::map<OStIdx, std::unique_ptr<std::stack<ScalarMeExpr *>>> renameWithMapStacks;
+  std::map<OStIdx, std::unique_ptr<std::stack<ScalarMeExpr *>>>
+      renameWithMapStacks;
 };
-}  // namespace maple
-#endif  // MAPLE_ME_INCLUDE_ME_SSA_UPDATE_H
+} // namespace maple
+#endif // MAPLE_ME_INCLUDE_ME_SSA_UPDATE_H

@@ -16,28 +16,28 @@
 #ifndef HCF_NAPI_SYM_KEY_H
 #define HCF_NAPI_SYM_KEY_H
 
-#include <cstdint>
 #include "log.h"
-#include "napi_key.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include "napi_key.h"
 #include "sym_key.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiSymKey : public NapiKey {
 public:
-    explicit NapiSymKey(HcfSymKey *symKey);
-    ~NapiSymKey() override;
-    HcfSymKey *GetSymKey() const;
+  explicit NapiSymKey(HcfSymKey *symKey);
+  ~NapiSymKey() override;
+  HcfSymKey *GetSymKey() const;
 
-    static void DefineSymKeyJSClass(napi_env env);
-    static napi_value CreateSymKey(napi_env env);
-    static napi_value SymKeyConstructor(napi_env env, napi_callback_info info);
-    static napi_value JsClearMem(napi_env env, napi_callback_info info);
+  static void DefineSymKeyJSClass(napi_env env);
+  static napi_value CreateSymKey(napi_env env);
+  static napi_value SymKeyConstructor(napi_env env, napi_callback_info info);
+  static napi_value JsClearMem(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

@@ -17,10 +17,10 @@
 
 #include "gtest/gtest.h"
 #define private public
-#include "base/log/dump_log.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 
+#include "base/log/dump_log.h"
 #include "core/components_ng/manager/focus/focus_manager.h"
 #include "core/components_ng/pattern/root/root_pattern.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
@@ -209,7 +209,6 @@ HWTEST_F(FocusManagerTestNg, FocusManagerTest005, TestSize.Level1)
     ASSERT_FALSE(focusViewMap[1].second.empty());
 }
 
-
 /**
  * @tc.name: setFocusManagerViewStack
  * @tc.desc: setFocusManagerViewStack
@@ -245,7 +244,7 @@ HWTEST_F(FocusManagerTestNg, FocusManagerTest006, TestSize.Level1)
     auto focusManager = AceType::MakeRefPtr<FocusManager>(nullptr);
 
     focusManager->DumpFocusManager();
-    
+
     auto ss = std::make_unique<std::ostringstream>();
     DumpLog::GetInstance().SetDumpFile(std::move(ss));
     focusManager->DumpFocusManager();
@@ -302,7 +301,7 @@ HWTEST_F(FocusManagerTestNg, FocusManagerTest008, TestSize.Level1)
     auto focusManager = AceType::MakeRefPtr<FocusManager>(nullptr);
 
     ASSERT_EQ(focusManager->GetFocusScopePriorityList("scop1"), std::nullopt);
-    
+
     std::list<WeakPtr<FocusHub>> focusHubScopeEmptyList;
     focusManager->focusHubScopeMap_["scop2"] = std::make_pair(nullptr, focusHubScopeEmptyList);
     ASSERT_EQ(focusManager->GetFocusScopePriorityList("scop2"), std::nullopt);
@@ -461,7 +460,7 @@ HWTEST_F(FocusManagerTestNg, FocusManagerTest014, TestSize.Level1)
 
     focusManager->RemoveScopePriorityNode("scop3", pageFocusHub);
     ASSERT_TRUE(focusManager->focusHubScopeMap_.find("scop3") == focusManager->focusHubScopeMap_.end());
-    
+
     std::list<WeakPtr<FocusHub>> focusHubScopeEmptyList;
     focusManager->focusHubScopeMap_["scop4"] = std::make_pair(pageFocusHub, focusHubScopeEmptyList);
     focusManager->RemoveScopePriorityNode("scop4", pageFocusHub);

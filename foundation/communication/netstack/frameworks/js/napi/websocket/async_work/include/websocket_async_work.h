@@ -21,21 +21,21 @@
 namespace OHOS::NetStack::Websocket {
 class WebSocketAsyncWork final {
 public:
-    DISALLOW_COPY_AND_MOVE(WebSocketAsyncWork);
+  DISALLOW_COPY_AND_MOVE(WebSocketAsyncWork);
 
-    /* executor */
-    static void ExecConnect(napi_env env, void *data);
+  /* executor */
+  static void ExecConnect(napi_env env, void *data);
 
-    static void ExecSend(napi_env env, void *data);
+  static void ExecSend(napi_env env, void *data);
 
-    static void ExecClose(napi_env env, void *data);
+  static void ExecClose(napi_env env, void *data);
 
-    /* callback */
-    static void ConnectCallback(napi_env env, napi_status status, void *data);
+  /* callback */
+  static void ConnectCallback(napi_env env, napi_status status, void *data);
 
-    static void SendCallback(napi_env env, napi_status status, void *data);
+  static void SendCallback(napi_env env, napi_status status, void *data);
 
-    static void CloseCallback(napi_env env, napi_status status, void *data);
+  static void CloseCallback(napi_env env, napi_status status, void *data);
 };
 } // namespace OHOS::NetStack::Websocket
 #endif /* COMMUNICATIONNETSTACK_WEBSOCKET_ASYNC_WORK_H */

@@ -16,11 +16,11 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_PLAYER_CALLBACK_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_PLAYER_CALLBACK_H
 
-#include "base/log/log.h"
+#include "foundation/multimedia/player_framework/interfaces/inner_api/native/player.h"
 
+#include "base/log/log.h"
 #include "core/common/container_scope.h"
 #include "core/components/video/video_utils.h"
-#include "foundation/multimedia/player_framework/interfaces/inner_api/native/player.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -77,7 +77,7 @@ public:
     ~MediaPlayerCallback() = default;
 
     // Above api9
-    void OnError(int32_t errorCode, const std::string &errorMsg) override
+    void OnError(int32_t errorCode, const std::string& errorMsg) override
     {
         LOGE("OnError callback, errorCode: %{public}d, error message: %{public}s", errorCode, errorMsg.c_str());
         ContainerScope scope(instanceId_);
@@ -86,7 +86,7 @@ public:
         }
     }
 
-    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format &InfoBody = {}) override
+    void OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format& InfoBody = {}) override
     {
         ContainerScope scope(instanceId_);
         switch (type) {
@@ -127,7 +127,7 @@ public:
                 break;
             default:
                 break;
-            }
+        }
     }
 
     void PrintState(OHOS::Media::PlayerStates state) const

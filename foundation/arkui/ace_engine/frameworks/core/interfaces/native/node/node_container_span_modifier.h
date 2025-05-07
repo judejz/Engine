@@ -21,5 +21,5 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIContainerSpanModifier* GetContainerSpanModifier();
 const CJUIContainerSpanModifier* GetCJUIContainerSpanModifier();
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 #endif

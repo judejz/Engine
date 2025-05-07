@@ -79,14 +79,12 @@ void PermissionDataBaseAdapterTest::InitPermissionDataBase(void)
 void PermissionDataBaseAdapterTest::SetUpTestCase(void)
 {
     bool result = true;
-    ApplicationContextMock *contextMock = new ApplicationContextMock();
+    ApplicationContextMock* contextMock = new ApplicationContextMock();
     ASSERT_NE(contextMock, nullptr);
     EXPECT_CALL(*contextMock, GetBundleName())
         .Times(1)
         .WillRepeatedly(::testing::Return("com.example.testapplication"));
-    EXPECT_CALL(*contextMock, GetCacheDir())
-        .Times(TIME_SECONDS_THREE)
-        .WillRepeatedly(::testing::Return("/data"));
+    EXPECT_CALL(*contextMock, GetCacheDir()).Times(TIME_SECONDS_THREE).WillRepeatedly(::testing::Return("/data"));
 
     g_applicationContext.reset(contextMock);
     g_dataBaseNull.reset(new OhosWebPermissionDataBaseAdapterImpl());
@@ -109,11 +107,9 @@ void PermissionDataBaseAdapterTest::TearDownTestCase(void)
     system("rm -rf /data/web");
 }
 
-void PermissionDataBaseAdapterTest::SetUp(void)
-{}
+void PermissionDataBaseAdapterTest::SetUp(void) {}
 
-void PermissionDataBaseAdapterTest::TearDown(void)
-{}
+void PermissionDataBaseAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: PermissionDataBaseAdapterTest_GetInstance_001

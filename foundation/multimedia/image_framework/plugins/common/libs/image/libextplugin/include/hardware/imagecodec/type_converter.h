@@ -16,19 +16,20 @@
 #ifndef IMAGE_CODEC_TYPE_CONVERTOR_H
 #define IMAGE_CODEC_TYPE_CONVERTOR_H
 
-#include <cstdint>
 #include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/inner_api/surface/
+#include <cstdint>
 
 namespace OHOS::ImagePlugin {
 struct PixelFmt {
-    GraphicPixelFormat graphicFmt; // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
-    std::string strFmt;
+  GraphicPixelFormat
+      graphicFmt; // foundation/graphic/graphic_surface/interfaces/inner_api/surface/surface_type.h
+  std::string strFmt;
 };
 
 class TypeConverter {
 public:
-    // pixel format
-    static std::optional<PixelFmt> GraphicFmtToFmt(GraphicPixelFormat format);
+  // pixel format
+  static std::optional<PixelFmt> GraphicFmtToFmt(GraphicPixelFormat format);
 };
 } // namespace OHOS::ImagePlugin
 

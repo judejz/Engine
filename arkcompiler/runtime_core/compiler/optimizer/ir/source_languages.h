@@ -20,10 +20,7 @@
 
 namespace panda::compiler {
 
-enum class SourceLanguage : uint8_t {
-    ECMASCRIPT = 0,
-    PANDA_ASSEMBLY = 1
-};
+enum class SourceLanguage : uint8_t { ECMASCRIPT = 0, PANDA_ASSEMBLY = 1 };
 
 enum class AnyBaseType : uint32_t {
     UNDEFINED_TYPE = 0,
@@ -43,6 +40,6 @@ enum class AnyBaseType : uint32_t {
     COUNT
 };
 
-} // namespace panda::compiler
+}  // namespace panda::compiler
 
 #endif  // COMPILER_OPTIMIZER_IR_SOURCE_LANGUAGES_H

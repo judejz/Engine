@@ -20,44 +20,40 @@
 
 namespace panda::ecmascript::ohos {
 #if defined(CODE_ENCRYPTION_ENABLE)
-int DecryptSetKey(int fd, int srcAppId)
-{
-    struct code_decrypto_arg arg;
-    arg.arg1_len = sizeof(srcAppId);
-    arg.arg1 = reinterpret_cast<void*>(&srcAppId);
-    arg.arg2_len = 0;
-    arg.arg2 = nullptr;
-    return ioctl(fd, CODE_DECRYPT_CMD_SET_KEY, &arg);
+int DecryptSetKey(int fd, int srcAppId) {
+  struct code_decrypto_arg arg;
+  arg.arg1_len = sizeof(srcAppId);
+  arg.arg1 = reinterpret_cast<void *>(&srcAppId);
+  arg.arg2_len = 0;
+  arg.arg2 = nullptr;
+  return ioctl(fd, CODE_DECRYPT_CMD_SET_KEY, &arg);
 }
 
-int DecrypRemoveKey(int fd, int srcAppId)
-{
-    struct code_decrypto_arg arg;
-    arg.arg1_len = sizeof(srcAppId);
-    arg.arg1 = reinterpret_cast<void*>(&srcAppId);
-    arg.arg2_len = 0;
-    arg.arg2 = nullptr;
-    return ioctl(fd, CODE_DECRYPT_CMD_REMOVE_KEY, &arg);
+int DecrypRemoveKey(int fd, int srcAppId) {
+  struct code_decrypto_arg arg;
+  arg.arg1_len = sizeof(srcAppId);
+  arg.arg1 = reinterpret_cast<void *>(&srcAppId);
+  arg.arg2_len = 0;
+  arg.arg2 = nullptr;
+  return ioctl(fd, CODE_DECRYPT_CMD_REMOVE_KEY, &arg);
 }
 
-int DecryptAssociateKey(int fd, int dstAppId, int srcAppId)
-{
-    struct code_decrypto_arg arg;
-    arg.arg1_len = sizeof(dstAppId);
-    arg.arg1 = reinterpret_cast<void*>(&dstAppId);
-    arg.arg2_len = sizeof(srcAppId);
-    arg.arg2 = reinterpret_cast<void*>(&srcAppId);
-    return ioctl(fd, CODE_DECRYPT_CMD_SET_ASSOCIATE_KEY, &arg);
+int DecryptAssociateKey(int fd, int dstAppId, int srcAppId) {
+  struct code_decrypto_arg arg;
+  arg.arg1_len = sizeof(dstAppId);
+  arg.arg1 = reinterpret_cast<void *>(&dstAppId);
+  arg.arg2_len = sizeof(srcAppId);
+  arg.arg2 = reinterpret_cast<void *>(&srcAppId);
+  return ioctl(fd, CODE_DECRYPT_CMD_SET_ASSOCIATE_KEY, &arg);
 }
 
-int DecrypRemoveAssociateKey(int fd, int dstAppId, int srcAppId)
-{
-    struct code_decrypto_arg arg;
-    arg.arg1_len = sizeof(dstAppId);
-    arg.arg1 = reinterpret_cast<void*>(&dstAppId);
-    arg.arg2_len = sizeof(srcAppId);
-    arg.arg2 = reinterpret_cast<void*>(&srcAppId);
-    return ioctl(fd, CODE_DECRYPT_CMD_REMOVE_ASSOCIATE_KEY, &arg);
+int DecrypRemoveAssociateKey(int fd, int dstAppId, int srcAppId) {
+  struct code_decrypto_arg arg;
+  arg.arg1_len = sizeof(dstAppId);
+  arg.arg1 = reinterpret_cast<void *>(&dstAppId);
+  arg.arg2_len = sizeof(srcAppId);
+  arg.arg2 = reinterpret_cast<void *>(&srcAppId);
+  return ioctl(fd, CODE_DECRYPT_CMD_REMOVE_ASSOCIATE_KEY, &arg);
 }
 #endif
-}  // namespace panda::ecmascript::ohos
+} // namespace panda::ecmascript::ohos

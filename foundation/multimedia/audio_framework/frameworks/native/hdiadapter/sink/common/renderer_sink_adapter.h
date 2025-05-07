@@ -16,15 +16,16 @@
 #ifndef RENDERER_SINK_ADAPTER_H
 #define RENDERER_SINK_ADAPTER_H
 
-#include <stdio.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #include "i_audio_renderer_sink_intf.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-int32_t LoadSinkAdapter(const char *device, const char *deviceNetworkId, struct RendererSinkAdapter **sinkAdapter);
+int32_t LoadSinkAdapter(const char *device, const char *deviceNetworkId,
+                        struct RendererSinkAdapter **sinkAdapter);
 int32_t UnLoadSinkAdapter(struct RendererSinkAdapter *sinkAdapter);
 const char *GetDeviceClass(int32_t deviceClass);
 #ifdef __cplusplus

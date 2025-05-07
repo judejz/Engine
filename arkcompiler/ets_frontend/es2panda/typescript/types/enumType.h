@@ -20,38 +20,32 @@
 
 namespace panda::es2panda::binder {
 class EnumVariable;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::checker {
 
 class EnumType : public Type {
 public:
-    EnumType(binder::Variable *enumLiteralVar, binder::EnumVariable *enumVar)
-        : Type(TypeFlag::ENUM), enumLiteralVar_(enumLiteralVar), enumVar_(enumVar)
-    {
-    }
+  EnumType(binder::Variable *enumLiteralVar, binder::EnumVariable *enumVar)
+      : Type(TypeFlag::ENUM), enumLiteralVar_(enumLiteralVar),
+        enumVar_(enumVar) {}
 
-    const binder::Variable *EnumLiteralVar() const
-    {
-        return enumLiteralVar_;
-    }
+  const binder::Variable *EnumLiteralVar() const { return enumLiteralVar_; }
 
-    const binder::EnumVariable *EnumVar() const
-    {
-        return enumVar_;
-    }
+  const binder::EnumVariable *EnumVar() const { return enumVar_; }
 
-    void ToString(std::stringstream &ss) const override;
-    void Identical(TypeRelation *relation, Type *other) override;
-    void AssignmentTarget(TypeRelation *relation, Type *source) override;
-    TypeFacts GetTypeFacts() const override;
-    Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation, GlobalTypesHolder *globalTypes) override;
+  void ToString(std::stringstream &ss) const override;
+  void Identical(TypeRelation *relation, Type *other) override;
+  void AssignmentTarget(TypeRelation *relation, Type *source) override;
+  TypeFacts GetTypeFacts() const override;
+  Type *Instantiate(ArenaAllocator *allocator, TypeRelation *relation,
+                    GlobalTypesHolder *globalTypes) override;
 
 private:
-    binder::Variable *enumLiteralVar_;
-    binder::EnumVariable *enumVar_;
+  binder::Variable *enumLiteralVar_;
+  binder::EnumVariable *enumVar_;
 };
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 #endif /* TYPESCRIPT_TYPES_ENUM_TYPE_H */

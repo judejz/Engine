@@ -35,8 +35,8 @@
 #endif
 
 #ifdef __gnu_linux__
-#include <sys/types.h>
 #include <sys/syscall.h>
+#include <sys/types.h>
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
@@ -89,7 +89,11 @@ public:
 
     void InteractiveSetFraction(float fraction);
 
-    virtual bool IsSupportInteractiveAnimator() { return true; }
+    virtual bool IsSupportInteractiveAnimator()
+    {
+        return true;
+    }
+
 protected:
     enum class AnimationState {
         INITIALIZED,

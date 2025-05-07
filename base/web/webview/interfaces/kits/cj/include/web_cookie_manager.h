@@ -25,7 +25,7 @@ public:
     WebCookieManager() {}
     ~WebCookieManager() = default;
 
-    static std::string CjGetCookie(const std::string &url, bool incognitoMode, int32_t& errCode);
+    static std::string CjGetCookie(const std::string& url, bool incognitoMode, int32_t& errCode);
     static int32_t CjSetCookie(const std::string& url, const std::string& value, bool incognitoMode);
     static void CjPutAcceptCookieEnabled(bool accept);
     static bool CjIsCookieAllowed();
@@ -35,7 +35,7 @@ public:
     static void CjDeleteEntireCookie(bool incognitoMode);
     static void CjDeleteSessionCookie();
 };
-}
-}
+} // namespace NWeb
+} // namespace OHOS
 
 #endif

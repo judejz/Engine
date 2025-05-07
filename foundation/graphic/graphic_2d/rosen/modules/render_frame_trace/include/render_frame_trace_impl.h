@@ -17,6 +17,7 @@
 #define OHOS_RENDER_FRAME_TRACE_IMPL_H
 
 #include <string>
+
 #include "render_frame_trace.h"
 
 namespace FRAME_TRACE {
@@ -37,7 +38,7 @@ public:
 private:
     RenderFrameTraceImpl();
     bool AccessFrameTrace();
- 
+
     static RenderFrameTraceImpl* instance_;
 };
 

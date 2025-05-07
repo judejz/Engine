@@ -15,8 +15,8 @@
 
 #include <unordered_map>
 
-#include "ark_interop_internal.h"
 #include "ark_interop_external.h"
+#include "ark_interop_internal.h"
 #include "ark_interop_log.h"
 #include "cj_envsetup.h"
 
@@ -36,7 +36,7 @@ struct ARKTS_ModuleCallbacks {
 namespace {
 // each native register only be available during module loading
 ARKTS_ModuleCallbacks* g_cjModuleCallbacks = nullptr;
-}
+} // namespace
 
 bool ARKTSInner_ThrowJSErrorToCJ(ARKTS_Env env, ARKTS_Value error)
 {
@@ -113,8 +113,7 @@ void ARKTSInner_CJArrayBufferDeleter(void*, void* buffer, void* lambdaId)
         LOGE("native ark-interop library has no registered module");
         return;
     }
-    g_cjModuleCallbacks->deleteArrayBufferRawData(buffer,
-        reinterpret_cast<int64_t>(lambdaId));
+    g_cjModuleCallbacks->deleteArrayBufferRawData(buffer, reinterpret_cast<int64_t>(lambdaId));
 }
 
 void ARKTSInner_CJExternalDeleter(void*, void* data, void* env)
@@ -123,10 +122,7 @@ void ARKTSInner_CJExternalDeleter(void*, void* data, void* env)
         LOGE("native ark-interop library has no registered module");
         return;
     }
-    g_cjModuleCallbacks->deleteExternal(
-        reinterpret_cast<int64_t>(data),
-        reinterpret_cast<ARKTS_Env>(env)
-    );
+    g_cjModuleCallbacks->deleteExternal(reinterpret_cast<int64_t>(data), reinterpret_cast<ARKTS_Env>(env));
 }
 
 ARKTS_Result ARKTSInner_CJLambdaInvoker(ARKTS_CallInfo callInfo, int64_t lambdaId)

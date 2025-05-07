@@ -23,18 +23,18 @@ namespace OHOS {
 namespace MediaAVCodec {
 class VideoCodecList : public CodecListBase {
 public:
-    ~VideoCodecList() override = default;
-    int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
+  ~VideoCodecList() override = default;
+  int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
 };
 class VideoHevcDecoderList : public CodecListBase {
 public:
-    ~VideoHevcDecoderList() override = default;
-    int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
+  ~VideoHevcDecoderList() override = default;
+  int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
 };
 class AudioCodecList : public CodecListBase {
 public:
-    ~AudioCodecList() override = default;
-    int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
+  ~AudioCodecList() override = default;
+  int32_t GetCapabilityList(std::vector<CapabilityData> &caps) override;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

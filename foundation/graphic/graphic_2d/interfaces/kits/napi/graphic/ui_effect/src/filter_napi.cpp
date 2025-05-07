@@ -13,17 +13,18 @@
  * limitations under the License.
  */
 #include "filter_napi.h"
+
 #include "ui_effect_napi_utils.h"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-    constexpr uint32_t NUM_5 = 5;
-    constexpr int32_t ERR_NOT_SYSTEM_APP = 202;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+constexpr uint32_t NUM_5 = 5;
+constexpr int32_t ERR_NOT_SYSTEM_APP = 202;
+} // namespace
 
 namespace OHOS {
 namespace Rosen {
@@ -37,13 +38,9 @@ std::map<int32_t, Drawing::TileMode> INDEX_TO_TILEMODE = {
 
 static const std::string CLASS_NAME = "Filter";
 
-FilterNapi::FilterNapi()
-{
-}
+FilterNapi::FilterNapi() {}
 
-FilterNapi::~FilterNapi()
-{
-}
+FilterNapi::~FilterNapi() {}
 
 thread_local napi_ref FilterNapi::sConstructor_ = nullptr;
 
@@ -76,11 +73,8 @@ napi_value FilterNapi::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
 
-    napi_status status = napi_define_class(env, CLASS_NAME.c_str(),
-                                           NAPI_AUTO_LENGTH, Constructor,
-                                           nullptr,
-                                           sizeof(static_prop) / sizeof(static_prop[0]), static_prop,
-                                           &constructor);
+    napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
+        sizeof(static_prop) / sizeof(static_prop[0]), static_prop, &constructor);
     UIEFFECT_NAPI_CHECK_RET_D(UIEFFECT_IS_OK(status), nullptr, FILTER_LOG_E("define class fail"));
 
     status = napi_create_reference(env, constructor, 1, &sConstructor_);
@@ -116,7 +110,7 @@ napi_value FilterNapi::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    FilterNapi *filterNapi = new(std::nothrow) FilterNapi();
+    FilterNapi* filterNapi = new (std::nothrow) FilterNapi();
     if (filterNapi == nullptr) {
         FILTER_LOG_E("new filterNapi is nullptr");
         return nullptr;
@@ -132,7 +126,7 @@ napi_value FilterNapi::Constructor(napi_env env, napi_callback_info info)
 
 void FilterNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
-    FilterNapi *filterNapi = reinterpret_cast<FilterNapi*>(nativeObject);
+    FilterNapi* filterNapi = reinterpret_cast<FilterNapi*>(nativeObject);
 
     if (UIEFFECT_NOT_NULL(filterNapi)) {
         filterNapi->~FilterNapi();
@@ -141,7 +135,7 @@ void FilterNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 
 napi_value FilterNapi::CreateFilter(napi_env env, napi_callback_info info)
 {
-    Filter* filterObj = new(std::nothrow) Filter();
+    Filter* filterObj = new (std::nothrow) Filter();
     if (filterObj == nullptr) {
         FILTER_LOG_E("new filterNapi is nullptr");
         return nullptr;
@@ -206,7 +200,7 @@ napi_value FilterNapi::SetBlur(napi_env env, napi_callback_info info)
     return _this;
 }
 
-static bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t &arraySize)
+static bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t& arraySize)
 {
     bool isArray = false;
     arraySize = 0;
@@ -235,7 +229,7 @@ static bool GetStretchPercent(napi_env env, napi_value param, std::shared_ptr<Pi
         FILTER_LOG_E("GetStretchPercent coordinates num less than 4");
         return false;
     }
-    Vector4f tmpPercent_{ 0.f, 0.f, 0.f, 0.f };
+    Vector4f tmpPercent_ { 0.f, 0.f, 0.f, 0.f };
     for (size_t i = 0; i < NUM_4; i++) {
         napi_value jsValue;
         if ((napi_get_element(env, param, i, &jsValue)) != napi_ok) {
@@ -258,15 +252,15 @@ napi_value FilterNapi::SetPixelStretch(napi_env env, napi_callback_info info)
 {
     if (!UIEffectNapiUtils::IsSystemApp()) {
         FILTER_LOG_E("SetPixelStretch failed");
-        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
-            "FilterNapi SetPixelStretch failed, is not system app");
+        napi_throw_error(
+            env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(), "FilterNapi SetPixelStretch failed, is not system app");
         return nullptr;
     }
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_3] = {0};
+    napi_value argValue[NUM_3] = { 0 };
     size_t argCount = NUM_3;
     UIEFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     UIEFFECT_NAPI_CHECK_RET_D(UIEFFECT_IS_OK(status), nullptr, FILTER_LOG_E("fail to napi_get_cb_info"));
@@ -275,8 +269,8 @@ napi_value FilterNapi::SetPixelStretch(napi_env env, napi_callback_info info)
     std::shared_ptr<PixelStretchPara> para = std::make_shared<PixelStretchPara>();
 
     if (argCount >= NUM_1) {
-        UIEFFECT_NAPI_CHECK_RET_D(GetStretchPercent(env, argValue[NUM_0], para),
-            nullptr, FILTER_LOG_E("fail to parse coordinates"));
+        UIEFFECT_NAPI_CHECK_RET_D(
+            GetStretchPercent(env, argValue[NUM_0], para), nullptr, FILTER_LOG_E("fail to parse coordinates"));
     }
     if (argCount >= NUM_2) {
         tileMode = ParserArgumentType(env, argValue[NUM_1]);
@@ -298,7 +292,7 @@ float FilterNapi::GetSpecialValue(napi_env env, napi_value argValue)
     double tmp = 0.0f;
     if (UIEffectNapiUtils::getType(env, argValue) == napi_number &&
         UIEFFECT_IS_OK(napi_get_value_double(env, argValue, &tmp)) && tmp >= 0) {
-            return static_cast<float>(tmp);
+        return static_cast<float>(tmp);
     }
     return tmp;
 }
@@ -308,7 +302,7 @@ uint32_t FilterNapi::GetSpecialIntValue(napi_env env, napi_value argValue)
     uint32_t tmp = 0;
     if (UIEffectNapiUtils::getType(env, argValue) == napi_number &&
         UIEFFECT_IS_OK(napi_get_value_uint32(env, argValue, &tmp))) {
-            return tmp;
+        return tmp;
     }
     return tmp;
 }
@@ -317,15 +311,15 @@ napi_value FilterNapi::SetWaterRipple(napi_env env, napi_callback_info info)
 {
     if (!UIEffectNapiUtils::IsSystemApp()) {
         FILTER_LOG_E("SetWaterRipple failed");
-        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
-            "FilterNapi SetWaterRipple failed, is not system app");
+        napi_throw_error(
+            env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(), "FilterNapi SetWaterRipple failed, is not system app");
         return nullptr;
     }
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_5] = {0};
+    napi_value argValue[NUM_5] = { 0 };
     size_t argCount = NUM_5;
     UIEFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     UIEFFECT_NAPI_CHECK_RET_D(UIEFFECT_IS_OK(status), nullptr, FILTER_LOG_E("fail to napi_get_water_ripple_info"));
@@ -369,15 +363,15 @@ napi_value FilterNapi::SetFlyOut(napi_env env, napi_callback_info info)
 {
     if (!UIEffectNapiUtils::IsSystemApp()) {
         FILTER_LOG_E("SetFlyOut failed");
-        napi_throw_error(env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(),
-            "FilterNapi SetFlyOut failed, is not system app");
+        napi_throw_error(
+            env, std::to_string(ERR_NOT_SYSTEM_APP).c_str(), "FilterNapi SetFlyOut failed, is not system app");
         return nullptr;
     }
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[NUM_2] = {0};
+    napi_value argValue[NUM_2] = { 0 };
     size_t argCount = NUM_2;
     UIEFFECT_JS_ARGS(env, info, status, argCount, argValue, thisVar);
     UIEFFECT_NAPI_CHECK_RET_D(UIEFFECT_IS_OK(status), nullptr, FILTER_LOG_E("fail to napi_get_fly_out_info"));
@@ -421,5 +415,5 @@ Drawing::TileMode FilterNapi::ParserArgumentType(napi_env env, napi_value argv)
     return INDEX_TO_TILEMODE[mode];
 }
 
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS

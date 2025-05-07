@@ -59,7 +59,7 @@ HWTEST_F(PenTest, CreateAndDestroy001, TestSize.Level1)
 HWTEST_F(PenTest, CopyConstructor001, TestSize.Level1)
 {
     Pen oldPen;
-    Pen pen{oldPen};
+    Pen pen { oldPen };
     ASSERT_TRUE(pen == oldPen);
     pen.SetWidth(1);
     ASSERT_TRUE(pen != oldPen);
@@ -802,10 +802,10 @@ HWTEST_F(PenTest, OverrideEquals003, TestSize.Level1)
     Pen pen1;
     // 1.f 2.f  3.f and 0x12345678 is setted to compare.
     float radius = 1.f;
-    Point point{2.f, 3.f};
+    Point point { 2.f, 3.f };
     Color color = Color(0x12345678);
-    std::shared_ptr<BlurDrawLooper> blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(radius,
-        point.GetX(), point.GetY(), color);
+    std::shared_ptr<BlurDrawLooper> blurDrawLooper =
+        BlurDrawLooper::CreateBlurDrawLooper(radius, point.GetX(), point.GetY(), color);
     pen1.SetLooper(blurDrawLooper);
     Pen pen2 = pen1;
     EXPECT_TRUE(pen1 == pen2);
@@ -870,7 +870,7 @@ HWTEST_F(PenTest, GetFillPath001, TestSize.Level1)
     pen.SetPathEffect(PathEffect::CreateCornerPathEffect(10));
     Path srcPath;
     Path dstPath;
-    srcPath.LineTo(100, 100); // 100: x, y
+    srcPath.LineTo(100, 100);  // 100: x, y
     Rect rect(0, 0, 100, 100); // 100: right, bottom
     Matrix matrix;
     bool ret = false;

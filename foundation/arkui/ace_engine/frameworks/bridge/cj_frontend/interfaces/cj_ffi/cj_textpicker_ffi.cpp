@@ -16,10 +16,11 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_textpicker_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
-#include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 using namespace OHOS::Ace;
@@ -81,16 +82,14 @@ std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
 std::map<std::string, NG::DialogGestureEvent> TextPickerCancelEvent(std::function<void()> result)
 {
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
-    auto cancelId = [result](const GestureEvent&) {
-        result();
-    };
+    auto cancelId = [result](const GestureEvent&) { result(); };
     dialogCancelEvent["cancelId"] = cancelId;
     return dialogCancelEvent;
 }
 
 void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, const Dimension& height,
-                          const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
-                          const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
+    const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
+    const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
 {
     auto currentObj = Container::Current();
     if (!currentObj) {
@@ -126,8 +125,7 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
     auto context = AccessibilityManager::DynamicCast<NG::PipelineContext>(pipelineContext);
     auto overlayManager = context ? context->GetOverlayManager() : nullptr;
     executor->PostTask(
-        [properties, settingData, dialogEvent, cancelEvent,
-            weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
+        [properties, settingData, dialogEvent, cancelEvent, weak = WeakPtr<NG::OverlayManager>(overlayManager)] {
             auto overlayManager = weak.Upgrade();
             overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
         },

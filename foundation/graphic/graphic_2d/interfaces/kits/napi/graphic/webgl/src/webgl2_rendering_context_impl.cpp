@@ -51,7 +51,7 @@ void WebGL2RenderingContextImpl::Init()
     glGetIntegerv(GL_MAX_UNIFORM_BUFFER_BINDINGS, &max);
     maxBoundUniformBufferIndex_ = static_cast<GLuint>(max);
     LOGD("WebGL2 Init maxBoundTransformFeedbackBufferIndex_ %{public}u, maxBoundUniformBufferIndex_ %{public}u"
-        "maxSamplerUnit_ %{public}d",
+         "maxSamplerUnit_ %{public}d",
         maxBoundTransformFeedbackBufferIndex_, maxBoundUniformBufferIndex_, max);
 }
 
@@ -203,7 +203,7 @@ napi_value WebGL2RenderingContextImpl::GetQueryParameter(napi_env env, napi_valu
             LOGD("WebGL2 getQueryParameter params %{public}u", params);
             return NVal::CreateBool(env, res).val_;
         }
-        default : {
+        default: {
             SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
             return NVal::CreateNull(env).val_;
         }
@@ -463,8 +463,8 @@ napi_value WebGL2RenderingContextImpl::ClientWaitSync(
     }
     GLuint64 timeout64 = (timeout == -1) ? GL_TIMEOUT_IGNORED : static_cast<GLuint64>(timeout);
     GLenum returnValue = glClientWaitSync(reinterpret_cast<GLsync>(syncId), flags, timeout64);
-    LOGD("WebGL2 clientWaitSync syncId = %{public}d %{public}u result %{public}u",
-         static_cast<int>(syncId), returnValue, GetError_());
+    LOGD("WebGL2 clientWaitSync syncId = %{public}d %{public}u result %{public}u", static_cast<int>(syncId),
+        returnValue, GetError_());
     return NVal::CreateInt64(env, static_cast<int64_t>(returnValue)).val_;
 }
 
@@ -547,8 +547,8 @@ napi_value WebGL2RenderingContextImpl::IsTransformFeedback(napi_env env, napi_va
         return NVal::CreateBool(env, false).val_;
     }
     GLuint transformFeedbackId = webGlTransformFeedback->GetTransformFeedback();
-    LOGD("WebGL2 isTransformFeedback transformFeedbackId %{public}u bound %{public}u",
-        transformFeedbackId, boundTransformFeedback_);
+    LOGD("WebGL2 isTransformFeedback transformFeedbackId %{public}u bound %{public}u", transformFeedbackId,
+        boundTransformFeedback_);
     if (GetObjectInstance<WebGLTransformFeedback>(env, transformFeedbackId) != nullptr &&
         boundTransformFeedback_ == transformFeedbackId) {
         return NVal::CreateBool(env, true).val_;
@@ -572,8 +572,8 @@ napi_value WebGL2RenderingContextImpl::BindTransformFeedback(napi_env env, napi_
     }
     boundTransformFeedback_ = transformFeedbackId;
     glBindTransformFeedback(target, transformFeedbackId);
-    LOGD("WebGL2 bindTransformFeedback id %{public}u target %{public}u result %{public}u",
-        transformFeedbackId, target, GetError_());
+    LOGD("WebGL2 bindTransformFeedback id %{public}u target %{public}u result %{public}u", transformFeedbackId, target,
+        GetError_());
     if (webGlTransformFeedback) {
         webGlTransformFeedback->SetTarget(target);
     }
@@ -591,7 +591,7 @@ static GLint GetTransformFeedbackVaryingType(GLuint programId, GLint index)
 napi_value WebGL2RenderingContextImpl::BeginTransformFeedback(napi_env env, GLenum primitiveMode)
 {
     if (!CheckInList(primitiveMode, { WebGLRenderingContextBase::POINTS, WebGLRenderingContextBase::LINES,
-        WebGLRenderingContextBase::TRIANGLES })) {
+                                        WebGLRenderingContextBase::TRIANGLES })) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
         return NVal::CreateNull(env).val_;
     }
@@ -637,7 +637,8 @@ napi_value WebGL2RenderingContextImpl::GetTransformFeedbackVarying(napi_env env,
     GLchar name[WEBGL_ACTIVE_INFO_NAME_MAX_LENGTH] = { 0 };
     glGetTransformFeedbackVarying(programId, index, bufSize, &length, &size, &type, name);
     LOGD("WebGL2 getTransformFeedbackVarying: name '%{public}s' %{public}u length %{public}d %{public}d"
-        " index %{public}u", name, type, length, size, index);
+         " index %{public}u",
+        name, type, length, size, index);
     if (type == 0) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_VALUE);
         return NVal::CreateNull(env).val_;
@@ -740,8 +741,8 @@ napi_value WebGL2RenderingContextImpl::TexImage3D(napi_env env, const TexImageAr
 
     glTexImage3D(imgArg.target, imgArg.level, imgArg.internalFormat, imgArg.width, imgArg.height, imgArg.depth,
         imgArg.border, imgArg.format, imgArg.type, data);
-    texture->SetTextureLevel({ imgArg.target, imgArg.level,
-        imgArg.internalFormat, imgArg.width, imgArg.height, imgArg.depth, imgArg.type });
+    texture->SetTextureLevel(
+        { imgArg.target, imgArg.level, imgArg.internalFormat, imgArg.width, imgArg.height, imgArg.depth, imgArg.type });
     LOGD("WebGL2 texImage3D result %{public}u", GetError_());
     return NVal::CreateNull(env).val_;
 }
@@ -1091,8 +1092,8 @@ napi_value WebGL2RenderingContextImpl::ClearBufferfi(
         return NVal::CreateNull(env).val_;
     }
     glClearBufferfi(buffer, drawBuffer, depth, stencil);
-    LOGD("WebGL2 clearBufferfi buffer %{public}u %{public}d depth %{public}f %{public}d result %{public}u",
-        buffer, drawBuffer, depth, stencil, GetError_());
+    LOGD("WebGL2 clearBufferfi buffer %{public}u %{public}d depth %{public}f %{public}d result %{public}u", buffer,
+        drawBuffer, depth, stencil, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -1120,7 +1121,7 @@ napi_value WebGL2RenderingContextImpl::GetIndexedParameter(napi_env env, GLenum 
             LOGD("WebGL getIndexedParameter end");
             return NVal::CreateInt64(env, data).val_;
         }
-        default :
+        default:
             LOGD("WebGL getIndexedParameter get nullptr");
             return NVal::CreateNull(env).val_;
     }
@@ -1220,8 +1221,8 @@ napi_value WebGL2RenderingContextImpl::VertexAttribI4uiv(napi_env env, GLuint in
 napi_value WebGL2RenderingContextImpl::VertexAttribIPointer(napi_env env, const VertexAttribArg& vertexInfo)
 {
     vertexInfo.Dump("WebGL2 vertexAttribPointer");
-    if (!CheckGLenum(vertexInfo.type,
-        { GL_BYTE, GL_UNSIGNED_BYTE, GL_SHORT, GL_UNSIGNED_SHORT, GL_INT, GL_UNSIGNED_INT }, {})) {
+    if (!CheckGLenum(
+            vertexInfo.type, { GL_BYTE, GL_UNSIGNED_BYTE, GL_SHORT, GL_UNSIGNED_SHORT, GL_INT, GL_UNSIGNED_INT }, {})) {
         SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
             "WebGL vertexAttribPointer invalid type %{public}u", vertexInfo.type);
     }
@@ -1234,8 +1235,8 @@ napi_value WebGL2RenderingContextImpl::VertexAttribIPointer(napi_env env, const 
 
     glVertexAttribIPointer(vertexInfo.index, vertexInfo.size, vertexInfo.type, vertexInfo.stride,
         reinterpret_cast<GLvoid*>(vertexInfo.offset));
-    LOGD("WebGL vertexAttribPointer index %{public}u offset %{public}u",
-         static_cast<unsigned int>(vertexInfo.index), static_cast<unsigned int>(vertexInfo.offset));
+    LOGD("WebGL vertexAttribPointer index %{public}u offset %{public}u", static_cast<unsigned int>(vertexInfo.index),
+        static_cast<unsigned int>(vertexInfo.offset));
     return NVal::CreateNull(env).val_;
 }
 
@@ -1243,8 +1244,8 @@ napi_value WebGL2RenderingContextImpl::VertexAttribDivisor(napi_env env, GLuint 
 {
     LOGD("WebGL2 vertexAttribDivisor index %{public}u divisor %{public}u", index, divisor);
     if (index >= GetMaxVertexAttribs()) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL2 vertexAttribDivisor invalid index %{public}u", index);
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_VALUE, "WebGL2 vertexAttribDivisor invalid index %{public}u", index);
         return NVal::CreateNull(env).val_;
     }
     glVertexAttribDivisor(index, divisor);
@@ -1273,8 +1274,8 @@ napi_value WebGL2RenderingContextImpl::DrawBuffers(napi_env env, napi_value data
 napi_value WebGL2RenderingContextImpl::DrawArraysInstanced(
     napi_env env, GLenum mode, GLint first, GLsizei count, GLsizei instanceCount)
 {
-    LOGD("WebGL drawArraysInstanced mode %{public}u %{public}d %{public}d %{public}d",
-        mode, first, count, instanceCount);
+    LOGD("WebGL drawArraysInstanced mode %{public}u %{public}d %{public}d %{public}d", mode, first, count,
+        instanceCount);
     GLenum result = CheckDrawArrays(env, mode, first, count);
     if (result != WebGLRenderingContextBase::NO_ERROR) {
         SET_ERROR_WITH_LOG(result, "CheckDrawArrays failed");
@@ -1309,7 +1310,8 @@ napi_value WebGL2RenderingContextImpl::DrawRangeElements(
     napi_env env, const DrawElementArg& arg, GLuint start, GLuint end)
 {
     LOGD("WebGL2 drawRangeElements mode %{public}u %{public}d %{public}u start [%{public}u %{public}u]"
-        "%{public}d" PRIi64, arg.mode, arg.count, arg.type, start, end, static_cast<int>(arg.offset));
+         "%{public}d" PRIi64,
+        arg.mode, arg.count, arg.type, start, end, static_cast<int>(arg.offset));
     GLenum result = CheckDrawElements(env, arg.mode, arg.count, arg.type, arg.offset);
     if (result != WebGLRenderingContextBase::NO_ERROR) {
         SET_ERROR(result);
@@ -1323,7 +1325,7 @@ napi_value WebGL2RenderingContextImpl::CopyBufferSubData(
     napi_env env, GLenum targets[2], int64_t readOffset, int64_t writeOffset, int64_t size)
 {
     LOGD("WebGL2 copyBufferSubData targets [%{public}u %{public}u] offset"
-        " [%{public}" PRIi64 " %{public}" PRIi64 "] %{public}" PRIi64,
+         " [%{public}" PRIi64 " %{public}" PRIi64 "] %{public}" PRIi64,
         targets[0], targets[1], readOffset, writeOffset, size);
     if (!WebGLArg::CheckNoneNegInt<GLint>(readOffset) || !WebGLArg::CheckNoneNegInt<GLint>(writeOffset) ||
         !WebGLArg::CheckNoneNegInt<GLint>(size)) {
@@ -1385,10 +1387,10 @@ napi_value WebGL2RenderingContextImpl::GetBufferSubData(
     GLsizeiptr dstSize = (ext.length == 0) ? static_cast<GLsizeiptr>(bufferData.GetBufferLength())
                                            : static_cast<GLsizeiptr>(ext.length * bufferData.GetBufferDataSize());
     GLuint dstOffset = static_cast<GLuint>(ext.offset * bufferData.GetBufferDataSize());
-    LOGD("WebGL2 getBufferSubData dstSize %{public}u dstOffset %{public}p",
-         static_cast<unsigned int>(dstSize), writeBuffer->bufferData_);
+    LOGD("WebGL2 getBufferSubData dstSize %{public}u dstOffset %{public}p", static_cast<unsigned int>(dstSize),
+        writeBuffer->bufferData_);
 
-    void *mapBuffer = glMapBufferRange(target, static_cast<GLintptr>(offset), dstSize, GL_MAP_READ_BIT);
+    void* mapBuffer = glMapBufferRange(target, static_cast<GLintptr>(offset), dstSize, GL_MAP_READ_BIT);
     if (mapBuffer == nullptr ||
         memcpy_s(bufferData.GetBuffer() + dstOffset, bufferData.GetBufferLength(), mapBuffer, dstSize) != 0) {
         SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION, "mapBuffer is nullptr");
@@ -1440,8 +1442,8 @@ napi_value WebGL2RenderingContextImpl::ReadBuffer(napi_env env, GLenum mode)
     WebGLFramebuffer* readFrameBuffer = GetBoundFrameBuffer(env, WebGL2RenderingContextBase::READ_FRAMEBUFFER);
     if (readFrameBuffer == nullptr) {
         if (mode != WebGLRenderingContextBase::BACK && mode != WebGLRenderingContextBase::NONE) {
-            SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION,
-                "readFrameBuffer is nullptr, mode %{public}u", mode);
+            SET_ERROR_WITH_LOG(
+                WebGLRenderingContextBase::INVALID_OPERATION, "readFrameBuffer is nullptr, mode %{public}u", mode);
             return NVal::CreateNull(env).val_;
         }
         defaultReadBufferMode_ = mode;
@@ -1527,8 +1529,7 @@ napi_value WebGL2RenderingContextImpl::BindBuffer(napi_env env, GLenum target, n
     if (webGlBuffer) {
         webGlBuffer->SetTarget(target);
     }
-    LOGD("WebGL2 bindBuffer target %{public}u bufferId %{public}u result %{public}u",
-        target, bufferId, GetError_());
+    LOGD("WebGL2 bindBuffer target %{public}u bufferId %{public}u result %{public}u", target, bufferId, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -1555,8 +1556,8 @@ napi_value WebGL2RenderingContextImpl::BindBufferBase(napi_env env, const Buffer
         webGlBuffer->SetTarget(arg.target);
     }
     glBindBufferBase(arg.target, arg.index, bufferId);
-    LOGD("WebGL2 bindBufferBase target %{public}u %{public}u %{public}u result %{public}u ",
-        arg.target, arg.index, bufferId, GetError_());
+    LOGD("WebGL2 bindBufferBase target %{public}u %{public}u %{public}u result %{public}u ", arg.target, arg.index,
+        bufferId, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -1608,8 +1609,8 @@ napi_value WebGL2RenderingContextImpl::GetUniformBlockIndex(
         return NVal::CreateInt64(env, -1).val_;
     }
     GLuint returnValue = glGetUniformBlockIndex(programId, uniformBlockName.c_str());
-    LOGD("WebGL2 getUniformBlockIndex name %{public}s programId %{public}u result %{public}u",
-        uniformBlockName.c_str(), programId, returnValue);
+    LOGD("WebGL2 getUniformBlockIndex name %{public}s programId %{public}u result %{public}u", uniformBlockName.c_str(),
+        programId, returnValue);
     return NVal::CreateInt64(env, returnValue).val_;
 }
 
@@ -1624,8 +1625,8 @@ napi_value WebGL2RenderingContextImpl::UniformBlockBinding(
     }
     programId = webGLProgram->GetProgramId();
     glUniformBlockBinding(programId, uniformBlockIndex, uniformBlockBinding);
-    LOGD("WebGL2 uniformBlockBinding programId %{public}u %{public}u %{public}u result %{public}u",
-        programId, uniformBlockIndex, uniformBlockBinding, GetError_());
+    LOGD("WebGL2 uniformBlockBinding programId %{public}u %{public}u %{public}u result %{public}u", programId,
+        uniformBlockIndex, uniformBlockBinding, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -1635,8 +1636,8 @@ napi_value WebGL2RenderingContextImpl::InvalidateFrameBuffer(napi_env env, GLenu
     WebGLReadBufferArg bufferData(env);
     napi_status status = bufferData.GenBufferData(data, BUFFER_DATA_GLENUM);
     if (status != 0) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL2 invalidateFramebuffer failed to getbuffer data");
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_VALUE, "WebGL2 invalidateFramebuffer failed to getbuffer data");
         return NVal::CreateNull(env).val_;
     }
     bufferData.DumpBuffer(bufferData.GetBufferDataType());
@@ -1788,8 +1789,8 @@ napi_value WebGL2RenderingContextImpl::GetActiveUniforms(
     WebGLReadBufferArg bufferData(env);
     napi_status status = bufferData.GenBufferData(data, BUFFER_DATA_UINT_32);
     if (status != 0) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL2 invalidateFramebuffer failed to getbuffer data");
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_VALUE, "WebGL2 invalidateFramebuffer failed to getbuffer data");
         return NVal::CreateNull(env).val_;
     }
     bufferData.DumpBuffer(bufferData.GetBufferDataType());
@@ -1828,8 +1829,8 @@ napi_value WebGL2RenderingContextImpl::GetActiveUniformBlockParameter(
         return NVal::CreateInt64(env, -1).val_;
     }
     programId = webGLProgram->GetProgramId();
-    LOGD("WebGL2 getActiveUniformBlockParameter programId %{public}u %{public}u %{public}u",
-        programId, uniformBlockIndex, pname);
+    LOGD("WebGL2 getActiveUniformBlockParameter programId %{public}u %{public}u %{public}u", programId,
+        uniformBlockIndex, pname);
     switch (pname) {
         case GL_UNIFORM_BLOCK_BINDING:
         case GL_UNIFORM_BLOCK_DATA_SIZE:
@@ -1947,8 +1948,8 @@ GLenum WebGL2RenderingContextImpl::CheckTexStorage(napi_env env, const TexStorag
     }
 
     if (arg.width <= 0 || arg.height <= 0 || arg.depth <= 0) {
-        LOGE("CheckTexStorage invalid width %{public}d, height %{public}d, depth %{public}d",
-            arg.width, arg.height, arg.depth);
+        LOGE("CheckTexStorage invalid width %{public}d, height %{public}d, depth %{public}d", arg.width, arg.height,
+            arg.depth);
         return WebGLRenderingContextBase::INVALID_VALUE;
     }
 
@@ -1964,8 +1965,8 @@ GLenum WebGL2RenderingContextImpl::CheckTexStorage(napi_env env, const TexStorag
         }
     } else {
         if (arg.levels > log2(std::max(arg.width, arg.height)) + 1) {
-            LOGE("CheckTexStorage invalid %{public}d %{public}d",
-                arg.levels, static_cast<int>(log2(std::max(arg.width, arg.height)) + 1));
+            LOGE("CheckTexStorage invalid %{public}d %{public}d", arg.levels,
+                static_cast<int>(log2(std::max(arg.width, arg.height)) + 1));
             return WebGLRenderingContextBase::INVALID_OPERATION;
         }
     }
@@ -2046,8 +2047,7 @@ bool WebGL2RenderingContextImpl::CheckBufferTargetCompatibility(napi_env env, GL
     return CheckTransformFeedbackBuffer(target, buffer);
 }
 
-bool WebGL2RenderingContextImpl::UpdateBaseTargetBoundBuffer(
-    napi_env env, GLenum target, GLuint index, GLuint bufferId)
+bool WebGL2RenderingContextImpl::UpdateBaseTargetBoundBuffer(napi_env env, GLenum target, GLuint index, GLuint bufferId)
 {
     if (target == GL_TRANSFORM_FEEDBACK_BUFFER) {
         if (index >= maxBoundTransformFeedbackBufferIndex_) {
@@ -2079,71 +2079,71 @@ bool WebGL2RenderingContextImpl::UpdateBaseTargetBoundBuffer(
 bool WebGL2RenderingContextImpl::CheckStorageInternalFormat(napi_env env, GLenum internalFormat)
 {
     return CheckInList(internalFormat, {
-        GL_R8,
-        GL_R8_SNORM,
-        GL_R16F,
-        GL_R32F,
-        GL_R8UI,
-        GL_R8I,
-        GL_R16UI,
-        GL_R16I,
-        GL_R32UI,
-        GL_R32I,
-        GL_RG8,
-        GL_RG8_SNORM,
-        GL_RG16F,
-        GL_RG32F,
-        GL_RG8UI,
-        GL_RG8I,
-        GL_RG16UI,
-        GL_RG16I,
-        GL_RG32UI,
-        GL_RG32I,
-        GL_RGB8,
-        GL_SRGB8,
-        GL_RGB565,
-        GL_RGB8_SNORM,
-        GL_R11F_G11F_B10F,
-        GL_RGB9_E5,
-        GL_RGB16F,
-        GL_RGB32F,
-        GL_RGB8UI,
-        GL_RGB8I,
-        GL_RGB16UI,
-        GL_RGB16I,
-        GL_RGB32UI,
-        GL_RGB32I,
-        GL_RGBA8,
-        GL_SRGB8_ALPHA8,
-        GL_RGBA8_SNORM,
-        GL_RGB5_A1,
-        GL_RGBA4,
-        GL_RGB10_A2,
-        GL_RGBA16F,
-        GL_RGBA32F,
-        GL_RGBA8UI,
-        GL_RGBA8I,
-        GL_RGB10_A2UI,
-        GL_RGBA16UI,
-        GL_RGBA16I,
-        GL_RGBA32UI,
-        GL_RGBA32I,
-        GL_DEPTH_COMPONENT16,
-        GL_DEPTH_COMPONENT24,
-        GL_DEPTH_COMPONENT32F,
-        GL_DEPTH24_STENCIL8,
-        GL_DEPTH32F_STENCIL8,
-        GL_COMPRESSED_R11_EAC,
-        GL_COMPRESSED_SIGNED_R11_EAC,
-        GL_COMPRESSED_RG11_EAC,
-        GL_COMPRESSED_SIGNED_RG11_EAC,
-        GL_COMPRESSED_RGB8_ETC2,
-        GL_COMPRESSED_SRGB8_ETC2,
-        GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2,
-        GL_COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2,
-        GL_COMPRESSED_RGBA8_ETC2_EAC,
-        GL_COMPRESSED_SRGB8_ALPHA8_ETC2_EAC,
-    });
+                                           GL_R8,
+                                           GL_R8_SNORM,
+                                           GL_R16F,
+                                           GL_R32F,
+                                           GL_R8UI,
+                                           GL_R8I,
+                                           GL_R16UI,
+                                           GL_R16I,
+                                           GL_R32UI,
+                                           GL_R32I,
+                                           GL_RG8,
+                                           GL_RG8_SNORM,
+                                           GL_RG16F,
+                                           GL_RG32F,
+                                           GL_RG8UI,
+                                           GL_RG8I,
+                                           GL_RG16UI,
+                                           GL_RG16I,
+                                           GL_RG32UI,
+                                           GL_RG32I,
+                                           GL_RGB8,
+                                           GL_SRGB8,
+                                           GL_RGB565,
+                                           GL_RGB8_SNORM,
+                                           GL_R11F_G11F_B10F,
+                                           GL_RGB9_E5,
+                                           GL_RGB16F,
+                                           GL_RGB32F,
+                                           GL_RGB8UI,
+                                           GL_RGB8I,
+                                           GL_RGB16UI,
+                                           GL_RGB16I,
+                                           GL_RGB32UI,
+                                           GL_RGB32I,
+                                           GL_RGBA8,
+                                           GL_SRGB8_ALPHA8,
+                                           GL_RGBA8_SNORM,
+                                           GL_RGB5_A1,
+                                           GL_RGBA4,
+                                           GL_RGB10_A2,
+                                           GL_RGBA16F,
+                                           GL_RGBA32F,
+                                           GL_RGBA8UI,
+                                           GL_RGBA8I,
+                                           GL_RGB10_A2UI,
+                                           GL_RGBA16UI,
+                                           GL_RGBA16I,
+                                           GL_RGBA32UI,
+                                           GL_RGBA32I,
+                                           GL_DEPTH_COMPONENT16,
+                                           GL_DEPTH_COMPONENT24,
+                                           GL_DEPTH_COMPONENT32F,
+                                           GL_DEPTH24_STENCIL8,
+                                           GL_DEPTH32F_STENCIL8,
+                                           GL_COMPRESSED_R11_EAC,
+                                           GL_COMPRESSED_SIGNED_R11_EAC,
+                                           GL_COMPRESSED_RG11_EAC,
+                                           GL_COMPRESSED_SIGNED_RG11_EAC,
+                                           GL_COMPRESSED_RGB8_ETC2,
+                                           GL_COMPRESSED_SRGB8_ETC2,
+                                           GL_COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2,
+                                           GL_COMPRESSED_SRGB8_PUNCHTHROUGH_ALPHA1_ETC2,
+                                           GL_COMPRESSED_RGBA8_ETC2_EAC,
+                                           GL_COMPRESSED_SRGB8_ALPHA8_ETC2_EAC,
+                                       });
 }
 } // namespace Impl
 } // namespace Rosen

@@ -18,47 +18,46 @@
 #include <iomanip>
 
 namespace panda::ecmascript {
-std::string ModuleSectionDes::GetSecName(const ElfSecName idx)
-{
-    switch (idx) {
-        case ElfSecName::RODATA:
-            return ".rodata";
-        case ElfSecName::RODATA_CST4:
-            return ".rodata.cst4";
-        case ElfSecName::RODATA_CST8:
-            return ".rodata.cst8";
-        case ElfSecName::RODATA_CST16:
-            return ".rodata.cst16";
-        case ElfSecName::RODATA_CST32:
-            return ".rodata.cst32";
-        case ElfSecName::TEXT:
-            return ".text";
-        case ElfSecName::DATA:
-            return ".data";
-        case ElfSecName::GOT:
-            return ".got";
-        case ElfSecName::RELATEXT:
-            return ".rela.text";
-        case ElfSecName::STRTAB:
-            return ".strtab";
-        case ElfSecName::SYMTAB:
-            return ".symtab";
-        case ElfSecName::SHSTRTAB:
-            return ".shstrtab";
-        case ElfSecName::LLVM_STACKMAP:
-            return ".llvm_stackmaps";
-        case ElfSecName::ARK_STACKMAP:
-            return ".ark_stackmaps";
-        case ElfSecName::ARK_FUNCENTRY:
-            return ".ark_funcentry";
-        case ElfSecName::ARK_ASMSTUB:
-            return ".ark_asmstub";
-        case ElfSecName::ARK_MODULEINFO:
-            return ".ark_moduleinfo";
-        default: {
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-        }
-    }
+std::string ModuleSectionDes::GetSecName(const ElfSecName idx) {
+  switch (idx) {
+  case ElfSecName::RODATA:
+    return ".rodata";
+  case ElfSecName::RODATA_CST4:
+    return ".rodata.cst4";
+  case ElfSecName::RODATA_CST8:
+    return ".rodata.cst8";
+  case ElfSecName::RODATA_CST16:
+    return ".rodata.cst16";
+  case ElfSecName::RODATA_CST32:
+    return ".rodata.cst32";
+  case ElfSecName::TEXT:
+    return ".text";
+  case ElfSecName::DATA:
+    return ".data";
+  case ElfSecName::GOT:
+    return ".got";
+  case ElfSecName::RELATEXT:
+    return ".rela.text";
+  case ElfSecName::STRTAB:
+    return ".strtab";
+  case ElfSecName::SYMTAB:
+    return ".symtab";
+  case ElfSecName::SHSTRTAB:
+    return ".shstrtab";
+  case ElfSecName::LLVM_STACKMAP:
+    return ".llvm_stackmaps";
+  case ElfSecName::ARK_STACKMAP:
+    return ".ark_stackmaps";
+  case ElfSecName::ARK_FUNCENTRY:
+    return ".ark_funcentry";
+  case ElfSecName::ARK_ASMSTUB:
+    return ".ark_asmstub";
+  case ElfSecName::ARK_MODULEINFO:
+    return ".ark_moduleinfo";
+  default: {
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  }
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

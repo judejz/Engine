@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_rect.h"
 
 namespace OHOS {
@@ -54,27 +53,27 @@ public:
      * @param dir TexginePathDirection to wind ellipse
      * @return reference to SkPath
      */
-    TexginePath &AddOval(const TexgineRect &oval, TexginePathDirection dir = TexginePathDirection::K_CW);
+    TexginePath& AddOval(const TexgineRect& oval, TexginePathDirection dir = TexginePathDirection::K_CW);
 
     /*
      * @brief Add contour start point at SkPoint p
      * @param p contour start
      * @return reference to SkPath
      */
-    TexginePath &MoveTo(const TexginePoint &p);
+    TexginePath& MoveTo(const TexginePoint& p);
 
     /*
      * @brief Add a quadrilateral from the last point to SkPoint p1 to SkPoint p2
      * @param p1 Control the SkPoint of added quadrilaterals
      * @param p2 The end of SkPoint added quad
      */
-    TexginePath &QuadTo(const TexginePoint &p1, const TexginePoint &p2);
+    TexginePath& QuadTo(const TexginePoint& p1, const TexginePoint& p2);
 
     /*
      * @brief Adds line from last point to SkPoint p
      * @param  end SkPoint of added line
      */
-    TexginePath &LineTo(const TexginePoint &p);
+    TexginePath& LineTo(const TexginePoint& p);
 
 private:
     std::shared_ptr<RSPath> path_ = std::make_shared<RSPath>();

@@ -15,9 +15,10 @@
 
 #include "core/pipeline/base/rosen_render_context.h"
 
+#include "render_service_client/core/ui/rs_canvas_node.h"
+
 #include "core/components/plugin/render_plugin.h"
 #include "core/pipeline/base/render_sub_container.h"
-#include "render_service_client/core/ui/rs_canvas_node.h"
 #ifndef USE_ROSEN_DRAWING
 #include "include/core/SkImage.h"
 #include "include/core/SkPictureRecorder.h"
@@ -47,9 +48,8 @@ void RosenRenderContext::Repaint(const RefPtr<RenderNode>& node)
     }
 
     auto rsNode = node->GetRSNode();
-    auto offset =
-        node->GetTransitionPaintRect().GetOffset() -
-        Offset(rsNode->GetStagingProperties().GetFrame().x_, rsNode->GetStagingProperties().GetFrame().y_);
+    auto offset = node->GetTransitionPaintRect().GetOffset() -
+                  Offset(rsNode->GetStagingProperties().GetFrame().x_, rsNode->GetStagingProperties().GetFrame().y_);
 
     std::string name = AceType::TypeName(node);
     if (name != "RosenRenderForm" && name != "RosenRenderPlugin") {
@@ -111,7 +111,7 @@ void RosenRenderContext::PaintChild(const RefPtr<RenderNode>& child, const Offse
                 return;
             }
             auto density = pipelineContext->GetDensity();
-            Offset pluginOffset = {pos.GetX() / density, pos.GetY() / density};
+            Offset pluginOffset = { pos.GetX() / density, pos.GetY() / density };
             pluginContext->SetPluginEventOffset(child->GetGlobalOffset());
         }
     } else {
@@ -137,8 +137,7 @@ void RosenRenderContext::StartRecording()
     if (clipHole_.IsValid()) {
         recordingCanvas_->Save();
         needRestoreHole_ = true;
-        recordingCanvas_->ClipRect(
-            RSRect(clipHole_.Left(), clipHole_.Top(), clipHole_.Right(), clipHole_.Bottom()),
+        recordingCanvas_->ClipRect(RSRect(clipHole_.Left(), clipHole_.Top(), clipHole_.Right(), clipHole_.Bottom()),
             RSClipOp::DIFFERENCE, true);
     }
 #endif
@@ -232,7 +231,7 @@ sk_sp<SkPicture> RosenRenderContext::FinishRecordingAsPicture()
 sk_sp<SkImage> RosenRenderContext::FinishRecordingAsImage()
 {
     if (!recorder_) {
-    return nullptr;
+        return nullptr;
     }
     auto picture = recorder_->finishRecordingAsPicture();
     if (!picture) {

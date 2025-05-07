@@ -23,21 +23,21 @@
 #define MAX_VALUE_LEN 128
 
 boolean IsValidChar(const char ch);
-boolean IsValidValue(const char* value, unsigned int len);
-boolean IsValidKey(const char* key);
+boolean IsValidValue(const char *value, unsigned int len);
+boolean IsValidKey(const char *key);
 
 #ifdef FEATURE_KV_CACHE
 typedef struct KvItem_ {
-    char* key;
-    char* value;
-    struct KvItem_* next;
-    struct KvItem_* prev;
+  char *key;
+  char *value;
+  struct KvItem_ *next;
+  struct KvItem_ *prev;
 } KvItem;
 
-void DeleteKVCache(const char* key);
-void AddKVCache(const char* key, const char* value, boolean isNew);
-int GetValueByCache(const char* key, char* value, unsigned int maxLen);
+void DeleteKVCache(const char *key);
+void AddKVCache(const char *key, const char *value, boolean isNew);
+int GetValueByCache(const char *key, char *value, unsigned int maxLen);
 int ClearKVCacheInner(void);
 #endif
 
-#endif  // KV_STORE_COMMON_H
+#endif // KV_STORE_COMMON_H

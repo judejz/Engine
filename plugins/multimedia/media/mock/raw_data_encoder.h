@@ -22,13 +22,13 @@
 #include <string>
 #include <vector>
 
-#include "raw_data_base_def.h"
 #include "raw_data.h"
+#include "raw_data_base_def.h"
 
 namespace OHOS {
 namespace HiviewDFX {
 namespace Encoded {
-enum DataCodedType: uint8_t {
+enum DataCodedType : uint8_t {
     UNSIGNED_VARINT,
     UNSIGNED_VARINT_ARRAY,
     SIGNED_VARINT,
@@ -41,8 +41,7 @@ enum DataCodedType: uint8_t {
 
 class RawDataEncoder {
 public:
-    static bool ValueTypeEncoded(RawData& data, bool isArray, ValueType valueType,
-        uint8_t count);
+    static bool ValueTypeEncoded(RawData& data, bool isArray, ValueType valueType, uint8_t count);
     static bool StringValueEncoded(RawData& data, const std::string& val);
 
 public:
@@ -51,14 +50,14 @@ public:
     static bool UnsignedVarintEncoded(RawData& data, const EncodeType type, T val)
     {
         uint8_t cpyVal = EncodedTag(static_cast<uint8_t>(type)) | ((val < TAG_BYTE_BOUND) ? 0 : TAG_BYTE_BOUND) |
-            static_cast<uint8_t>(val & TAG_BYTE_MASK);
+                         static_cast<uint8_t>(val & TAG_BYTE_MASK);
         if (!data.Append(reinterpret_cast<uint8_t*>(&cpyVal), 1)) {
             return false;
         }
         val >>= TAG_BYTE_OFFSET;
         while (val > 0) {
-            cpyVal = ((val < NON_TAG_BYTE_BOUND) ? 0 : NON_TAG_BYTE_BOUND) |
-                static_cast<uint8_t>(val & NON_TAG_BYTE_MASK);
+            cpyVal =
+                ((val < NON_TAG_BYTE_BOUND) ? 0 : NON_TAG_BYTE_BOUND) | static_cast<uint8_t>(val & NON_TAG_BYTE_MASK);
             if (!data.Append(reinterpret_cast<uint8_t*>(&cpyVal), 1)) {
                 return false;
             }
@@ -96,7 +95,7 @@ private:
 
 private:
     static constexpr int TAG_BYTE_OFFSET = 5;
-    static constexpr int TAG_BYTE_BOUND  = (1 << TAG_BYTE_OFFSET);
+    static constexpr int TAG_BYTE_BOUND = (1 << TAG_BYTE_OFFSET);
     static constexpr int TAG_BYTE_MASK = (TAG_BYTE_BOUND - 1);
 
     static constexpr int NON_TAG_BYTE_OFFSET = 7;

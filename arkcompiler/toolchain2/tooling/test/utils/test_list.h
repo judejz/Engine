@@ -28,7 +28,8 @@ std::vector<const char *> GetTestList();
 void SetCurrentTestName(const std::string &testName);
 std::string GetCurrentTestName();
 
-std::pair<std::string, std::string> GetTestEntryPoint(const std::string &testName);
-}  // namespace panda::ecmascript::tooling::test
+std::pair<std::string, std::string>
+GetTestEntryPoint(const std::string &testName);
+} // namespace panda::ecmascript::tooling::test
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_LIST_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_LIST_H

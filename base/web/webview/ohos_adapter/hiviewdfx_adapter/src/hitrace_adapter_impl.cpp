@@ -17,8 +17,8 @@
 
 #include "hitrace_meter.h"
 #include "nweb_log.h"
-#include "parameters.h"
 #include "param/sys_param.h"
+#include "parameters.h"
 
 namespace OHOS::NWeb {
 HiTraceAdapterImpl& HiTraceAdapterImpl::GetInstance()
@@ -27,7 +27,7 @@ HiTraceAdapterImpl& HiTraceAdapterImpl::GetInstance()
     return instance;
 }
 
-int ConvertToInt(const char *originValue, int defaultValue)
+int ConvertToInt(const char* originValue, int defaultValue)
 {
     return originValue == nullptr ? defaultValue : std::atoi(originValue);
 }
@@ -61,7 +61,7 @@ bool HiTraceAdapterImpl::IsHiTraceEnable()
 {
     static CachedHandle g_Handle = CachedParameterCreate("debug.hitrace.tags.enableflags", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     uint64_t tags = static_cast<uint64_t>(ConvertToInt(enable, 0));
     return (tags & HITRACE_TAG_NWEB);
 }
@@ -97,7 +97,7 @@ bool HiTraceAdapterImpl::IsACETraceEnable()
 {
     static CachedHandle g_Handle = CachedParameterCreate("debug.hitrace.tags.enableflags", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     uint64_t tags = static_cast<uint64_t>(ConvertToInt(enable, 0));
     return (tags & HITRACE_TAG_ACE);
 }

@@ -19,66 +19,60 @@
 #include <memory>
 
 #include "ecmascript/common.h"
-#include "ecmascript/taskpool/runner.h"
-#include "ecmascript/platform/mutex.h"
 #include "ecmascript/daemon/daemon_thread.h"
+#include "ecmascript/platform/mutex.h"
+#include "ecmascript/taskpool/runner.h"
 
 namespace panda::ecmascript {
 class PUBLIC_API Taskpool {
 public:
-    PUBLIC_API static Taskpool *GetCurrentTaskpool();
+  PUBLIC_API static Taskpool *GetCurrentTaskpool();
 
-    Taskpool() = default;
-    PUBLIC_API ~Taskpool()
-    {
-        LockHolder lock(mutex_);
-        runner_->TerminateThread();
-        isInitialized_ = 0;
+  Taskpool() = default;
+  PUBLIC_API ~Taskpool() {
+    LockHolder lock(mutex_);
+    runner_->TerminateThread();
+    isInitialized_ = 0;
+  }
+
+  NO_COPY_SEMANTIC(Taskpool);
+  NO_MOVE_SEMANTIC(Taskpool);
+
+  void Initialize(
+      int threadNum = DEFAULT_TASKPOOL_THREAD_NUM,
+      std::function<void(os::thread::native_handle_type)> prologueHook =
+          nullptr,
+      const std::function<void(os::thread::native_handle_type)> epilogueHook =
+          nullptr);
+  void Destroy(int32_t id);
+
+  void PostTask(std::unique_ptr<Task> task) const {
+    if (isInitialized_ > 0) {
+      runner_->PostTask(std::move(task));
     }
+  }
 
-    NO_COPY_SEMANTIC(Taskpool);
-    NO_MOVE_SEMANTIC(Taskpool);
+  // Terminate a task of a specified type
+  void TerminateTask(int32_t id, TaskType type = TaskType::ALL);
 
-    void Initialize(int threadNum = DEFAULT_TASKPOOL_THREAD_NUM,
-        std::function<void(os::thread::native_handle_type)> prologueHook = nullptr,
-        const std::function<void(os::thread::native_handle_type)> epilogueHook = nullptr);
-    void Destroy(int32_t id);
+  uint32_t GetTotalThreadNum() const { return runner_->GetTotalThreadNum(); }
 
-    void PostTask(std::unique_ptr<Task> task) const
-    {
-        if (isInitialized_ > 0) {
-            runner_->PostTask(std::move(task));
-        }
-    }
+  bool IsInThreadPool(std::thread::id id) const {
+    return runner_->IsInThreadPool(id);
+  }
 
-    // Terminate a task of a specified type
-    void TerminateTask(int32_t id, TaskType type = TaskType::ALL);
+  bool PUBLIC_API IsDaemonThreadOrInThreadPool(std::thread::id id) const;
 
-    uint32_t GetTotalThreadNum() const
-    {
-        return runner_->GetTotalThreadNum();
-    }
+  void SetThreadPriority(PriorityMode mode) { runner_->SetQosPriority(mode); }
 
-    bool IsInThreadPool(std::thread::id id) const
-    {
-        return runner_->IsInThreadPool(id);
-    }
-
-    bool PUBLIC_API IsDaemonThreadOrInThreadPool(std::thread::id id) const;
-
-    void SetThreadPriority(PriorityMode mode)
-    {
-        runner_->SetQosPriority(mode);
-    }
-
-    void ForEachTask(const std::function<void(Task*)> &f);
+  void ForEachTask(const std::function<void(Task *)> &f);
 
 private:
-    virtual uint32_t TheMostSuitableThreadNum(uint32_t threadNum) const;
+  virtual uint32_t TheMostSuitableThreadNum(uint32_t threadNum) const;
 
-    std::unique_ptr<Runner> runner_;
-    volatile int isInitialized_ = 0;
-    Mutex mutex_;
+  std::unique_ptr<Runner> runner_;
+  volatile int isInitialized_ = 0;
+  Mutex mutex_;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PALTFORM_PLATFORM_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PALTFORM_PLATFORM_H

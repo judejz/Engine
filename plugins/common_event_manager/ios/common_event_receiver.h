@@ -17,6 +17,7 @@
 #define PLUGINS_COMMON_EVENT_MANAGER_IOS_COMMON_EVENT_RECEIVER_H
 
 #include <string>
+
 #include "inner_api/plugin_utils_napi.h"
 #include "plugin_utils.h"
 

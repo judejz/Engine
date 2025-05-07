@@ -29,16 +29,15 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::containers;
 
 namespace OHOS {
-    void ContainersPrivateStackFuzzTest(const uint8_t* data, size_t size)
-    {
-        ContainersPrivateFuzzTestHelper::ContainersPrivateCommonFuzzTest(data, size, ContainerTag::Stack);
-    }
+void ContainersPrivateStackFuzzTest(const uint8_t *data, size_t size) {
+  ContainersPrivateFuzzTestHelper::ContainersPrivateCommonFuzzTest(
+      data, size, ContainerTag::Stack);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::ContainersPrivateStackFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::ContainersPrivateStackFuzzTest(data, size);
+  return 0;
 }

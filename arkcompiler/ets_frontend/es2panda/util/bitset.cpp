@@ -22,53 +22,41 @@
 #include <utility>
 
 namespace panda::es2panda::util {
-BitSet::BitSet(size_t size) : size_(size)
-{
-    size_t dataSize = DataSize();
-    data_ = new uint8_t[dataSize];
-    memset_s(data_, dataSize, 0, dataSize);
+BitSet::BitSet(size_t size) : size_(size) {
+  size_t dataSize = DataSize();
+  data_ = new uint8_t[dataSize];
+  memset_s(data_, dataSize, 0, dataSize);
 }
 
-BitSet::~BitSet()
-{
-    delete[] data_;
+BitSet::~BitSet() { delete[] data_; }
+
+size_t BitSet::DataSize() const noexcept { return (size_ >> shiftOffset) + 1; }
+
+void BitSet::Clear(bool value) noexcept {
+  memset_s(data_, DataSize(), value ? ((sizeof(uint8_t) << 8U) - 1) : 0,
+           DataSize());
 }
 
-size_t BitSet::DataSize() const noexcept
-{
-    return (size_ >> shiftOffset) + 1;
+void BitSet::Set(size_t pos) noexcept { Set(pos, true); }
+
+void BitSet::Set(size_t pos, bool value) noexcept {
+  ASSERT(pos < size_);
+  size_t idx = pos >> shiftOffset;
+  size_t slot = pos & shiftMask;
+
+  if (value) {
+    data_[idx] |= 1U << slot;
+  } else {
+    data_[idx] &= ~(1U << slot);
+  }
 }
 
-void BitSet::Clear(bool value) noexcept
-{
-    memset_s(data_, DataSize(), value ? ((sizeof(uint8_t) << 8U) - 1) : 0, DataSize());
+bool BitSet::Test(size_t pos) const noexcept {
+  ASSERT(pos < size_);
+  size_t idx = pos >> shiftOffset;
+  size_t slot = pos & shiftMask;
+
+  return (data_[idx] & (1U << slot)) != 0;
 }
 
-void BitSet::Set(size_t pos) noexcept
-{
-    Set(pos, true);
-}
-
-void BitSet::Set(size_t pos, bool value) noexcept
-{
-    ASSERT(pos < size_);
-    size_t idx = pos >> shiftOffset;
-    size_t slot = pos & shiftMask;
-
-    if (value) {
-        data_[idx] |= 1U << slot;
-    } else {
-        data_[idx] &= ~(1U << slot);
-    }
-}
-
-bool BitSet::Test(size_t pos) const noexcept
-{
-    ASSERT(pos < size_);
-    size_t idx = pos >> shiftOffset;
-    size_t slot = pos & shiftMask;
-
-    return (data_[idx] & (1U << slot)) != 0;
-}
-
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util

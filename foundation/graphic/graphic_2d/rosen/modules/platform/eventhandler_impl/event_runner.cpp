@@ -38,11 +38,11 @@ namespace OHOS {
 namespace AppExecFwk {
 namespace {
 // Invoke system call to set name of current thread.
-inline void SystemCallSetThreadName(const std::string &name)
+inline void SystemCallSetThreadName(const std::string& name)
 {
 #if !defined(__APPLE__) && !defined(_WIN32)
     if (prctl(PR_SET_NAME, name.c_str()) < 0) {
-        char errmsg[MAX_ERRORMSG_LEN] = {0};
+        char errmsg[MAX_ERRORMSG_LEN] = { 0 };
         GetLastErr(errmsg, MAX_ERRORMSG_LEN);
         HILOGE("SystemCallSetThreadName: Failed to set thread name, %{public}s", errmsg);
     }
@@ -51,7 +51,7 @@ inline void SystemCallSetThreadName(const std::string &name)
 
 // Help to calculate hash code of object.
 template<typename T>
-inline size_t CalculateHashCode(const T &obj)
+inline size_t CalculateHashCode(const T& obj)
 {
     std::hash<T> calculateHashCode;
     return calculateHashCode(obj);
@@ -95,7 +95,7 @@ public:
         }
     }
 
-    bool Deposit(std::unique_ptr<std::thread> &thread, const ExitFunction &threadExit)
+    bool Deposit(std::unique_ptr<std::thread>& thread, const ExitFunction& threadExit)
     {
         if ((!thread) || (!thread->joinable()) || (!threadExit)) {
             auto threadState = thread ? (thread->joinable() ? "active" : "finished") : "null";
@@ -112,11 +112,10 @@ public:
             return false;
         }
         // Save thread object and its exit callback.
-        depositMap_.emplace(threadId,
-            ThreadExitInfo {
-                .thread = std::move(thread),
-                .threadExit = threadExit,
-            });
+        depositMap_.emplace(threadId, ThreadExitInfo {
+                                          .thread = std::move(thread),
+                                          .threadExit = threadExit,
+                                      });
         return true;
     }
 
@@ -160,7 +159,7 @@ private:
         ReclaimAll();
     }
 
-    void DoReclaimLocked(std::unique_lock<std::mutex> &lock,
+    void DoReclaimLocked(std::unique_lock<std::mutex>& lock,
         std::unordered_map<std::thread::id, ThreadExitInfo>::iterator it, bool needCallExit = true)
     {
         if (it == depositMap_.end()) {
@@ -217,15 +216,15 @@ private:
 
     std::mutex collectorLock_;
     std::condition_variable condition_;
-    bool isWaiting_ {false};
-    bool destroying_ {false};
+    bool isWaiting_ { false };
+    bool destroying_ { false };
     std::vector<std::thread::id> reclaims_;
     std::unordered_map<std::thread::id, ThreadExitInfo> depositMap_;
 
     std::mutex threadLock_;
     // Thread for collector
     std::unique_ptr<std::thread> thread_;
-    bool needCreateThread_ {true};
+    bool needCreateThread_ { true };
 
     // Avatar of thread collector, used to stop collector at the specified opportunity.
     class Avatar {
@@ -248,7 +247,7 @@ private:
     };
 
     // Mark whether avatar is destructed.
-    volatile bool avatarDestructed_ {false};
+    volatile bool avatarDestructed_ { false };
     // Mark whether avatar is enabled.
     static volatile bool avatarEnabled_;
     static Avatar avatar_;
@@ -272,7 +271,7 @@ ThreadCollector::~ThreadCollector()
 
 class EventRunnerImpl final : public EventInnerRunner {
 public:
-    explicit EventRunnerImpl(const std::shared_ptr<EventRunner> &runner) : EventInnerRunner(runner)
+    explicit EventRunnerImpl(const std::shared_ptr<EventRunner>& runner) : EventInnerRunner(runner)
     {
         queue_ = std::make_shared<EventQueue>();
     }
@@ -280,7 +279,7 @@ public:
     ~EventRunnerImpl() final = default;
     DISALLOW_COPY_AND_MOVE(EventRunnerImpl);
 
-    static void ThreadMain(const std::weak_ptr<EventRunnerImpl> &wp)
+    static void ThreadMain(const std::weak_ptr<EventRunnerImpl>& wp)
     {
         std::shared_ptr<EventRunnerImpl> inner = wp.lock();
         if (inner) {
@@ -346,14 +345,14 @@ public:
         queue_->Finish();
     }
 
-    inline bool Attach(std::unique_ptr<std::thread> &thread)
+    inline bool Attach(std::unique_ptr<std::thread>& thread)
     {
         auto exitThread = [queue = queue_]() { queue->Finish(); };
 
         return ThreadCollector::GetInstance().Deposit(thread, exitThread);
     }
 
-    inline void SetThreadName(const std::string &threadName)
+    inline void SetThreadName(const std::string& threadName)
     {
         static std::atomic<uint32_t> idGenerator(1);
 
@@ -369,15 +368,15 @@ public:
 private:
     DEFINE_HILOG_LABEL("EventRunnerImpl");
 };
-}  // unnamed namespace
+} // unnamed namespace
 
-EventInnerRunner::EventInnerRunner(const std::shared_ptr<EventRunner> &runner)
+EventInnerRunner::EventInnerRunner(const std::shared_ptr<EventRunner>& runner)
     : queue_(nullptr), owner_(runner), logger_(nullptr), threadName_(""), threadId_()
 {}
 
 std::shared_ptr<EventRunner> EventInnerRunner::GetCurrentEventRunner()
 {
-    const std::weak_ptr<EventRunner> &wp = currentEventRunner;
+    const std::weak_ptr<EventRunner>& wp = currentEventRunner;
     return wp.lock();
 }
 
@@ -392,7 +391,7 @@ volatile bool ThreadCollector::avatarEnabled_ = false;
  * so instance of 'ThreadCollector::Avatar' MUST defined after 'currentEventRunner'.
  */
 ThreadCollector::Avatar ThreadCollector::avatar_;
-}  // unnamed namespace
+} // unnamed namespace
 
 std::shared_ptr<EventRunner> EventRunner::mainRunner_;
 
@@ -411,7 +410,7 @@ std::shared_ptr<EventRunner> EventRunner::Create(bool inNewThread)
     return sp;
 }
 
-std::shared_ptr<EventRunner> EventRunner::Create(const std::string &threadName)
+std::shared_ptr<EventRunner> EventRunner::Create(const std::string& threadName)
 {
     // Constructor of 'EventRunner' is private, could not use 'std::make_shared' to construct it.
     std::shared_ptr<EventRunner> sp(new EventRunner(true));
@@ -441,8 +440,7 @@ std::shared_ptr<EventRunner> EventRunner::Current()
     return nullptr;
 }
 
-EventRunner::EventRunner(bool deposit) : deposit_(deposit)
-{}
+EventRunner::EventRunner(bool deposit) : deposit_(deposit) {}
 
 std::string EventRunner::GetRunnerThreadName() const
 {
@@ -492,7 +490,7 @@ ErrCode EventRunner::Stop()
     return ERR_OK;
 }
 
-void EventRunner::Dump(Dumper &dumper)
+void EventRunner::Dump(Dumper& dumper)
 {
     if (!IsRunning()) {
         dumper.Dump(dumper.GetTag() + " Event runner is not running" + LINE_SEPARATOR);
@@ -526,7 +524,7 @@ void EventRunner::DumpRunnerInfo(std::string& runnerInfo)
     runnerInfo += queueInfo;
 }
 
-void EventRunner::SetLogger(const std::shared_ptr<Logger> &logger)
+void EventRunner::SetLogger(const std::shared_ptr<Logger>& logger)
 {
     innerRunner_->SetLogger(logger);
 }
@@ -565,5 +563,5 @@ std::shared_ptr<EventRunner> EventRunner::GetMainEventRunner()
 
     return mainRunner_;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

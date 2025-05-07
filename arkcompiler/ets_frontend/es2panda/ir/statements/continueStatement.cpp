@@ -20,34 +20,32 @@
 
 namespace panda::es2panda::ir {
 
-void ContinueStatement::Iterate(const NodeTraverser &cb) const
-{
-    if (ident_) {
-        cb(ident_);
-    }
+void ContinueStatement::Iterate(const NodeTraverser &cb) const {
+  if (ident_) {
+    cb(ident_);
+  }
 }
 
-void ContinueStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ContinueStatement"}, {"label", AstDumper::Nullable(ident_)}});
+void ContinueStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add(
+      {{"type", "ContinueStatement"}, {"label", AstDumper::Nullable(ident_)}});
 }
 
-void ContinueStatement::Compile(compiler::PandaGen *pg) const
-{
-    compiler::Label *target = pg->ControlFlowChangeContinue(ident_);
-    pg->Branch(this, target);
+void ContinueStatement::Compile(compiler::PandaGen *pg) const {
+  compiler::Label *target = pg->ControlFlowChangeContinue(ident_);
+  pg->Branch(this, target);
 }
 
-checker::Type *ContinueStatement::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *
+ContinueStatement::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-void ContinueStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (ident_) {
-        ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
-    }
+void ContinueStatement::UpdateSelf(const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {
+  if (ident_) {
+    ident_ = std::get<ir::AstNode *>(cb(ident_))->AsIdentifier();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

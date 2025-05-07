@@ -16,22 +16,24 @@
 #ifndef HCF_SIGNATURE_RSA_OPENSSL_H
 #define HCF_SIGNATURE_RSA_OPENSSL_H
 
-#include "signature_spi.h"
 #include "params_parser.h"
 #include "result.h"
+#include "signature_spi.h"
 
 typedef struct {
-    HcfParamsSpec base;
-    int32_t padding;
-    int32_t md;
+  HcfParamsSpec base;
+  int32_t padding;
+  int32_t md;
 } HcfAsySignatureSpiRsaParams;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfSignSpiRsaCreate(HcfSignatureParams *params, HcfSignSpi **returnObj);
-HcfResult HcfVerifySpiRsaCreate(HcfSignatureParams *params, HcfVerifySpi **returnObj);
+HcfResult HcfSignSpiRsaCreate(HcfSignatureParams *params,
+                              HcfSignSpi **returnObj);
+HcfResult HcfVerifySpiRsaCreate(HcfSignatureParams *params,
+                                HcfVerifySpi **returnObj);
 
 #ifdef __cplusplus
 }

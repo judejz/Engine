@@ -31,8 +31,8 @@ namespace Rosen {
 
 void RootNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
 {
-    auto node = std::shared_ptr<RSRootRenderNode>(new RSRootRenderNode(id,
-        context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
+    auto node = std::shared_ptr<RSRootRenderNode>(
+        new RSRootRenderNode(id, context.weak_from_this(), isTextureExportNode), RSRenderNodeGC::NodeDestructor);
     context.GetMutableNodeMap().RegisterRenderNode(node);
 }
 
@@ -58,7 +58,7 @@ void RootNodeCommandHelper::AttachToUniSurfaceNode(RSContext& context, NodeId id
     auto node = nodeMap.GetRenderNode<RSRootRenderNode>(id);
     if (!parent || !node) {
         RS_LOGE("unirender: RootNodeCommandHelper::AttachToUniSurfaceNode surfaceNodeId:%{public}" PRIu64 " id"
-            ":%{public}" PRIu64 ", parent valid:%{public}d, node valid:%{public}d",
+                ":%{public}" PRIu64 ", parent valid:%{public}d, node valid:%{public}d",
             surfaceNodeId, id, parent != nullptr, node != nullptr);
         return;
     }

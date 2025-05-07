@@ -34,6 +34,6 @@ public:
         return std::make_unique<Window>(std::move(platformWindow));
     }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_TEST_UNITTEST_JSFRONTEND_GESTURE_MOCK_H

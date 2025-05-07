@@ -16,28 +16,29 @@
 #ifndef UDMF_UNIFIED_DATA_HELPER_H
 #define UDMF_UNIFIED_DATA_HELPER_H
 
-#include <sys/stat.h>
 #include "unified_data.h"
 #include "visibility.h"
+#include <sys/stat.h>
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedDataHelper {
 public:
-    static void SetRootPath(const std::string &rootPath);
-    static bool ExceedKVSizeLimit(UnifiedData &data);
-    static bool IsTempUData(UnifiedData &data);
-    static bool Pack(UnifiedData &data);
-    static bool Unpack(UnifiedData &data);
-    static void GetSummary(const UnifiedData &data, Summary &summary);
+  static void SetRootPath(const std::string &rootPath);
+  static bool ExceedKVSizeLimit(UnifiedData &data);
+  static bool IsTempUData(UnifiedData &data);
+  static bool Pack(UnifiedData &data);
+  static bool Unpack(UnifiedData &data);
+  static void GetSummary(const UnifiedData &data, Summary &summary);
 
 private:
-    static void CreateDirIfNotExist(const std::string& dirPath, const mode_t& mode);
-    static bool SaveUDataToFile(const std::string &dataFile, UnifiedData &data);
-    static bool LoadUDataFromFile(const std::string &dataFile, UnifiedData &data);
-    static std::string GetRootPath();
+  static void CreateDirIfNotExist(const std::string &dirPath,
+                                  const mode_t &mode);
+  static bool SaveUDataToFile(const std::string &dataFile, UnifiedData &data);
+  static bool LoadUDataFromFile(const std::string &dataFile, UnifiedData &data);
+  static std::string GetRootPath();
 
 private:
-    static std::string rootPath_;
+  static std::string rootPath_;
 };
 } // namespace UDMF
 } // namespace OHOS

@@ -64,8 +64,8 @@ namespace {
 constexpr int32_t TOTAL_NUMBER = 1000;
 constexpr double PERCENT_100 = 100.0;
 constexpr int32_t MODE_SEVEN = 6; // items is divided into 6 groups in (7 + #) mode
-constexpr int32_t MODE_FIVE = 4; // items is divided into 4 groups in (5 + #) mode
-}
+constexpr int32_t MODE_FIVE = 4;  // items is divided into 4 groups in (5 + #) mode
+} // namespace
 void IndexerPattern::OnModifyDone()
 {
     Pattern::OnModifyDone();
@@ -295,7 +295,7 @@ void IndexerPattern::ApplySevenPlusOneMode(int32_t fullArraySize)
     }
 
     auto lastPushedIndex = sharpItemCount_;
-    
+
     for (int32_t groupIndex = 0; groupIndex < gmin; groupIndex++) { // push groups of minimum items count
         int32_t firstIndex = lastPushedIndex + 1;
         int32_t lastIndex = firstIndex + cmin - 1;
@@ -363,7 +363,7 @@ int32_t IndexerPattern::GetAutoCollapseIndex(int32_t propSelect)
     // visible character in the group and excluding the first always visible item and # item if exists
     auto cmin = static_cast<int32_t>((fullArraySize - 1 - sharpItemCount_) / mode);
     auto gmax = (fullArraySize - 1 - sharpItemCount_) - cmin * mode; // number of groups with maximum items count
-    auto cmax = cmin + 1; // maximum items in one group including visible character in the group
+    auto cmax = cmin + 1;    // maximum items in one group including visible character in the group
     auto gmin = mode - gmax; // number of groups with minimum items count
     if (propSelect > gmin * cmin) {
         index += gmin * 2; // one group includes two index
@@ -372,7 +372,7 @@ int32_t IndexerPattern::GetAutoCollapseIndex(int32_t propSelect)
     } else {
         index += propSelect / cmin * 2 + (propSelect % cmin == 0 ? 0 : 1);
     }
-    return  index;
+    return index;
 }
 
 void IndexerPattern::InitPanEvent(const RefPtr<GestureEventHub>& gestureHub)
@@ -746,17 +746,17 @@ void IndexerPattern::ApplyIndexChanged(
         auto nodeLayoutProperty = childNode->GetLayoutProperty<TextLayoutProperty>();
         auto childRenderContext = childNode->GetRenderContext();
         childRenderContext->SetClipToBounds(true);
-        auto nodeStr = autoCollapse_ && arrayValue_[index].second ?
-            StringUtils::Str16ToStr8(INDEXER_STR_DOT) : arrayValue_[index].first;
+        auto nodeStr = autoCollapse_ && arrayValue_[index].second ? StringUtils::Str16ToStr8(INDEXER_STR_DOT)
+                                                                  : arrayValue_[index].first;
         if (index == childHoverIndex_ || index == childPressIndex_) {
             if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
                 auto radiusSize = paintProperty->GetItemBorderRadius().has_value()
-                                        ? paintProperty->GetItemBorderRadiusValue()
-                                        : Dimension(INDEXER_ITEM_DEFAULT_RADIUS, DimensionUnit::VP);
+                                      ? paintProperty->GetItemBorderRadiusValue()
+                                      : Dimension(INDEXER_ITEM_DEFAULT_RADIUS, DimensionUnit::VP);
                 childRenderContext->UpdateBorderRadius({ radiusSize, radiusSize, radiusSize, radiusSize });
                 childRenderContext->UpdateBackgroundColor(index == childHoverIndex_
-                                                            ? indexerTheme->GetHoverBgAreaColor()
-                                                            : indexerTheme->GetPressedBgAreaColor());
+                                                              ? indexerTheme->GetHoverBgAreaColor()
+                                                              : indexerTheme->GetPressedBgAreaColor());
             } else {
                 auto radiusSize = indexerTheme->GetHoverRadiusSize();
                 childRenderContext->UpdateBorderRadius({ radiusSize, radiusSize, radiusSize, radiusSize });
@@ -789,8 +789,8 @@ void IndexerPattern::ApplyIndexChanged(
                 layoutProperty->GetSelectedColor().value_or(indexerTheme->GetSelectedTextColor()));
             if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
                 auto radius = paintProperty->GetItemBorderRadius().has_value()
-                                    ? paintProperty->GetItemBorderRadiusValue()
-                                    : Dimension(INDEXER_ITEM_DEFAULT_RADIUS, DimensionUnit::VP);
+                                  ? paintProperty->GetItemBorderRadiusValue()
+                                  : Dimension(INDEXER_ITEM_DEFAULT_RADIUS, DimensionUnit::VP);
                 childRenderContext->UpdateBorderRadius({ radius, radius, radius, radius });
             } else {
                 auto radius = indexerTheme->GetHoverRadiusSize();
@@ -826,8 +826,8 @@ void IndexerPattern::ApplyIndexChanged(
             }
             if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
                 auto radiusDefaultSize = Dimension(INDEXER_ITEM_DEFAULT_RADIUS, DimensionUnit::VP);
-                childRenderContext->UpdateBorderRadius({ radiusDefaultSize, radiusDefaultSize,
-                    radiusDefaultSize, radiusDefaultSize });
+                childRenderContext->UpdateBorderRadius(
+                    { radiusDefaultSize, radiusDefaultSize, radiusDefaultSize, radiusDefaultSize });
             } else {
                 Dimension radiusZeroSize;
                 childRenderContext->UpdateBorderRadius(
@@ -852,9 +852,11 @@ void IndexerPattern::ApplyIndexChanged(
         nodeLayoutProperty->UpdateTextColor(layoutProperty->GetColor().value_or(indexerTheme->GetDefaultTextColor()));
         index++;
         auto textAccessibilityProperty = childNode->GetAccessibilityProperty<TextAccessibilityProperty>();
-        if (textAccessibilityProperty) textAccessibilityProperty->SetSelected(false);
+        if (textAccessibilityProperty)
+            textAccessibilityProperty->SetSelected(false);
         childNode->MarkModifyDone();
-        if (isTextNodeInTree) childNode->MarkDirtyNode();
+        if (isTextNodeInTree)
+            childNode->MarkDirtyNode();
     }
     if (selectChanged) {
         ShowBubble(fromTouchUp);
@@ -930,11 +932,10 @@ void IndexerPattern::UpdateBubbleView()
     CHECK_NULL_VOID(columnLayoutProperty);
     auto indexerEventHub = host->GetEventHub<IndexerEventHub>();
     auto popListData = indexerEventHub->GetOnRequestPopupData();
-    auto actualIndex =
-        autoCollapse_ && selected_ > 0
-            ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(), arrayValue_.at(selected_).first) -
-                  fullArrayValue_.begin()
-            : selected_;
+    auto actualIndex = autoCollapse_ && selected_ > 0 ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(),
+                                                            arrayValue_.at(selected_).first) -
+                                                            fullArrayValue_.begin()
+                                                      : selected_;
     auto actualChildIndex =
         autoCollapse_ && childPressIndex_ > 0
             ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(), arrayValue_.at(childPressIndex_).first) -
@@ -1017,11 +1018,10 @@ void IndexerPattern::UpdateBubbleSize()
     CHECK_NULL_VOID(columnLayoutProperty);
     auto indexerEventHub = host->GetEventHub<IndexerEventHub>();
     auto popListData = indexerEventHub->GetOnRequestPopupData();
-    auto actualIndex =
-        autoCollapse_ && selected_ > 0
-            ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(), arrayValue_.at(selected_).first) -
-                  fullArrayValue_.begin()
-            : selected_;
+    auto actualIndex = autoCollapse_ && selected_ > 0 ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(),
+                                                            arrayValue_.at(selected_).first) -
+                                                            fullArrayValue_.begin()
+                                                      : selected_;
     auto actualChildIndex =
         autoCollapse_ && childPressIndex_ > 0
             ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(), arrayValue_.at(childPressIndex_).first) -
@@ -1046,15 +1046,14 @@ void IndexerPattern::UpdateBubbleSize()
             columnCalcSize = CalcSize(CalcLength(bubbleSize),
                 CalcLength(Dimension(
                     autoCollapse_ ? BUBBLE_COLLAPSE_COLUMN_MAX_SIZE : BUBBLE_COLUMN_MAX_SIZE, DimensionUnit::VP)
-                                .ConvertToPx()));
+                               .ConvertToPx()));
         }
         columnLayoutProperty->UpdateUserDefinedIdealSize(columnCalcSize);
     } else {
         auto maxItemsSize = autoCollapse_ ? INDEXER_BUBBLE_MAXSIZE_COLLAPSED : INDEXER_BUBBLE_MAXSIZE;
         auto listActualSize = popupSize < maxItemsSize ? popupSize : maxItemsSize;
         auto columnCalcSize = CalcSize(
-            CalcLength(bubbleSize),
-            CalcLength(bubbleSize * (static_cast<int32_t>(listActualSize) + columnCalcOffset)));
+            CalcLength(bubbleSize), CalcLength(bubbleSize * (static_cast<int32_t>(listActualSize) + columnCalcOffset)));
         columnLayoutProperty->UpdateUserDefinedIdealSize(columnCalcSize);
     }
     popupNode_->MarkDirtyNode();
@@ -1085,8 +1084,8 @@ void IndexerPattern::UpdateBubbleLetterView(bool showDivider, std::vector<std::s
         auto letterContext = letterNode->GetRenderContext();
         CHECK_NULL_VOID(letterContext);
         auto radius = paintProperty->GetPopupItemBorderRadius().has_value()
-                            ? paintProperty->GetPopupItemBorderRadiusValue()
-                            : Dimension(BUBBLE_ITEM_RADIUS, DimensionUnit::VP);
+                          ? paintProperty->GetPopupItemBorderRadiusValue()
+                          : Dimension(BUBBLE_ITEM_RADIUS, DimensionUnit::VP);
         letterContext->UpdateBorderRadius({ radius, radius, radius, radius });
         letterNodeRenderContext->UpdateBackgroundColor(paintProperty->GetPopupTitleBackground().value_or(
             currentListData.size() > 0 ? indexerTheme->GetPopupTitleBackground() : Color(POPUP_TITLE_BG_COLOR_SINGLE)));
@@ -1166,7 +1165,7 @@ RefPtr<FrameNode> IndexerPattern::GetLetterNode()
 {
     CHECK_NULL_RETURN(popupNode_, nullptr);
     return autoCollapse_ ? GetAutoCollapseLetterNode()
-                            : DynamicCast<FrameNode>(popupNode_->GetFirstChild()->GetFirstChild());
+                         : DynamicCast<FrameNode>(popupNode_->GetFirstChild()->GetFirstChild());
 }
 
 RefPtr<FrameNode> IndexerPattern::GetAutoCollapseLetterNode()
@@ -1240,7 +1239,7 @@ void IndexerPattern::UpdateBubbleListSize(std::vector<std::string>& currentListD
         CHECK_NULL_VOID(stackLayoutProperty);
         auto listCalcSize = CalcBubbleListSize(popupSize, maxItemsSize);
         stackLayoutProperty->UpdateUserDefinedIdealSize(listCalcSize);
-        auto listNode =  DynamicCast<FrameNode>(stackNode->GetFirstChild());
+        auto listNode = DynamicCast<FrameNode>(stackNode->GetFirstChild());
         CHECK_NULL_VOID(listNode);
         auto listLayoutProperty = listNode->GetLayoutProperty<ListLayoutProperty>();
         CHECK_NULL_VOID(listLayoutProperty);
@@ -1268,7 +1267,7 @@ void IndexerPattern::CreateBubbleListView(std::vector<std::string>& currentListD
     CHECK_NULL_VOID(popupNode_);
     auto listNode = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
                         ? FrameNode::CreateFrameNode(V2::LIST_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-                            AceType::MakeRefPtr<ListPattern>())
+                              AceType::MakeRefPtr<ListPattern>())
                         : DynamicCast<FrameNode>(popupNode_->GetLastChild()->GetFirstChild());
     CHECK_NULL_VOID(listNode);
     if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
@@ -1353,7 +1352,7 @@ void IndexerPattern::DrawPopupListGradient(PopupListGradientStatus gradientStatu
     auto stackRenderContext = stackNode->GetRenderContext();
     CHECK_NULL_VOID(stackRenderContext);
     auto listStackHeight = autoCollapse_ ? BUBBLE_COLLAPSE_COLUMN_MAX_SIZE : BUBBLE_COLUMN_MAX_SIZE;
-    auto gradientPercent = static_cast<float>(GRADIENT_COVER_HEIGHT / listStackHeight) ;
+    auto gradientPercent = static_cast<float>(GRADIENT_COVER_HEIGHT / listStackHeight);
     NG::Gradient coverGradient;
     coverGradient.CreateGradientWithType(NG::GradientType::LINEAR);
     switch (gradientStatus) {
@@ -1400,18 +1399,15 @@ CalcSize IndexerPattern::CalcBubbleListSize(int32_t popupSize, int32_t maxItemsS
     auto bubbleDivider = Dimension(BUBBLE_DIVIDER_SIZE, DimensionUnit::VP).ConvertToPx();
     auto listCalcSize = CalcSize();
     if (popupSize <= maxItemsSize) {
-        listCalcSize = CalcSize(
-            CalcLength(bubbleSize),
+        listCalcSize = CalcSize(CalcLength(bubbleSize),
             CalcLength((bubbleHeight + bubbleDivider) * static_cast<int32_t>(popupSize) - bubbleDivider));
     } else {
         if (autoCollapse_) {
-            listCalcSize = CalcSize(
-                CalcLength(bubbleSize),
+            listCalcSize = CalcSize(CalcLength(bubbleSize),
                 CalcLength(Dimension(BUBBLE_COLLAPSE_LIST_MAX_SIZE, DimensionUnit::VP).ConvertToPx()));
         } else {
             listCalcSize = CalcSize(
-                CalcLength(bubbleSize),
-                CalcLength(Dimension(BUBBLE_LIST_MAX_SIZE, DimensionUnit::VP).ConvertToPx()));
+                CalcLength(bubbleSize), CalcLength(Dimension(BUBBLE_LIST_MAX_SIZE, DimensionUnit::VP).ConvertToPx()));
         }
     }
     return listCalcSize;
@@ -1479,8 +1475,8 @@ void IndexerPattern::UpdateBubbleListItemContext(
     CHECK_NULL_VOID(listItemContext);
     if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
         auto popupItemRadius = paintProperty->GetPopupItemBorderRadius().has_value()
-                                    ? paintProperty->GetPopupItemBorderRadiusValue()
-                                    : Dimension(BUBBLE_ITEM_RADIUS, DimensionUnit::VP);
+                                   ? paintProperty->GetPopupItemBorderRadiusValue()
+                                   : Dimension(BUBBLE_ITEM_RADIUS, DimensionUnit::VP);
         listItemContext->UpdateBorderRadius({ popupItemRadius, popupItemRadius, popupItemRadius, popupItemRadius });
         auto popupItemBackground =
             paintProperty->GetPopupItemBackground().value_or(indexerTheme->GetPopupUnclickedBgAreaColor());
@@ -1525,7 +1521,8 @@ void IndexerPattern::ChangeListItemsSelectedStyle(int32_t clickIndex)
     auto listNode = popupNode_->GetLastChild()->GetFirstChild();
     auto currentIndex = 0;
     for (auto child : listNode->GetChildren()) {
-        if (autoCollapse_ && listNode->GetChildIndex(child) == 0) continue;
+        if (autoCollapse_ && listNode->GetChildIndex(child) == 0)
+            continue;
         auto listItemNode = DynamicCast<FrameNode>(child);
         CHECK_NULL_VOID(listItemNode);
         auto listItemProperty = listItemNode->GetLayoutProperty<ListItemLayoutProperty>();
@@ -1737,8 +1734,7 @@ void IndexerPattern::IndexerHoverInAnimation()
         CHECK_NULL_VOID(pipeline);
         auto indexerTheme = pipeline->GetTheme<IndexerTheme>();
         CHECK_NULL_VOID(indexerTheme);
-        renderContext->UpdateBackgroundColor(
-            indexerTheme->GetSlipHoverBackgroundColor());
+        renderContext->UpdateBackgroundColor(indexerTheme->GetSlipHoverBackgroundColor());
     });
 }
 
@@ -1810,15 +1806,13 @@ void IndexerPattern::StartBubbleAppearAnimation()
     AnimationOption option;
     option.SetCurve(Curves::SHARP);
     option.SetDuration(INDEXER_BUBBLE_ENTER_DURATION);
-    AnimationUtils::Animate(
-        option,
-        [id = Container::CurrentId(), weak = AceType::WeakClaim(this)]() {
-            ContainerScope scope(id);
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->UpdatePopupOpacity(1.0f);
-            pattern->UpdateBubbleSize();
-        });
+    AnimationUtils::Animate(option, [id = Container::CurrentId(), weak = AceType::WeakClaim(this)]() {
+        ContainerScope scope(id);
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        pattern->UpdatePopupOpacity(1.0f);
+        pattern->UpdateBubbleSize();
+    });
 }
 
 void IndexerPattern::StartDelayTask(uint32_t duration)
@@ -1832,7 +1826,7 @@ void IndexerPattern::StartDelayTask(uint32_t duration)
         auto pattern = weak.Upgrade();
         CHECK_NULL_VOID(pattern);
         pattern->StartBubbleDisappearAnimation();
-        });
+    });
     context->GetTaskExecutor()->PostDelayedTask(
         delayTask_, TaskExecutor::TaskType::UI, duration, "ArkUIAlphabetIndexerBubbleDisappear");
 }
@@ -1919,12 +1913,11 @@ void IndexerPattern::FireOnSelect(int32_t selectIndex, bool fromPress)
     CHECK_NULL_VOID(host);
     auto indexerEventHub = host->GetEventHub<IndexerEventHub>();
     CHECK_NULL_VOID(indexerEventHub);
-    auto actualIndex = autoCollapse_ ?
-            selected_ > 0 ?
-                std::find(fullArrayValue_.begin(), fullArrayValue_.end(),
-                    arrayValue_.at(selected_).first) - fullArrayValue_.begin() :
-                selected_ :
-        selectIndex;
+    auto actualIndex = autoCollapse_ ? selected_ > 0 ? std::find(fullArrayValue_.begin(), fullArrayValue_.end(),
+                                                           arrayValue_.at(selected_).first) -
+                                                           fullArrayValue_.begin()
+                                                     : selected_
+                                     : selectIndex;
     if (fromPress || lastIndexFromPress_ == fromPress || lastFireSelectIndex_ != selectIndex) {
         auto onChangeEvent = indexerEventHub->GetChangeEvent();
         if (onChangeEvent && (selected_ >= 0) && (selected_ < itemCount_)) {
@@ -1963,28 +1956,27 @@ void IndexerPattern::SetActionSelect(RefPtr<FrameNode>& textNode, RefPtr<Accessi
 {
     CHECK_NULL_VOID(textNode);
     CHECK_NULL_VOID(accessibilityProperty);
-    accessibilityProperty->SetActionSelect(
-        [weakPtr = WeakClaim(this), node = WeakClaim(RawPtr(textNode))]() {
-            const auto& indexerPattern = weakPtr.Upgrade();
-            CHECK_NULL_VOID(indexerPattern);
-            auto host = indexerPattern->GetHost();
-            CHECK_NULL_VOID(host);
-            auto childrenNode = host->GetChildren();
-            const auto& frameNode = node.Upgrade();
-            CHECK_NULL_VOID(frameNode);
-            auto index = 0;
-            auto nodeId = frameNode->GetAccessibilityId();
-            for (auto& child : childrenNode) {
-                if (child->GetAccessibilityId() == nodeId) {
-                    break;
-                }
-                index++;
+    accessibilityProperty->SetActionSelect([weakPtr = WeakClaim(this), node = WeakClaim(RawPtr(textNode))]() {
+        const auto& indexerPattern = weakPtr.Upgrade();
+        CHECK_NULL_VOID(indexerPattern);
+        auto host = indexerPattern->GetHost();
+        CHECK_NULL_VOID(host);
+        auto childrenNode = host->GetChildren();
+        const auto& frameNode = node.Upgrade();
+        CHECK_NULL_VOID(frameNode);
+        auto index = 0;
+        auto nodeId = frameNode->GetAccessibilityId();
+        for (auto& child : childrenNode) {
+            if (child->GetAccessibilityId() == nodeId) {
+                break;
             }
-            indexerPattern->selected_ = index;
-            indexerPattern->ResetStatus();
-            indexerPattern->ApplyIndexChanged(true, true, true);
-            indexerPattern->OnSelect();
-        });
+            index++;
+        }
+        indexerPattern->selected_ = index;
+        indexerPattern->ResetStatus();
+        indexerPattern->ApplyIndexChanged(true, true, true);
+        indexerPattern->OnSelect();
+    });
 }
 
 void IndexerPattern::SetActionClearSelection(
@@ -1992,31 +1984,30 @@ void IndexerPattern::SetActionClearSelection(
 {
     CHECK_NULL_VOID(textNode);
     CHECK_NULL_VOID(accessibilityProperty);
-    accessibilityProperty->SetActionClearSelection(
-        [weakPtr = WeakClaim(this), node = WeakClaim(RawPtr(textNode))] {
-            const auto& indexerPattern = weakPtr.Upgrade();
-            CHECK_NULL_VOID(indexerPattern);
-            auto host = indexerPattern->GetHost();
-            CHECK_NULL_VOID(host);
-            auto childrenNode = host->GetChildren();
-            const auto& frameNode = node.Upgrade();
-            CHECK_NULL_VOID(frameNode);
-            auto index = 0;
-            auto nodeId = frameNode->GetAccessibilityId();
-            for (auto& child : childrenNode) {
-                if (child->GetAccessibilityId() == nodeId) {
-                    break;
-                }
-                index++;
+    accessibilityProperty->SetActionClearSelection([weakPtr = WeakClaim(this), node = WeakClaim(RawPtr(textNode))] {
+        const auto& indexerPattern = weakPtr.Upgrade();
+        CHECK_NULL_VOID(indexerPattern);
+        auto host = indexerPattern->GetHost();
+        CHECK_NULL_VOID(host);
+        auto childrenNode = host->GetChildren();
+        const auto& frameNode = node.Upgrade();
+        CHECK_NULL_VOID(frameNode);
+        auto index = 0;
+        auto nodeId = frameNode->GetAccessibilityId();
+        for (auto& child : childrenNode) {
+            if (child->GetAccessibilityId() == nodeId) {
+                break;
             }
-            if (indexerPattern->selected_ != index) {
-                return;
-            }
-            indexerPattern->selected_ = 0;
-            indexerPattern->ResetStatus();
-            indexerPattern->ApplyIndexChanged(true, false);
-            indexerPattern->OnSelect();
-        });
+            index++;
+        }
+        if (indexerPattern->selected_ != index) {
+            return;
+        }
+        indexerPattern->selected_ = 0;
+        indexerPattern->ResetStatus();
+        indexerPattern->ApplyIndexChanged(true, false);
+        indexerPattern->OnSelect();
+    });
 }
 
 void IndexerPattern::RemoveBubble()
@@ -2049,7 +2040,7 @@ void IndexerPattern::UpdateChildBoundary(RefPtr<FrameNode>& frameNode)
     CHECK_NULL_VOID(frameNode);
     auto pattern = DynamicCast<TextPattern>(frameNode->GetPattern());
     CHECK_NULL_VOID(pattern);
-    auto isMeasureBoundary = layoutProperty->GetPropertyChangeFlag() ==  PROPERTY_UPDATE_NORMAL;
+    auto isMeasureBoundary = layoutProperty->GetPropertyChangeFlag() == PROPERTY_UPDATE_NORMAL;
     pattern->SetIsMeasureBoundary(isMeasureBoundary);
 }
 

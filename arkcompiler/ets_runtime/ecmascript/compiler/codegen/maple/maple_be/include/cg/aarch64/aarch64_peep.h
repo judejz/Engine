@@ -16,25 +16,26 @@
 #ifndef MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_PEEP_H
 #define MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_PEEP_H
 
-#include <vector>
-#include "peep.h"
 #include "aarch64_isa.h"
 #include "cg_ssa.h"
-#include "optimize_common.h"
 #include "mir_builder.h"
+#include "optimize_common.h"
+#include "peep.h"
+#include <vector>
 
 namespace maplebe {
 class AArch64CGPeepHole : public CGPeepHole {
 public:
-    /* normal constructor */
-    AArch64CGPeepHole(CGFunc &f, MemPool *memPool) : CGPeepHole(f, memPool) {};
-    /* constructor for ssa */
-    AArch64CGPeepHole(CGFunc &f, MemPool *memPool, CGSSAInfo *cgssaInfo) : CGPeepHole(f, memPool, cgssaInfo) {};
-    ~AArch64CGPeepHole() override = default;
+  /* normal constructor */
+  AArch64CGPeepHole(CGFunc &f, MemPool *memPool) : CGPeepHole(f, memPool){};
+  /* constructor for ssa */
+  AArch64CGPeepHole(CGFunc &f, MemPool *memPool, CGSSAInfo *cgssaInfo)
+      : CGPeepHole(f, memPool, cgssaInfo){};
+  ~AArch64CGPeepHole() override = default;
 
-    void Run() override;
-    bool DoSSAOptimize(BB &bb, Insn &insn) override;
-    void DoNormalOptimize(BB &bb, Insn &insn) override;
+  void Run() override;
+  bool DoSSAOptimize(BB &bb, Insn &insn) override;
+  void DoNormalOptimize(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -50,24 +51,20 @@ public:
  */
 class ContinuousCmpCsetPattern : public CGPeepPattern {
 public:
-    ContinuousCmpCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~ContinuousCmpCsetPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ContinuousCmpCsetPattern";
-    }
+  ContinuousCmpCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                           CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~ContinuousCmpCsetPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "ContinuousCmpCsetPattern"; }
 
 private:
-    bool CheckCondCode(const CondOperand &condOpnd) const;
-    Insn *prevCmpInsn = nullptr;
-    Insn *prevCsetInsn1 = nullptr;
-    Insn *prevCmpInsn1 = nullptr;
-    bool reverse = false;
+  bool CheckCondCode(const CondOperand &condOpnd) const;
+  Insn *prevCmpInsn = nullptr;
+  Insn *prevCsetInsn1 = nullptr;
+  Insn *prevCmpInsn1 = nullptr;
+  bool reverse = false;
 };
 
 /* Condition: mov_imm1 value is 0(1/-1) && mov_imm value is 1/-1(0)
@@ -100,47 +97,41 @@ private:
  */
 class CselToCsetPattern : public CGPeepPattern {
 public:
-    CselToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    CselToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~CselToCsetPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CselToCsetPattern";
-    }
+  CselToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  CselToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~CselToCsetPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "CselToCsetPattern"; }
 
 private:
-    bool IsOpndDefByZero(const Insn &insn) const;
-    bool IsOpndDefByOne(const Insn &insn) const;
-    bool IsOpndDefByAllOnes(const Insn &insn) const;
-    bool CheckZeroCondition(const Insn &insn);
-    Insn *BuildCondSetInsn(const Insn &cselInsn) const;
-    void ZeroRun(BB &bb, Insn &insn);
-    bool isOne = false;
-    bool isAllOnes = false;
-    bool isZeroBefore = false;
-    Insn *prevMovInsn = nullptr;
-    Insn *prevMovInsn1 = nullptr;
-    Insn *prevMovInsn2 = nullptr;
-    RegOperand *useReg = nullptr;
+  bool IsOpndDefByZero(const Insn &insn) const;
+  bool IsOpndDefByOne(const Insn &insn) const;
+  bool IsOpndDefByAllOnes(const Insn &insn) const;
+  bool CheckZeroCondition(const Insn &insn);
+  Insn *BuildCondSetInsn(const Insn &cselInsn) const;
+  void ZeroRun(BB &bb, Insn &insn);
+  bool isOne = false;
+  bool isAllOnes = false;
+  bool isZeroBefore = false;
+  Insn *prevMovInsn = nullptr;
+  Insn *prevMovInsn1 = nullptr;
+  Insn *prevMovInsn2 = nullptr;
+  RegOperand *useReg = nullptr;
 };
 
 // cmp w2, w3/imm
 // csel w0, w1, w1, NE   ===> mov w0, w1
 class CselToMovPattern : public CGPeepPattern {
 public:
-    CselToMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~CselToMovPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CselToMovPattern";
-    }
+  CselToMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~CselToMovPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "CselToMovPattern"; }
 };
 
 /*
@@ -152,24 +143,22 @@ public:
  */
 class CselToCsincRemoveMovPattern : public CGPeepPattern {
 public:
-    CselToCsincRemoveMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~CselToCsincRemoveMovPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CselToCsincRemoveMovPattern";
-    }
+  CselToCsincRemoveMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                              CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~CselToCsincRemoveMovPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "CselToCsincRemoveMovPattern";
+  }
 
 private:
-    bool IsOpndMovOneAndNewOpndOpt(const Insn &curInsn);
-    Insn *prevMovInsn = nullptr;
-    RegOperand *newSecondOpnd = nullptr;
-    CondOperand *cond = nullptr;
-    bool needReverseCond = false;
+  bool IsOpndMovOneAndNewOpndOpt(const Insn &curInsn);
+  Insn *prevMovInsn = nullptr;
+  RegOperand *newSecondOpnd = nullptr;
+  CondOperand *cond = nullptr;
+  bool needReverseCond = false;
 };
 
 /*
@@ -181,26 +170,18 @@ private:
  */
 class CsetToCincPattern : public CGPeepPattern {
 public:
-    CsetToCincPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~CsetToCincPattern() override
-    {
-        defInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    bool CheckDefInsn(const RegOperand &opnd, Insn &insn);
-    bool CheckRegTyCc(const Insn &tempDefInsn, Insn &insn) const;
-    std::string GetPatternName() override
-    {
-        return "CsetToCincPattern";
-    }
+  CsetToCincPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~CsetToCincPattern() override { defInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  bool CheckDefInsn(const RegOperand &opnd, Insn &insn);
+  bool CheckRegTyCc(const Insn &tempDefInsn, Insn &insn) const;
+  std::string GetPatternName() override { return "CsetToCincPattern"; }
 
 private:
-    Insn *defInsn = nullptr;
-    int32 csetOpnd1 = 0;
+  Insn *defInsn = nullptr;
+  int32 csetOpnd1 = 0;
 };
 
 /*
@@ -221,22 +202,18 @@ private:
  */
 class CsetCbzToBeqPattern : public CGPeepPattern {
 public:
-    CsetCbzToBeqPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~CsetCbzToBeqPattern() override = default;
-    std::string GetPatternName() override
-    {
-        return "CsetCbzToBeqPattern";
-    }
-    bool CheckCondition(Insn &insn) override;
-    void Run(BB &bb, Insn &insn) override;
+  CsetCbzToBeqPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                      CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~CsetCbzToBeqPattern() override = default;
+  std::string GetPatternName() override { return "CsetCbzToBeqPattern"; }
+  bool CheckCondition(Insn &insn) override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    MOperator SelectNewMop(ConditionCode condCode, bool inverse) const;
-    Insn *prevInsn = nullptr;
-    LabelOperand *labelOpnd = nullptr;
+  MOperator SelectNewMop(ConditionCode condCode, bool inverse) const;
+  Insn *prevInsn = nullptr;
+  LabelOperand *labelOpnd = nullptr;
 };
 
 /*
@@ -256,20 +233,16 @@ private:
  */
 class NegCmpToCmnPattern : public CGPeepPattern {
 public:
-    NegCmpToCmnPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~NegCmpToCmnPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "NegCmpToCmnPattern";
-    }
+  NegCmpToCmnPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                     CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~NegCmpToCmnPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "NegCmpToCmnPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /*
@@ -290,59 +263,53 @@ private:
  */
 class LdrCmpPattern : public CGPeepPattern {
 public:
-    LdrCmpPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~LdrCmpPattern() override
-    {
-        prevLdr1 = nullptr;
-        prevLdr2 = nullptr;
-        ldr1 = nullptr;
-        ldr2 = nullptr;
-        prevCmp = nullptr;
-        bne1 = nullptr;
-        bne2 = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "LdrCmpPattern";
-    }
+  LdrCmpPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~LdrCmpPattern() override {
+    prevLdr1 = nullptr;
+    prevLdr2 = nullptr;
+    ldr1 = nullptr;
+    ldr2 = nullptr;
+    prevCmp = nullptr;
+    bne1 = nullptr;
+    bne2 = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "LdrCmpPattern"; }
 
 private:
-    bool IsLdr(const Insn *insn) const
-    {
-        if (insn == nullptr) {
-            return false;
-        }
-        return insn->GetMachineOpcode() == MOP_wldr;
+  bool IsLdr(const Insn *insn) const {
+    if (insn == nullptr) {
+      return false;
     }
+    return insn->GetMachineOpcode() == MOP_wldr;
+  }
 
-    bool IsCmp(const Insn *insn) const
-    {
-        if (insn == nullptr) {
-            return false;
-        }
-        return insn->GetMachineOpcode() == MOP_wcmprr;
+  bool IsCmp(const Insn *insn) const {
+    if (insn == nullptr) {
+      return false;
     }
+    return insn->GetMachineOpcode() == MOP_wcmprr;
+  }
 
-    bool IsBne(const Insn *insn) const
-    {
-        if (insn == nullptr) {
-            return false;
-        }
-        return insn->GetMachineOpcode() == MOP_bne;
+  bool IsBne(const Insn *insn) const {
+    if (insn == nullptr) {
+      return false;
     }
+    return insn->GetMachineOpcode() == MOP_bne;
+  }
 
-    bool SetInsns();
-    bool CheckInsns() const;
-    bool MemOffet4Bit(const MemOperand &m1, const MemOperand &m2) const;
-    Insn *prevLdr1 = nullptr;
-    Insn *prevLdr2 = nullptr;
-    Insn *ldr1 = nullptr;
-    Insn *ldr2 = nullptr;
-    Insn *prevCmp = nullptr;
-    Insn *bne1 = nullptr;
-    Insn *bne2 = nullptr;
+  bool SetInsns();
+  bool CheckInsns() const;
+  bool MemOffet4Bit(const MemOperand &m1, const MemOperand &m2) const;
+  Insn *prevLdr1 = nullptr;
+  Insn *prevLdr2 = nullptr;
+  Insn *ldr1 = nullptr;
+  Insn *ldr2 = nullptr;
+  Insn *prevCmp = nullptr;
+  Insn *bne1 = nullptr;
+  Insn *bne2 = nullptr;
 };
 
 /*
@@ -355,20 +322,18 @@ private:
  */
 class ExtLslToBitFieldInsertPattern : public CGPeepPattern {
 public:
-    ExtLslToBitFieldInsertPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~ExtLslToBitFieldInsertPattern() override = default;
-    std::string GetPatternName() override
-    {
-        return "ExtLslToBitFieldInsertPattern";
-    }
-    bool CheckCondition(Insn &insn) override;
-    void Run(BB &bb, Insn &insn) override;
+  ExtLslToBitFieldInsertPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                                CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~ExtLslToBitFieldInsertPattern() override = default;
+  std::string GetPatternName() override {
+    return "ExtLslToBitFieldInsertPattern";
+  }
+  bool CheckCondition(Insn &insn) override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /*
@@ -405,24 +370,20 @@ private:
  */
 class AndCmpBranchesToTbzPattern : public CGPeepPattern {
 public:
-    AndCmpBranchesToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~AndCmpBranchesToTbzPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndCmpBranchesToTbzPattern";
-    }
+  AndCmpBranchesToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                             CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~AndCmpBranchesToTbzPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AndCmpBranchesToTbzPattern"; }
 
 private:
-    bool CheckAndSelectPattern(const Insn &currInsn);
-    Insn *prevAndInsn = nullptr;
-    Insn *prevCmpInsn = nullptr;
-    MOperator newMop = MOP_undef;
-    int64 tbzImmVal = -1;
+  bool CheckAndSelectPattern(const Insn &currInsn);
+  Insn *prevAndInsn = nullptr;
+  Insn *prevCmpInsn = nullptr;
+  MOperator newMop = MOP_undef;
+  int64 tbzImmVal = -1;
 };
 
 /*
@@ -450,23 +411,21 @@ private:
  */
 class ZeroCmpBranchesToTbzPattern : public CGPeepPattern {
 public:
-    ZeroCmpBranchesToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~ZeroCmpBranchesToTbzPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ZeroCmpBranchesToTbzPattern";
-    }
+  ZeroCmpBranchesToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                              CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~ZeroCmpBranchesToTbzPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "ZeroCmpBranchesToTbzPattern";
+  }
 
 private:
-    bool CheckAndSelectPattern(const Insn &currInsn);
-    Insn *prevInsn = nullptr;
-    MOperator newMop = MOP_undef;
-    RegOperand *regOpnd = nullptr;
+  bool CheckAndSelectPattern(const Insn &currInsn);
+  Insn *prevInsn = nullptr;
+  MOperator newMop = MOP_undef;
+  RegOperand *regOpnd = nullptr;
 };
 
 /*
@@ -478,23 +437,19 @@ private:
  */
 class MvnAndToBicPattern : public CGPeepPattern {
 public:
-    MvnAndToBicPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~MvnAndToBicPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "MvnAndToBicPattern";
-    }
+  MvnAndToBicPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                     CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~MvnAndToBicPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "MvnAndToBicPattern"; }
 
 private:
-    Insn *prevInsn1 = nullptr;
-    Insn *prevInsn2 = nullptr;
-    bool op1IsMvnDef = false;
-    bool op2IsMvnDef = false;
+  Insn *prevInsn1 = nullptr;
+  Insn *prevInsn2 = nullptr;
+  bool op1IsMvnDef = false;
+  bool op2IsMvnDef = false;
 };
 
 // redundancy and elimination
@@ -503,20 +458,17 @@ private:
 // strh   w10, [x0,#10]    ===>    strh   w10, [x0,#10]
 class DeleteAndBeforeRevStrPattern : public CGPeepPattern {
 public:
-    DeleteAndBeforeRevStrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    DeleteAndBeforeRevStrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~DeleteAndBeforeRevStrPattern() override {}
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "DeleteAndBeforeRevStrPattern";
-    }
+  DeleteAndBeforeRevStrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                               CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  DeleteAndBeforeRevStrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~DeleteAndBeforeRevStrPattern() override {}
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "DeleteAndBeforeRevStrPattern";
+  }
 };
 
 /*
@@ -532,21 +484,18 @@ public:
  */
 class AndCbzToTbzPattern : public CGPeepPattern {
 public:
-    AndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    AndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~AndCbzToTbzPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndCbzToTbzPattern";
-    }
+  AndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                     CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  AndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~AndCbzToTbzPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AndCbzToTbzPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /* and r0, r1, #1
@@ -556,24 +505,17 @@ private:
  */
 class AndTbzPattern : public CGPeepPattern {
 public:
-    AndTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    AndTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~AndTbzPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndTbzPattern";
-    }
+  AndTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  AndTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~AndTbzPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AndTbzPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /* Norm pattern
@@ -586,27 +528,21 @@ private:
  */
 class NormRevTbzToTbzPattern : public CGPeepPattern {
 public:
-    NormRevTbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    NormRevTbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~NormRevTbzToTbzPattern() override
-    {
-        tbzInsn = nullptr;
-    }
-    std::string GetPatternName() override
-    {
-        return "NormRevTbzToTbzPattern";
-    }
-    bool CheckCondition(Insn &insn) override;
-    void Run(BB &bb, Insn &insn) override;
+  NormRevTbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                         CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  NormRevTbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~NormRevTbzToTbzPattern() override { tbzInsn = nullptr; }
+  std::string GetPatternName() override { return "NormRevTbzToTbzPattern"; }
+  bool CheckCondition(Insn &insn) override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    void SetRev16Value(const uint32 &oldValue, uint32 &revValue) const;
-    void SetWrevValue(const uint32 &oldValue, uint32 &revValue) const;
-    void SetXrevValue(const uint32 &oldValue, uint32 &revValue) const;
-    Insn *tbzInsn = nullptr;
+  void SetRev16Value(const uint32 &oldValue, uint32 &revValue) const;
+  void SetWrevValue(const uint32 &oldValue, uint32 &revValue) const;
+  void SetXrevValue(const uint32 &oldValue, uint32 &revValue) const;
+  Insn *tbzInsn = nullptr;
 };
 
 /* Add/Sub & load/store insn mergence pattern:
@@ -615,63 +551,60 @@ private:
  *
  * stp  w1, w2, [x0]
  * sub  x0, x0, #256    ====>    stp  w1, w2, [x0], #-256
- * If new load/store insn is invalid and should be split, the pattern optimization will not work.
+ * If new load/store insn is invalid and should be split, the pattern
+ * optimization will not work.
  */
 class AddSubMergeLdStPattern : public CGPeepPattern {
 public:
-    AddSubMergeLdStPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    AddSubMergeLdStPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~AddSubMergeLdStPattern() override = default;
-    std::string GetPatternName() override
-    {
-        return "AddSubMergeLdStPattern";
-    }
-    bool CheckCondition(Insn &insn) override;
-    void Run(BB &bb, Insn &insn) override;
+  AddSubMergeLdStPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                         CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  AddSubMergeLdStPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~AddSubMergeLdStPattern() override = default;
+  std::string GetPatternName() override { return "AddSubMergeLdStPattern"; }
+  bool CheckCondition(Insn &insn) override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool CheckIfCanBeMerged(const Insn *adjacentInsn, const Insn &insn);
-    Insn *FindRegInBB(const Insn &insn, bool isAbove) const;
-    Insn *nextInsn = nullptr;
-    Insn *prevInsn = nullptr;
-    Insn *insnToBeReplaced = nullptr;
-    bool isAddSubFront = false;
-    bool isLdStFront = false;
-    bool isInsnAdd = false;
-    RegOperand *insnDefReg = nullptr;
-    RegOperand *insnUseReg = nullptr;
+  bool CheckIfCanBeMerged(const Insn *adjacentInsn, const Insn &insn);
+  Insn *FindRegInBB(const Insn &insn, bool isAbove) const;
+  Insn *nextInsn = nullptr;
+  Insn *prevInsn = nullptr;
+  Insn *insnToBeReplaced = nullptr;
+  bool isAddSubFront = false;
+  bool isLdStFront = false;
+  bool isInsnAdd = false;
+  RegOperand *insnDefReg = nullptr;
+  RegOperand *insnUseReg = nullptr;
 };
 
 class CombineSameArithmeticPattern : public CGPeepPattern {
 public:
-    CombineSameArithmeticPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~CombineSameArithmeticPattern() override
-    {
-        prevInsn = nullptr;
-        newImmOpnd = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CombineSameArithmeticPattern";
-    }
+  CombineSameArithmeticPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                               CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~CombineSameArithmeticPattern() override {
+    prevInsn = nullptr;
+    newImmOpnd = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "CombineSameArithmeticPattern";
+  }
 
 private:
-    std::vector<MOperator> validMops = {MOP_wlsrrri5, MOP_xlsrrri6,  MOP_wasrrri5,  MOP_xasrrri6,  MOP_wlslrri5,
-                                        MOP_xlslrri6, MOP_waddrri12, MOP_xaddrri12, MOP_wsubrri12, MOP_xsubrri12};
-    Insn *prevInsn = nullptr;
-    ImmOperand *newImmOpnd = nullptr;
+  std::vector<MOperator> validMops = {
+      MOP_wlsrrri5, MOP_xlsrrri6,  MOP_wasrrri5,  MOP_xasrrri6,  MOP_wlslrri5,
+      MOP_xlslrri6, MOP_waddrri12, MOP_xaddrri12, MOP_wsubrri12, MOP_xsubrri12};
+  Insn *prevInsn = nullptr;
+  ImmOperand *newImmOpnd = nullptr;
 };
 
 /*
- * Specific Extension Elimination, includes sxt[b|h|w] & uxt[b|h|w]. There are  scenes:
+ * Specific Extension Elimination, includes sxt[b|h|w] & uxt[b|h|w]. There are
+ * scenes:
  * 1. PrevInsn is mov
  * Example 1)
  *  mov    w0, #imm                    or    mov    w0, #imm
@@ -699,15 +632,19 @@ private:
  *       mov  x1, x1
  *
  * Example 2)
- *  ldrb x1, []           or   ldrb x1, []          or   ldrsb x1, []          or   ldrsb x1, []          or
- *  sxtb x1, x1                uxtb x1, x1               sxtb  x1, x1               uxtb  x1, x1
- *  ===> ldrsb x1, []          ===> ldrb x1, []          ===> ldrsb x1, []          ===> ldrb x1, []
- *       mov   x1, x1               mov  x1, x1               mov   x1, x1               mov  x1, x1
+ *  ldrb x1, []           or   ldrb x1, []          or   ldrsb x1, [] or   ldrsb
+ * x1, []          or sxtb x1, x1                uxtb x1, x1               sxtb
+ * x1, x1               uxtb  x1, x1
+ *  ===> ldrsb x1, []          ===> ldrb x1, []          ===> ldrsb x1, [] ===>
+ * ldrb x1, [] mov   x1, x1               mov  x1, x1               mov   x1, x1
+ * mov  x1, x1
  *
- *  ldrh x1, []           or   ldrh x1, []          or   ldrsh x1, []          or   ldrsh x1, []          or
- *  sxth x1, x1                uxth x1, x1               sxth  x1, x1               uxth  x1, x1
- *  ===> ldrsh x1, []          ===> ldrh x1, []          ===> ldrsh x1, []          ===> ldrb x1, []
- *       mov   x1, x1               mov  x1, x1               mov   x1, x1               mov  x1, x1
+ *  ldrh x1, []           or   ldrh x1, []          or   ldrsh x1, [] or   ldrsh
+ * x1, []          or sxth x1, x1                uxth x1, x1               sxth
+ * x1, x1               uxth  x1, x1
+ *  ===> ldrsh x1, []          ===> ldrh x1, []          ===> ldrsh x1, [] ===>
+ * ldrb x1, [] mov   x1, x1               mov  x1, x1               mov   x1, x1
+ * mov  x1, x1
  *
  *  ldrsw x1, []          or   ldrsw x1, []
  *  sxtw  x1, x1               uxtw x1, x1
@@ -715,15 +652,18 @@ private:
  *       mov   x1, x1
  *
  * Example 3)
- *  ldrb x1, []           or   ldrb x1, []          or   ldrsb x1, []          or   ldrsb x1, []          or
- *  sxth x1, x1                uxth x1, x1               sxth  x1, x1               uxth  x1, x1
- *  ===> ldrb x1, []           ===> ldrb x1, []          ===> ldrsb x1, []          ===> no change
- *       mov  x1, x1                mov  x1, x1               mov   x1, x1
+ *  ldrb x1, []           or   ldrb x1, []          or   ldrsb x1, [] or   ldrsb
+ * x1, []          or sxth x1, x1                uxth x1, x1               sxth
+ * x1, x1               uxth  x1, x1
+ *  ===> ldrb x1, []           ===> ldrb x1, []          ===> ldrsb x1, [] ===>
+ * no change mov  x1, x1                mov  x1, x1               mov   x1, x1
  *
- *  ldrb x1, []           or   ldrh x1, []          or   ldrsb x1, []          or   ldrsh x1, []          or
- *  sxtw x1, x1                sxtw x1, x1               sxtw  x1, x1               sxtw  x1, x1
- *  ===> ldrb x1, []           ===> ldrh x1, []          ===> ldrsb x1, []          ===> ldrsh x1, []
- *       mov  x1, x1                mov  x1, x1               mov   x1, x1               mov   x1, x1
+ *  ldrb x1, []           or   ldrh x1, []          or   ldrsb x1, [] or   ldrsh
+ * x1, []          or sxtw x1, x1                sxtw x1, x1               sxtw
+ * x1, x1               sxtw  x1, x1
+ *  ===> ldrb x1, []           ===> ldrh x1, []          ===> ldrsb x1, [] ===>
+ * ldrsh x1, [] mov  x1, x1                mov  x1, x1               mov   x1,
+ * x1               mov   x1, x1
  *
  *  ldr  x1, []
  *  sxtw x1, x1
@@ -731,8 +671,9 @@ private:
  *       mov   x1, x1
  *
  * Cases:
- * 1) extension size == load size -> change the load type or eliminate the extension
- * 2) extension size >  load size -> possibly eliminating the extension
+ * 1) extension size == load size -> change the load type or eliminate the
+ * extension 2) extension size >  load size -> possibly eliminating the
+ * extension
  *
  *
  * 3. PrevInsn is same sxt / uxt
@@ -755,131 +696,159 @@ private:
  *
  * Cases:
  * 1) ext1 type == ext2 type ((sxth32 & sxth32) || (sxth64 & sxth64) || ...)
- * 2) ext1 type  < ext2 type ((sxtb32 & sxth32) || (sxtb64 & sxth64) || (sxtb64 & sxtw64) ||
- *                            (sxth64 & sxtw64) || (uxtb32 & uxth32))
+ * 2) ext1 type  < ext2 type ((sxtb32 & sxth32) || (sxtb64 & sxth64) || (sxtb64
+ * & sxtw64) || (sxth64 & sxtw64) || (uxtb32 & uxth32))
  */
 class ElimSpecificExtensionPattern : public CGPeepPattern {
 public:
-    ElimSpecificExtensionPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~ElimSpecificExtensionPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ElimSpecificExtensionPattern";
-    }
+  ElimSpecificExtensionPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                               CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~ElimSpecificExtensionPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "ElimSpecificExtensionPattern";
+  }
 
 protected:
-    enum SpecificExtType : uint8 { EXTUNDEF = 0, SXTB, SXTH, SXTW, UXTB, UXTH, UXTW, AND, EXTTYPESIZE };
-    enum OptSceneType : uint8 { kSceneUndef = 0, kSceneMov, kSceneLoad, kSceneSameExt };
-    static constexpr uint8 kPrevLoadPatternNum = 6;
-    static constexpr uint8 kPrevLoadMappingNum = 2;
-    static constexpr uint8 kValueTypeNum = 2;
-    static constexpr uint64 kInvalidValue = 0;
-    static constexpr uint8 kSameExtPatternNum = 4;
-    static constexpr uint8 kSameExtMappingNum = 2;
-    uint64 extValueRangeTable[EXTTYPESIZE][kValueTypeNum] = {
-        /* {minValue, maxValue} */
-        {kInvalidValue, kInvalidValue},      /* UNDEF */
-        {0xFFFFFFFFFFFFFF80, 0x7F},          /* SXTB */
-        {0xFFFFFFFFFFFF8000, 0x7FFF},        /* SXTH */
-        {0xFFFFFFFF80000000, kInvalidValue}, /* SXTW */
-        {0xFFFFFFFFFFFFFF00, kInvalidValue}, /* UXTB */
-        {0xFFFFFFFFFFFF0000, kInvalidValue}, /* UXTH */
-        {kInvalidValue, kInvalidValue},      /* UXTW */
-        {kInvalidValue, kInvalidValue},      /* AND */
-    };
-    MOperator loadMappingTable[EXTTYPESIZE][kPrevLoadPatternNum][kPrevLoadMappingNum] = {
-        /* {prevOrigMop, prevNewMop} */
-        {{MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* UNDEF */
-        {{MOP_wldrb, MOP_wldrsb},
-         {MOP_wldrsb, MOP_wldrsb},
-         {MOP_wldr, MOP_wldrsb},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* SXTB */
-        {{MOP_wldrh, MOP_wldrsh},
-         {MOP_wldrb, MOP_wldrb},
-         {MOP_wldrsb, MOP_wldrsb},
-         {MOP_wldrsh, MOP_wldrsh},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* SXTH */
-        {{MOP_wldrh, MOP_wldrh},
-         {MOP_wldrsh, MOP_wldrsh},
-         {MOP_wldrb, MOP_wldrb},
-         {MOP_wldrsb, MOP_wldrsb},
-         {MOP_wldr, MOP_xldrsw},
-         {MOP_xldrsw, MOP_xldrsw}}, /* SXTW */
-        {{MOP_wldrb, MOP_wldrb},
-         {MOP_wldrsb, MOP_wldrb},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* UXTB */
-        {{MOP_wldrh, MOP_wldrh},
-         {MOP_wldrb, MOP_wldrb},
-         {MOP_wldr, MOP_wldrh},
-         {MOP_wldrsh, MOP_wldrh},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* UXTH */
-        {{MOP_wldr, MOP_wldr},
-         {MOP_wldrh, MOP_wldrh},
-         {MOP_wldrb, MOP_wldrb},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* UXTW */
-        {{MOP_wldrb, MOP_wldrb},
-         {MOP_wldrsh, MOP_wldrb},
-         {MOP_wldrh, MOP_wldrb},
-         {MOP_xldrsw, MOP_wldrb},
-         {MOP_wldr, MOP_wldrb},
-         {MOP_undef, MOP_undef},
-         }};
-    MOperator sameExtMappingTable[EXTTYPESIZE][kSameExtPatternNum][kSameExtMappingNum] = {
-        /* {prevMop, currMop} */
-        {{MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}}, /* UNDEF */
-        {{MOP_xsxtb32, MOP_xsxtb32},
-         {MOP_xsxtb64, MOP_xsxtb64},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}}, /* SXTB */
-        {{MOP_xsxtb32, MOP_xsxth32},
-         {MOP_xsxtb64, MOP_xsxth64},
-         {MOP_xsxth32, MOP_xsxth32},
-         {MOP_xsxth64, MOP_xsxth64}}, /* SXTH */
-        {{MOP_xsxtb64, MOP_xsxtw64},
-         {MOP_xsxth64, MOP_xsxtw64},
-         {MOP_xsxtw64, MOP_xsxtw64},
-         {MOP_undef, MOP_undef}},                                                                             /* SXTW */
-        {{MOP_xuxtb32, MOP_xuxtb32}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}}, /* UXTB */
-        {{MOP_xuxtb32, MOP_xuxth32},
-         {MOP_xuxth32, MOP_xuxth32},
-         {MOP_undef, MOP_undef},
-         {MOP_undef, MOP_undef}},                                                                             /* UXTH */
-        {{MOP_xuxtw64, MOP_xuxtw64}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}}, /* UXTW */
-        {{MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}, {MOP_undef, MOP_undef}},     /* AND */
-    };
+  enum SpecificExtType : uint8 {
+    EXTUNDEF = 0,
+    SXTB,
+    SXTH,
+    SXTW,
+    UXTB,
+    UXTH,
+    UXTW,
+    AND,
+    EXTTYPESIZE
+  };
+  enum OptSceneType : uint8 {
+    kSceneUndef = 0,
+    kSceneMov,
+    kSceneLoad,
+    kSceneSameExt
+  };
+  static constexpr uint8 kPrevLoadPatternNum = 6;
+  static constexpr uint8 kPrevLoadMappingNum = 2;
+  static constexpr uint8 kValueTypeNum = 2;
+  static constexpr uint64 kInvalidValue = 0;
+  static constexpr uint8 kSameExtPatternNum = 4;
+  static constexpr uint8 kSameExtMappingNum = 2;
+  uint64 extValueRangeTable[EXTTYPESIZE][kValueTypeNum] = {
+      /* {minValue, maxValue} */
+      {kInvalidValue, kInvalidValue},      /* UNDEF */
+      {0xFFFFFFFFFFFFFF80, 0x7F},          /* SXTB */
+      {0xFFFFFFFFFFFF8000, 0x7FFF},        /* SXTH */
+      {0xFFFFFFFF80000000, kInvalidValue}, /* SXTW */
+      {0xFFFFFFFFFFFFFF00, kInvalidValue}, /* UXTB */
+      {0xFFFFFFFFFFFF0000, kInvalidValue}, /* UXTH */
+      {kInvalidValue, kInvalidValue},      /* UXTW */
+      {kInvalidValue, kInvalidValue},      /* AND */
+  };
+  MOperator loadMappingTable[EXTTYPESIZE][kPrevLoadPatternNum]
+                            [kPrevLoadMappingNum] = {
+                                /* {prevOrigMop, prevNewMop} */
+                                {{MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* UNDEF */
+                                {{MOP_wldrb, MOP_wldrsb},
+                                 {MOP_wldrsb, MOP_wldrsb},
+                                 {MOP_wldr, MOP_wldrsb},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* SXTB */
+                                {{MOP_wldrh, MOP_wldrsh},
+                                 {MOP_wldrb, MOP_wldrb},
+                                 {MOP_wldrsb, MOP_wldrsb},
+                                 {MOP_wldrsh, MOP_wldrsh},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* SXTH */
+                                {{MOP_wldrh, MOP_wldrh},
+                                 {MOP_wldrsh, MOP_wldrsh},
+                                 {MOP_wldrb, MOP_wldrb},
+                                 {MOP_wldrsb, MOP_wldrsb},
+                                 {MOP_wldr, MOP_xldrsw},
+                                 {MOP_xldrsw, MOP_xldrsw}}, /* SXTW */
+                                {{MOP_wldrb, MOP_wldrb},
+                                 {MOP_wldrsb, MOP_wldrb},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* UXTB */
+                                {{MOP_wldrh, MOP_wldrh},
+                                 {MOP_wldrb, MOP_wldrb},
+                                 {MOP_wldr, MOP_wldrh},
+                                 {MOP_wldrsh, MOP_wldrh},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* UXTH */
+                                {{MOP_wldr, MOP_wldr},
+                                 {MOP_wldrh, MOP_wldrh},
+                                 {MOP_wldrb, MOP_wldrb},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef},
+                                 {MOP_undef, MOP_undef}}, /* UXTW */
+                                {
+                                    {MOP_wldrb, MOP_wldrb},
+                                    {MOP_wldrsh, MOP_wldrb},
+                                    {MOP_wldrh, MOP_wldrb},
+                                    {MOP_xldrsw, MOP_wldrb},
+                                    {MOP_wldr, MOP_wldrb},
+                                    {MOP_undef, MOP_undef},
+                                }};
+  MOperator sameExtMappingTable[EXTTYPESIZE][kSameExtPatternNum]
+                               [kSameExtMappingNum] = {
+                                   /* {prevMop, currMop} */
+                                   {{MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* UNDEF */
+                                   {{MOP_xsxtb32, MOP_xsxtb32},
+                                    {MOP_xsxtb64, MOP_xsxtb64},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* SXTB */
+                                   {{MOP_xsxtb32, MOP_xsxth32},
+                                    {MOP_xsxtb64, MOP_xsxth64},
+                                    {MOP_xsxth32, MOP_xsxth32},
+                                    {MOP_xsxth64, MOP_xsxth64}}, /* SXTH */
+                                   {{MOP_xsxtb64, MOP_xsxtw64},
+                                    {MOP_xsxth64, MOP_xsxtw64},
+                                    {MOP_xsxtw64, MOP_xsxtw64},
+                                    {MOP_undef, MOP_undef}}, /* SXTW */
+                                   {{MOP_xuxtb32, MOP_xuxtb32},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* UXTB */
+                                   {{MOP_xuxtb32, MOP_xuxth32},
+                                    {MOP_xuxth32, MOP_xuxth32},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* UXTH */
+                                   {{MOP_xuxtw64, MOP_xuxtw64},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* UXTW */
+                                   {{MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef},
+                                    {MOP_undef, MOP_undef}}, /* AND */
+                               };
 
 private:
-    void SetSpecificExtType(const Insn &currInsn);
-    void SetOptSceneType();
-    bool IsValidLoadExtPattern(MOperator oldMop, MOperator newMop) const;
-    MOperator SelectNewLoadMopByBitSize(MOperator lowBitMop) const;
-    void ElimExtensionAfterLoad(Insn &insn);
-    void ElimExtensionAfterMov(Insn &insn);
-    void ElimExtensionAfterSameExt(Insn &insn);
-    void ReplaceExtWithMov(Insn &currInsn);
-    Insn *prevInsn = nullptr;
-    SpecificExtType extTypeIdx = EXTUNDEF;
-    OptSceneType sceneType = kSceneUndef;
-    bool is64Bits = false;
+  void SetSpecificExtType(const Insn &currInsn);
+  void SetOptSceneType();
+  bool IsValidLoadExtPattern(MOperator oldMop, MOperator newMop) const;
+  MOperator SelectNewLoadMopByBitSize(MOperator lowBitMop) const;
+  void ElimExtensionAfterLoad(Insn &insn);
+  void ElimExtensionAfterMov(Insn &insn);
+  void ElimExtensionAfterSameExt(Insn &insn);
+  void ReplaceExtWithMov(Insn &currInsn);
+  Insn *prevInsn = nullptr;
+  SpecificExtType extTypeIdx = EXTUNDEF;
+  OptSceneType sceneType = kSceneUndef;
+  bool is64Bits = false;
 };
 
 /*
@@ -895,32 +864,26 @@ private:
  */
 class OneHoleBranchPattern : public CGPeepPattern {
 public:
-    explicit OneHoleBranchPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~OneHoleBranchPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "OneHoleBranchPattern";
-    }
+  explicit OneHoleBranchPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                                CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~OneHoleBranchPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "OneHoleBranchPattern"; }
 
 private:
-    void FindNewMop(const BB &bb, const Insn &insn);
-    bool CheckPrePrevInsn();
-    Insn *prevInsn = nullptr;
-    Insn *prePrevInsn = nullptr;
-    MOperator newOp = MOP_undef;
+  void FindNewMop(const BB &bb, const Insn &insn);
+  bool CheckPrePrevInsn();
+  Insn *prevInsn = nullptr;
+  Insn *prePrevInsn = nullptr;
+  MOperator newOp = MOP_undef;
 };
 
 /*
- * Combine logical shift and orr to [extr wd, wn, wm, #lsb  /  extr xd, xn, xm, #lsb]
- * Example 1)
- *  lsr w5, w6, #16
- *  lsl w4, w7, #16
- *  orr w5, w5, w4                  --->        (currInsn)
+ * Combine logical shift and orr to [extr wd, wn, wm, #lsb  /  extr xd, xn, xm,
+ * #lsb] Example 1) lsr w5, w6, #16 lsl w4, w7, #16 orr w5, w5, w4 --->
+ * (currInsn)
  *  ===> extr w5, w6, w7, #16
  *
  * Example 2)
@@ -941,23 +904,21 @@ private:
  */
 class LogicShiftAndOrrToExtrPattern : public CGPeepPattern {
 public:
-    LogicShiftAndOrrToExtrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~LogicShiftAndOrrToExtrPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "LogicShiftAndOrrToExtrPattern";
-    }
+  LogicShiftAndOrrToExtrPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                                CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~LogicShiftAndOrrToExtrPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "LogicShiftAndOrrToExtrPattern";
+  }
 
 private:
-    Insn *prevLsrInsn = nullptr;
-    Insn *prevLslInsn = nullptr;
-    int64 shiftValue = 0;
-    bool is64Bits = false;
+  Insn *prevLsrInsn = nullptr;
+  Insn *prevLslInsn = nullptr;
+  int64 shiftValue = 0;
+  bool is64Bits = false;
 };
 
 /*
@@ -994,39 +955,46 @@ private:
  */
 class SimplifyMulArithmeticPattern : public CGPeepPattern {
 public:
-    SimplifyMulArithmeticPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~SimplifyMulArithmeticPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "SimplifyMulArithmeticPattern";
-    }
+  SimplifyMulArithmeticPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                               CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~SimplifyMulArithmeticPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "SimplifyMulArithmeticPattern";
+  }
 
 protected:
-    enum ArithmeticType : uint8 { kUndef = 0, kAdd, kFAdd, kSub, kFSub, kNeg, kFNeg, kArithmeticTypeSize };
-    static constexpr uint8 kNewMopNum = 2;
-    MOperator curMop2NewMopTable[kArithmeticTypeSize][kNewMopNum] = {
-        /* {32bit_mop, 64bit_mop} */
-        {MOP_undef, MOP_undef},         /* kUndef  */
-        {MOP_wmaddrrrr, MOP_xmaddrrrr}, /* kAdd    */
-        {MOP_smadd, MOP_dmadd},         /* kFAdd   */
-        {MOP_wmsubrrrr, MOP_xmsubrrrr}, /* kSub    */
-        {MOP_smsub, MOP_dmsub},         /* kFSub   */
-        {MOP_wmnegrrr, MOP_xmnegrrr},   /* kNeg    */
-        {MOP_snmul, MOP_dnmul}          /* kFNeg   */
-    };
+  enum ArithmeticType : uint8 {
+    kUndef = 0,
+    kAdd,
+    kFAdd,
+    kSub,
+    kFSub,
+    kNeg,
+    kFNeg,
+    kArithmeticTypeSize
+  };
+  static constexpr uint8 kNewMopNum = 2;
+  MOperator curMop2NewMopTable[kArithmeticTypeSize][kNewMopNum] = {
+      /* {32bit_mop, 64bit_mop} */
+      {MOP_undef, MOP_undef},         /* kUndef  */
+      {MOP_wmaddrrrr, MOP_xmaddrrrr}, /* kAdd    */
+      {MOP_smadd, MOP_dmadd},         /* kFAdd   */
+      {MOP_wmsubrrrr, MOP_xmsubrrrr}, /* kSub    */
+      {MOP_smsub, MOP_dmsub},         /* kFSub   */
+      {MOP_wmnegrrr, MOP_xmnegrrr},   /* kNeg    */
+      {MOP_snmul, MOP_dnmul}          /* kFNeg   */
+  };
 
 private:
-    void SetArithType(const Insn &currInsn);
-    void DoOptimize(BB &currBB, Insn &currInsn);
-    ArithmeticType arithType = kUndef;
-    int32 validOpndIdx = -1;
-    Insn *prevInsn = nullptr;
-    bool isFloat = false;
+  void SetArithType(const Insn &currInsn);
+  void DoOptimize(BB &currBB, Insn &currInsn);
+  ArithmeticType arithType = kUndef;
+  int32 validOpndIdx = -1;
+  Insn *prevInsn = nullptr;
+  bool isFloat = false;
 };
 
 /*
@@ -1037,32 +1005,31 @@ private:
  *
  * Conditions:
  * 1. and_imm value is (1 << n -1)
- * 2. is64bits ? (ubfx_imm_lsb in range [0, 63]) : (ubfx_imm_lsb in range [0, 31])
- * 3. is64bits ? ((ubfx_imm_lsb + ubfx_imm_width) in range [1, 32]) : ((ubfx_imm_lsb + ubfx_imm_width) in range [1, 64])
+ * 2. is64bits ? (ubfx_imm_lsb in range [0, 63]) : (ubfx_imm_lsb in range [0,
+ * 31])
+ * 3. is64bits ? ((ubfx_imm_lsb + ubfx_imm_width) in range [1, 32]) :
+ * ((ubfx_imm_lsb + ubfx_imm_width) in range [1, 64])
  */
 class LsrAndToUbfxPattern : public CGPeepPattern {
 public:
-    LsrAndToUbfxPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~LsrAndToUbfxPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    bool CheckIntersectedCondition(const Insn &insn);
-    std::string GetPatternName() override
-    {
-        return "LsrAndToUbfxPattern";
-    }
+  LsrAndToUbfxPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                      CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~LsrAndToUbfxPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  bool CheckIntersectedCondition(const Insn &insn);
+  std::string GetPatternName() override { return "LsrAndToUbfxPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
-    bool isWXSumOutOfRange = false;
+  Insn *prevInsn = nullptr;
+  bool isWXSumOutOfRange = false;
 };
 
 /*
  * lsl w1, w2, #m
- * and w3, w1, #[(2^n-1 << m) ~ (2^n-1)]    --->    if n > m : ubfiz w3, w2, #m, #n-m
+ * and w3, w1, #[(2^n-1 << m) ~ (2^n-1)]    --->    if n > m : ubfiz w3, w2, #m,
+ * #n-m
  *
  * and w1, w2, #2^n-1    --->    ubfiz w3, w2, #m, #n
  * lsl w3, w1, #m
@@ -1070,25 +1037,19 @@ private:
  */
 class LslAndToUbfizPattern : public CGPeepPattern {
 public:
-    LslAndToUbfizPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~LslAndToUbfizPattern() override
-    {
-        defInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    Insn *BuildNewInsn(const Insn &andInsn, const Insn &lslInsn, const Insn &useInsn) const;
-    bool CheckUseInsnMop(const Insn &useInsn) const;
-    std::string GetPatternName() override
-    {
-        return "LslAndToUbfizPattern";
-    }
+  LslAndToUbfizPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                       CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~LslAndToUbfizPattern() override { defInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  Insn *BuildNewInsn(const Insn &andInsn, const Insn &lslInsn,
+                     const Insn &useInsn) const;
+  bool CheckUseInsnMop(const Insn &useInsn) const;
+  std::string GetPatternName() override { return "LslAndToUbfizPattern"; }
 
 private:
-    Insn *defInsn = nullptr;
+  Insn *defInsn = nullptr;
 };
 
 /*
@@ -1098,21 +1059,17 @@ private:
  */
 class OrrToMovPattern : public CGPeepPattern {
 public:
-    explicit OrrToMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~OrrToMovPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "OrrToMovPattern";
-    }
+  explicit OrrToMovPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                           CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~OrrToMovPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "OrrToMovPattern"; }
 
 private:
-    MOperator newMop = MOP_undef;
-    RegOperand *reg2 = nullptr;
+  MOperator newMop = MOP_undef;
+  RegOperand *reg2 = nullptr;
 };
 
 /*
@@ -1123,14 +1080,12 @@ private:
  */
 class UbfxToUxtwPattern : public CGPeepPattern {
 public:
-    UbfxToUxtwPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~UbfxToUxtwPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "UbfxToUxtwPattern";
-    }
+  UbfxToUxtwPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~UbfxToUxtwPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "UbfxToUxtwPattern"; }
 };
 
 /*
@@ -1149,25 +1104,19 @@ public:
  */
 class UbfxAndCbzToTbzPattern : public CGPeepPattern {
 public:
-    UbfxAndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    UbfxAndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~UbfxAndCbzToTbzPattern() override
-    {
-        useInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "UbfxAndCbzToTbzPattern";
-    }
+  UbfxAndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                         CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  UbfxAndCbzToTbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~UbfxAndCbzToTbzPattern() override { useInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "UbfxAndCbzToTbzPattern"; }
 
 private:
-    Insn *useInsn = nullptr;
-    MOperator newMop = MOP_undef;
+  Insn *useInsn = nullptr;
+  MOperator newMop = MOP_undef;
 };
 
 /* ubfx R1 R0 a b
@@ -1179,66 +1128,59 @@ private:
  */
 class UbfxAndMergetPattern : public CGPeepPattern {
 public:
-    UbfxAndMergetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    UbfxAndMergetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~UbfxAndMergetPattern() override
-    {
-        prevSrc = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "UbfxAndMergetPattern";
-    }
+  UbfxAndMergetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                       CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  UbfxAndMergetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~UbfxAndMergetPattern() override { prevSrc = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "UbfxAndMergetPattern"; }
 
 private:
-    bool IsAllOneToMSB(int64 val) const;
-    int32 GetMSB(int64 val) const;
-    int64 prevLsb = -1;
-    int64 prevWidth = -1;
-    int64 currLsb = -1;
-    int64 currWidth = -1;
-    MOperator newMop = MOP_undef;
-    RegOperand *prevSrc = nullptr;
+  bool IsAllOneToMSB(int64 val) const;
+  int32 GetMSB(int64 val) const;
+  int64 prevLsb = -1;
+  int64 prevWidth = -1;
+  int64 currLsb = -1;
+  int64 currWidth = -1;
+  MOperator newMop = MOP_undef;
+  RegOperand *prevSrc = nullptr;
 };
 
-/* Find up identical two mem insns in local bb to eliminate redundancy, as following:
+/* Find up identical two mem insns in local bb to eliminate redundancy, as
+ * following:
  * 1. str[BOI] + str[BOI] :
- *    Remove first str insn when the [MEM] operand is exactly same, and the [srcOpnd] of two str don't need to be same,
- *    and there is no redefinition of [srcOpnd] between two strs.
+ *    Remove first str insn when the [MEM] operand is exactly same, and the
+ * [srcOpnd] of two str don't need to be same, and there is no redefinition of
+ * [srcOpnd] between two strs.
  * 2. str[BOI] + ldr[BOI] :
- *    Remove ldr insn when the [MEM] operand is exactly same and the [srcOpnd] of str
- *    is same as the [destOpnd] of ldr, and there is no redefinition of [srcOpnd] and [destOpnd] between two insns.
+ *    Remove ldr insn when the [MEM] operand is exactly same and the [srcOpnd]
+ * of str is same as the [destOpnd] of ldr, and there is no redefinition of
+ * [srcOpnd] and [destOpnd] between two insns.
  * 3. ldr[BOI] + ldr[BOI] :
  *    Remove second ldr insn
  */
 class RemoveIdenticalLoadAndStorePattern : public CGPeepPattern {
 public:
-    RemoveIdenticalLoadAndStorePattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
-        : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~RemoveIdenticalLoadAndStorePattern() override
-    {
-        prevIdenticalInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "RemoveIdenticalLoadAndStorePattern";
-    }
+  RemoveIdenticalLoadAndStorePattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~RemoveIdenticalLoadAndStorePattern() override {
+    prevIdenticalInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "RemoveIdenticalLoadAndStorePattern";
+  }
 
 private:
-    bool IsIdenticalMemOpcode(const Insn &curInsn, const Insn &checkedInsn) const;
-    Insn *FindPrevIdenticalMemInsn(const Insn &curInsn) const;
-    bool HasImplictSizeUse(const Insn &curInsn) const;
-    bool HasMemReferenceBetweenTwoInsns(const Insn &curInsn) const;
-    Insn *prevIdenticalInsn = nullptr;
+  bool IsIdenticalMemOpcode(const Insn &curInsn, const Insn &checkedInsn) const;
+  Insn *FindPrevIdenticalMemInsn(const Insn &curInsn) const;
+  bool HasImplictSizeUse(const Insn &curInsn) const;
+  bool HasMemReferenceBetweenTwoInsns(const Insn &curInsn) const;
+  Insn *prevIdenticalInsn = nullptr;
 };
 
 /* ======== CGPeepPattern End ======== */
@@ -1256,35 +1198,34 @@ private:
  */
 class RemoveIdenticalLoadAndStoreAArch64 : public PeepPattern {
 public:
-    explicit RemoveIdenticalLoadAndStoreAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~RemoveIdenticalLoadAndStoreAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit RemoveIdenticalLoadAndStoreAArch64(CGFunc &cgFunc)
+      : PeepPattern(cgFunc) {}
+  ~RemoveIdenticalLoadAndStoreAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool IsMemOperandsIdentical(const Insn &insn1, const Insn &insn2) const;
+  bool IsMemOperandsIdentical(const Insn &insn1, const Insn &insn2) const;
 };
 
 /* Remove redundant mov which src and dest opnd is exactly same */
 class RemoveMovingtoSameRegPattern : public CGPeepPattern {
 public:
-    RemoveMovingtoSameRegPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~RemoveMovingtoSameRegPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "RemoveMovingtoSameRegPattern";
-    }
+  RemoveMovingtoSameRegPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~RemoveMovingtoSameRegPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "RemoveMovingtoSameRegPattern";
+  }
 };
 
 /* Remove redundant mov which src and dest opnd is exactly same */
 class RemoveMovingtoSameRegAArch64 : public PeepPattern {
 public:
-    explicit RemoveMovingtoSameRegAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~RemoveMovingtoSameRegAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit RemoveMovingtoSameRegAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~RemoveMovingtoSameRegAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -1296,68 +1237,66 @@ public:
  */
 class MulImmToShiftPattern : public CGPeepPattern {
 public:
-    MulImmToShiftPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~MulImmToShiftPattern() override
-    {
-        movInsn = nullptr;
-    }
-    std::string GetPatternName() override
-    {
-        return "MulImmToShiftPattern";
-    }
-    bool CheckCondition(Insn &insn) override;
-    void Run(BB &bb, Insn &insn) override;
+  MulImmToShiftPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                       CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~MulImmToShiftPattern() override { movInsn = nullptr; }
+  std::string GetPatternName() override { return "MulImmToShiftPattern"; }
+  bool CheckCondition(Insn &insn) override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    Insn *movInsn = nullptr;
-    uint32 shiftVal = 0;
-    MOperator newMop = MOP_undef;
+  Insn *movInsn = nullptr;
+  uint32 shiftVal = 0;
+  MOperator newMop = MOP_undef;
 };
 
 /*
- * Combining {2 str into 1 stp || 2 ldr into 1 ldp || 2 strb into 1 strh || 2 strh into 1 str},
- * when they are back to back and the [MEM] they access is conjoined.
+ * Combining {2 str into 1 stp || 2 ldr into 1 ldp || 2 strb into 1 strh || 2
+ * strh into 1 str}, when they are back to back and the [MEM] they access is
+ * conjoined.
  */
 class CombineContiLoadAndStorePattern : public CGPeepPattern {
 public:
-    CombineContiLoadAndStorePattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
-        : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-        doAggressiveCombine = cgFunc.GetMirModule().IsCModule();
-    }
-    ~CombineContiLoadAndStorePattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CombineContiLoadAndStorePattern";
-    }
+  CombineContiLoadAndStorePattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {
+    doAggressiveCombine = cgFunc.GetMirModule().IsCModule();
+  }
+  ~CombineContiLoadAndStorePattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "CombineContiLoadAndStorePattern";
+  }
 
 private:
-    std::vector<Insn *> FindPrevStrLdr(Insn &insn, regno_t destRegNO, regno_t memBaseRegNO, int64 baseOfst) const;
-    /*
-     * avoid the following situation:
-     * str x2, [x19, #8]
-     * mov x0, x19
-     * bl foo (change memory)
-     * str x21, [x19, #16]
-     */
-    bool IsRegNotSameMemUseInInsn(const Insn &checkInsn, const Insn &curInsn, regno_t curBaseRegNO, bool isCurStore,
-                                  int64 curBaseOfst, int64 curMemRange) const;
-    bool IsValidNormalLoadOrStorePattern(const Insn &insn, const Insn &prevInsn, const MemOperand &memOpnd,
-                                         int64 curOfstVal, int64 prevOfstVal);
-    bool IsValidStackArgLoadOrStorePattern(const Insn &curInsn, const Insn &prevInsn, const MemOperand &curMemOpnd,
-                                           const MemOperand &prevMemOpnd, int64 curOfstVal, int64 prevOfstVal) const;
-    Insn *GenerateMemPairInsn(MOperator newMop, RegOperand &curDestOpnd, RegOperand &prevDestOpnd,
-                              MemOperand &combineMemOpnd, bool isCurDestFirst);
-    bool FindUseX16AfterInsn(const Insn &curInsn) const;
-    void RemoveInsnAndKeepComment(BB &bb, Insn &insn, Insn &prevInsn) const;
+  std::vector<Insn *> FindPrevStrLdr(Insn &insn, regno_t destRegNO,
+                                     regno_t memBaseRegNO,
+                                     int64 baseOfst) const;
+  /*
+   * avoid the following situation:
+   * str x2, [x19, #8]
+   * mov x0, x19
+   * bl foo (change memory)
+   * str x21, [x19, #16]
+   */
+  bool IsRegNotSameMemUseInInsn(const Insn &checkInsn, const Insn &curInsn,
+                                regno_t curBaseRegNO, bool isCurStore,
+                                int64 curBaseOfst, int64 curMemRange) const;
+  bool IsValidNormalLoadOrStorePattern(const Insn &insn, const Insn &prevInsn,
+                                       const MemOperand &memOpnd,
+                                       int64 curOfstVal, int64 prevOfstVal);
+  bool IsValidStackArgLoadOrStorePattern(
+      const Insn &curInsn, const Insn &prevInsn, const MemOperand &curMemOpnd,
+      const MemOperand &prevMemOpnd, int64 curOfstVal, int64 prevOfstVal) const;
+  Insn *GenerateMemPairInsn(MOperator newMop, RegOperand &curDestOpnd,
+                            RegOperand &prevDestOpnd,
+                            MemOperand &combineMemOpnd, bool isCurDestFirst);
+  bool FindUseX16AfterInsn(const Insn &curInsn) const;
+  void RemoveInsnAndKeepComment(BB &bb, Insn &insn, Insn &prevInsn) const;
 
-    bool doAggressiveCombine = false;
-    bool isPairAfterCombine = true;
+  bool doAggressiveCombine = false;
+  bool isPairAfterCombine = true;
 };
 
 /*
@@ -1370,17 +1309,18 @@ private:
  */
 class EnhanceStrLdrAArch64 : public PeepPattern {
 public:
-    explicit EnhanceStrLdrAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~EnhanceStrLdrAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit EnhanceStrLdrAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~EnhanceStrLdrAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    ImmOperand *GetInsnAddOrSubNewOffset(Insn &insn, ImmOperand &offset);
-    void OptimizeAddrBOI(Insn &insn, MemOperand &memOpnd, Insn &prevInsn);
-    void OptimizeAddrBOrX(Insn &insn, MemOperand &memOpnd, Insn &prevInsn);
-    void OptimizeAddrBOrXShiftExtend(Insn &insn, MemOperand &memOpnd, Insn &shiftExtendInsn);
-    void OptimizeWithAddrrrs(Insn &insn, MemOperand &memOpnd, Insn &addInsn);
-    bool CheckOperandIsDeadFromInsn(const RegOperand &regOpnd, Insn &insn);
+  ImmOperand *GetInsnAddOrSubNewOffset(Insn &insn, ImmOperand &offset);
+  void OptimizeAddrBOI(Insn &insn, MemOperand &memOpnd, Insn &prevInsn);
+  void OptimizeAddrBOrX(Insn &insn, MemOperand &memOpnd, Insn &prevInsn);
+  void OptimizeAddrBOrXShiftExtend(Insn &insn, MemOperand &memOpnd,
+                                   Insn &shiftExtendInsn);
+  void OptimizeWithAddrrrs(Insn &insn, MemOperand &memOpnd, Insn &addInsn);
+  bool CheckOperandIsDeadFromInsn(const RegOperand &regOpnd, Insn &insn);
 };
 
 /* Eliminate the sxt[b|h|w] w0, w0;, when w0 is satisify following:
@@ -1389,27 +1329,22 @@ private:
  */
 class EliminateSpecifcSXTAArch64 : public PeepPattern {
 public:
-    explicit EliminateSpecifcSXTAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~EliminateSpecifcSXTAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit EliminateSpecifcSXTAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~EliminateSpecifcSXTAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 class EliminateSpecifcSXTPattern : public CGPeepPattern {
 public:
-    EliminateSpecifcSXTPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~EliminateSpecifcSXTPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "EliminateSpecifcSXTPattern";
-    }
+  EliminateSpecifcSXTPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~EliminateSpecifcSXTPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "EliminateSpecifcSXTPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /* Eliminate the uxt[b|h|w] w0, w0;when w0 is satisify following:
@@ -1419,27 +1354,22 @@ private:
  */
 class EliminateSpecifcUXTAArch64 : public PeepPattern {
 public:
-    explicit EliminateSpecifcUXTAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~EliminateSpecifcUXTAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit EliminateSpecifcUXTAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~EliminateSpecifcUXTAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 class EliminateSpecifcUXTPattern : public CGPeepPattern {
 public:
-    EliminateSpecifcUXTPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~EliminateSpecifcUXTPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "EliminateSpecifcUXTPattern";
-    }
+  EliminateSpecifcUXTPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~EliminateSpecifcUXTPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "EliminateSpecifcUXTPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /* fmov ireg1 <- freg1   previous insn
@@ -1452,22 +1382,19 @@ private:
  */
 class FmovRegPattern : public CGPeepPattern {
 public:
-    FmovRegPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~FmovRegPattern() override
-    {
-        prevInsn = nullptr;
-        nextInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "FmovRegPattern";
-    }
+  FmovRegPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~FmovRegPattern() override {
+    prevInsn = nullptr;
+    nextInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "FmovRegPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
-    Insn *nextInsn = nullptr;
+  Insn *prevInsn = nullptr;
+  Insn *nextInsn = nullptr;
 };
 
 /* sbfx ireg1, ireg2, 0, 32
@@ -1478,22 +1405,17 @@ private:
  */
 class SbfxOptPattern : public CGPeepPattern {
 public:
-    SbfxOptPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~SbfxOptPattern() override
-    {
-        nextInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "SbfxOptPattern";
-    }
+  SbfxOptPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~SbfxOptPattern() override { nextInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "SbfxOptPattern"; }
 
 private:
-    Insn *nextInsn = nullptr;
-    bool toRemove = false;
-    std::vector<uint32> cands;
+  Insn *nextInsn = nullptr;
+  bool toRemove = false;
+  std::vector<uint32> cands;
 };
 
 /* cbnz x0, labelA
@@ -1506,24 +1428,21 @@ private:
  */
 class CbnzToCbzPattern : public CGPeepPattern {
 public:
-    CbnzToCbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~CbnzToCbzPattern() override
-    {
-        nextBB = nullptr;
-        movInsn = nullptr;
-        brInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CbnzToCbzPattern";
-    }
+  CbnzToCbzPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~CbnzToCbzPattern() override {
+    nextBB = nullptr;
+    movInsn = nullptr;
+    brInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "CbnzToCbzPattern"; }
 
 private:
-    BB *nextBB = nullptr;
-    Insn *movInsn = nullptr;
-    Insn *brInsn = nullptr;
+  BB *nextBB = nullptr;
+  Insn *movInsn = nullptr;
+  Insn *brInsn = nullptr;
 };
 
 /* i.   cset    w0, EQ
@@ -1541,10 +1460,10 @@ private:
  */
 class CsetCbzToBeqOptAArch64 : public PeepPattern {
 public:
-    explicit CsetCbzToBeqOptAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~CsetCbzToBeqOptAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    MOperator SelectMOperator(ConditionCode condCode, bool inverse) const;
+  explicit CsetCbzToBeqOptAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~CsetCbzToBeqOptAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  MOperator SelectMOperator(ConditionCode condCode, bool inverse) const;
 };
 
 /* When exist load after load or load after store, and [MEM] is
@@ -1552,25 +1471,20 @@ public:
  */
 class ContiLDRorSTRToSameMEMPattern : public CGPeepPattern {
 public:
-    ContiLDRorSTRToSameMEMPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~ContiLDRorSTRToSameMEMPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool HasImplicitSizeUse(const Insn &insn) const;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ContiLDRorSTRToSameMEMPattern";
-    }
+  ContiLDRorSTRToSameMEMPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~ContiLDRorSTRToSameMEMPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool HasImplicitSizeUse(const Insn &insn) const;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "ContiLDRorSTRToSameMEMPattern";
+  }
 
 private:
-    Insn *prevInsn = nullptr;
-    bool loadAfterStore = false;
-    bool loadAfterLoad = false;
+  Insn *prevInsn = nullptr;
+  bool loadAfterStore = false;
+  bool loadAfterLoad = false;
 };
 
 /*
@@ -1580,20 +1494,15 @@ private:
  */
 class RemoveIncDecRefPattern : public CGPeepPattern {
 public:
-    RemoveIncDecRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~RemoveIncDecRefPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "RemoveIncDecRefPattern";
-    }
+  RemoveIncDecRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~RemoveIncDecRefPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "RemoveIncDecRefPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /*
@@ -1622,14 +1531,12 @@ private:
  */
 class InlineReadBarriersPattern : public CGPeepPattern {
 public:
-    InlineReadBarriersPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~InlineReadBarriersPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "InlineReadBarriersPattern";
-    }
+  InlineReadBarriersPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~InlineReadBarriersPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "InlineReadBarriersPattern"; }
 };
 
 /*
@@ -1649,22 +1556,19 @@ public:
  */
 class ReplaceDivToMultiPattern : public CGPeepPattern {
 public:
-    ReplaceDivToMultiPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~ReplaceDivToMultiPattern() override
-    {
-        prevInsn = nullptr;
-        prePrevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ReplaceDivToMultiPattern";
-    }
+  ReplaceDivToMultiPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~ReplaceDivToMultiPattern() override {
+    prevInsn = nullptr;
+    prePrevInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "ReplaceDivToMultiPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
-    Insn *prePrevInsn = nullptr;
+  Insn *prevInsn = nullptr;
+  Insn *prePrevInsn = nullptr;
 };
 
 /*
@@ -1679,9 +1583,9 @@ private:
  */
 class AndCmpBranchesToTstAArch64 : public PeepPattern {
 public:
-    explicit AndCmpBranchesToTstAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~AndCmpBranchesToTstAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AndCmpBranchesToTstAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~AndCmpBranchesToTstAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -1691,21 +1595,19 @@ public:
  */
 class AndCbzBranchesToTstAArch64 : public PeepPattern {
 public:
-    explicit AndCbzBranchesToTstAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~AndCbzBranchesToTstAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AndCbzBranchesToTstAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~AndCbzBranchesToTstAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 class AndCbzBranchesToTstPattern : public CGPeepPattern {
 public:
-    AndCbzBranchesToTstPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~AndCbzBranchesToTstPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndCbzBranchesToTstPattern";
-    }
+  AndCbzBranchesToTstPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~AndCbzBranchesToTstPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AndCbzBranchesToTstPattern"; }
 };
 
 /*
@@ -1749,34 +1651,29 @@ public:
  */
 class AndCmpBranchesToCsetAArch64 : public PeepPattern {
 public:
-    explicit AndCmpBranchesToCsetAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~AndCmpBranchesToCsetAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AndCmpBranchesToCsetAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~AndCmpBranchesToCsetAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    Insn *FindPreviousCmp(Insn &insn) const;
+  Insn *FindPreviousCmp(Insn &insn) const;
 };
 
 class AndCmpBranchesToCsetPattern : public CGPeepPattern {
 public:
-    AndCmpBranchesToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~AndCmpBranchesToCsetPattern() override
-    {
-        prevCmpInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndCmpBranchesToCsetPattern";
-    }
+  AndCmpBranchesToCsetPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                              CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~AndCmpBranchesToCsetPattern() override { prevCmpInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "AndCmpBranchesToCsetPattern";
+  }
 
 private:
-    Insn *prevAndInsn = nullptr;
-    Insn *prevCmpInsn = nullptr;
+  Insn *prevAndInsn = nullptr;
+  Insn *prevCmpInsn = nullptr;
 };
 
 /*
@@ -1801,9 +1698,9 @@ private:
  */
 class ZeroCmpBranchesAArch64 : public PeepPattern {
 public:
-    explicit ZeroCmpBranchesAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ZeroCmpBranchesAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ZeroCmpBranchesAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ZeroCmpBranchesAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -1814,33 +1711,28 @@ public:
  */
 class AndAndCmpBranchesToTstPattern : public CGPeepPattern {
 public:
-    AndAndCmpBranchesToTstPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~AndAndCmpBranchesToTstPattern() override
-    {
-        prevCmpInsn = nullptr;
-    }
+  AndAndCmpBranchesToTstPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                                CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~AndAndCmpBranchesToTstPattern() override { prevCmpInsn = nullptr; }
 
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AndAndCmpBranchesToCsetPattern";
-    }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "AndAndCmpBranchesToCsetPattern";
+  }
 
 private:
-    bool CheckCondInsn(const Insn &insn);
-    Insn *CheckAndGetPrevAndDefInsn(const RegOperand &regOpnd) const;
-    bool CheckAndSelectPattern();
-    RegOperand *ccReg = nullptr;
-    Insn *prevPrevAndInsn = nullptr;
-    Insn *prevAndInsn = nullptr;
-    Insn *prevCmpInsn = nullptr;
-    MOperator newTstMop = MOP_undef;
-    MOperator newEorMop = MOP_undef;
-    int64 tstImmVal = -1;
+  bool CheckCondInsn(const Insn &insn);
+  Insn *CheckAndGetPrevAndDefInsn(const RegOperand &regOpnd) const;
+  bool CheckAndSelectPattern();
+  RegOperand *ccReg = nullptr;
+  Insn *prevPrevAndInsn = nullptr;
+  Insn *prevAndInsn = nullptr;
+  Insn *prevCmpInsn = nullptr;
+  MOperator newTstMop = MOP_undef;
+  MOperator newEorMop = MOP_undef;
+  int64 tstImmVal = -1;
 };
 
 /*
@@ -1854,9 +1746,10 @@ private:
  */
 class ElimDuplicateExtensionAArch64 : public PeepPattern {
 public:
-    explicit ElimDuplicateExtensionAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ElimDuplicateExtensionAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ElimDuplicateExtensionAArch64(CGFunc &cgFunc)
+      : PeepPattern(cgFunc) {}
+  ~ElimDuplicateExtensionAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -1885,15 +1778,16 @@ public:
  */
 class CmpCsetAArch64 : public PeepPattern {
 public:
-    explicit CmpCsetAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~CmpCsetAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit CmpCsetAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~CmpCsetAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool CheckOpndDefPoints(Insn &checkInsn, int opndIdx);
-    const Insn *DefInsnOfOperandInBB(const Insn &startInsn, const Insn &checkInsn, int opndIdx) const;
-    bool OpndDefByOneValidBit(const Insn &defInsn) const;
-    bool FlagUsedLaterInCurBB(const BB &bb, Insn &startInsn) const;
+  bool CheckOpndDefPoints(Insn &checkInsn, int opndIdx);
+  const Insn *DefInsnOfOperandInBB(const Insn &startInsn, const Insn &checkInsn,
+                                   int opndIdx) const;
+  bool OpndDefByOneValidBit(const Insn &defInsn) const;
+  bool FlagUsedLaterInCurBB(const BB &bb, Insn &startInsn) const;
 };
 
 /*
@@ -1904,12 +1798,12 @@ private:
  */
 class ComplexMemOperandAddAArch64 : public PeepPattern {
 public:
-    explicit ComplexMemOperandAddAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexMemOperandAddAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexMemOperandAddAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ComplexMemOperandAddAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool IsExpandBaseOpnd(const Insn &insn, const Insn &prevInsn) const;
+  bool IsExpandBaseOpnd(const Insn &insn, const Insn &prevInsn) const;
 };
 
 /*
@@ -1927,26 +1821,27 @@ private:
  *  3.w0 is defined by move 0
  *  4.all preds of elseBB(ifBB) end with cbnz or cbz
  *
- *  NOTE: if there are multiple preds and there is not define point of w0 in one pred,
- *        (mov w0, 0) can't be deleted, avoiding use before def.
+ *  NOTE: if there are multiple preds and there is not define point of w0 in one
+ * pred, (mov w0, 0) can't be deleted, avoiding use before def.
  */
 class DeleteMovAfterCbzOrCbnzAArch64 : public PeepPattern {
 public:
-    explicit DeleteMovAfterCbzOrCbnzAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc)
-    {
-        cgcfg = cgFunc.GetTheCFG();
-        cgcfg->InitInsnVisitor(cgFunc);
-    }
-    ~DeleteMovAfterCbzOrCbnzAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit DeleteMovAfterCbzOrCbnzAArch64(CGFunc &cgFunc)
+      : PeepPattern(cgFunc) {
+    cgcfg = cgFunc.GetTheCFG();
+    cgcfg->InitInsnVisitor(cgFunc);
+  }
+  ~DeleteMovAfterCbzOrCbnzAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool PredBBCheck(BB &bb, bool checkCbz, const Operand &opnd, bool is64BitOnly) const;
-    bool OpndDefByMovZero(const Insn &insn) const;
-    bool NoPreDefine(Insn &testInsn) const;
-    void ProcessBBHandle(BB *processBB, const BB &bb, const Insn &insn) const;
-    bool NoMoreThan32BitUse(Insn &testInsn) const;
-    CGCFG *cgcfg;
+  bool PredBBCheck(BB &bb, bool checkCbz, const Operand &opnd,
+                   bool is64BitOnly) const;
+  bool OpndDefByMovZero(const Insn &insn) const;
+  bool NoPreDefine(Insn &testInsn) const;
+  void ProcessBBHandle(BB *processBB, const BB &bb, const Insn &insn) const;
+  bool NoMoreThan32BitUse(Insn &testInsn) const;
+  CGCFG *cgcfg;
 };
 
 /* we optimize the following scenarios in this pattern:
@@ -1967,41 +1862,38 @@ private:
  * csel    w0, w1, w2, NE                       add     w0, w0, #3
  * condition:
  *  1. The source operand of the two mov instructions are immediate operand;
- *  2. The difference value between two immediates is equal to the value being compared in the cmp insn;
+ *  2. The difference value between two immediates is equal to the value being
+ * compared in the cmp insn;
  *  3. The reg w1 and w2 are not used in the instructions after csel;
  *  4. The condOpnd in csel insn must be CC_NE or CC_EQ;
- *  5. If the value in w1 is less than value in w2, condition in csel must be CC_NE, otherwise,
- *     the difference between them must be one;
- *  6. If the value in w1 is more than value in w2, condition in csel must be CC_EQ, otherwise,
- *     the difference between them must be one.
+ *  5. If the value in w1 is less than value in w2, condition in csel must be
+ * CC_NE, otherwise, the difference between them must be one;
+ *  6. If the value in w1 is more than value in w2, condition in csel must be
+ * CC_EQ, otherwise, the difference between them must be one.
  */
 class CombineMovInsnBeforeCSelPattern : public CGPeepPattern {
 public:
-    CombineMovInsnBeforeCSelPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
-        : CGPeepPattern(cgFunc, currBB, currInsn)
-    {
-    }
-    ~CombineMovInsnBeforeCSelPattern() override
-    {
-        insnMov2 = nullptr;
-        insnMov1 = nullptr;
-        cmpInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "CombineMovInsnBeforeCSelPattern";
-    }
+  CombineMovInsnBeforeCSelPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~CombineMovInsnBeforeCSelPattern() override {
+    insnMov2 = nullptr;
+    insnMov1 = nullptr;
+    cmpInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "CombineMovInsnBeforeCSelPattern";
+  }
 
 private:
-    Insn *FindPrevMovInsn(const Insn &insn, regno_t regNo) const;
-    Insn *FindPrevCmpInsn(const Insn &insn) const;
-    Insn *insnMov2 = nullptr;
-    Insn *insnMov1 = nullptr;
-    Insn *cmpInsn = nullptr;
-    bool needReverseCond = false;
-    bool needCsetInsn = false;
+  Insn *FindPrevMovInsn(const Insn &insn, regno_t regNo) const;
+  Insn *FindPrevCmpInsn(const Insn &insn) const;
+  Insn *insnMov2 = nullptr;
+  Insn *insnMov1 = nullptr;
+  Insn *cmpInsn = nullptr;
+  bool needReverseCond = false;
+  bool needCsetInsn = false;
 };
 
 /*
@@ -2018,12 +1910,12 @@ private:
  */
 class OneHoleBranchesPreAArch64 : public PeepPattern {
 public:
-    explicit OneHoleBranchesPreAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~OneHoleBranchesPreAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit OneHoleBranchesPreAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~OneHoleBranchesPreAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    MOperator FindNewMop(const BB &bb, const Insn &insn) const;
+  MOperator FindNewMop(const BB &bb, const Insn &insn) const;
 };
 
 /*
@@ -2037,19 +1929,17 @@ private:
  */
 class LoadFloatPointPattern : public CGPeepPattern {
 public:
-    LoadFloatPointPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~LoadFloatPointPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "LoadFloatPointPattern";
-    }
+  LoadFloatPointPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~LoadFloatPointPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "LoadFloatPointPattern"; }
 
 private:
-    bool FindLoadFloatPoint(Insn &insn);
-    bool IsPatternMatch();
-    std::vector<Insn *> optInsn;
+  bool FindLoadFloatPoint(Insn &insn);
+  bool IsPatternMatch();
+  std::vector<Insn *> optInsn;
 };
 
 /*
@@ -2059,9 +1949,9 @@ private:
  */
 class ReplaceOrrToMovAArch64 : public PeepPattern {
 public:
-    explicit ReplaceOrrToMovAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ReplaceOrrToMovAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ReplaceOrrToMovAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ReplaceOrrToMovAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2072,9 +1962,9 @@ public:
  */
 class ReplaceCmpToCmnAArch64 : public PeepPattern {
 public:
-    explicit ReplaceCmpToCmnAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ReplaceCmpToCmnAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ReplaceCmpToCmnAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ReplaceCmpToCmnAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2085,22 +1975,19 @@ public:
  */
 class RemoveIncRefPattern : public CGPeepPattern {
 public:
-    RemoveIncRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~RemoveIncRefPattern() override
-    {
-        insnMov2 = nullptr;
-        insnMov1 = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "RemoveIncRefPattern";
-    }
+  RemoveIncRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~RemoveIncRefPattern() override {
+    insnMov2 = nullptr;
+    insnMov1 = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "RemoveIncRefPattern"; }
 
 private:
-    Insn *insnMov2 = nullptr;
-    Insn *insnMov1 = nullptr;
+  Insn *insnMov2 = nullptr;
+  Insn *insnMov1 = nullptr;
 };
 
 /*
@@ -2114,19 +2001,17 @@ private:
  */
 class LongIntCompareWithZPattern : public CGPeepPattern {
 public:
-    LongIntCompareWithZPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~LongIntCompareWithZPattern() override = default;
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "LongIntCompareWithZPattern";
-    }
+  LongIntCompareWithZPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~LongIntCompareWithZPattern() override = default;
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "LongIntCompareWithZPattern"; }
 
 private:
-    bool FindLondIntCmpWithZ(Insn &insn);
-    bool IsPatternMatch();
-    std::vector<Insn *> optInsn;
+  bool FindLondIntCmpWithZ(Insn &insn);
+  bool IsPatternMatch();
+  std::vector<Insn *> optInsn;
 };
 
 // pattern1 :
@@ -2141,35 +2026,33 @@ private:
 
 class LdrStrRevPattern : public CGPeepPattern {
 public:
-    LdrStrRevPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~LdrStrRevPattern() override
-    {
-        lsrInsn = nullptr;
-        adjacentInsn = nullptr;
-        curMemOpnd = nullptr;
-        adjacentMemOpnd = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "LdrStrRevPattern";
-    }
+  LdrStrRevPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~LdrStrRevPattern() override {
+    lsrInsn = nullptr;
+    adjacentInsn = nullptr;
+    curMemOpnd = nullptr;
+    adjacentMemOpnd = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "LdrStrRevPattern"; }
 
 private:
-    bool IsAdjacentMem(const MemOperand &memOperandLow, const MemOperand &memOperandHigh) const;
-    Insn *lsrInsn = nullptr;
-    Insn *adjacentInsn = nullptr;
-    MemOperand *curMemOpnd = nullptr;
-    MemOperand *adjacentMemOpnd = nullptr;
-    bool isStrInsn = false;
+  bool IsAdjacentMem(const MemOperand &memOperandLow,
+                     const MemOperand &memOperandHigh) const;
+  Insn *lsrInsn = nullptr;
+  Insn *adjacentInsn = nullptr;
+  MemOperand *curMemOpnd = nullptr;
+  MemOperand *adjacentMemOpnd = nullptr;
+  bool isStrInsn = false;
 };
 
 class ComplexMemOperandAArch64 : public PeepPattern {
 public:
-    explicit ComplexMemOperandAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexMemOperandAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexMemOperandAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ComplexMemOperandAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2180,9 +2063,10 @@ public:
  */
 class ComplexMemOperandPreAddAArch64 : public PeepPattern {
 public:
-    explicit ComplexMemOperandPreAddAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexMemOperandPreAddAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexMemOperandPreAddAArch64(CGFunc &cgFunc)
+      : PeepPattern(cgFunc) {}
+  ~ComplexMemOperandPreAddAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2193,10 +2077,10 @@ public:
  */
 class ComplexMemOperandLSLAArch64 : public PeepPattern {
 public:
-    explicit ComplexMemOperandLSLAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexMemOperandLSLAArch64() override = default;
-    bool CheckShiftValid(const Insn &insn, const BitShiftOperand &lsl) const;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexMemOperandLSLAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ComplexMemOperandLSLAArch64() override = default;
+  bool CheckShiftValid(const Insn &insn, const BitShiftOperand &lsl) const;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2207,9 +2091,10 @@ public:
  */
 class ComplexMemOperandLabelAArch64 : public PeepPattern {
 public:
-    explicit ComplexMemOperandLabelAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexMemOperandLabelAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexMemOperandLabelAArch64(CGFunc &cgFunc)
+      : PeepPattern(cgFunc) {}
+  ~ComplexMemOperandLabelAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2225,34 +2110,32 @@ public:
  */
 class WriteFieldCallPattern : public CGPeepPattern {
 public:
-    struct WriteRefFieldParam {
-        Operand *objOpnd = nullptr;
-        RegOperand *fieldBaseOpnd = nullptr;
-        int64 fieldOffset = 0;
-        Operand *fieldValue = nullptr;
-    };
-    WriteFieldCallPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~WriteFieldCallPattern() override
-    {
-        prevCallInsn = nullptr;
-        nextInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "WriteFieldCallPattern";
-    }
+  struct WriteRefFieldParam {
+    Operand *objOpnd = nullptr;
+    RegOperand *fieldBaseOpnd = nullptr;
+    int64 fieldOffset = 0;
+    Operand *fieldValue = nullptr;
+  };
+  WriteFieldCallPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~WriteFieldCallPattern() override {
+    prevCallInsn = nullptr;
+    nextInsn = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "WriteFieldCallPattern"; }
 
 private:
-    bool hasWriteFieldCall = false;
-    Insn *prevCallInsn = nullptr;
-    Insn *nextInsn = nullptr;
-    WriteRefFieldParam firstCallParam;
-    WriteRefFieldParam currentCallParam;
-    std::vector<Insn *> paramDefInsns;
-    bool WriteFieldCallOptPatternMatch(const Insn &writeFieldCallInsn, WriteRefFieldParam &param);
-    bool IsWriteRefFieldCallInsn(const Insn &insn) const;
+  bool hasWriteFieldCall = false;
+  Insn *prevCallInsn = nullptr;
+  Insn *nextInsn = nullptr;
+  WriteRefFieldParam firstCallParam;
+  WriteRefFieldParam currentCallParam;
+  std::vector<Insn *> paramDefInsns;
+  bool WriteFieldCallOptPatternMatch(const Insn &writeFieldCallInsn,
+                                     WriteRefFieldParam &param);
+  bool IsWriteRefFieldCallInsn(const Insn &insn) const;
 };
 
 /*
@@ -2262,20 +2145,15 @@ private:
  */
 class RemoveDecRefPattern : public CGPeepPattern {
 public:
-    RemoveDecRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~RemoveDecRefPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "RemoveDecRefPattern";
-    }
+  RemoveDecRefPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~RemoveDecRefPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "RemoveDecRefPattern"; }
 
 private:
-    Insn *prevInsn = nullptr;
+  Insn *prevInsn = nullptr;
 };
 
 /*
@@ -2288,9 +2166,9 @@ private:
  */
 class OneHoleBranchesAArch64 : public PeepPattern {
 public:
-    explicit OneHoleBranchesAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~OneHoleBranchesAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit OneHoleBranchesAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~OneHoleBranchesAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2302,22 +2180,21 @@ public:
  */
 class ReplaceIncDecWithIncPattern : public CGPeepPattern {
 public:
-    ReplaceIncDecWithIncPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~ReplaceIncDecWithIncPattern() override
-    {
-        prevInsn = nullptr;
-        target = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ReplaceIncDecWithIncPattern";
-    }
+  ReplaceIncDecWithIncPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~ReplaceIncDecWithIncPattern() override {
+    prevInsn = nullptr;
+    target = nullptr;
+  }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "ReplaceIncDecWithIncPattern";
+  }
 
 private:
-    Insn *prevInsn = nullptr;
-    FuncNameOperand *target = nullptr;
+  Insn *prevInsn = nullptr;
+  FuncNameOperand *target = nullptr;
 };
 
 /*
@@ -2335,23 +2212,18 @@ private:
  */
 class AddCmpZeroPattern : public CGPeepPattern {
 public:
-    AddCmpZeroPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~AddCmpZeroPattern() override
-    {
-        prevInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AddCmpZeroPattern";
-    }
+  AddCmpZeroPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~AddCmpZeroPattern() override { prevInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AddCmpZeroPattern"; }
 
 private:
-    bool CheckAddCmpZeroCheckAdd(const Insn &insn) const;
-    bool CheckAddCmpZeroContinue(const Insn &insn, const RegOperand &opnd) const;
-    bool CheckAddCmpZeroCheckCond(const Insn &insn) const;
-    Insn *prevInsn = nullptr;
+  bool CheckAddCmpZeroCheckAdd(const Insn &insn) const;
+  bool CheckAddCmpZeroContinue(const Insn &insn, const RegOperand &opnd) const;
+  bool CheckAddCmpZeroCheckCond(const Insn &insn) const;
+  Insn *prevInsn = nullptr;
 };
 
 /*
@@ -2364,30 +2236,27 @@ private:
  */
 class ComplexExtendWordLslAArch64 : public PeepPattern {
 public:
-    explicit ComplexExtendWordLslAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~ComplexExtendWordLslAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit ComplexExtendWordLslAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~ComplexExtendWordLslAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    bool IsExtendWordLslPattern(const Insn &insn) const;
+  bool IsExtendWordLslPattern(const Insn &insn) const;
 };
 
 class ComplexExtendWordLslPattern : public CGPeepPattern {
 public:
-    ComplexExtendWordLslPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn) : CGPeepPattern(cgFunc, currBB, currInsn) {}
-    ~ComplexExtendWordLslPattern() override
-    {
-        useInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "ComplexExtendWordLslPattern";
-    }
+  ComplexExtendWordLslPattern(CGFunc &cgFunc, BB &currBB, Insn &currInsn)
+      : CGPeepPattern(cgFunc, currBB, currInsn) {}
+  ~ComplexExtendWordLslPattern() override { useInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override {
+    return "ComplexExtendWordLslPattern";
+  }
 
 private:
-    Insn *useInsn = nullptr;
+  Insn *useInsn = nullptr;
 };
 
 /*
@@ -2405,23 +2274,16 @@ private:
  */
 class AddCmpZeroPatternSSA : public CGPeepPattern {
 public:
-    AddCmpZeroPatternSSA(CGFunc &cgFunc, BB &currBB, Insn &currInsn, CGSSAInfo &info)
-        : CGPeepPattern(cgFunc, currBB, currInsn, info)
-    {
-    }
-    ~AddCmpZeroPatternSSA() override
-    {
-        prevAddInsn = nullptr;
-    }
-    void Run(BB &bb, Insn &insn) override;
-    bool CheckCondition(Insn &insn) override;
-    std::string GetPatternName() override
-    {
-        return "AddCmpZeroPatternSSA";
-    }
+  AddCmpZeroPatternSSA(CGFunc &cgFunc, BB &currBB, Insn &currInsn,
+                       CGSSAInfo &info)
+      : CGPeepPattern(cgFunc, currBB, currInsn, info) {}
+  ~AddCmpZeroPatternSSA() override { prevAddInsn = nullptr; }
+  void Run(BB &bb, Insn &insn) override;
+  bool CheckCondition(Insn &insn) override;
+  std::string GetPatternName() override { return "AddCmpZeroPatternSSA"; }
 
 private:
-    Insn *prevAddInsn = nullptr;
+  Insn *prevAddInsn = nullptr;
 };
 
 /*
@@ -2448,9 +2310,9 @@ private:
  */
 class AndCmpBranchesToTbzAArch64 : public PeepPattern {
 public:
-    explicit AndCmpBranchesToTbzAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~AndCmpBranchesToTbzAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AndCmpBranchesToTbzAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~AndCmpBranchesToTbzAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2463,9 +2325,9 @@ public:
  */
 class RemoveSxtBeforeStrAArch64 : public PeepPattern {
 public:
-    explicit RemoveSxtBeforeStrAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
-    ~RemoveSxtBeforeStrAArch64() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit RemoveSxtBeforeStrAArch64(CGFunc &cgFunc) : PeepPattern(cgFunc) {}
+  ~RemoveSxtBeforeStrAArch64() override = default;
+  void Run(BB &bb, Insn &insn) override;
 };
 
 /*
@@ -2478,17 +2340,19 @@ public:
  */
 class CselZeroOneToCsetOpt : public PeepPattern {
 public:
-    explicit CselZeroOneToCsetOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~CselZeroOneToCsetOpt() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit CselZeroOneToCsetOpt(CGFunc &cgFunc)
+      : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~CselZeroOneToCsetOpt() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    Insn *trueMovInsn = nullptr;
-    Insn *falseMovInsn = nullptr;
-    Insn *FindFixedValue(Operand &opnd, BB &bb, Operand *&tempOp, const Insn &insn) const;
+  Insn *trueMovInsn = nullptr;
+  Insn *falseMovInsn = nullptr;
+  Insn *FindFixedValue(Operand &opnd, BB &bb, Operand *&tempOp,
+                       const Insn &insn) const;
 
 protected:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 /*
@@ -2503,12 +2367,13 @@ protected:
  */
 class AndCmpCsetEorCbzOpt : public PeepPattern {
 public:
-    explicit AndCmpCsetEorCbzOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~AndCmpCsetEorCbzOpt() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AndCmpCsetEorCbzOpt(CGFunc &cgFunc)
+      : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~AndCmpCsetEorCbzOpt() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 /*
@@ -2520,12 +2385,12 @@ private:
  */
 class AddLdrOpt : public PeepPattern {
 public:
-    explicit AddLdrOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~AddLdrOpt() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AddLdrOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~AddLdrOpt() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 /*
@@ -2537,12 +2402,12 @@ private:
  */
 class CsetEorOpt : public PeepPattern {
 public:
-    explicit CsetEorOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~CsetEorOpt() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit CsetEorOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~CsetEorOpt() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 /*
@@ -2554,12 +2419,12 @@ private:
  */
 class MoveCmpOpt : public PeepPattern {
 public:
-    explicit MoveCmpOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~MoveCmpOpt() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit MoveCmpOpt(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~MoveCmpOpt() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 /*
@@ -2570,113 +2435,118 @@ private:
  */
 class AddImmZeroToMov : public PeepPattern {
 public:
-    explicit AddImmZeroToMov(CGFunc &cgFunc) : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
-    ~AddImmZeroToMov() override = default;
-    void Run(BB &bb, Insn &insn) override;
+  explicit AddImmZeroToMov(CGFunc &cgFunc)
+      : PeepPattern(cgFunc), cgFunc(&cgFunc) {}
+  ~AddImmZeroToMov() override = default;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 class AArch64PeepHole : public PeepPatternMatch {
 public:
-    AArch64PeepHole(CGFunc &oneCGFunc, MemPool *memPool) : PeepPatternMatch(oneCGFunc, memPool) {}
-    ~AArch64PeepHole() override = default;
-    void InitOpts() override;
-    void Run(BB &bb, Insn &insn) override;
+  AArch64PeepHole(CGFunc &oneCGFunc, MemPool *memPool)
+      : PeepPatternMatch(oneCGFunc, memPool) {}
+  ~AArch64PeepHole() override = default;
+  void InitOpts() override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    enum PeepholeOpts : int32 {
-        kRemoveIdenticalLoadAndStoreOpt = 0,
-        kRemoveMovingtoSameRegOpt,
-        kCombineContiLoadAndStoreOpt,
-        kEliminateSpecifcSXTOpt,
-        kEliminateSpecifcUXTOpt,
-        kFmovRegOpt,
-        kCbnzToCbzOpt,
-        kCsetCbzToBeqOpt,
-        kContiLDRorSTRToSameMEMOpt,
-        kRemoveIncDecRefOpt,
-        kInlineReadBarriersOpt,
-        kReplaceDivToMultiOpt,
-        kAndCmpBranchesToCsetOpt,
-        kAndCmpBranchesToTstOpt,
-        kAndCbzBranchesToTstOpt,
-        kZeroCmpBranchesOpt,
-        kCselZeroOneToCsetOpt,
-        kAndCmpCsetEorCbzOpt,
-        kAddLdrOpt,
-        kCsetEorOpt,
-        kMoveCmpOpt,
-        kPeepholeOptsNum
-    };
+  enum PeepholeOpts : int32 {
+    kRemoveIdenticalLoadAndStoreOpt = 0,
+    kRemoveMovingtoSameRegOpt,
+    kCombineContiLoadAndStoreOpt,
+    kEliminateSpecifcSXTOpt,
+    kEliminateSpecifcUXTOpt,
+    kFmovRegOpt,
+    kCbnzToCbzOpt,
+    kCsetCbzToBeqOpt,
+    kContiLDRorSTRToSameMEMOpt,
+    kRemoveIncDecRefOpt,
+    kInlineReadBarriersOpt,
+    kReplaceDivToMultiOpt,
+    kAndCmpBranchesToCsetOpt,
+    kAndCmpBranchesToTstOpt,
+    kAndCbzBranchesToTstOpt,
+    kZeroCmpBranchesOpt,
+    kCselZeroOneToCsetOpt,
+    kAndCmpCsetEorCbzOpt,
+    kAddLdrOpt,
+    kCsetEorOpt,
+    kMoveCmpOpt,
+    kPeepholeOptsNum
+  };
 };
 
 class AArch64PeepHole0 : public PeepPatternMatch {
 public:
-    AArch64PeepHole0(CGFunc &oneCGFunc, MemPool *memPool) : PeepPatternMatch(oneCGFunc, memPool) {}
-    ~AArch64PeepHole0() override = default;
-    void InitOpts() override;
-    void Run(BB &bb, Insn &insn) override;
+  AArch64PeepHole0(CGFunc &oneCGFunc, MemPool *memPool)
+      : PeepPatternMatch(oneCGFunc, memPool) {}
+  ~AArch64PeepHole0() override = default;
+  void InitOpts() override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    enum PeepholeOpts : int32 {
-        kRemoveIdenticalLoadAndStoreOpt = 0,
-        kCmpCsetOpt,
-        kComplexMemOperandOptAdd,
-        kDeleteMovAfterCbzOrCbnzOpt,
-        kRemoveSxtBeforeStrOpt,
-        kRemoveMovingtoSameRegOpt,
-        kEnhanceStrLdrAArch64Opt,
-        kAddImmZeroToMov,
-        kPeepholeOptsNum
-    };
+  enum PeepholeOpts : int32 {
+    kRemoveIdenticalLoadAndStoreOpt = 0,
+    kCmpCsetOpt,
+    kComplexMemOperandOptAdd,
+    kDeleteMovAfterCbzOrCbnzOpt,
+    kRemoveSxtBeforeStrOpt,
+    kRemoveMovingtoSameRegOpt,
+    kEnhanceStrLdrAArch64Opt,
+    kAddImmZeroToMov,
+    kPeepholeOptsNum
+  };
 };
 
 class AArch64PrePeepHole : public PeepPatternMatch {
 public:
-    AArch64PrePeepHole(CGFunc &oneCGFunc, MemPool *memPool) : PeepPatternMatch(oneCGFunc, memPool) {}
-    ~AArch64PrePeepHole() override = default;
-    void InitOpts() override;
-    void Run(BB &bb, Insn &insn) override;
+  AArch64PrePeepHole(CGFunc &oneCGFunc, MemPool *memPool)
+      : PeepPatternMatch(oneCGFunc, memPool) {}
+  ~AArch64PrePeepHole() override = default;
+  void InitOpts() override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    enum PeepholeOpts : int32 {
-        kOneHoleBranchesPreOpt = 0,
-        kLoadFloatPointOpt,
-        kReplaceOrrToMovOpt,
-        kReplaceCmpToCmnOpt,
-        kRemoveIncRefOpt,
-        kLongIntCompareWithZOpt,
-        kComplexMemOperandOpt,
-        kComplexMemOperandPreOptAdd,
-        kComplexMemOperandOptLSL,
-        kComplexMemOperandOptLabel,
-        kWriteFieldCallOpt,
-        kDuplicateExtensionOpt,
-        kEnhanceStrLdrAArch64Opt,
-        kUbfxToUxtw,
-        kPeepholeOptsNum
-    };
+  enum PeepholeOpts : int32 {
+    kOneHoleBranchesPreOpt = 0,
+    kLoadFloatPointOpt,
+    kReplaceOrrToMovOpt,
+    kReplaceCmpToCmnOpt,
+    kRemoveIncRefOpt,
+    kLongIntCompareWithZOpt,
+    kComplexMemOperandOpt,
+    kComplexMemOperandPreOptAdd,
+    kComplexMemOperandOptLSL,
+    kComplexMemOperandOptLabel,
+    kWriteFieldCallOpt,
+    kDuplicateExtensionOpt,
+    kEnhanceStrLdrAArch64Opt,
+    kUbfxToUxtw,
+    kPeepholeOptsNum
+  };
 };
 
 class AArch64PrePeepHole1 : public PeepPatternMatch {
 public:
-    AArch64PrePeepHole1(CGFunc &oneCGFunc, MemPool *memPool) : PeepPatternMatch(oneCGFunc, memPool) {}
-    ~AArch64PrePeepHole1() override = default;
-    void InitOpts() override;
-    void Run(BB &bb, Insn &insn) override;
+  AArch64PrePeepHole1(CGFunc &oneCGFunc, MemPool *memPool)
+      : PeepPatternMatch(oneCGFunc, memPool) {}
+  ~AArch64PrePeepHole1() override = default;
+  void InitOpts() override;
+  void Run(BB &bb, Insn &insn) override;
 
 private:
-    enum PeepholeOpts : int32 {
-        kRemoveDecRefOpt = 0,
-        kComputationTreeOpt,
-        kOneHoleBranchesOpt,
-        kReplaceIncDecWithIncOpt,
-        kAndCmpBranchesToTbzOpt,
-        kComplexExtendWordLslOpt,
-        kPeepholeOptsNum
-    };
+  enum PeepholeOpts : int32 {
+    kRemoveDecRefOpt = 0,
+    kComputationTreeOpt,
+    kOneHoleBranchesOpt,
+    kReplaceIncDecWithIncOpt,
+    kAndCmpBranchesToTbzOpt,
+    kComplexExtendWordLslOpt,
+    kPeepholeOptsNum
+  };
 };
 } /* namespace maplebe */
 #endif /* MAPLEBE_INCLUDE_CG_AARCH64_AARCH64_PEEP_H */

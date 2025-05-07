@@ -23,68 +23,121 @@
 namespace panda::ecmascript {
 class ICRuntimeStub {
 public:
-    static inline JSTaggedValue LoadGlobalICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                                   JSTaggedValue globalValue, JSTaggedValue key, uint32_t slotId,
-                                                   bool tryLoad);
-    static inline JSTaggedValue StoreGlobalICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                                    JSTaggedValue globalValue, JSTaggedValue key,
-                                                    JSTaggedValue value, uint32_t slotId, bool tryStore);
-    static inline JSTaggedValue LoadICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                             JSTaggedValue receiver, JSTaggedValue key, uint32_t slotId);
-    static inline JSTaggedValue TryLoadICByName(JSThread *thread, JSTaggedValue receiver,
-                                                JSTaggedValue firstValue, JSTaggedValue secondValue);
-    static inline JSTaggedValue TryStoreICByName(JSThread *thread, JSTaggedValue receiver,
-                                                 JSTaggedValue firstValue, JSTaggedValue secondValue,
-                                                 JSTaggedValue value);
-    static inline JSTaggedValue StoreICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                              JSTaggedValue receiver, JSTaggedValue key,
-                                              JSTaggedValue value, uint32_t slotId);
-    static inline JSTaggedValue CheckPolyHClass(JSTaggedValue cachedValue, JSHClass* hclass);
-    static inline JSTaggedValue LoadICWithHandler(JSThread *thread, JSTaggedValue receiver, JSTaggedValue holder,
+  static inline JSTaggedValue
+  LoadGlobalICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
+                     JSTaggedValue globalValue, JSTaggedValue key,
+                     uint32_t slotId, bool tryLoad);
+  static inline JSTaggedValue
+  StoreGlobalICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
+                      JSTaggedValue globalValue, JSTaggedValue key,
+                      JSTaggedValue value, uint32_t slotId, bool tryStore);
+  static inline JSTaggedValue LoadICByName(JSThread *thread,
+                                           ProfileTypeInfo *profileTypeInfo,
+                                           JSTaggedValue receiver,
+                                           JSTaggedValue key, uint32_t slotId);
+  static inline JSTaggedValue TryLoadICByName(JSThread *thread,
+                                              JSTaggedValue receiver,
+                                              JSTaggedValue firstValue,
+                                              JSTaggedValue secondValue);
+  static inline JSTaggedValue TryStoreICByName(JSThread *thread,
+                                               JSTaggedValue receiver,
+                                               JSTaggedValue firstValue,
+                                               JSTaggedValue secondValue,
+                                               JSTaggedValue value);
+  static inline JSTaggedValue
+  StoreICByName(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
+                JSTaggedValue receiver, JSTaggedValue key, JSTaggedValue value,
+                uint32_t slotId);
+  static inline JSTaggedValue CheckPolyHClass(JSTaggedValue cachedValue,
+                                              JSHClass *hclass);
+  static inline JSTaggedValue LoadICWithHandler(JSThread *thread,
+                                                JSTaggedValue receiver,
+                                                JSTaggedValue holder,
+                                                JSTaggedValue handler);
+  static inline JSTaggedValue LoadICWithElementHandler(JSThread *thread,
+                                                       JSTaggedValue receiver,
+                                                       JSTaggedValue handler,
+                                                       JSTaggedValue key);
+  static inline JSTaggedValue StoreICWithHandler(JSThread *thread,
+                                                 JSTaggedValue receiver,
+                                                 JSTaggedValue holder,
+                                                 JSTaggedValue value,
+                                                 JSTaggedValue handler);
+  static inline void StoreWithTransition(JSThread *thread, JSObject *receiver,
+                                         JSTaggedValue value,
+                                         JSTaggedValue handler,
+                                         bool withPrototype = false);
+  static inline JSTaggedValue StoreTransWithProto(JSThread *thread,
+                                                  JSObject *receiver,
+                                                  JSTaggedValue value,
                                                   JSTaggedValue handler);
-    static inline JSTaggedValue LoadICWithElementHandler(JSThread *thread, JSTaggedValue receiver,
-                                                         JSTaggedValue handler, JSTaggedValue key);
-    static inline JSTaggedValue StoreICWithHandler(JSThread *thread, JSTaggedValue receiver, JSTaggedValue holder,
-                                                   JSTaggedValue value, JSTaggedValue handler);
-    static inline void StoreWithTransition(JSThread *thread, JSObject *receiver, JSTaggedValue value,
-                                           JSTaggedValue handler, bool withPrototype = false);
-    static inline JSTaggedValue StoreTransWithProto(JSThread *thread, JSObject *receiver,
-                                                    JSTaggedValue value, JSTaggedValue handler);
-    static inline JSTaggedValue StoreWithTS(JSThread *thread, JSTaggedValue receiver,
-                                            JSTaggedValue value, JSTaggedValue handler);
-    static inline JSTaggedValue StorePrototype(JSThread *thread, JSTaggedValue receiver,
-                                               JSTaggedValue value, JSTaggedValue handler);
-    static inline JSTaggedValue LoadFromField(JSObject *receiver, uint64_t handlerInfo);
-    static inline void StoreField(JSThread *thread, JSObject *receiver, JSTaggedValue value, uint64_t handler);
-    static inline JSTaggedValue LoadGlobal(JSTaggedValue handler);
-    static inline JSTaggedValue StoreGlobal(JSThread *thread, JSTaggedValue value, JSTaggedValue handler);
-    static inline JSTaggedValue LoadPrototype(JSThread *thread, JSTaggedValue receiver, JSTaggedValue handler);
+  static inline JSTaggedValue StoreWithTS(JSThread *thread,
+                                          JSTaggedValue receiver,
+                                          JSTaggedValue value,
+                                          JSTaggedValue handler);
+  static inline JSTaggedValue StorePrototype(JSThread *thread,
+                                             JSTaggedValue receiver,
+                                             JSTaggedValue value,
+                                             JSTaggedValue handler);
+  static inline JSTaggedValue LoadFromField(JSObject *receiver,
+                                            uint64_t handlerInfo);
+  static inline void StoreField(JSThread *thread, JSObject *receiver,
+                                JSTaggedValue value, uint64_t handler);
+  static inline JSTaggedValue LoadGlobal(JSTaggedValue handler);
+  static inline JSTaggedValue StoreGlobal(JSThread *thread, JSTaggedValue value,
+                                          JSTaggedValue handler);
+  static inline JSTaggedValue LoadPrototype(JSThread *thread,
+                                            JSTaggedValue receiver,
+                                            JSTaggedValue handler);
 
-    static inline JSTaggedValue TryLoadICByValue(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key,
-                                                 JSTaggedValue firstValue, JSTaggedValue secondValue);
-    static inline JSTaggedValue LoadICByValue(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                              JSTaggedValue receiver, JSTaggedValue key, uint32_t slotId);
-    static inline JSTaggedValue TryStoreICByValue(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key,
-                                                  JSTaggedValue firstValue, JSTaggedValue secondValue,
-                                                  JSTaggedValue value);
-    static inline JSTaggedValue StoreICByValue(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-                                               JSTaggedValue receiver, JSTaggedValue key, JSTaggedValue value,
-                                               uint32_t slotId);
-    static inline JSTaggedValue LoadElement(JSObject *receiver, JSTaggedValue key);
-    static inline JSTaggedValue LoadStringElement(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key);
-    static inline JSTaggedValue LoadTypedArrayElement(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key);
-    static inline JSTaggedValue StoreElement(JSThread *thread, JSObject *receiver, JSTaggedValue key,
-                                             JSTaggedValue value, JSTaggedValue handlerInfo);
-    static inline JSTaggedValue StoreTypedArrayElement(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key,
-                                                       JSTaggedValue value);
-    static inline int64_t TryToElementsIndex(JSTaggedValue key);
-    static inline JSTaggedValue LoadMiss(JSThread *thread, ProfileTypeInfo *profileTypeInfo, JSTaggedValue receiver,
-                                         JSTaggedValue key, uint32_t slotId, ICKind kind);
-    static inline JSTaggedValue LoadValueMiss(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
-        JSTaggedValue receiver, JSTaggedValue key, uint32_t slotId, ICKind kind);
-    static inline JSTaggedValue StoreMiss(JSThread *thread, ProfileTypeInfo *profileTypeInfo, JSTaggedValue receiver,
-                                          JSTaggedValue key, JSTaggedValue value, uint32_t slotId, ICKind kind);
+  static inline JSTaggedValue
+  TryLoadICByValue(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key,
+                   JSTaggedValue firstValue, JSTaggedValue secondValue);
+  static inline JSTaggedValue LoadICByValue(JSThread *thread,
+                                            ProfileTypeInfo *profileTypeInfo,
+                                            JSTaggedValue receiver,
+                                            JSTaggedValue key, uint32_t slotId);
+  static inline JSTaggedValue
+  TryStoreICByValue(JSThread *thread, JSTaggedValue receiver, JSTaggedValue key,
+                    JSTaggedValue firstValue, JSTaggedValue secondValue,
+                    JSTaggedValue value);
+  static inline JSTaggedValue
+  StoreICByValue(JSThread *thread, ProfileTypeInfo *profileTypeInfo,
+                 JSTaggedValue receiver, JSTaggedValue key, JSTaggedValue value,
+                 uint32_t slotId);
+  static inline JSTaggedValue LoadElement(JSObject *receiver,
+                                          JSTaggedValue key);
+  static inline JSTaggedValue LoadStringElement(JSThread *thread,
+                                                JSTaggedValue receiver,
+                                                JSTaggedValue key);
+  static inline JSTaggedValue LoadTypedArrayElement(JSThread *thread,
+                                                    JSTaggedValue receiver,
+                                                    JSTaggedValue key);
+  static inline JSTaggedValue StoreElement(JSThread *thread, JSObject *receiver,
+                                           JSTaggedValue key,
+                                           JSTaggedValue value,
+                                           JSTaggedValue handlerInfo);
+  static inline JSTaggedValue StoreTypedArrayElement(JSThread *thread,
+                                                     JSTaggedValue receiver,
+                                                     JSTaggedValue key,
+                                                     JSTaggedValue value);
+  static inline int64_t TryToElementsIndex(JSTaggedValue key);
+  static inline JSTaggedValue LoadMiss(JSThread *thread,
+                                       ProfileTypeInfo *profileTypeInfo,
+                                       JSTaggedValue receiver,
+                                       JSTaggedValue key, uint32_t slotId,
+                                       ICKind kind);
+  static inline JSTaggedValue LoadValueMiss(JSThread *thread,
+                                            ProfileTypeInfo *profileTypeInfo,
+                                            JSTaggedValue receiver,
+                                            JSTaggedValue key, uint32_t slotId,
+                                            ICKind kind);
+  static inline JSTaggedValue StoreMiss(JSThread *thread,
+                                        ProfileTypeInfo *profileTypeInfo,
+                                        JSTaggedValue receiver,
+                                        JSTaggedValue key, JSTaggedValue value,
+                                        uint32_t slotId, ICKind kind);
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_IC_IC_RUNTIME_STUB_H
+#endif // ECMASCRIPT_IC_IC_RUNTIME_STUB_H

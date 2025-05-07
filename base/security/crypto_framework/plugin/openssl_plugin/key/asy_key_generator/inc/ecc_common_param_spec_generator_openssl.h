@@ -25,12 +25,16 @@
 extern "C" {
 #endif
 
-HcfResult HcfECCCommonParamSpecCreate(HcfAsyKeyGenParams *params, HcfEccCommParamsSpecSpi **returnCommonParamSpec);
+HcfResult
+HcfECCCommonParamSpecCreate(HcfAsyKeyGenParams *params,
+                            HcfEccCommParamsSpecSpi **returnCommonParamSpec);
 
-HcfResult HcfEngineConvertPoint(const int32_t curveNameValue, HcfBlob *pointBlob, HcfPoint *returnPoint);
+HcfResult HcfEngineConvertPoint(const int32_t curveNameValue,
+                                HcfBlob *pointBlob, HcfPoint *returnPoint);
 
-HcfResult HcfEngineGetEncodedPoint(const int32_t curveNameValue, HcfPoint *point,
-                                   const int32_t formatValue, HcfBlob *returnBlob);
+HcfResult HcfEngineGetEncodedPoint(const int32_t curveNameValue,
+                                   HcfPoint *point, const int32_t formatValue,
+                                   HcfBlob *returnBlob);
 
 #ifdef __cplusplus
 }

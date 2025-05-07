@@ -57,90 +57,90 @@ DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
 RelationalStoreDelegate *g_delegate = nullptr;
 IRelationalStore *g_store = nullptr;
 
-void InitStoreProp(const std::string &storePath, const std::string &appId, const std::string &userId,
-    RelationalDBProperties &properties)
-{
-    properties.SetStringProp(RelationalDBProperties::DATA_DIR, storePath);
-    properties.SetStringProp(RelationalDBProperties::APP_ID, appId);
-    properties.SetStringProp(RelationalDBProperties::USER_ID, userId);
-    properties.SetStringProp(RelationalDBProperties::STORE_ID, g_storeID);
-    std::string identifier = userId + "-" + appId + "-" + g_storeID;
-    std::string hashIdentifier = DBCommon::TransferHashString(identifier);
-    properties.SetStringProp(RelationalDBProperties::IDENTIFIER_DATA, hashIdentifier);
+void InitStoreProp(const std::string &storePath, const std::string &appId,
+                   const std::string &userId,
+                   RelationalDBProperties &properties) {
+  properties.SetStringProp(RelationalDBProperties::DATA_DIR, storePath);
+  properties.SetStringProp(RelationalDBProperties::APP_ID, appId);
+  properties.SetStringProp(RelationalDBProperties::USER_ID, userId);
+  properties.SetStringProp(RelationalDBProperties::STORE_ID, g_storeID);
+  std::string identifier = userId + "-" + appId + "-" + g_storeID;
+  std::string hashIdentifier = DBCommon::TransferHashString(identifier);
+  properties.SetStringProp(RelationalDBProperties::IDENTIFIER_DATA,
+                           hashIdentifier);
 }
 
-const RelationalSyncAbleStorage *GetRelationalStore()
-{
-    RelationalDBProperties properties;
-    InitStoreProp(g_storePath, APP_ID, USER_ID, properties);
-    int errCode = E_OK;
-    g_store = RelationalStoreInstance::GetDataBase(properties, errCode);
-    if (g_store == nullptr) {
-        LOGE("Get db failed:%d", errCode);
-        return nullptr;
+const RelationalSyncAbleStorage *GetRelationalStore() {
+  RelationalDBProperties properties;
+  InitStoreProp(g_storePath, APP_ID, USER_ID, properties);
+  int errCode = E_OK;
+  g_store = RelationalStoreInstance::GetDataBase(properties, errCode);
+  if (g_store == nullptr) {
+    LOGE("Get db failed:%d", errCode);
+    return nullptr;
+  }
+  return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+}
+
+void ExecSqlAndAssertOK(sqlite3 *db, const std::string &sql) {
+  ASSERT_EQ(sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr),
+            SQLITE_OK);
+}
+
+void FreeEntires(std::vector<SingleVerKvEntry *> &entries) {
+  for (auto *&it : entries) {
+    if (it != nullptr) {
+      delete it;
+      it = nullptr;
     }
-    return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+  }
 }
-
-void ExecSqlAndAssertOK(sqlite3 *db, const std::string &sql)
-{
-    ASSERT_EQ(sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr), SQLITE_OK);
-}
-
-void FreeEntires(std::vector<SingleVerKvEntry *> &entries)
-{
-    for (auto *&it : entries) {
-        if (it != nullptr) {
-            delete it;
-            it = nullptr;
-        }
-    }
-}
-}
+} // namespace
 
 class DistributedDBRelationalEncryptedDbTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void DistributedDBRelationalEncryptedDbTest::SetUpTestCase(void)
-{
-    DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-    g_storePath = g_testDir + "/getDataTest.db";
-    LOGI("The test db is:%s", g_testDir.c_str());
+void DistributedDBRelationalEncryptedDbTest::SetUpTestCase(void) {
+  DistributedDBToolsUnitTest::TestDirInit(g_testDir);
+  g_storePath = g_testDir + "/getDataTest.db";
+  LOGI("The test db is:%s", g_testDir.c_str());
 
-    auto communicator = new (std::nothrow) VirtualCommunicatorAggregator();
-    ASSERT_TRUE(communicator != nullptr);
-    RuntimeContext::GetInstance()->SetCommunicatorAggregator(communicator);
+  auto communicator = new (std::nothrow) VirtualCommunicatorAggregator();
+  ASSERT_TRUE(communicator != nullptr);
+  RuntimeContext::GetInstance()->SetCommunicatorAggregator(communicator);
 
-    g_correctPasswd.SetValue(reinterpret_cast<const uint8_t *>(CORRECT_KEY.data()), CORRECT_KEY.size());
-    g_rekeyPasswd.SetValue(reinterpret_cast<const uint8_t *>(REKEY_KEY.data()), REKEY_KEY.size());
-    g_incorrectPasswd.SetValue(reinterpret_cast<const uint8_t *>(INCORRECT_KEY.data()), INCORRECT_KEY.size());
+  g_correctPasswd.SetValue(
+      reinterpret_cast<const uint8_t *>(CORRECT_KEY.data()),
+      CORRECT_KEY.size());
+  g_rekeyPasswd.SetValue(reinterpret_cast<const uint8_t *>(REKEY_KEY.data()),
+                         REKEY_KEY.size());
+  g_incorrectPasswd.SetValue(
+      reinterpret_cast<const uint8_t *>(INCORRECT_KEY.data()),
+      INCORRECT_KEY.size());
 }
 
-void DistributedDBRelationalEncryptedDbTest::TearDownTestCase(void)
-{
-    RuntimeContext::GetInstance()->SetCommunicatorAggregator(nullptr);
+void DistributedDBRelationalEncryptedDbTest::TearDownTestCase(void) {
+  RuntimeContext::GetInstance()->SetCommunicatorAggregator(nullptr);
 }
 
-void DistributedDBRelationalEncryptedDbTest::SetUp(void)
-{
-    DistributedDBToolsUnitTest::PrintTestCaseInfo();
+void DistributedDBRelationalEncryptedDbTest::SetUp(void) {
+  DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBRelationalEncryptedDbTest::TearDown(void)
-{
-    if (g_delegate != nullptr) {
-        EXPECT_EQ(g_mgr.CloseStore(g_delegate), DBStatus::OK);
-        g_delegate = nullptr;
-    }
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
-        LOGE("rm test db files error.");
-    }
-    return;
+void DistributedDBRelationalEncryptedDbTest::TearDown(void) {
+  if (g_delegate != nullptr) {
+    EXPECT_EQ(g_mgr.CloseStore(g_delegate), DBStatus::OK);
+    g_delegate = nullptr;
+  }
+  if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
+    LOGE("rm test db files error.");
+  }
+  return;
 }
 
 /**
@@ -150,31 +150,37 @@ void DistributedDBRelationalEncryptedDbTest::TearDown(void)
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithoutPasswdInCollMode_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithoutPasswdInCollMode_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
-     */
-    RelationalStoreDelegate::Option option { nullptr };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate), DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    EXPECT_EQ(g_delegate, nullptr);
-    sqlite3_close(db);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
+   */
+  RelationalStoreDelegate::Option option{nullptr};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  EXPECT_EQ(g_delegate, nullptr);
+  sqlite3_close(db);
 }
 
 /**
@@ -184,31 +190,37 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithoutPasswdInC
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithoutPasswdInSplitMode_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithoutPasswdInSplitMode_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
-     */
-    RelationalStoreDelegate::Option option { nullptr };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate), DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    EXPECT_EQ(g_delegate, nullptr);
-    sqlite3_close(db);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
+   */
+  RelationalStoreDelegate::Option option{nullptr};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  EXPECT_EQ(g_delegate, nullptr);
+  sqlite3_close(db);
 }
 
 /**
@@ -218,55 +230,66 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithoutPasswdInS
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithPasswdInSplitMode_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithPasswdInSplitMode_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Succeed, return OK.
-     */
-    RelationalStoreDelegate::Option option {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
-    ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Succeed, return OK.
+   */
+  RelationalStoreDelegate::Option option{
+      nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
+  ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    /**
-     * @tc.steps: step3. Insert several data.
-     * @tc.expected: Succeed, return OK.
-     */
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(1, 1);");
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(2, 2);");
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(3, 3);");
+  /**
+   * @tc.steps: step3. Insert several data.
+   * @tc.expected: Succeed, return OK.
+   */
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(1, 1);");
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(2, 2);");
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(3, 3);");
 
-    /**
-     * @tc.steps: step4. Get sync data.
-     * @tc.expected: Succeed, get 3 data.
-     */
-    auto store = GetRelationalStore();
-    ASSERT_NE(store, nullptr);
-    ContinueToken token = nullptr;
-    QueryObject query(Query::Select(g_tableName));
-    std::vector<SingleVerKvEntry *> entries;
-    EXPECT_EQ(store->GetSyncData(query, SyncTimeRange {}, DataSizeSpecInfo {}, token, entries), E_OK);
-    EXPECT_EQ(entries.size(), 3u);
-    FreeEntires(entries);
-    sqlite3_close(db);
-    RefObject::DecObjRef(g_store);
+  /**
+   * @tc.steps: step4. Get sync data.
+   * @tc.expected: Succeed, get 3 data.
+   */
+  auto store = GetRelationalStore();
+  ASSERT_NE(store, nullptr);
+  ContinueToken token = nullptr;
+  QueryObject query(Query::Select(g_tableName));
+  std::vector<SingleVerKvEntry *> entries;
+  EXPECT_EQ(store->GetSyncData(query, SyncTimeRange{}, DataSizeSpecInfo{},
+                               token, entries),
+            E_OK);
+  EXPECT_EQ(entries.size(), 3u);
+  FreeEntires(entries);
+  sqlite3_close(db);
+  RefObject::DecObjRef(g_store);
 }
 
 /**
@@ -276,41 +299,49 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithPasswdInSpli
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithInvalidParameters_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithInvalidParameters_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store with invalid password.
-     * @tc.expected: Failed, return INVALID_ARGS.
-     */
-    RelationalStoreDelegate::Option option1 {
-        nullptr, false, true, CipherType::DEFAULT, CipherPassword {}, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate), DBStatus::INVALID_ARGS);
-    ASSERT_EQ(g_delegate, nullptr);
+  /**
+   * @tc.steps: step2. Open store with invalid password.
+   * @tc.expected: Failed, return INVALID_ARGS.
+   */
+  RelationalStoreDelegate::Option option1{
+      nullptr,          false,       true, CipherType::DEFAULT,
+      CipherPassword{}, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate),
+            DBStatus::INVALID_ARGS);
+  ASSERT_EQ(g_delegate, nullptr);
 
-    /**
-     * @tc.steps: step3. Open store with invalid password.
-     * @tc.expected: Failed, return INVALID_ARGS.
-     */
-    RelationalStoreDelegate::Option option2 {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, 0u };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option2, g_delegate), DBStatus::INVALID_ARGS);
-    ASSERT_EQ(g_delegate, nullptr);
-    sqlite3_close(db);
+  /**
+   * @tc.steps: step3. Open store with invalid password.
+   * @tc.expected: Failed, return INVALID_ARGS.
+   */
+  RelationalStoreDelegate::Option option2{
+      nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, 0u};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option2, g_delegate),
+            DBStatus::INVALID_ARGS);
+  ASSERT_EQ(g_delegate, nullptr);
+  sqlite3_close(db);
 }
 
 /**
@@ -320,55 +351,67 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithInvalidParam
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithCustomizedIterTimes_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(CUSTOMIZED_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithCustomizedIterTimes_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(CUSTOMIZED_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Succeed, return OK.
-     */
-    RelationalStoreDelegate::Option option1 {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, CUSTOMIZED_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
-    ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Succeed, return OK.
+   */
+  RelationalStoreDelegate::Option option1{
+      nullptr,         false,          true, CipherType::DEFAULT,
+      g_correctPasswd, CUSTOMIZED_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
+  ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    /**
-     * @tc.steps: step3. Insert several data.
-     * @tc.expected: Succeed, return OK.
-     */
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(1, 1);");
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(2, 2);");
-    ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName + " VALUES(3, 3);");
+  /**
+   * @tc.steps: step3. Insert several data.
+   * @tc.expected: Succeed, return OK.
+   */
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(1, 1);");
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(2, 2);");
+  ExecSqlAndAssertOK(db, "INSERT OR REPLACE INTO " + g_tableName +
+                             " VALUES(3, 3);");
 
-    /**
-     * @tc.steps: step4. Get sync data.
-     * @tc.expected: Succeed, get 3 data.
-     */
-    auto store = GetRelationalStore();
-    ASSERT_NE(store, nullptr);
-    ContinueToken token = nullptr;
-    QueryObject query(Query::Select(g_tableName));
-    std::vector<SingleVerKvEntry *> entries;
-    EXPECT_EQ(store->GetSyncData(query, SyncTimeRange {}, DataSizeSpecInfo {}, token, entries), E_OK);
-    EXPECT_EQ(entries.size(), 3u);
-    FreeEntires(entries);
-    sqlite3_close(db);
-    RefObject::DecObjRef(g_store);
+  /**
+   * @tc.steps: step4. Get sync data.
+   * @tc.expected: Succeed, get 3 data.
+   */
+  auto store = GetRelationalStore();
+  ASSERT_NE(store, nullptr);
+  ContinueToken token = nullptr;
+  QueryObject query(Query::Select(g_tableName));
+  std::vector<SingleVerKvEntry *> entries;
+  EXPECT_EQ(store->GetSyncData(query, SyncTimeRange{}, DataSizeSpecInfo{},
+                               token, entries),
+            E_OK);
+  EXPECT_EQ(entries.size(), 3u);
+  FreeEntires(entries);
+  sqlite3_close(db);
+  RefObject::DecObjRef(g_store);
 }
 
 /**
@@ -378,73 +421,85 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithCustomizedIt
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, RekeyAfterOpenStore_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(CUSTOMIZED_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest, RekeyAfterOpenStore_001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(CUSTOMIZED_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Succeed, return OK.
-     */
-    RelationalStoreDelegate::Option option1 {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, CUSTOMIZED_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
-    ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Succeed, return OK.
+   */
+  RelationalStoreDelegate::Option option1{
+      nullptr,         false,          true, CipherType::DEFAULT,
+      g_correctPasswd, CUSTOMIZED_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
+  ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    std::thread t1([db] {
-        std::string sql = "PARGMA rekey=" + REKEY_KEY;
-        EXPECT_EQ(sqlite3_rekey(db, REKEY_KEY.data(), REKEY_KEY.size()), SQLITE_OK);
-    });
-    t1.join();
+  std::thread t1([db] {
+    std::string sql = "PARGMA rekey=" + REKEY_KEY;
+    EXPECT_EQ(sqlite3_rekey(db, REKEY_KEY.data(), REKEY_KEY.size()), SQLITE_OK);
+  });
+  t1.join();
 
-    /**
-     * @tc.steps: step3. Get sync data.
-     * @tc.expected: Failed.
-     */
-    auto store = GetRelationalStore();
-    ASSERT_NE(store, nullptr);
-    ContinueToken token = nullptr;
-    QueryObject query(Query::Select(g_tableName));
-    std::vector<SingleVerKvEntry *> entries;
-    EXPECT_NE(store->GetSyncData(query, SyncTimeRange {}, DataSizeSpecInfo {}, token, entries), E_OK);
+  /**
+   * @tc.steps: step3. Get sync data.
+   * @tc.expected: Failed.
+   */
+  auto store = GetRelationalStore();
+  ASSERT_NE(store, nullptr);
+  ContinueToken token = nullptr;
+  QueryObject query(Query::Select(g_tableName));
+  std::vector<SingleVerKvEntry *> entries;
+  EXPECT_NE(store->GetSyncData(query, SyncTimeRange{}, DataSizeSpecInfo{},
+                               token, entries),
+            E_OK);
 
-    RefObject::DecObjRef(g_store);
-    g_mgr.CloseStore(g_delegate);
-    g_delegate = nullptr;
+  RefObject::DecObjRef(g_store);
+  g_mgr.CloseStore(g_delegate);
+  g_delegate = nullptr;
 
-    /**
-     * @tc.steps: step4. Open store with new key.
-     * @tc.expected: Succeed.
-     */
-    option1.passwd = g_rekeyPasswd;
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
-    ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
+  /**
+   * @tc.steps: step4. Open store with new key.
+   * @tc.expected: Succeed.
+   */
+  option1.passwd = g_rekeyPasswd;
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option1, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
+  ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    /**
-     * @tc.steps: step5. Get sync data.
-     * @tc.expected: Succeed.
-     */
-    store = GetRelationalStore();
-    ASSERT_NE(store, nullptr);
-    EXPECT_EQ(store->GetSyncData(query, SyncTimeRange {}, DataSizeSpecInfo {}, token, entries), E_OK);
-    FreeEntires(entries);
-    sqlite3_close(db);
-    RefObject::DecObjRef(g_store);
+  /**
+   * @tc.steps: step5. Get sync data.
+   * @tc.expected: Succeed.
+   */
+  store = GetRelationalStore();
+  ASSERT_NE(store, nullptr);
+  EXPECT_EQ(store->GetSyncData(query, SyncTimeRange{}, DataSizeSpecInfo{},
+                               token, entries),
+            E_OK);
+  FreeEntires(entries);
+  sqlite3_close(db);
+  RefObject::DecObjRef(g_store);
 }
 
 /**
@@ -454,57 +509,71 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, RekeyAfterOpenStore_001, TestSi
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithDifferentPasswd_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest,
+         OpenEncryptedDBWithDifferentPasswd_001, TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store.
-     * @tc.expected: Succeed, return OK.
-     */
-    RelationalStoreDelegate::Option option {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
+  /**
+   * @tc.steps: step2. Open store.
+   * @tc.expected: Succeed, return OK.
+   */
+  RelationalStoreDelegate::Option option{
+      nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
 
-    /**
-     * @tc.steps: step3. Open store with different key or iter times.
-     * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
-     */
-    RelationalStoreDelegate *delegate = nullptr;
-    option = { nullptr, false, true, CipherType::DEFAULT, g_incorrectPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate), DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    EXPECT_EQ(delegate, nullptr);
+  /**
+   * @tc.steps: step3. Open store with different key or iter times.
+   * @tc.expected: Failed, return INVALID_PASSWD_OR_CORRUPTED_DB.
+   */
+  RelationalStoreDelegate *delegate = nullptr;
+  option = {nullptr,           false,       true, CipherType::DEFAULT,
+            g_incorrectPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  EXPECT_EQ(delegate, nullptr);
 
-    option = { nullptr, false, true, CipherType::DEFAULT, g_incorrectPasswd, CUSTOMIZED_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate), DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    EXPECT_EQ(delegate, nullptr);
+  option = {nullptr,           false,          true, CipherType::DEFAULT,
+            g_incorrectPasswd, CUSTOMIZED_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  EXPECT_EQ(delegate, nullptr);
 
-    option = { nullptr, false, false, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate), DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    EXPECT_EQ(delegate, nullptr);
+  option = {nullptr,         false,       false, CipherType::DEFAULT,
+            g_correctPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  EXPECT_EQ(delegate, nullptr);
 
-    /**
-     * @tc.steps: step4. Open store with different cipher.
-     * @tc.expected: Succeed, return OK.
-     */
-    option = { nullptr, false, true, CipherType::AES_256_GCM, g_correctPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate), DBStatus::OK);
-    EXPECT_NE(delegate, nullptr);
+  /**
+   * @tc.steps: step4. Open store with different cipher.
+   * @tc.expected: Succeed, return OK.
+   */
+  option = {nullptr,         false,       true, CipherType::AES_256_GCM,
+            g_correctPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, delegate),
+            DBStatus::OK);
+  EXPECT_NE(delegate, nullptr);
 
-    EXPECT_EQ(g_mgr.CloseStore(delegate), DBStatus::OK);
-    sqlite3_close(db);
+  EXPECT_EQ(g_mgr.CloseStore(delegate), DBStatus::OK);
+  sqlite3_close(db);
 }
 
 /**
@@ -514,58 +583,66 @@ HWTEST_F(DistributedDBRelationalEncryptedDbTest, OpenEncryptedDBWithDifferentPas
  * @tc.require: AR000H68LL
  * @tc.author: lidongwei
  */
-HWTEST_F(DistributedDBRelationalEncryptedDbTest, RemoteQueryForEncryptedDb_001, TestSize.Level1)
-{
-    /**
-     * @tc.steps: step1. Create an encrypted db.
-     * @tc.expected: Succeed.
-     */
-    sqlite3 *db = nullptr;
-    ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    string sql =
-        "PRAGMA key='" + CORRECT_KEY + "';"
-        "PRAGMA codec_kdf_iter=" + std::to_string(DEFAULT_ITER) + ";"
-        "PRAGMA codec_hmac_algo=SHA256;"
-        "PRAGMA codec_rekey_hmac_algo=SHA256;"
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    ExecSqlAndAssertOK(db, sql);
+HWTEST_F(DistributedDBRelationalEncryptedDbTest, RemoteQueryForEncryptedDb_001,
+         TestSize.Level1) {
+  /**
+   * @tc.steps: step1. Create an encrypted db.
+   * @tc.expected: Succeed.
+   */
+  sqlite3 *db = nullptr;
+  ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
+  string sql =
+      "PRAGMA key='" + CORRECT_KEY +
+      "';"
+      "PRAGMA codec_kdf_iter=" +
+      std::to_string(DEFAULT_ITER) +
+      ";"
+      "PRAGMA codec_hmac_algo=SHA256;"
+      "PRAGMA codec_rekey_hmac_algo=SHA256;"
+      "PRAGMA journal_mode=WAL;"
+      "CREATE TABLE " +
+      g_tableName +
+      "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+  ExecSqlAndAssertOK(db, sql);
 
-    /**
-     * @tc.steps: step2. Open store and create distributed table.
-     * @tc.expected: Succeed, return OK.
-     */
-    RelationalStoreDelegate::Option option {
-        nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER };
-    EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate), DBStatus::OK);
-    ASSERT_NE(g_delegate, nullptr);
-    ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
+  /**
+   * @tc.steps: step2. Open store and create distributed table.
+   * @tc.expected: Succeed, return OK.
+   */
+  RelationalStoreDelegate::Option option{
+      nullptr, false, true, CipherType::DEFAULT, g_correctPasswd, DEFAULT_ITER};
+  EXPECT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, option, g_delegate),
+            DBStatus::OK);
+  ASSERT_NE(g_delegate, nullptr);
+  ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    /**
-     * @tc.steps: step3. Remote query.
-     * @tc.expected: Return not INVALID_PASSWD_OR_CORRUPTED_DB.
-     */
-    int invalidTime = 1000; // 1000 for test.
-    std::shared_ptr<ResultSet> result = nullptr;
-    EXPECT_NE(g_delegate->RemoteQuery("deviceA", RemoteCondition {}, invalidTime, result),
-        DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  /**
+   * @tc.steps: step3. Remote query.
+   * @tc.expected: Return not INVALID_PASSWD_OR_CORRUPTED_DB.
+   */
+  int invalidTime = 1000; // 1000 for test.
+  std::shared_ptr<ResultSet> result = nullptr;
+  EXPECT_NE(g_delegate->RemoteQuery("deviceA", RemoteCondition{}, invalidTime,
+                                    result),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
 
-    /**
-     * @tc.steps: step4. Rekey.
-     */
-    std::thread t1([db] {
-        std::string sql = "PARGMA rekey=" + REKEY_KEY;
-        EXPECT_EQ(sqlite3_rekey(db, REKEY_KEY.data(), REKEY_KEY.size()), SQLITE_OK);
-    });
-    t1.join();
+  /**
+   * @tc.steps: step4. Rekey.
+   */
+  std::thread t1([db] {
+    std::string sql = "PARGMA rekey=" + REKEY_KEY;
+    EXPECT_EQ(sqlite3_rekey(db, REKEY_KEY.data(), REKEY_KEY.size()), SQLITE_OK);
+  });
+  t1.join();
 
-    /**
-     * @tc.steps: step5. Remote query.
-     * @tc.expected: Return INVALID_PASSWD_OR_CORRUPTED_DB.
-     */
-    EXPECT_EQ(g_delegate->RemoteQuery("deviceA", RemoteCondition {}, invalidTime, result),
-        DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
-    sqlite3_close(db);
+  /**
+   * @tc.steps: step5. Remote query.
+   * @tc.expected: Return INVALID_PASSWD_OR_CORRUPTED_DB.
+   */
+  EXPECT_EQ(g_delegate->RemoteQuery("deviceA", RemoteCondition{}, invalidTime,
+                                    result),
+            DBStatus::INVALID_PASSWD_OR_CORRUPTED_DB);
+  sqlite3_close(db);
 }
-#endif  // RELATIONAL_STORE
-#endif  // OMIT_ENCRYPT
+#endif // RELATIONAL_STORE
+#endif // OMIT_ENCRYPT

@@ -22,14 +22,13 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace OHOS::ArkCompiler {
-ScreenStatusSubscriber::ScreenStatusSubscriber(const EventFwk::CommonEventSubscribeInfo &subscribeInfo)
-    : EventFwk::CommonEventSubscriber(subscribeInfo)
-{
-}
+ScreenStatusSubscriber::ScreenStatusSubscriber(
+    const EventFwk::CommonEventSubscribeInfo &subscribeInfo)
+    : EventFwk::CommonEventSubscriber(subscribeInfo) {}
 
-void ScreenStatusSubscriber::OnReceiveEvent(const EventFwk::CommonEventData &data)
-{
-    LOG_SA(INFO) << "ScreenStatusSubscriber::OnReceiveEvent";
-    AotCompilerImpl::GetInstance().HandleScreenOn();
+void ScreenStatusSubscriber::OnReceiveEvent(
+    const EventFwk::CommonEventData &data) {
+  LOG_SA(INFO) << "ScreenStatusSubscriber::OnReceiveEvent";
+  AotCompilerImpl::GetInstance().HandleScreenOn();
 }
-}  // namespace OHOS::ArkCompiler
+} // namespace OHOS::ArkCompiler

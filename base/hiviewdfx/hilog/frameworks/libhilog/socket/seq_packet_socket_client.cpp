@@ -22,26 +22,24 @@
 namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
-SeqPacketSocketResult SeqPacketSocketClient::Init()
-{
-    int res = Create();
-    if (res < 0) {
-        cout << "socket creation result : " << res << std::endl;
-        return SeqPacketSocketResult::CREATE_SOCKET_FAILED;
-    }
+SeqPacketSocketResult SeqPacketSocketClient::Init() {
+  int res = Create();
+  if (res < 0) {
+    cout << "socket creation result : " << res << std::endl;
+    return SeqPacketSocketResult::CREATE_SOCKET_FAILED;
+  }
 
-    res = Connect();
-    if (res == -1) {
-        cout << "socket connect result : " << res << std::endl;
-        return SeqPacketSocketResult::CONNECT_FAILED;
-    }
+  res = Connect();
+  if (res == -1) {
+    cout << "socket connect result : " << res << std::endl;
+    return SeqPacketSocketResult::CONNECT_FAILED;
+  }
 
-    return SeqPacketSocketResult::CREATE_AND_CONNECTED;
+  return SeqPacketSocketResult::CREATE_AND_CONNECTED;
 }
 
-int SeqPacketSocketClient::RecvMsg(char *buffer, unsigned int len)
-{
-    return Recv(buffer, len, 0);
+int SeqPacketSocketClient::RecvMsg(char *buffer, unsigned int len) {
+  return Recv(buffer, len, 0);
 }
 } // namespace HiviewDFX
 } // namespace OHOS

@@ -25,17 +25,19 @@ class PandaGen;
 
 class VirtualLoadVar {
 public:
-    VirtualLoadVar() = delete;
+  VirtualLoadVar() = delete;
 
-    static void Expand(PandaGen *pg, const ir::AstNode *node, const binder::ScopeFindResult &result);
+  static void Expand(PandaGen *pg, const ir::AstNode *node,
+                     const binder::ScopeFindResult &result);
 };
 
 class VirtualStoreVar {
 public:
-    VirtualStoreVar() = delete;
+  VirtualStoreVar() = delete;
 
-    static void Expand(PandaGen *pg, const ir::AstNode *node, const binder::ScopeFindResult &result, bool isDecl);
+  static void Expand(PandaGen *pg, const ir::AstNode *node,
+                     const binder::ScopeFindResult &result, bool isDecl);
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

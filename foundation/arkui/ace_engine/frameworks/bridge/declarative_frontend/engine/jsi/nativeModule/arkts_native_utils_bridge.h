@@ -147,7 +147,6 @@ private:
     T value_;
 };
 
-
 template<typename T>
 class JSFuncObjRef {
 public:

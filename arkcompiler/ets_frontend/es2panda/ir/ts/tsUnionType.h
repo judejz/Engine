@@ -20,37 +20,33 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSUnionType : public TypeNode {
 public:
-    explicit TSUnionType(ArenaVector<Expression *> &&types)
-        : TypeNode(AstNodeType::TS_UNION_TYPE), types_(std::move(types))
-    {
-    }
+  explicit TSUnionType(ArenaVector<Expression *> &&types)
+      : TypeNode(AstNodeType::TS_UNION_TYPE), types_(std::move(types)) {}
 
-    const ArenaVector<Expression *> &Types() const
-    {
-        return types_;
-    }
+  const ArenaVector<Expression *> &Types() const { return types_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    checker::Type *GetType(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  checker::Type *GetType(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    ArenaVector<Expression *> types_;
+  ArenaVector<Expression *> types_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

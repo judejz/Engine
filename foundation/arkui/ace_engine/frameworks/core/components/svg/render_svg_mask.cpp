@@ -21,7 +21,7 @@
 
 namespace OHOS::Ace {
 
-void RenderSvgMask::Update(const RefPtr<Component> &component)
+void RenderSvgMask::Update(const RefPtr<Component>& component)
 {
     const RefPtr<SvgMaskComponent> maskComponent = AceType::DynamicCast<SvgMaskComponent>(component);
     if (!maskComponent) {
@@ -59,7 +59,7 @@ double RenderSvgMask::ParseUnitsAttr(const Dimension& attr, double value)
     return attr.Value();
 }
 
-void RenderSvgMask::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgMask::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgMaskComponent> maskComponent = AceType::DynamicCast<SvgMaskComponent>(component);
     if (!maskComponent) {

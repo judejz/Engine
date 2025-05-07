@@ -16,9 +16,9 @@
 #ifndef WEB_ERRORS_FFI_H
 #define WEB_ERRORS_FFI_H
 
-#include "errors.h"
-
 #include <string>
+
+#include "errors.h"
 
 namespace OHOS {
 namespace NWebError {
@@ -48,6 +48,6 @@ constexpr ErrCode RESOURCE_HANDLER_INVALID = 17100021;
 constexpr ErrCode HTTP_BODY_STREAN_INIT_FAILED = 17100022;
 
 std::string GetErrMsgByErrCode(ErrCode code);
-}
-}
+} // namespace NWebError
+} // namespace OHOS
 #endif

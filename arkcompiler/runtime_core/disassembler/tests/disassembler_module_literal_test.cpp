@@ -42,18 +42,17 @@ public:
 };
 
 /**
-* @tc.name: disassembler_module_literal_test_001
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_001
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_001, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-regular-import.abc";
     std::vector<std::string> expected_module_literals = {
         "\tMODULE_REQUEST_ARRAY: {\n\t\t0 : ./module-export-file.js,\n\t}",
-        "\tModuleTag: REGULAR_IMPORT, local_name: a, import_name: a, module_request: ./module-export-file.js"
-    };
+        "\tModuleTag: REGULAR_IMPORT, local_name: a, import_name: a, module_request: ./module-export-file.js"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
@@ -62,18 +61,17 @@ HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_001, Te
 }
 
 /**
-* @tc.name: disassembler_module_literal_test_002
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_002
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_002, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-namespace-import.abc";
     std::vector<std::string> expected_module_literals = {
         "\tMODULE_REQUEST_ARRAY: {\n\t\t0 : ./module-export-file.js,\n\t}",
-        "\tModuleTag: NAMESPACE_IMPORT, local_name: ns, module_request: ./module-export-file.js"
-    };
+        "\tModuleTag: NAMESPACE_IMPORT, local_name: ns, module_request: ./module-export-file.js"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
@@ -82,18 +80,16 @@ HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_002, Te
 }
 
 /**
-* @tc.name: disassembler_module_literal_test_003
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_003
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_003, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-local-export.abc";
-    std::vector<std::string> expected_module_literals = {
-        "\tMODULE_REQUEST_ARRAY: {\n\t}",
-        "\tModuleTag: LOCAL_EXPORT, local_name: c, export_name: c"
-    };
+    std::vector<std::string> expected_module_literals = {"\tMODULE_REQUEST_ARRAY: {\n\t}",
+                                                         "\tModuleTag: LOCAL_EXPORT, local_name: c, export_name: c"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
@@ -102,18 +98,17 @@ HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_003, Te
 }
 
 /**
-* @tc.name: disassembler_module_literal_test_004
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_004
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_004, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-indirect-export.abc";
     std::vector<std::string> expected_module_literals = {
         "\tMODULE_REQUEST_ARRAY: {\n\t\t0 : ./module-import-file.js,\n\t}",
-        "\tModuleTag: INDIRECT_EXPORT, export_name: a, import_name: a, module_request: ./module-import-file.js"
-    };
+        "\tModuleTag: INDIRECT_EXPORT, export_name: a, import_name: a, module_request: ./module-import-file.js"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
@@ -122,18 +117,17 @@ HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_004, Te
 }
 
 /**
-* @tc.name: disassembler_module_literal_test_005
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_005
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_005, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-start-export.abc";
     std::vector<std::string> expected_module_literals = {
         "\tMODULE_REQUEST_ARRAY: {\n\t\t0 : ./module-import-file.js,\n\t}",
-        "\tModuleTag: STAR_EXPORT, module_request: ./module-import-file.js"
-    };
+        "\tModuleTag: STAR_EXPORT, module_request: ./module-import-file.js"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
@@ -142,23 +136,22 @@ HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_005, Te
 }
 
 /**
-* @tc.name: disassembler_module_literal_test_005
-* @tc.desc: get module literal of abc file.
-* @tc.type: FUNC
-* @tc.require: file path and name
-*/
+ * @tc.name: disassembler_module_literal_test_005
+ * @tc.desc: get module literal of abc file.
+ * @tc.type: FUNC
+ * @tc.require: file path and name
+ */
 HWTEST_F(DisassemblerModuleLiteralTest, disassembler_module_literal_test_006, TestSize.Level1)
 {
     const std::string file_name = GRAPH_TEST_ABC_DIR "module-regular-import-local-export.abc";
     std::vector<std::string> expected_module_literals = {
         "\tMODULE_REQUEST_ARRAY: {\n\t\t0 : ./module-indirect-export.js,\n\t}",
         "\tModuleTag: REGULAR_IMPORT, local_name: a, import_name: a, module_request: ./module-indirect-export.js",
-        "\tModuleTag: LOCAL_EXPORT, local_name: b, export_name: b"
-    };
+        "\tModuleTag: LOCAL_EXPORT, local_name: b, export_name: b"};
     panda::disasm::Disassembler disasm {};
     disasm.Disassemble(file_name, false, false);
     std::vector<std::string> module_literals = disasm.GetModuleLiterals();
     bool has_module_literal = ValidateModuleLiteral(module_literals, expected_module_literals);
     EXPECT_TRUE(has_module_literal);
 }
-}
+}  // namespace panda::disasm

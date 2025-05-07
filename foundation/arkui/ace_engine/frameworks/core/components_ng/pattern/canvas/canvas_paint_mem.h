@@ -26,14 +26,12 @@
 
 namespace OHOS::Ace::NG {
 
-template <typename T,
-          typename = std::enable_if_t<std::is_trivially_default_constructible<T>::value &&
-                                      std::is_trivially_destructible<T>::value>>
+template<typename T, typename = std::enable_if_t<std::is_trivially_default_constructible<T>::value &&
+                                                 std::is_trivially_destructible<T>::value>>
 class AutoTMalloc {
 public:
     explicit AutoTMalloc(T* ptr = nullptr) : fPtr_(ptr) {}
-    explicit AutoTMalloc(size_t count)
-        : fPtr_(count ? (T*)MallocThrow(count, sizeof(T)) : nullptr) {}
+    explicit AutoTMalloc(size_t count) : fPtr_(count ? (T*)MallocThrow(count, sizeof(T)) : nullptr) {}
 
     AutoTMalloc(AutoTMalloc&&) = default;
     AutoTMalloc& operator=(AutoTMalloc&&) = default;
@@ -47,19 +45,43 @@ public:
         fPtr_.reset(count ? (T*)MallocThrow(count, sizeof(T)) : nullptr);
         return this->get();
     }
-    T* get() const { return fPtr_.get(); }
-    operator T*() { return fPtr_.get(); }
-    operator const T*() const { return fPtr_.get(); }
-    T& operator[](int index) { return fPtr_.get()[index]; }
-    const T& operator[](int index) const { return fPtr_.get()[index]; }
-    const T* data() const { return fPtr_.get(); }
-    T* data() { return fPtr_.get(); }
-    T* release() { return fPtr_.release(); }
+    T* get() const
+    {
+        return fPtr_.get();
+    }
+    operator T*()
+    {
+        return fPtr_.get();
+    }
+    operator const T*() const
+    {
+        return fPtr_.get();
+    }
+    T& operator[](int index)
+    {
+        return fPtr_.get()[index];
+    }
+    const T& operator[](int index) const
+    {
+        return fPtr_.get()[index];
+    }
+    const T* data() const
+    {
+        return fPtr_.get();
+    }
+    T* data()
+    {
+        return fPtr_.get();
+    }
+    T* release()
+    {
+        return fPtr_.release();
+    }
 
 private:
     enum {
-        MALLOC_ZERO_INITIALIZE   = 1 << 0,
-        MALLOC_THROW             = 1 << 1,
+        MALLOC_ZERO_INITIALIZE = 1 << 0,
+        MALLOC_THROW = 1 << 1,
     };
 
     static inline void* ThrowOnFailure(size_t size, void* p)
@@ -85,8 +107,8 @@ private:
 
     static inline uint64_t Mul64(uint64_t x, uint64_t y)
     {
-        if (x <= std::numeric_limits<uint64_t>::max() >> INT32SIZE
-            && y <= std::numeric_limits<uint64_t>::max() >> INT32SIZE) {
+        if (x <= std::numeric_limits<uint64_t>::max() >> INT32SIZE &&
+            y <= std::numeric_limits<uint64_t>::max() >> INT32SIZE) {
             return x * y;
         } else {
             auto hi = [](uint64_t x) { return x >> INT32SIZE; };
@@ -117,29 +139,29 @@ private:
 
     static inline void* MallocThrow(size_t x, size_t y)
     {
-        auto size = sizeof(size_t) == sizeof(uint64_t)? Mul64(x, y): Mul32(x, y);
+        auto size = sizeof(size_t) == sizeof(uint64_t) ? Mul64(x, y) : Mul32(x, y);
         return MallocFlags(size, MALLOC_THROW);
     }
 
-    static inline void* ReallocThrow(void*addr, size_t size)
+    static inline void* ReallocThrow(void* addr, size_t size)
     {
         return nullptr;
     }
 
-    template <typename V, V* P>
+    template<typename V, V* P>
     struct FunctionWrapper {
-        template <typename... Args>
-        auto operator()(Args&&... args) const-> decltype(P(std::forward<Args>(args)...))
+        template<typename... Args>
+        auto operator()(Args&&... args) const -> decltype(P(std::forward<Args>(args)...))
         {
             return P(std::forward<Args>(args)...);
         }
     };
 
-    std::unique_ptr<T, FunctionWrapper<void(void*),  free>> fPtr_;
+    std::unique_ptr<T, FunctionWrapper<void(void*), free>> fPtr_;
     static constexpr uint32_t INT32SIZE = 32;
     static constexpr uint32_t INT32VALUE = 0xFFFFFFFF;
 };
 
-} // namespce OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_CANVAS_PAINT_MEM_H

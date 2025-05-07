@@ -17,8 +17,8 @@
 
 namespace OHOS {
 namespace Rosen {
-void RSNodeCommandHelper::AddModifier(RSContext& context, NodeId nodeId,
-    const std::shared_ptr<RSRenderModifier>& modifier)
+void RSNodeCommandHelper::AddModifier(
+    RSContext& context, NodeId nodeId, const std::shared_ptr<RSRenderModifier>& modifier)
 {
     auto& nodeMap = context.GetNodeMap();
     auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId);
@@ -63,18 +63,18 @@ void RSNodeCommandHelper::SetNodeName(RSContext& context, NodeId nodeId, std::st
     }
 }
 
-void RSNodeCommandHelper::MarkNodeGroup(RSContext& context, NodeId nodeId, bool isNodeGroup, bool isForced,
-    bool includeProperty)
+void RSNodeCommandHelper::MarkNodeGroup(
+    RSContext& context, NodeId nodeId, bool isNodeGroup, bool isForced, bool includeProperty)
 {
     auto& nodeMap = context.GetNodeMap();
     if (auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId)) {
-        node->MarkNodeGroup(isForced ? RSRenderNode::GROUPED_BY_USER : RSRenderNode::GROUPED_BY_UI, isNodeGroup,
-            includeProperty);
+        node->MarkNodeGroup(
+            isForced ? RSRenderNode::GROUPED_BY_USER : RSRenderNode::GROUPED_BY_UI, isNodeGroup, includeProperty);
     }
 }
 
-void RSNodeCommandHelper::MarkNodeSingleFrameComposer(RSContext& context,
-    NodeId nodeId, bool isNodeSingleFrameComposer, pid_t pid)
+void RSNodeCommandHelper::MarkNodeSingleFrameComposer(
+    RSContext& context, NodeId nodeId, bool isNodeSingleFrameComposer, pid_t pid)
 {
     auto& nodeMap = context.GetNodeMap();
     if (auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId)) {
@@ -83,8 +83,8 @@ void RSNodeCommandHelper::MarkNodeSingleFrameComposer(RSContext& context,
     }
 }
 
-void RSNodeCommandHelper::MarkSuggestOpincNode(RSContext& context, NodeId nodeId,
-    bool isOpincNode, bool isNeedCalculate)
+void RSNodeCommandHelper::MarkSuggestOpincNode(
+    RSContext& context, NodeId nodeId, bool isOpincNode, bool isNeedCalculate)
 {
     auto& nodeMap = context.GetNodeMap();
     if (auto node = nodeMap.GetRenderNode<RSRenderNode>(nodeId)) {

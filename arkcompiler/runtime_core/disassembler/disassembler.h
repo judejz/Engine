@@ -96,8 +96,8 @@ private:
     void CreateAnnotationElement(panda_file::AnnotationDataAccessor &ada, pandasm::Function &method,
                                  const std::string &ann_name, const std::string &ann_elem_name,
                                  const std::string &ann_elem_index);
-    void AddAnnotationElement(pandasm::Function &method, const std::string &annotation_name,
-                              const std::string &key, const uint32_t &value);
+    void AddAnnotationElement(pandasm::Function &method, const std::string &annotation_name, const std::string &key,
+                              const uint32_t &value);
     void GetParams(pandasm::Function *method, const panda_file::File::EntityId &code_id) const;
     IdList GetInstructions(pandasm::Function *method, panda_file::File::EntityId method_id,
                            panda_file::File::EntityId code_id) const;
@@ -151,8 +151,7 @@ private:
     void Serialize(const pandasm::Function::CatchBlock &catch_block, std::ostream &os) const;
     void Serialize(const pandasm::ItemMetadata &meta, const AnnotationList &ann_list, std::ostream &os) const;
     void SerializeLineNumberTable(const panda_file::LineNumberTable &line_number_table, std::ostream &os) const;
-    void SerializeColumnNumberTable(const panda_file::ColumnNumberTable &column_number_table,
-                                    std::ostream &os) const;
+    void SerializeColumnNumberTable(const panda_file::ColumnNumberTable &column_number_table, std::ostream &os) const;
     void SerializeLocalVariableTable(const panda_file::LocalVariableTable &local_variable_table,
                                      const pandasm::Function &method, std::ostream &os) const;
     bool IsModuleLiteralOffset(const panda_file::File::EntityId &id) const;

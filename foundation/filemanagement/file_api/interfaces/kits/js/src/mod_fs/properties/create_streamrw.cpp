@@ -26,44 +26,43 @@ using namespace OHOS::FileManagement::LibN;
 const string READ_STREAM_CLASS = "ReadStream";
 const string WRITE_STREAM_CLASS = "WriteStream";
 
-static napi_value CreateStream(napi_env env, napi_callback_info info, const string &streamName)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
-        HILOGE("Number of arguments unmatched");
-        NError(EINVAL).ThrowErr(env);
-        return nullptr;
-    }
-    size_t argc = funcArg.GetArgc();
-    const char moduleName[] = "@ohos.file.streamrw";
-    napi_value streamrw;
-    napi_load_module(env, moduleName, &streamrw);
-    napi_value constructor = nullptr;
-    napi_get_named_property(env, streamrw, streamName.c_str(), &constructor);
-    napi_value streamObj = nullptr;
-    napi_status status;
-    if (argc == NARG_CNT::ONE) {
-        napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
-        status = napi_new_instance(env, constructor, argc, argv, &streamObj);
-    } else {
-        napi_value argv[NARG_CNT::TWO] = {funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]};
-        status = napi_new_instance(env, constructor, argc, argv, &streamObj);
-    }
-    if (status != napi_ok) {
-        HILOGE("create stream obj fail");
-        return nullptr;
-    }
-    return NVal(env, streamObj).val_;
+static napi_value CreateStream(napi_env env, napi_callback_info info,
+                               const string &streamName) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
+    HILOGE("Number of arguments unmatched");
+    NError(EINVAL).ThrowErr(env);
+    return nullptr;
+  }
+  size_t argc = funcArg.GetArgc();
+  const char moduleName[] = "@ohos.file.streamrw";
+  napi_value streamrw;
+  napi_load_module(env, moduleName, &streamrw);
+  napi_value constructor = nullptr;
+  napi_get_named_property(env, streamrw, streamName.c_str(), &constructor);
+  napi_value streamObj = nullptr;
+  napi_status status;
+  if (argc == NARG_CNT::ONE) {
+    napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
+    status = napi_new_instance(env, constructor, argc, argv, &streamObj);
+  } else {
+    napi_value argv[NARG_CNT::TWO] = {funcArg[NARG_POS::FIRST],
+                                      funcArg[NARG_POS::SECOND]};
+    status = napi_new_instance(env, constructor, argc, argv, &streamObj);
+  }
+  if (status != napi_ok) {
+    HILOGE("create stream obj fail");
+    return nullptr;
+  }
+  return NVal(env, streamObj).val_;
 }
 
-napi_value CreateStreamRw::Read(napi_env env, napi_callback_info info)
-{
-    return CreateStream(env, info, READ_STREAM_CLASS);
+napi_value CreateStreamRw::Read(napi_env env, napi_callback_info info) {
+  return CreateStream(env, info, READ_STREAM_CLASS);
 }
 
-napi_value CreateStreamRw::Write(napi_env env, napi_callback_info info)
-{
-    return CreateStream(env, info, WRITE_STREAM_CLASS);
+napi_value CreateStreamRw::Write(napi_env env, napi_callback_info info) {
+  return CreateStream(env, info, WRITE_STREAM_CLASS);
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

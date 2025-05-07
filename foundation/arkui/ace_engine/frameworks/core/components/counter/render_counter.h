@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COUNTER_RENDER_COUNTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COUNTER_RENDER_COUNTER_H
 
-#include "core/pipeline/base/render_node.h"
 #include "core/components/counter/counter_component.h"
+#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 

@@ -18,6 +18,7 @@
 
 #include <cmath>
 #include <string>
+
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
@@ -28,8 +29,8 @@ class RectF;
 
 typedef RectF Rect;
 
-#define DRAWING_MAX_S32_FITS_IN_FLOAT    2147483520
-#define DRAWING_MIN_S32_FITS_IN_FLOAT    (-DRAWING_MAX_S32_FITS_IN_FLOAT)
+#define DRAWING_MAX_S32_FITS_IN_FLOAT 2147483520
+#define DRAWING_MIN_S32_FITS_IN_FLOAT (-DRAWING_MAX_S32_FITS_IN_FLOAT)
 
 static inline int32_t DrawingFloatSaturate2Int(float x)
 {
@@ -238,8 +239,7 @@ inline bool RectI::Join(const RectI& other)
 
 inline bool RectI::Contains(const RectI& other) const
 {
-    return !other.IsEmpty() && !this->IsEmpty() &&
-        left_ <= other.left_ && top_ <= other.top_ &&
+    return !other.IsEmpty() && !this->IsEmpty() && left_ <= other.left_ && top_ <= other.top_ &&
         right_ >= other.right_ && bottom_ >= other.bottom_;
 }
 
@@ -423,7 +423,7 @@ inline RectI RectF::RoundOut()
 inline bool RectF::Intersect(const RectF& other)
 {
     RectF rectF(left_ > other.left_ ? left_ : other.left_, top_ > other.top_ ? top_ : other.top_,
-                right_ < other.right_ ? right_ : other.right_, bottom_ < other.bottom_ ? bottom_ : other.bottom_);
+        right_ < other.right_ ? right_ : other.right_, bottom_ < other.bottom_ ? bottom_ : other.bottom_);
     if (!rectF.IsValid()) {
         return false;
     }

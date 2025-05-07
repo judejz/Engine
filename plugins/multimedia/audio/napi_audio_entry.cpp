@@ -14,21 +14,21 @@
  */
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "napi_audio_enum.h"
-#include "napi_audio_renderer.h"
 #include "napi_audio_capturer.h"
+#include "napi_audio_enum.h"
+#include "napi_audio_interrupt_manager.h"
 #include "napi_audio_manager.h"
+#include "napi_audio_renderer.h"
 #include "napi_audio_routing_manager.h"
+#include "napi_audio_spatialization_manager.h"
 #include "napi_audio_stream_manager.h"
 #include "napi_audio_volume_group_manager.h"
 #include "napi_audio_volume_manager.h"
-#include "napi_audio_interrupt_manager.h"
-#include "napi_audio_spatialization_manager.h"
 
 #ifdef ANDROID_PLATFORM
 #include "audiocapturer/java/jni/audio_capturer_jni.h"
-#include "audiorenderer/java/jni/audio_renderer_jni.h"
 #include "audiomanager/java/jni/audio_manager_jni.h"
+#include "audiorenderer/java/jni/audio_renderer_jni.h"
 #include "plugin_utils.h"
 #endif
 
@@ -50,15 +50,13 @@ static napi_value Init(napi_env env, napi_value exports)
     return exports;
 }
 
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "multimedia.audio",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 #ifdef ANDROID_PLATFORM
 static void AudioJniRegister()

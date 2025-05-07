@@ -15,53 +15,50 @@
 
 #include "asyncFunctionBuilder.h"
 
-#include <compiler/core/pandagen.h>
 #include <compiler/base/catchTable.h>
+#include <compiler/core/pandagen.h>
 #include <ir/base/scriptFunction.h>
 
 namespace panda::es2panda::compiler {
 
-void AsyncFunctionBuilder::DirectReturn(const ir::AstNode *node) const
-{
-    pg_->AsyncFunctionResolve(node, funcObj_); // retVal is in acc
-    pg_->NotifyConcurrentResult(node);
-    // The INVALID_SOURCE_LOCATION is set in the implicitReturn method. When implicitReturn
-    // invokes the DirectReturn method, the EmitReturn needs to be associated with a valid node
-    pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::VALID_SOURCE_LOCATION);
-    pg_->EmitReturn(node);
+void AsyncFunctionBuilder::DirectReturn(const ir::AstNode *node) const {
+  pg_->AsyncFunctionResolve(node, funcObj_); // retVal is in acc
+  pg_->NotifyConcurrentResult(node);
+  // The INVALID_SOURCE_LOCATION is set in the implicitReturn method. When
+  // implicitReturn invokes the DirectReturn method, the EmitReturn needs to be
+  // associated with a valid node
+  pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::VALID_SOURCE_LOCATION);
+  pg_->EmitReturn(node);
 }
 
-void AsyncFunctionBuilder::ImplicitReturn(const ir::AstNode *node) const
-{
-    pg_->SetSourceLocationFlag(lexer::SourceLocationFlag::INVALID_SOURCE_LOCATION);
-    pg_->LoadConst(node, Constant::JS_UNDEFINED);
-    DirectReturn(node);
+void AsyncFunctionBuilder::ImplicitReturn(const ir::AstNode *node) const {
+  pg_->SetSourceLocationFlag(
+      lexer::SourceLocationFlag::INVALID_SOURCE_LOCATION);
+  pg_->LoadConst(node, Constant::JS_UNDEFINED);
+  DirectReturn(node);
 }
 
-void AsyncFunctionBuilder::ExplicitReturn(const ir::AstNode *node) const
-{
-    DirectReturn(node);
+void AsyncFunctionBuilder::ExplicitReturn(const ir::AstNode *node) const {
+  DirectReturn(node);
 }
 
-void AsyncFunctionBuilder::Prepare(const ir::ScriptFunction *node)
-{
-    pg_->AsyncFunctionEnter(node);
-    pg_->StoreAccumulator(node, funcObj_);
-    pg_->SetLabel(node, catchTable_->LabelSet().TryBegin());
+void AsyncFunctionBuilder::Prepare(const ir::ScriptFunction *node) {
+  pg_->AsyncFunctionEnter(node);
+  pg_->StoreAccumulator(node, funcObj_);
+  pg_->SetLabel(node, catchTable_->LabelSet().TryBegin());
 }
 
-void AsyncFunctionBuilder::CleanUp(const ir::ScriptFunction *node) const
-{
-    RegScope rs(pg_);
-    const auto &labelSet = catchTable_->LabelSet();
+void AsyncFunctionBuilder::CleanUp(const ir::ScriptFunction *node) const {
+  RegScope rs(pg_);
+  const auto &labelSet = catchTable_->LabelSet();
 
-    pg_->SetLabel(node, labelSet.TryEnd());
-    pg_->SetLabel(node, labelSet.CatchBegin());
-    VReg exception = pg_->AllocReg();
-    pg_->StoreAccumulator(node, exception);
-    pg_->AsyncFunctionReject(node, funcObj_);
-    pg_->NotifyConcurrentResult(node);
-    pg_->EmitReturn(node);
-    pg_->SetLabel(node, labelSet.CatchEnd());
+  pg_->SetLabel(node, labelSet.TryEnd());
+  pg_->SetLabel(node, labelSet.CatchBegin());
+  VReg exception = pg_->AllocReg();
+  pg_->StoreAccumulator(node, exception);
+  pg_->AsyncFunctionReject(node, funcObj_);
+  pg_->NotifyConcurrentResult(node);
+  pg_->EmitReturn(node);
+  pg_->SetLabel(node, labelSet.CatchEnd());
 }
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

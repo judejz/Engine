@@ -49,7 +49,7 @@ int RSUIExtensionCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSUIExtensionCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSUIExtensionCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIUIExtensionCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

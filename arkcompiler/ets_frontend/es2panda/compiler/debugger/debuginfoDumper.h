@@ -26,28 +26,30 @@ using Value = std::variant<std::string, size_t, int32_t>;
 
 class DebugInfoDumper {
 public:
-    explicit DebugInfoDumper(const pandasm::Program *prog);
-    ~DebugInfoDumper() = default;
-    NO_COPY_SEMANTIC(DebugInfoDumper);
-    NO_MOVE_SEMANTIC(DebugInfoDumper);
+  explicit DebugInfoDumper(const pandasm::Program *prog);
+  ~DebugInfoDumper() = default;
+  NO_COPY_SEMANTIC(DebugInfoDumper);
+  NO_MOVE_SEMANTIC(DebugInfoDumper);
 
-    void Dump();
+  void Dump();
 
 private:
-    template <typename T>
-    void WrapArray(const char *name, const std::vector<T> &array, bool comma = true);
-    void WriteIns(const pandasm::Ins &ins);
-    void WriteMetaData(const std::vector<pandasm::AnnotationData> &metaData);
-    void WriteProperty(const char *key, const Value &value, bool comma = true);
-    void WritePosInfo(const pandasm::debuginfo::Ins &posInfo);
-    void WriteVariableInfo(const pandasm::debuginfo::LocalVariable &localVariableDebug);
-    void Indent();
+  template <typename T>
+  void WrapArray(const char *name, const std::vector<T> &array,
+                 bool comma = true);
+  void WriteIns(const pandasm::Ins &ins);
+  void WriteMetaData(const std::vector<pandasm::AnnotationData> &metaData);
+  void WriteProperty(const char *key, const Value &value, bool comma = true);
+  void WritePosInfo(const pandasm::debuginfo::Ins &posInfo);
+  void WriteVariableInfo(
+      const pandasm::debuginfo::LocalVariable &localVariableDebug);
+  void Indent();
 
-    const pandasm::Program *prog_;
-    std::stringstream ss_;
-    int32_t indent_ {0};
+  const pandasm::Program *prog_;
+  std::stringstream ss_;
+  int32_t indent_{0};
 };
 
-}  // namespace panda::es2panda::debuginfo
+} // namespace panda::es2panda::debuginfo
 
-#endif  // UTIL_DEBUGINFO_DUMPER_H
+#endif // UTIL_DEBUGINFO_DUMPER_H

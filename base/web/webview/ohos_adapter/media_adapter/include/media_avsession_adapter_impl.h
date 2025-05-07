@@ -18,8 +18,8 @@
 
 #include <unordered_map>
 
-#include "media_avsession_adapter.h"
 #include "av_session.h"
+#include "media_avsession_adapter.h"
 
 namespace OHOS::NWeb {
 
@@ -40,8 +40,8 @@ public:
     void OnSetLoopMode(int32_t loopMode) override;
     void OnToggleFavorite(const std::string& assertId) override;
     void OnMediaKeyEvent(const MMI::KeyEvent& keyEvent) override;
-    void OnOutputDeviceChange(const int32_t connectionState,
-             const AVSession::OutputDeviceInfo& outputDeviceInfo) override;
+    void OnOutputDeviceChange(
+        const int32_t connectionState, const AVSession::OutputDeviceInfo& outputDeviceInfo) override;
     void OnCommonCommand(const std::string& commonCommand, const AAFwk::WantParams& commandArgs) override;
     void OnSkipToQueueItem(int32_t itemId) override;
     void OnAVCallAnswer() override;

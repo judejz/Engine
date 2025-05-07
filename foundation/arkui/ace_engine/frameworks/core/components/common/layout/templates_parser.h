@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_LAYOUT_TEMPLATES_PARSER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_COMMON_LAYOUT_TEMPLATES_PARSER_H
 
-#include "base/utils/noncopyable.h"
 #include "base/geometry/dimension.h"
+#include "base/utils/noncopyable.h"
 #include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
@@ -56,7 +56,7 @@ private:
     static bool CheckRepeatAndSplitString(
         std::vector<std::string>& vec, std::string& repeat, std::vector<Value>& resultvec);
     static bool CheckAutoFillParameter(
-        const std::string& args, double size, std::vector<double>& out,  std::vector<Value>& resultvec);
+        const std::string& args, double size, std::vector<double>& out, std::vector<Value>& resultvec);
 
     WeakPtr<RenderNode> renderNode_;
     ACE_DISALLOW_COPY_AND_MOVE(TemplatesParser);

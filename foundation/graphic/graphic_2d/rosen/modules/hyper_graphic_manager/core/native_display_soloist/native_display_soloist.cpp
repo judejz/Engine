@@ -14,10 +14,12 @@
  */
 
 #include "native_display_soloist.h"
+
 #include "hgm_log.h"
 #include "rs_ui_display_soloist.h"
-#include "transaction/rs_interfaces.h"
 #include "vsync_receiver.h"
+
+#include "transaction/rs_interfaces.h"
 
 using namespace OHOS::Rosen;
 
@@ -56,8 +58,7 @@ int32_t OH_DisplaySoloist_Destroy(OH_DisplaySoloist* displaySoloist)
     return EXEC_SUCCESS;
 }
 
-int32_t OH_DisplaySoloist_Start(OH_DisplaySoloist* displaySoloist,
-    OH_DisplaySoloist_FrameCallback callback, void* data)
+int32_t OH_DisplaySoloist_Start(OH_DisplaySoloist* displaySoloist, OH_DisplaySoloist_FrameCallback callback, void* data)
 {
     if (displaySoloist == nullptr) {
         HGM_LOGE("%{public}s displaySoloist is nullptr", __func__);
@@ -94,8 +95,8 @@ int32_t OH_DisplaySoloist_Stop(OH_DisplaySoloist* displaySoloist)
     return EXEC_SUCCESS;
 }
 
-int32_t OH_DisplaySoloist_SetExpectedFrameRateRange(OH_DisplaySoloist* displaySoloist,
-    DisplaySoloist_ExpectedRateRange* range)
+int32_t OH_DisplaySoloist_SetExpectedFrameRateRange(
+    OH_DisplaySoloist* displaySoloist, DisplaySoloist_ExpectedRateRange* range)
 {
     if (displaySoloist == nullptr || range == nullptr) {
         HGM_LOGE("%{public}s displaySoloist or range is nullptr", __func__);

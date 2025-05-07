@@ -21,12 +21,13 @@ namespace OHOS {
 namespace NetManagerStandard {
 NetDetectionCallbackProxy::NetDetectionCallbackProxy(const sptr<IRemoteObject> &impl)
     : IRemoteProxy<INetDetectionCallback>(impl)
-{}
+{
+}
 
 NetDetectionCallbackProxy::~NetDetectionCallbackProxy() {}
 
 int32_t NetDetectionCallbackProxy::OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
-    const std::string &urlRedirect)
+                                                               const std::string &urlRedirect)
 {
     MessageParcel dataParcel;
     if (!WriteInterfaceToken(dataParcel)) {
@@ -48,8 +49,8 @@ int32_t NetDetectionCallbackProxy::OnNetDetectionResultChanged(NetDetectionResul
     }
     MessageParcel replyParcel;
     MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(DetectionCallback::NET_DETECTION_RESULT),
-                                          dataParcel, replyParcel, option);
+    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(DetectionCallback::NET_DETECTION_RESULT), dataParcel,
+                                          replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;

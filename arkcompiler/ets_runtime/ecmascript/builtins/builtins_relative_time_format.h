@@ -32,21 +32,21 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsRelativeTimeFormat : public base::BuiltinsBase {
 public:
-    // 14.2.1 Intl.RelativeTimeFormat ([ locales [ , options ]])
-    static JSTaggedValue RelativeTimeFormatConstructor(EcmaRuntimeCallInfo *argv);
+  // 14.2.1 Intl.RelativeTimeFormat ([ locales [ , options ]])
+  static JSTaggedValue RelativeTimeFormatConstructor(EcmaRuntimeCallInfo *argv);
 
-    // 14.3.1 Intl.RelativeTimeFormat.supportedLocalesOf ( locales [ , options ] )
-    static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
+  // 14.3.1 Intl.RelativeTimeFormat.supportedLocalesOf ( locales [ , options ] )
+  static JSTaggedValue SupportedLocalesOf(EcmaRuntimeCallInfo *argv);
 
-    // 14.4.3 Intl.RelativeTimeFormat.prototype.format( value, unit )
-    static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
+  // 14.4.3 Intl.RelativeTimeFormat.prototype.format( value, unit )
+  static JSTaggedValue Format(EcmaRuntimeCallInfo *argv);
 
-    // 14.4.4 Intl.RelativeTimeFormat.prototype.formatToParts( value, unit )
-    static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
+  // 14.4.4 Intl.RelativeTimeFormat.prototype.formatToParts( value, unit )
+  static JSTaggedValue FormatToParts(EcmaRuntimeCallInfo *argv);
 
-    // 14.4.5 Intl.RelativeTimeFormat.prototype.resolvedOptions ()
-    static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
+  // 14.4.5 Intl.RelativeTimeFormat.prototype.resolvedOptions ()
+  static JSTaggedValue ResolvedOptions(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
+} // namespace panda::ecmascript::builtins
 
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_RELATIVE_TIME_FORMAT_H
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_RELATIVE_TIME_FORMAT_H

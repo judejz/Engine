@@ -15,38 +15,33 @@
 #ifndef AVMETADATA_UNIT_TEST_H
 #define AVMETADATA_UNIT_TEST_H
 
-#include "gtest/gtest.h"
 #include "avmetadata_mock.h"
+#include "gtest/gtest.h"
 
 namespace OHOS {
 namespace Media {
 class AVMetadataUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: before all testcases
-    static void SetUpTestCase(void)
-    {
-        UNITTEST_INFO_LOG("AVMetadataUnitTest::SetUpTestCase");
-    };
-    // TearDownTestCase: after all testcase
-    static void TearDownTestCase(void)
-    {
-        UNITTEST_INFO_LOG("AVMetadataUnitTest::TearDownTestCase");
-    };
-    // SetUp
-    void SetUp(void)
-    {
-        testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
-        UNITTEST_INFO_LOG("AVMetadataUnitTest::SetUp");
-    };
-    // TearDown
-    void TearDown(void)
-    {
-        UNITTEST_INFO_LOG("AVMetadataUnitTest::TearDown");
-    };
-    void CheckMeta(std::string uri, std::unordered_map<int32_t, std::string> expectMeta);
-    void GetThumbnail(const std::string uri);
-    const ::testing::TestInfo *testInfo_ = nullptr;
+  // SetUpTestCase: before all testcases
+  static void SetUpTestCase(void) {
+    UNITTEST_INFO_LOG("AVMetadataUnitTest::SetUpTestCase");
+  };
+  // TearDownTestCase: after all testcase
+  static void TearDownTestCase(void) {
+    UNITTEST_INFO_LOG("AVMetadataUnitTest::TearDownTestCase");
+  };
+  // SetUp
+  void SetUp(void) {
+    testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    UNITTEST_INFO_LOG("AVMetadataUnitTest::SetUp");
+  };
+  // TearDown
+  void TearDown(void) { UNITTEST_INFO_LOG("AVMetadataUnitTest::TearDown"); };
+  void CheckMeta(std::string uri,
+                 std::unordered_map<int32_t, std::string> expectMeta);
+  void GetThumbnail(const std::string uri);
+  const ::testing::TestInfo *testInfo_ = nullptr;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

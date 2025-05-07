@@ -29,7 +29,7 @@ public:
     ~CheckBoxGroupAccessibilityProperty() override = default;
 
     bool IsCheckable() const override;
-    
+
     bool IsChecked() const override;
 
     std::string GetText() const override;

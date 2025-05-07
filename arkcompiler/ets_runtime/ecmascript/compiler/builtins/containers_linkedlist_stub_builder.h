@@ -21,27 +21,26 @@
 namespace panda::ecmascript::kungfu {
 class ContainersLinkedListStubBuilder : public StubBuilder {
 public:
-    explicit ContainersLinkedListStubBuilder(StubBuilder *parent)
-        : StubBuilder(parent) {}
-    ~ContainersLinkedListStubBuilder() override = default;
-    NO_MOVE_SEMANTIC(ContainersLinkedListStubBuilder);
-    NO_COPY_SEMANTIC(ContainersLinkedListStubBuilder);
-    void GenerateCircuit() override {}
+  explicit ContainersLinkedListStubBuilder(StubBuilder *parent)
+      : StubBuilder(parent) {}
+  ~ContainersLinkedListStubBuilder() override = default;
+  NO_MOVE_SEMANTIC(ContainersLinkedListStubBuilder);
+  NO_COPY_SEMANTIC(ContainersLinkedListStubBuilder);
+  void GenerateCircuit() override {}
 
-    GateRef GetTableLength(GateRef obj)
-    {
-        GateRef tableOffset = IntPtr(JSAPILinkedList::DOUBLE_LIST_OFFSET);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        GateRef value = GetValueFromTaggedArray(table, Int32(TaggedDoubleList::NUMBER_OF_NODE_INDEX));
-        return TaggedGetInt(value);
-    }
+  GateRef GetTableLength(GateRef obj) {
+    GateRef tableOffset = IntPtr(JSAPILinkedList::DOUBLE_LIST_OFFSET);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    GateRef value = GetValueFromTaggedArray(
+        table, Int32(TaggedDoubleList::NUMBER_OF_NODE_INDEX));
+    return TaggedGetInt(value);
+  }
 
-    GateRef GetNode(GateRef obj, GateRef index)
-    {
-        GateRef tableOffset = IntPtr(JSAPILinkedList::DOUBLE_LIST_OFFSET);
-        GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
-        return GetValueFromTaggedArray(table, index);
-    }
+  GateRef GetNode(GateRef obj, GateRef index) {
+    GateRef tableOffset = IntPtr(JSAPILinkedList::DOUBLE_LIST_OFFSET);
+    GateRef table = Load(VariableType::JS_POINTER(), obj, tableOffset);
+    return GetValueFromTaggedArray(table, index);
+  }
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LINKEDLIST_STUB_BUILDER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_BUILTINS_CONTAINERS_LINKEDLIST_STUB_BUILDER_H

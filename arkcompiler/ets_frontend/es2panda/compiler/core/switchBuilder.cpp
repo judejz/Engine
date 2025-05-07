@@ -15,62 +15,52 @@
 
 #include "switchBuilder.h"
 
-#include <ir/expression.h>
-#include <ir/statements/switchStatement.h>
-#include <ir/statements/switchCaseStatement.h>
-#include <compiler/core/pandagen.h>
 #include <compiler/core/labelTarget.h>
+#include <compiler/core/pandagen.h>
+#include <ir/expression.h>
+#include <ir/statements/switchCaseStatement.h>
+#include <ir/statements/switchStatement.h>
 #include <typescript/checker.h>
 
 namespace panda::es2panda::compiler {
 // SwitchBuilder
 
 SwitchBuilder::SwitchBuilder(PandaGen *pg, const ir::SwitchStatement *stmt)
-    : pg_(pg), end_(pg->AllocLabel()), labelCtx_(pg, LabelTarget(end_, LabelTarget::BREAK_LABEL)), stmt_(stmt)
-{
-    for (size_t i = 0; i < stmt_->Cases().size(); i++) {
-        caseLabels_.push_back(pg_->AllocLabel());
-    }
+    : pg_(pg), end_(pg->AllocLabel()),
+      labelCtx_(pg, LabelTarget(end_, LabelTarget::BREAK_LABEL)), stmt_(stmt) {
+  for (size_t i = 0; i < stmt_->Cases().size(); i++) {
+    caseLabels_.push_back(pg_->AllocLabel());
+  }
 }
 
-SwitchBuilder::~SwitchBuilder()
-{
-    pg_->SetLabel(stmt_, end_);
+SwitchBuilder::~SwitchBuilder() { pg_->SetLabel(stmt_, end_); }
+
+void SwitchBuilder::SetCaseTarget(uint32_t index) {
+  pg_->SetLabel(stmt_->Cases()[index], caseLabels_[index]);
 }
 
-void SwitchBuilder::SetCaseTarget(uint32_t index)
-{
-    pg_->SetLabel(stmt_->Cases()[index], caseLabels_[index]);
+void SwitchBuilder::CompileTagOfSwitch(VReg tag) {
+  stmt_->Discriminant()->Compile(pg_);
+  pg_->StoreAccumulator(stmt_->Discriminant(), tag);
 }
 
-void SwitchBuilder::CompileTagOfSwitch(VReg tag)
-{
-    stmt_->Discriminant()->Compile(pg_);
-    pg_->StoreAccumulator(stmt_->Discriminant(), tag);
+void SwitchBuilder::CompileCaseStatements(uint32_t index) {
+  for (const auto *stmt : stmt_->Cases()[index]->Consequent()) {
+    stmt->Compile(pg_);
+  }
 }
 
-void SwitchBuilder::CompileCaseStatements(uint32_t index)
-{
-    for (const auto *stmt : stmt_->Cases()[index]->Consequent()) {
-        stmt->Compile(pg_);
-    }
+void SwitchBuilder::JumpIfCase(VReg tag, uint32_t index) {
+  const ir::SwitchCaseStatement *caseTarget = stmt_->Cases()[index];
+  caseTarget->Test()->Compile(pg_);
+  pg_->Condition(caseTarget, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, tag,
+                 caseLabels_[index]);
 }
 
-void SwitchBuilder::JumpIfCase(VReg tag, uint32_t index)
-{
-    const ir::SwitchCaseStatement *caseTarget = stmt_->Cases()[index];
-    caseTarget->Test()->Compile(pg_);
-    pg_->Condition(caseTarget, lexer::TokenType::PUNCTUATOR_NOT_STRICT_EQUAL, tag, caseLabels_[index]);
+void SwitchBuilder::JumpToDefault(uint32_t defaultIndex) {
+  const ir::SwitchCaseStatement *defaultTarget = stmt_->Cases()[defaultIndex];
+  pg_->Branch(defaultTarget, caseLabels_[defaultIndex]);
 }
 
-void SwitchBuilder::JumpToDefault(uint32_t defaultIndex)
-{
-    const ir::SwitchCaseStatement *defaultTarget = stmt_->Cases()[defaultIndex];
-    pg_->Branch(defaultTarget, caseLabels_[defaultIndex]);
-}
-
-void SwitchBuilder::Break()
-{
-    pg_->Branch(stmt_, end_);
-}
-}  // namespace panda::es2panda::compiler
+void SwitchBuilder::Break() { pg_->Branch(stmt_, end_); }
+} // namespace panda::es2panda::compiler

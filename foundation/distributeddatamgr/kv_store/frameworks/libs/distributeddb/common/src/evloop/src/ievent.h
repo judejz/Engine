@@ -16,9 +16,9 @@
 #ifndef IEVENT_H
 #define IEVENT_H
 
-#include "ref_object.h"
-#include "macro_utils.h"
 #include "event_fd.h"
+#include "macro_utils.h"
+#include "ref_object.h"
 
 namespace DistributedDB {
 using EventTime = int64_t;
@@ -28,31 +28,33 @@ using EventFinalizer = std::function<void(void)>;
 
 class IEvent : public virtual RefObject {
 public:
-    enum EventType {
-        ET_READ = 0x01,
-        ET_WRITE = 0x02,
-        ET_ERROR = 0x04,
-        ET_TIMEOUT = 0x08,
-    };
+  enum EventType {
+    ET_READ = 0x01,
+    ET_WRITE = 0x02,
+    ET_ERROR = 0x04,
+    ET_TIMEOUT = 0x08,
+  };
 
-    IEvent() = default;
-    DISABLE_COPY_ASSIGN_MOVE(IEvent);
+  IEvent() = default;
+  DISABLE_COPY_ASSIGN_MOVE(IEvent);
 
-    virtual int SetAction(const EventAction &action, const EventFinalizer &finalizer = nullptr) = 0;
-    virtual int AddEvents(EventsMask events) = 0;
-    virtual int RemoveEvents(EventsMask events) = 0;
-    virtual int SetTimeout(EventTime timeout) = 0;
-    virtual int Detach(bool wait) = 0;
-    virtual void IgnoreFinalizer() = 0;
+  virtual int SetAction(const EventAction &action,
+                        const EventFinalizer &finalizer = nullptr) = 0;
+  virtual int AddEvents(EventsMask events) = 0;
+  virtual int RemoveEvents(EventsMask events) = 0;
+  virtual int SetTimeout(EventTime timeout) = 0;
+  virtual int Detach(bool wait) = 0;
+  virtual void IgnoreFinalizer() = 0;
 
-    // The following 2 static methods is used to create real event objects,
-    // instead of an event object factory.
-    static IEvent *CreateEvent(EventTime timeout, int &errCode);
-    static IEvent *CreateEvent(EventFd fd, EventsMask events, EventTime timeout, int &errCode);
+  // The following 2 static methods is used to create real event objects,
+  // instead of an event object factory.
+  static IEvent *CreateEvent(EventTime timeout, int &errCode);
+  static IEvent *CreateEvent(EventFd fd, EventsMask events, EventTime timeout,
+                             int &errCode);
 
 protected:
-    virtual ~IEvent() {};
+  virtual ~IEvent(){};
 };
-}
+} // namespace DistributedDB
 
 #endif // IEVENT_H

@@ -14,6 +14,7 @@
  */
 
 #include "params/rs_canvas_drawing_render_params.h"
+
 #include "platform/common/rs_log.h"
 namespace OHOS::Rosen {
 RSCanvasDrawingRenderParams::RSCanvasDrawingRenderParams(NodeId id) : RSRenderParams(id) {}

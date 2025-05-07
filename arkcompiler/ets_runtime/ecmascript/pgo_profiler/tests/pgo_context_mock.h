@@ -18,73 +18,57 @@
 
 #include <memory>
 
+#include "ecmascript/base/file_header.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/pgo_profiler/pgo_context.h"
-#include "ecmascript/base/file_header.h"
 #include "ecmascript/pgo_profiler/pgo_profiler_info.h"
 #include "ecmascript/pgo_profiler/pgo_utils.h"
 
 namespace panda::ecmascript::pgo {
 class PGOContextMock : public PGOContext {
 public:
-    explicit PGOContextMock(base::FileHeaderBase::VersionType version)
-    {
-        profileTypePool_ = std::make_shared<PGOProfileTypePool>();
-        PGOProfilerHeader::Build(&header_, sizeof(PGOProfilerHeader));
-        header_->SetVersion(version);
-    }
-    ~PGOContextMock() override
-    {
-        delete header_;
-        header_ = nullptr;
-    };
+  explicit PGOContextMock(base::FileHeaderBase::VersionType version) {
+    profileTypePool_ = std::make_shared<PGOProfileTypePool>();
+    PGOProfilerHeader::Build(&header_, sizeof(PGOProfilerHeader));
+    header_->SetVersion(version);
+  }
+  ~PGOContextMock() override {
+    delete header_;
+    header_ = nullptr;
+  };
 
-    std::shared_ptr<PGOProfileTypePool> GetProfileTypePool() const override
-    {
-        return profileTypePool_;
-    }
-    uint32_t GetHotnessThreshold() const override
-    {
-        return threshold_;
-    }
-    PGOProfilerHeader *GetHeader() const override
-    {
-        return header_;
-    }
-    bool SupportElementsKind() const override
-    {
-        ASSERT(header_ != nullptr);
-        return header_->SupportElementsKind();
-    }
+  std::shared_ptr<PGOProfileTypePool> GetProfileTypePool() const override {
+    return profileTypePool_;
+  }
+  uint32_t GetHotnessThreshold() const override { return threshold_; }
+  PGOProfilerHeader *GetHeader() const override { return header_; }
+  bool SupportElementsKind() const override {
+    ASSERT(header_ != nullptr);
+    return header_->SupportElementsKind();
+  }
 
-    bool SupportElementsTrackInfo() const override
-    {
-        ASSERT(header_ != nullptr);
-        return header_->SupportElementsTrackInfo();
-    }
+  bool SupportElementsTrackInfo() const override {
+    ASSERT(header_ != nullptr);
+    return header_->SupportElementsTrackInfo();
+  }
 
-    void ResetAbcIdRemap() const override
-    {
-        abcIdRemap_.clear();
-    }
+  void ResetAbcIdRemap() const override { abcIdRemap_.clear(); }
 
-    void AddAbcIdRemap(ApEntityId oldId, ApEntityId newId) const override
-    {
-        abcIdRemap_[oldId] = newId;
-    }
+  void AddAbcIdRemap(ApEntityId oldId, ApEntityId newId) const override {
+    abcIdRemap_[oldId] = newId;
+  }
 
-    const std::map<ApEntityId, ApEntityId> &GetAbcIdRemap() const override
-    {
-        return abcIdRemap_;
-    }
+  const std::map<ApEntityId, ApEntityId> &GetAbcIdRemap() const override {
+    return abcIdRemap_;
+  }
 
 private:
-    NO_COPY_SEMANTIC(PGOContextMock);
-    NO_MOVE_SEMANTIC(PGOContextMock);
-    std::shared_ptr<PGOProfileTypePool> profileTypePool_;
-    PGOProfilerHeader *header_ {};
-    uint32_t threshold_ {};
-    mutable std::map<ApEntityId, ApEntityId> abcIdRemap_;
+  NO_COPY_SEMANTIC(PGOContextMock);
+  NO_MOVE_SEMANTIC(PGOContextMock);
+  std::shared_ptr<PGOProfileTypePool> profileTypePool_;
+  PGOProfilerHeader *header_{};
+  uint32_t threshold_{};
+  mutable std::map<ApEntityId, ApEntityId> abcIdRemap_;
 };
 } // namespace panda::ecmascript::pgo
 #endif

@@ -25,41 +25,43 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct AsyncIOWrtieArg {
-    NRef refWriteArrayBuf_;
-    std::unique_ptr<char[]> guardWriteStr_ = nullptr;
-    ssize_t actLen = 0;
+  NRef refWriteArrayBuf_;
+  std::unique_ptr<char[]> guardWriteStr_ = nullptr;
+  ssize_t actLen = 0;
 
-    explicit AsyncIOWrtieArg(NVal refWriteArrayBuf) : refWriteArrayBuf_(refWriteArrayBuf) {}
-    explicit AsyncIOWrtieArg(std::unique_ptr<char[]> &&guardWriteStr) : guardWriteStr_(move(guardWriteStr)) {}
-    ~AsyncIOWrtieArg() = default;
+  explicit AsyncIOWrtieArg(NVal refWriteArrayBuf)
+      : refWriteArrayBuf_(refWriteArrayBuf) {}
+  explicit AsyncIOWrtieArg(std::unique_ptr<char[]> &&guardWriteStr)
+      : guardWriteStr_(move(guardWriteStr)) {}
+  ~AsyncIOWrtieArg() = default;
 };
 
 class PropNExporter final : public NExporter {
 public:
-    inline static const std::string className_ = "__properities__";
+  inline static const std::string className_ = "__properities__";
 
-    static napi_value AccessSync(napi_env env, napi_callback_info info);
-    static napi_value FchmodSync(napi_env env, napi_callback_info info);
-    static napi_value FchownSync(napi_env env, napi_callback_info info);
-    static napi_value MkdirSync(napi_env env, napi_callback_info info);
-    static napi_value ReadSync(napi_env env, napi_callback_info info);
-    static napi_value RenameSync(napi_env env, napi_callback_info info);
-    static napi_value RmdirSync(napi_env env, napi_callback_info info);
-    static napi_value UnlinkSync(napi_env env, napi_callback_info info);
-    static napi_value FsyncSync(napi_env env, napi_callback_info info);
-    static napi_value WriteSync(napi_env env, napi_callback_info info);
-    static napi_value Access(napi_env env, napi_callback_info info);
-    static napi_value Unlink(napi_env env, napi_callback_info info);
-    static napi_value Mkdir(napi_env env, napi_callback_info info);
-    static napi_value Read(napi_env env, napi_callback_info info);
-    static napi_value Write(napi_env env, napi_callback_info info);
-    bool ExportSync();
-    bool ExportAsync();
-    bool Export() override;
-    std::string GetClassName() override;
+  static napi_value AccessSync(napi_env env, napi_callback_info info);
+  static napi_value FchmodSync(napi_env env, napi_callback_info info);
+  static napi_value FchownSync(napi_env env, napi_callback_info info);
+  static napi_value MkdirSync(napi_env env, napi_callback_info info);
+  static napi_value ReadSync(napi_env env, napi_callback_info info);
+  static napi_value RenameSync(napi_env env, napi_callback_info info);
+  static napi_value RmdirSync(napi_env env, napi_callback_info info);
+  static napi_value UnlinkSync(napi_env env, napi_callback_info info);
+  static napi_value FsyncSync(napi_env env, napi_callback_info info);
+  static napi_value WriteSync(napi_env env, napi_callback_info info);
+  static napi_value Access(napi_env env, napi_callback_info info);
+  static napi_value Unlink(napi_env env, napi_callback_info info);
+  static napi_value Mkdir(napi_env env, napi_callback_info info);
+  static napi_value Read(napi_env env, napi_callback_info info);
+  static napi_value Write(napi_env env, napi_callback_info info);
+  bool ExportSync();
+  bool ExportAsync();
+  bool Export() override;
+  std::string GetClassName() override;
 
-    PropNExporter(napi_env env, napi_value exports);
-    ~PropNExporter() = default;
+  PropNExporter(napi_env env, napi_value exports);
+  ~PropNExporter() = default;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

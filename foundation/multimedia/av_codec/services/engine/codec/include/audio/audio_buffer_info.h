@@ -29,57 +29,58 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioBufferInfo : public NoCopyable {
 public:
-    AudioBufferInfo(const uint32_t bufferSize, const std::string_view &name, const uint32_t metaSize = 0);
+  AudioBufferInfo(const uint32_t bufferSize, const std::string_view &name,
+                  const uint32_t metaSize = 0);
 
-    ~AudioBufferInfo();
+  ~AudioBufferInfo();
 
-    std::shared_ptr<Media::AVSharedMemoryBase> GetBuffer() const noexcept;
+  std::shared_ptr<Media::AVSharedMemoryBase> GetBuffer() const noexcept;
 
-    std::shared_ptr<Media::AVSharedMemoryBase> GetMetadata() const noexcept;
+  std::shared_ptr<Media::AVSharedMemoryBase> GetMetadata() const noexcept;
 
-    bool IsHasMetaData() const noexcept;
+  bool IsHasMetaData() const noexcept;
 
-    bool ResetBuffer();
+  bool ResetBuffer();
 
-    bool SetBufferOwned();
+  bool SetBufferOwned();
 
-    bool IsAvailable() const noexcept;
+  bool IsAvailable() const noexcept;
 
-    BufferStatus GetStatus() const noexcept;
+  BufferStatus GetStatus() const noexcept;
 
-    bool CheckIsEos() const noexcept;
+  bool CheckIsEos() const noexcept;
 
-    void SetEos(bool eos);
+  void SetEos(bool eos);
 
-    void SetBufferAttr(const AVCodecBufferInfo &attr);
+  void SetBufferAttr(const AVCodecBufferInfo &attr);
 
-    AVCodecBufferInfo GetBufferAttr() const noexcept;
+  AVCodecBufferInfo GetBufferAttr() const noexcept;
 
-    AVCodecBufferFlag GetFlag() const noexcept;
+  AVCodecBufferFlag GetFlag() const noexcept;
 
-    bool CheckIsFirstFrame() const noexcept;
+  bool CheckIsFirstFrame() const noexcept;
 
-    void SetFirstFrame() noexcept;
+  void SetFirstFrame() noexcept;
 
-    bool CheckIsUsing() const noexcept;
+  bool CheckIsUsing() const noexcept;
 
-    void SetUsing() noexcept;
+  void SetUsing() noexcept;
 
-    uint32_t GetBufferSize() const noexcept;
+  uint32_t GetBufferSize() const noexcept;
 
 private:
-    bool isHasMeta_;
-    bool isEos_;
-    bool isFirstFrame_;
-    std::atomic<bool> isUsing;
-    std::atomic<BufferStatus> status_;
-    uint32_t bufferSize_;
-    uint32_t metaSize_;
-    std::string_view name_;
-    std::shared_ptr<Media::AVSharedMemoryBase> buffer_;
-    std::shared_ptr<Media::AVSharedMemoryBase> metadata_;
-    AVCodecBufferInfo info_;
-    AVCodecBufferFlag flag_;
+  bool isHasMeta_;
+  bool isEos_;
+  bool isFirstFrame_;
+  std::atomic<bool> isUsing;
+  std::atomic<BufferStatus> status_;
+  uint32_t bufferSize_;
+  uint32_t metaSize_;
+  std::string_view name_;
+  std::shared_ptr<Media::AVSharedMemoryBase> buffer_;
+  std::shared_ptr<Media::AVSharedMemoryBase> metadata_;
+  AVCodecBufferInfo info_;
+  AVCodecBufferFlag flag_;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

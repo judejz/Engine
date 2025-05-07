@@ -22,36 +22,41 @@
 
 namespace panda::ecmascript {
 using BuiltinsPromise = builtins::BuiltinsPromise;
-JSTaggedValue AsyncGeneratorHelper::Next(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                         JSTaggedValue value)
-{
-    JSHandle<JSAsyncGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeResult(thread, value);
-    genObject->SetResumeMode(AsyncGeneratorResumeMode::NEXT);
+JSTaggedValue
+AsyncGeneratorHelper::Next(JSThread *thread,
+                           const JSHandle<GeneratorContext> &genContext,
+                           JSTaggedValue value) {
+  JSHandle<JSAsyncGeneratorObject> genObject(thread,
+                                             genContext->GetGeneratorObject());
+  genObject->SetResumeResult(thread, value);
+  genObject->SetResumeMode(AsyncGeneratorResumeMode::NEXT);
 
-    EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    return JSTaggedValue::Undefined();
+  EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue AsyncGeneratorHelper::Throw(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                          const JSHandle<CompletionRecord> completionRecord)
-{
-    JSHandle<JSAsyncGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeResult(thread, completionRecord->GetValue());
-    genObject->SetResumeMode(AsyncGeneratorResumeMode::THROW);
+JSTaggedValue
+AsyncGeneratorHelper::Throw(JSThread *thread,
+                            const JSHandle<GeneratorContext> &genContext,
+                            const JSHandle<CompletionRecord> completionRecord) {
+  JSHandle<JSAsyncGeneratorObject> genObject(thread,
+                                             genContext->GetGeneratorObject());
+  genObject->SetResumeResult(thread, completionRecord->GetValue());
+  genObject->SetResumeMode(AsyncGeneratorResumeMode::THROW);
 
-    EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    return JSTaggedValue::Undefined();
+  EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  return JSTaggedValue::Undefined();
 }
 
-JSTaggedValue AsyncGeneratorHelper::Return(JSThread *thread, const JSHandle<GeneratorContext> &genContext,
-                                           const JSHandle<CompletionRecord> completionRecord)
-{
-    JSHandle<JSAsyncGeneratorObject> genObject(thread, genContext->GetGeneratorObject());
-    genObject->SetResumeResult(thread, completionRecord->GetValue());
-    genObject->SetResumeMode(AsyncGeneratorResumeMode::RETURN);
+JSTaggedValue AsyncGeneratorHelper::Return(
+    JSThread *thread, const JSHandle<GeneratorContext> &genContext,
+    const JSHandle<CompletionRecord> completionRecord) {
+  JSHandle<JSAsyncGeneratorObject> genObject(thread,
+                                             genContext->GetGeneratorObject());
+  genObject->SetResumeResult(thread, completionRecord->GetValue());
+  genObject->SetResumeMode(AsyncGeneratorResumeMode::RETURN);
 
-    EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
-    return JSTaggedValue::Undefined();
+  EcmaInterpreter::GeneratorReEnterInterpreter(thread, genContext);
+  return JSTaggedValue::Undefined();
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

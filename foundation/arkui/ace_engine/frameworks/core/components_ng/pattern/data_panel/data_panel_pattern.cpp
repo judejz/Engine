@@ -55,16 +55,12 @@ RefPtr<NodePaintMethod> DataPanelPattern::CreateNodePaintMethod()
     }
     float x = std::min<float>(shadowOption.offsetX - shadowOption.radius, boundsRect_.GetX());
     float y = std::min<float>(shadowOption.offsetY - shadowOption.radius, boundsRect_.GetY());
-    float width = std::max<float>(
-        { boundsRect_.Width(), boundsRect_.GetX() + boundsRect_.Width() - x,
+    float width = std::max<float>({ boundsRect_.Width(), boundsRect_.GetX() + boundsRect_.Width() - x,
         shadowOption.offsetX - x + frameSize.Width() + shadowOption.radius * 2.0f,
-        std::abs(shadowOption.offsetX) + frameSize.Width() + shadowOption.radius * 2.0f }
-    );
-    float height = std::max<float>(
-        { boundsRect_.Height(), boundsRect_.GetY() + boundsRect_.Height() - y,
+        std::abs(shadowOption.offsetX) + frameSize.Width() + shadowOption.radius * 2.0f });
+    float height = std::max<float>({ boundsRect_.Height(), boundsRect_.GetY() + boundsRect_.Height() - y,
         shadowOption.offsetY - y + frameSize.Height() + shadowOption.radius * 2.0f,
-        std::abs(shadowOption.offsetY) + frameSize.Height() + shadowOption.radius * 2.0f }
-    );
+        std::abs(shadowOption.offsetY) + frameSize.Height() + shadowOption.radius * 2.0f });
     boundsRect_.SetRect(x, y, width, height);
     dataPanelModifier_->SetBoundsRect(boundsRect_);
     dataPanelModifier_->SetUseContentModifier(UseContentModifier());

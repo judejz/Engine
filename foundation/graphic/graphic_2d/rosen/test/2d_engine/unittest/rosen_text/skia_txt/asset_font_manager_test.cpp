@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "asset_font_manager.h"
+#include "gtest/gtest.h"
 #include "include/core/SkString.h"
 #include "include/core/SkTypeface.h"
 #include "typeface_font_asset_provider.h"
@@ -46,9 +46,7 @@ void AssetFontManagerTest::SetUpTestCase()
     }
 }
 
-void AssetFontManagerTest::TearDownTestCase()
-{
-}
+void AssetFontManagerTest::TearDownTestCase() {}
 
 /*
  * @tc.name: AssetFontManagerTest001

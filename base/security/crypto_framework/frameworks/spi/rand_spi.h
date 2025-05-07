@@ -16,23 +16,24 @@
 #ifndef HCF_RAND_SPI_H
 #define HCF_RAND_SPI_H
 
-#include <stdint.h>
-#include "result.h"
 #include "blob.h"
 #include "object_base.h"
+#include "result.h"
+#include <stdint.h>
 
 #define OPENSSL_RAND_ALGORITHM "CTR_DRBG"
 
 typedef struct HcfRandSpi HcfRandSpi;
 
 struct HcfRandSpi {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    const char *(*engineGetAlgoName)(HcfRandSpi *self);
-    
-    HcfResult (*engineGenerateRandom)(HcfRandSpi *self, int32_t numBytes, HcfBlob *random);
+  const char *(*engineGetAlgoName)(HcfRandSpi *self);
 
-    void (*engineSetSeed)(HcfRandSpi *self, HcfBlob *seed);
+  HcfResult (*engineGenerateRandom)(HcfRandSpi *self, int32_t numBytes,
+                                    HcfBlob *random);
+
+  void (*engineSetSeed)(HcfRandSpi *self, HcfBlob *seed);
 };
 
 #endif

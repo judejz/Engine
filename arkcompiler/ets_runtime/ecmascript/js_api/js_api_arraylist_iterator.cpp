@@ -15,9 +15,9 @@
 
 #include "ecmascript/js_api/js_api_arraylist_iterator.h"
 
-#include "ecmascript/builtins/builtins_errors.h"
 #include "ecmascript/base/typed_array_helper-inl.h"
 #include "ecmascript/base/typed_array_helper.h"
+#include "ecmascript/builtins/builtins_errors.h"
 #include "ecmascript/containers/containers_errors.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_arraylist.h"
@@ -28,42 +28,45 @@ using BuiltinsBase = base::BuiltinsBase;
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
 // ArrayListIteratorPrototype%.next ( )
-JSTaggedValue JSAPIArrayListIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    JSThread *thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
+JSTaggedValue JSAPIArrayListIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
 
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
-    if (!input->IsJSAPIArrayListIterator()) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                            "The Symbol.iterator method cannot be bound");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPIArrayListIterator> iter(input);
-    JSHandle<JSTaggedValue> arrayList(thread, iter->GetIteratedArrayList());
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+  if (!input->IsJSAPIArrayListIterator()) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::BIND_ERROR,
+        "The Symbol.iterator method cannot be bound");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPIArrayListIterator> iter(input);
+  JSHandle<JSTaggedValue> arrayList(thread, iter->GetIteratedArrayList());
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
 
-    if (arrayList->IsUndefined()) {
-        return globalConst->GetUndefinedIterResult();
-    }
+  if (arrayList->IsUndefined()) {
+    return globalConst->GetUndefinedIterResult();
+  }
 
-    uint32_t index = iter->GetNextIndex();
-    uint32_t length = 0;
+  uint32_t index = iter->GetNextIndex();
+  uint32_t length = 0;
 
-    if (arrayList->IsJSAPIArrayList()) {
-        length = JSHandle<JSAPIArrayList>(arrayList)->GetLength().GetArrayLength();
-    }
+  if (arrayList->IsJSAPIArrayList()) {
+    length = JSHandle<JSAPIArrayList>(arrayList)->GetLength().GetArrayLength();
+  }
 
-    if (index >= length) {
-        JSHandle<JSTaggedValue> undefinedHandle = globalConst->GetHandledUndefined();
-        iter->SetIteratedArrayList(thread, undefinedHandle);
-        return globalConst->GetUndefinedIterResult();
-    }
+  if (index >= length) {
+    JSHandle<JSTaggedValue> undefinedHandle =
+        globalConst->GetHandledUndefined();
+    iter->SetIteratedArrayList(thread, undefinedHandle);
+    return globalConst->GetUndefinedIterResult();
+  }
 
-    iter->SetNextIndex(index + 1);
-    JSHandle<JSTaggedValue> value(thread, JSHandle<JSAPIArrayList>::Cast(arrayList)->Get(thread, index));
+  iter->SetNextIndex(index + 1);
+  JSHandle<JSTaggedValue> value(
+      thread, JSHandle<JSAPIArrayList>::Cast(arrayList)->Get(thread, index));
 
-    return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
+  return JSIterator::CreateIterResultObject(thread, value, false)
+      .GetTaggedValue();
 }
 } // namespace panda::ecmascript

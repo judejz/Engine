@@ -41,8 +41,8 @@ public:
     bool InitSurfaceForVK(int width, int height, RSPaintFilterCanvas& canvas);
     bool InitSurfaceForGL(int width, int height, RSPaintFilterCanvas& canvas);
     std::shared_ptr<RSPaintFilterCanvas> GetCanvas();
-    void Flush(float width, float height, std::shared_ptr<RSContext> context,
-        NodeId nodeId, RSPaintFilterCanvas& rscanvas);
+    void Flush(
+        float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas);
     Drawing::Bitmap GetBitmap(Drawing::GPUContext* grContext);
     bool GetPixelmap(const std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
         const uint64_t tid = UINT32_MAX, std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr);
@@ -66,22 +66,22 @@ public:
 private:
     explicit RSCanvasDrawingRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node);
     using Registrar = RenderNodeDrawableRegistrar<RSRenderNodeType::CANVAS_DRAWING_NODE, OnGenerate>;
-    void ProcessCPURenderInBackgroundThread(std::shared_ptr<Drawing::DrawCmdList> cmds,
-        std::shared_ptr<RSContext> ctx, NodeId nodeId);
+    void ProcessCPURenderInBackgroundThread(
+        std::shared_ptr<Drawing::DrawCmdList> cmds, std::shared_ptr<RSContext> ctx, NodeId nodeId);
     void DrawRenderContent(Drawing::Canvas& canvas, const Drawing::Rect& rect);
     bool ResetSurfaceForGL(int width, int height, RSPaintFilterCanvas& canvas);
     bool ResetSurfaceForVK(int width, int height, RSPaintFilterCanvas& canvas);
     bool IsNeedResetSurface() const;
-    void FlushForGL(float width, float height, std::shared_ptr<RSContext> context,
-        NodeId nodeId, RSPaintFilterCanvas& rscanvas);
-    void FlushForVK(float width, float height, std::shared_ptr<RSContext> context,
-        NodeId nodeId, RSPaintFilterCanvas& rscanvas);
+    void FlushForGL(
+        float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas);
+    void FlushForVK(
+        float width, float height, std::shared_ptr<RSContext> context, NodeId nodeId, RSPaintFilterCanvas& rscanvas);
 #if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     bool ResetSurfaceWithTexture(int width, int height, RSPaintFilterCanvas& canvas);
     bool ReuseBackendTexture(int width, int height, RSPaintFilterCanvas& canvas);
     void ClearPreSurface(std::shared_ptr<Drawing::Surface>& surface);
-    bool GetCurrentContextAndImage(std::shared_ptr<Drawing::GPUContext>& grContext,
-        std::shared_ptr<Drawing::Image>& image, const uint64_t tid);
+    bool GetCurrentContextAndImage(
+        std::shared_ptr<Drawing::GPUContext>& grContext, std::shared_ptr<Drawing::Image>& image, const uint64_t tid);
 #endif
     static Registrar instance_;
     std::recursive_mutex drawableMutex_;

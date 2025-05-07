@@ -28,6 +28,6 @@ public:
     ~NapiWebNetErrorCode() = default;
     static void ExportWebNetErrorCode(napi_env, napi_value* exportsPointer);
 };
-}
-}
+} // namespace NWeb
+} // namespace OHOS
 #endif

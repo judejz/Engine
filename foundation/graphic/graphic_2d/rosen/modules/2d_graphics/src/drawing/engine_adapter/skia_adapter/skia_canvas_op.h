@@ -16,8 +16,8 @@
 #ifndef SKIACANVAS_OP_H
 #define SKIACANVAS_OP_H
 
-#include "include/utils/SkNWayCanvas.h"
 #include "include/core/SkCanvasVirtualEnforcer.h"
+#include "include/utils/SkNWayCanvas.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -25,8 +25,8 @@ namespace Drawing {
 class SkiaCanvasOp : public SkCanvasVirtualEnforcer<SkNWayCanvas> {
 public:
     explicit SkiaCanvasOp(SkCanvas* canvas)
-        : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(),
-        canvas->imageInfo().height()) {}
+        : SkCanvasVirtualEnforcer<SkNWayCanvas>(canvas->imageInfo().width(), canvas->imageInfo().height())
+    {}
 
     virtual ~SkiaCanvasOp() = default;
 

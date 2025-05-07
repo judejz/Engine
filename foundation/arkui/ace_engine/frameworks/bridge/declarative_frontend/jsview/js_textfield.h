@@ -110,7 +110,7 @@ public:
     static void ShowPasswordText(const JSCallbackInfo& info);
     static JSRef<JSVal> CreateJSTextCommonEvent(NG::TextCommonEvent& event);
     static void CreateJsTextFieldCommonEvent(const JSCallbackInfo& info);
-    static Local<JSValueRef> JsKeepEditableState(panda::JsiRuntimeCallInfo *info);
+    static Local<JSValueRef> JsKeepEditableState(panda::JsiRuntimeCallInfo* info);
     static void SetCancelButton(const JSCallbackInfo& info);
     static void SetSelectAllValue(const JSCallbackInfo& info);
     static void SetFontFeature(const JSCallbackInfo& info);

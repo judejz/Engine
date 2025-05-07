@@ -17,34 +17,32 @@
 
 #include <typescript/checker.h>
 
-
 namespace panda::es2panda::ir {
 
-void TSSatisfiesExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(expression_);
-    cb(typeAnnotation_);
+void TSSatisfiesExpression::Iterate(const NodeTraverser &cb) const {
+  cb(expression_);
+  cb(typeAnnotation_);
 }
 
-void TSSatisfiesExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSSatisfiesExpression"}, {"expression", expression_}, {"typeAnnotation", typeAnnotation_}});
+void TSSatisfiesExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSSatisfiesExpression"},
+               {"expression", expression_},
+               {"typeAnnotation", typeAnnotation_}});
 }
 
-void TSSatisfiesExpression::Compile(compiler::PandaGen *pg) const
-{
-    expression_->Compile(pg);
+void TSSatisfiesExpression::Compile(compiler::PandaGen *pg) const {
+  expression_->Compile(pg);
 }
 
-checker::Type *TSSatisfiesExpression::Check(checker::Checker *checker) const
-{
-    return nullptr;
+checker::Type *TSSatisfiesExpression::Check(checker::Checker *checker) const {
+  return nullptr;
 }
 
-void TSSatisfiesExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
-    typeAnnotation_ = std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
+void TSSatisfiesExpression::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  expression_ = std::get<ir::AstNode *>(cb(expression_))->AsExpression();
+  typeAnnotation_ =
+      std::get<ir::AstNode *>(cb(typeAnnotation_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

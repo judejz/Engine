@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 
-#include "drawable/rs_render_node_drawable.h"
-#include "drawable/rs_surface_render_node_drawable.h"
-
+#include "impl_interface/region_impl.h"
 #include "rs_trace.h"
 
 #include "common/rs_obj_abs_geometry.h"
-#include "impl_interface/region_impl.h"
+#include "drawable/rs_render_node_drawable.h"
+#include "drawable/rs_surface_render_node_drawable.h"
 #include "memory/rs_tag_tracker.h"
 #include "params/rs_display_render_params.h"
 #include "pipeline/parallel_render/rs_sub_thread_manager.h"
@@ -123,14 +122,14 @@ std::unique_ptr<RSRenderFrame> RSSurfaceRenderNodeDrawable::RequestFrame(
     rsSurface->SetSurfaceBufferUsage(bufferUsage);
 
 #ifdef RS_ENABLE_GL
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL &&
-        renderContext != nullptr) {
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL && renderContext != nullptr) {
         rsSurface->SetRenderContext(renderContext);
     }
 #endif
 #ifdef RS_ENABLE_VK
     if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) && skContext != nullptr) {
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+        skContext != nullptr) {
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext);
     }
 #endif
@@ -167,8 +166,8 @@ void RSSurfaceRenderNodeDrawable::DrawDmaBufferWithGPU(RSPaintFilterCanvas& canv
 {
     auto buffer = surfaceHandlerUiFirst_->GetBuffer();
     BufferDrawParam param;
-    param.srcRect = {0, 0, buffer->GetWidth(), buffer->GetHeight()};
-    param.dstRect = {0, 0, boundsWidth_, boundsHeight_};
+    param.srcRect = { 0, 0, buffer->GetWidth(), buffer->GetHeight() };
+    param.dstRect = { 0, 0, boundsWidth_, boundsHeight_ };
     param.threadIndex = 0;
     param.buffer = buffer;
     param.acquireFence = surfaceHandlerUiFirst_->GetAcquireFence();

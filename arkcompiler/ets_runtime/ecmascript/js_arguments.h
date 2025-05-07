@@ -24,41 +24,54 @@ class JSThread;
 
 class JSArguments : public JSObject {
 public:
-    static constexpr int LENGTH_OF_INLINE_PROPERTIES = 4;
-    static constexpr int LENGTH_INLINE_PROPERTY_INDEX = 0;
-    static constexpr int ITERATOR_INLINE_PROPERTY_INDEX = 1;
-    static constexpr int CALLER_INLINE_PROPERTY_INDEX = 2;
-    static constexpr int CALLEE_INLINE_PROPERTY_INDEX = 3;
+  static constexpr int LENGTH_OF_INLINE_PROPERTIES = 4;
+  static constexpr int LENGTH_INLINE_PROPERTY_INDEX = 0;
+  static constexpr int ITERATOR_INLINE_PROPERTY_INDEX = 1;
+  static constexpr int CALLER_INLINE_PROPERTY_INDEX = 2;
+  static constexpr int CALLEE_INLINE_PROPERTY_INDEX = 3;
 
-    CAST_NO_CHECK(JSArguments);
+  CAST_NO_CHECK(JSArguments);
 
-    // 9.4.4.1 [[GetOwnProperty]] (P)
-    static bool GetOwnProperty(JSThread *thread, const JSHandle<JSArguments> &args, const JSHandle<JSTaggedValue> &key,
-                               PropertyDescriptor &desc);
-    // 9.4.4.2 [[DefineOwnProperty]] (P, Desc)
-    static bool DefineOwnProperty(JSThread *thread, const JSHandle<JSArguments> &args,
-                                  const JSHandle<JSTaggedValue> &key, const PropertyDescriptor &desc);
-    // 9.4.4.3 [[Get]] (P, Receiver)
-    static inline OperationResult GetProperty(JSThread *thread, const JSHandle<JSObject> &obj,
-                                              const JSHandle<JSTaggedValue> &key)
-    {
-        return GetProperty(thread, JSHandle<JSArguments>::Cast(obj), key, JSHandle<JSTaggedValue>::Cast(obj));
-    }
-    static OperationResult GetProperty(JSThread *thread, const JSHandle<JSArguments> &args,
-                                       const JSHandle<JSTaggedValue> &key, const JSHandle<JSTaggedValue> &receiver);
-    // 9.4.4.4 [[Set]] ( P, V, Receiver)
-    static inline bool SetProperty(JSThread *thread, const JSHandle<JSObject> &obj, const JSHandle<JSTaggedValue> &key,
-                                   const JSHandle<JSTaggedValue> &value)
-    {
-        return SetProperty(thread, JSHandle<JSArguments>::Cast(obj), key, value, JSHandle<JSTaggedValue>::Cast(obj));
-    }
-    static bool SetProperty(JSThread *thread, const JSHandle<JSArguments> &args, const JSHandle<JSTaggedValue> &key,
-                            const JSHandle<JSTaggedValue> &value, const JSHandle<JSTaggedValue> &receiver);
-    // 9.4.4.5 [[Delete]] (P)
-    static bool DeleteProperty(JSThread *thread, const JSHandle<JSArguments> &args, const JSHandle<JSTaggedValue> &key);
-    // 9.4.4.6 CreateUnmappedArgumentsObject(argumentsList)
-    // 9.4.4.7 CreateMappedArgumentsObject ( func, formals, argumentsList, env )
+  // 9.4.4.1 [[GetOwnProperty]] (P)
+  static bool GetOwnProperty(JSThread *thread,
+                             const JSHandle<JSArguments> &args,
+                             const JSHandle<JSTaggedValue> &key,
+                             PropertyDescriptor &desc);
+  // 9.4.4.2 [[DefineOwnProperty]] (P, Desc)
+  static bool DefineOwnProperty(JSThread *thread,
+                                const JSHandle<JSArguments> &args,
+                                const JSHandle<JSTaggedValue> &key,
+                                const PropertyDescriptor &desc);
+  // 9.4.4.3 [[Get]] (P, Receiver)
+  static inline OperationResult
+  GetProperty(JSThread *thread, const JSHandle<JSObject> &obj,
+              const JSHandle<JSTaggedValue> &key) {
+    return GetProperty(thread, JSHandle<JSArguments>::Cast(obj), key,
+                       JSHandle<JSTaggedValue>::Cast(obj));
+  }
+  static OperationResult GetProperty(JSThread *thread,
+                                     const JSHandle<JSArguments> &args,
+                                     const JSHandle<JSTaggedValue> &key,
+                                     const JSHandle<JSTaggedValue> &receiver);
+  // 9.4.4.4 [[Set]] ( P, V, Receiver)
+  static inline bool SetProperty(JSThread *thread,
+                                 const JSHandle<JSObject> &obj,
+                                 const JSHandle<JSTaggedValue> &key,
+                                 const JSHandle<JSTaggedValue> &value) {
+    return SetProperty(thread, JSHandle<JSArguments>::Cast(obj), key, value,
+                       JSHandle<JSTaggedValue>::Cast(obj));
+  }
+  static bool SetProperty(JSThread *thread, const JSHandle<JSArguments> &args,
+                          const JSHandle<JSTaggedValue> &key,
+                          const JSHandle<JSTaggedValue> &value,
+                          const JSHandle<JSTaggedValue> &receiver);
+  // 9.4.4.5 [[Delete]] (P)
+  static bool DeleteProperty(JSThread *thread,
+                             const JSHandle<JSArguments> &args,
+                             const JSHandle<JSTaggedValue> &key);
+  // 9.4.4.6 CreateUnmappedArgumentsObject(argumentsList)
+  // 9.4.4.7 CreateMappedArgumentsObject ( func, formals, argumentsList, env )
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSARGUMENTS_H
+#endif // ECMASCRIPT_JSARGUMENTS_H

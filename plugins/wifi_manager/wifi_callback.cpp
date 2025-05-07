@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "wifi_callback.h"
+
 #include <uv.h>
 
 #include "log.h"
-#include "wifi_callback.h"
 
 namespace OHOS::Plugin {
 constexpr uint32_t INVALID_REF_COUNT = 0xff;

@@ -17,8 +17,10 @@
 #define FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PERSISTENT_H
 
 #include <string>
-#include "base/memory/referenced.h"
+
 #include "ffi_remote_data.h"
+
+#include "base/memory/referenced.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 

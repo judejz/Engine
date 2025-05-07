@@ -91,9 +91,11 @@ public:
      * @param finishCallback all animations in animator use this finishcallback, just one
      */
     void SetFinishCallBack(const std::function<void()>& finishCallback);
+
 protected:
     explicit RSInteractiveImplictAnimator(
         const RSAnimationTimingProtocol& timingProtocol, const RSAnimationTimingCurve& timingCurve);
+
 private:
     static InteractiveImplictAnimatorId GenerateId();
     const InteractiveImplictAnimatorId id_;

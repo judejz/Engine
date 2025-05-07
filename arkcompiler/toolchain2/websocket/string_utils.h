@@ -22,28 +22,28 @@
 
 namespace OHOS::ArkCompiler::Toolchain {
 // all cctype function arguments must be representable as unsigned char
-inline void TrimLeft(std::string &str)
-{
-    str.erase(str.begin(), std::find_if(str.begin(), str.end(), [](unsigned char ch) { return !std::isspace(ch); }));
+inline void TrimLeft(std::string &str) {
+  str.erase(str.begin(),
+            std::find_if(str.begin(), str.end(),
+                         [](unsigned char ch) { return !std::isspace(ch); }));
 }
 
-inline void TrimRight(std::string &str)
-{
-    str.erase(std::find_if(str.rbegin(), str.rend(), [](unsigned char ch) { return !std::isspace(ch); }).base(),
-              str.end());
+inline void TrimRight(std::string &str) {
+  str.erase(std::find_if(str.rbegin(), str.rend(),
+                         [](unsigned char ch) { return !std::isspace(ch); })
+                .base(),
+            str.end());
 }
 
-inline void Trim(std::string &str)
-{
-    TrimLeft(str);
-    TrimRight(str);
+inline void Trim(std::string &str) {
+  TrimLeft(str);
+  TrimRight(str);
 }
 
-inline void ToLowerCase(std::string& str)
-{
-    std::transform(str.begin(), str.end(), str.begin(), [](unsigned char c) { return std::tolower(c); });
+inline void ToLowerCase(std::string &str) {
+  std::transform(str.begin(), str.end(), str.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
 }
 } // namespace OHOS::ArkCompiler::Toolchain
 
 #endif // ARKCOMPILER_TOOLCHAIN_WEBSOCKET_STRING_UTILS_H
-

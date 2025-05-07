@@ -30,11 +30,11 @@ public:
     RSPointerRenderManager() = default;
     ~RSPointerRenderManager() = default;
 
-#if defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_VK)
     static void InitInstance(const std::shared_ptr<RSVkImageManager>& vkImageManager);
 #endif
 
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
     static void InitInstance(const std::shared_ptr<RSEglImageManager>& eglImageManager);
 #endif
 
@@ -59,13 +59,13 @@ private:
     void RunColorPickerTask();
     std::shared_ptr<Drawing::Image> GetIntersectImageByLayer(const BufferDrawParam& param);
     bool GetIntersectImageBySubset(std::shared_ptr<Drawing::GPUContext> gpuContext);
-#if defined (RS_ENABLE_VK)
-    std::shared_ptr<Drawing::Image> GetIntersectImageFromVK(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
+#if defined(RS_ENABLE_VK)
+    std::shared_ptr<Drawing::Image> GetIntersectImageFromVK(
+        Drawing::RectI& imgCutRect, std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
 #endif
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
-    std::shared_ptr<Drawing::Image> GetIntersectImageFromGL(Drawing::RectI& imgCutRect,
-    std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
+    std::shared_ptr<Drawing::Image> GetIntersectImageFromGL(
+        Drawing::RectI& imgCutRect, std::shared_ptr<Drawing::GPUContext>& context, const BufferDrawParam& param);
 #endif
     std::shared_ptr<Drawing::Image> GetImageTexture(std::shared_ptr<Drawing::Image>& image);
     void GetRectAndTargetLayer(std::vector<LayerInfoPtr>& layers, RectI& pRect, int displayNodeIndex);
@@ -75,10 +75,10 @@ private:
 private:
     RectI rect_;
     LayerInfoPtr target_;
-#if defined (RS_ENABLE_VK)
+#if defined(RS_ENABLE_VK)
     std::shared_ptr<RSVkImageManager> vkImageManager_ = nullptr;
 #endif
-#if defined (RS_ENABLE_GL) && defined (RS_ENABLE_EGLIMAGE)
+#if defined(RS_ENABLE_GL) && defined(RS_ENABLE_EGLIMAGE)
     std::shared_ptr<RSEglImageManager> eglImageManager_ = nullptr;
 #endif
     int16_t luminance_ = 0;
@@ -93,11 +93,7 @@ private:
     std::mutex mtx_;
     std::mutex cursorInvertMutex_;
     std::map<pid_t, sptr<RSIPointerLuminanceChangeCallback>> colorChangeListeners_;
-    enum class CursorBrightness {
-        NONE,
-        BRIGHT,
-        DARK
-    };
+    enum class CursorBrightness { NONE, BRIGHT, DARK };
     CursorBrightness brightnessMode_ = CursorBrightness::NONE;
     int64_t lastColorPickerTime_ = 0;
     int64_t colorSamplingInterval_ = 50;
@@ -105,5 +101,5 @@ private:
     float darkBuffer_ = 0.58f;
     float brightBuffer_ = 0.40f;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_POINTER_RENDER_MANAGER_H

@@ -16,13 +16,13 @@
 #ifndef RECORDERSETAUDIOSAMPLERATE_FUZZER
 #define RECORDERSETAUDIOSAMPLERATE_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetaudiosamplerate_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetAudioSampleRateFuzzer : public TestRecorder {
 public:
-    RecorderSetAudioSampleRateFuzzer();
-    ~RecorderSetAudioSampleRateFuzzer();
-    bool FuzzRecorderSetAudioSampleRatee(uint8_t *data, size_t size);
+  RecorderSetAudioSampleRateFuzzer();
+  ~RecorderSetAudioSampleRateFuzzer();
+  bool FuzzRecorderSetAudioSampleRatee(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetAudioSampleRate(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

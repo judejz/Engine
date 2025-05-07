@@ -38,10 +38,9 @@ size_t g_baseFuzzPos;
 constexpr size_t STR_LEN = 10;
 } // namespace
 
-template<class T>
-T NetPolicyGetData()
+template <class T> T NetPolicyGetData()
 {
-    T object {};
+    T object{};
     size_t netPolicySize = sizeof(object);
     if (g_baseFuzzData == nullptr || netPolicySize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;

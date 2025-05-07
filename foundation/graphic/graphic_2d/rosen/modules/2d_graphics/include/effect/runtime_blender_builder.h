@@ -17,6 +17,7 @@
 #define RUNTIME_BLENDER_BUILDER_H
 
 #include "drawing/engine_adapter/impl_interface/runtime_blender_builder_impl.h"
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {
@@ -28,7 +29,7 @@ class DRAWING_API RuntimeBlenderBuilder {
 public:
     RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
     virtual ~RuntimeBlenderBuilder() = default;
-    
+
     std::shared_ptr<Blender> MakeBlender();
 
     void SetUniform(const std::string& name, float val);

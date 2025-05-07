@@ -12,15 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
-#include <gtest/gtest.h>
-#include <fstream>
-#include <surface.h>
-#include "image_receiver.h"
+
 #include "image_packer.h"
+#include "image_receiver.h"
+#include "image_receiver_manager.h"
 #include "image_source.h"
 #include "image_utils.h"
-#include "image_receiver_manager.h"
+#include <fstream>
+#include <gtest/gtest.h>
+#include <surface.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -33,8 +33,8 @@ static constexpr int32_t RECEIVER_TEST_CAPACITY = 8;
 static constexpr int32_t RECEIVER_TEST_FORMAT = 4;
 class ImageReceiverManagerTest : public testing::Test {
 public:
-    ImageReceiverManagerTest() {}
-    ~ImageReceiverManagerTest() {}
+  ImageReceiverManagerTest() {}
+  ~ImageReceiverManagerTest() {}
 };
 
 /**
@@ -42,14 +42,14 @@ public:
  * @tc.desc: test SaveImageReceiver
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager001, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager001 start";
-    std::shared_ptr<ImageReceiver> iva = std::make_shared<ImageReceiver>();
-    ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
-    std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
-    ASSERT_EQ(receiverKey, "0");
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager001 end";
+HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager001, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager001 start";
+  std::shared_ptr<ImageReceiver> iva = std::make_shared<ImageReceiver>();
+  ImageReceiverManager &imageReceiverManager =
+      ImageReceiverManager::getInstance();
+  std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
+  ASSERT_EQ(receiverKey, "0");
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager001 end";
 }
 
 /**
@@ -57,14 +57,15 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager001, TestSize.Level3)
  * @tc.desc: test getImageReceiverByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager002, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager002 start";
-    std::string id = "1";
-    ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
-    std::shared_ptr<ImageReceiver> imaReceive = imageReceiverManager.getImageReceiverByKeyId(id);
-    ASSERT_EQ(imaReceive, nullptr);
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager002 end";
+HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager002, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager002 start";
+  std::string id = "1";
+  ImageReceiverManager &imageReceiverManager =
+      ImageReceiverManager::getInstance();
+  std::shared_ptr<ImageReceiver> imaReceive =
+      imageReceiverManager.getImageReceiverByKeyId(id);
+  ASSERT_EQ(imaReceive, nullptr);
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager002 end";
 }
 
 /**
@@ -72,20 +73,23 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager002, TestSize.Level3)
  * @tc.desc: test getSurfaceByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager003, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager003 start";
-    auto iva = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
-    ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
-    std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
-    std::string surfaceId = iva->GetReceiverSurface() == nullptr ? "1":
-        std::to_string(iva->GetReceiverSurface()->GetUniqueId());
-    ASSERT_EQ(receiverKey, surfaceId);
-    auto surface = imageReceiverManager.getSurfaceByKeyId("");
-    bool result = (surface == nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager003 end";
+HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager003, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager003 start";
+  auto iva = ImageReceiver::CreateImageReceiver(
+      RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT,
+      RECEIVER_TEST_CAPACITY);
+  ImageReceiverManager &imageReceiverManager =
+      ImageReceiverManager::getInstance();
+  std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
+  std::string surfaceId =
+      iva->GetReceiverSurface() == nullptr
+          ? "1"
+          : std::to_string(iva->GetReceiverSurface()->GetUniqueId());
+  ASSERT_EQ(receiverKey, surfaceId);
+  auto surface = imageReceiverManager.getSurfaceByKeyId("");
+  bool result = (surface == nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager003 end";
 }
 
 /**
@@ -93,17 +97,18 @@ HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager003, TestSize.Level3)
  * @tc.desc: test getSurfaceByKeyId
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager004, TestSize.Level3)
-{
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 start";
-    auto iva = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
-    ImageReceiverManager& imageReceiverManager = ImageReceiverManager::getInstance();
-    std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
-    auto surface = imageReceiverManager.getSurfaceByKeyId(receiverKey);
-    bool result = (surface != nullptr);
-    ASSERT_EQ(result, true);
-    GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 end";
+HWTEST_F(ImageReceiverManagerTest, ImageReceiverManager004, TestSize.Level3) {
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 start";
+  auto iva = ImageReceiver::CreateImageReceiver(
+      RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT,
+      RECEIVER_TEST_CAPACITY);
+  ImageReceiverManager &imageReceiverManager =
+      ImageReceiverManager::getInstance();
+  std::string receiverKey = imageReceiverManager.SaveImageReceiver(iva);
+  auto surface = imageReceiverManager.getSurfaceByKeyId(receiverKey);
+  bool result = (surface != nullptr);
+  ASSERT_EQ(result, true);
+  GTEST_LOG_(INFO) << "ImageReceiverManagerTest: ImageReceiverManager004 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

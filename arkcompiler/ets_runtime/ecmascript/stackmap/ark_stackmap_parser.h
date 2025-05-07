@@ -23,45 +23,46 @@
 #include "ecmascript/stackmap/llvm/llvm_stackmap_type.h"
 
 namespace panda::ecmascript {
-    class BinaryBufferParser;
+class BinaryBufferParser;
 }
 
 namespace panda::ecmascript::kungfu {
 class ArkStackMapParser {
 public:
-    explicit ArkStackMapParser(bool enableLog = false)
-    {
-        enableLog_ = enableLog;
-    }
-    ~ArkStackMapParser()
-    {
-        enableLog_ = false;
-    }
-    void GetConstInfo(uintptr_t callsite, LLVMStackMapType::ConstInfo& info, uint8_t *stackmapAddr = nullptr) const;
-    void GetMethodOffsetInfo(uintptr_t callSiteAddr, std::map<uint32_t, uint32_t>& info,
-                             uint8_t *stackmapAddr) const;
-    bool IteratorStackMap(const RootVisitor& visitor,
-                          const RootBaseAndDerivedVisitor& derivedVisitor,
-                          uintptr_t callSiteAddr, uintptr_t callsiteFp,
-                          uintptr_t callSiteSp, uint8_t *stackmapAddr) const;
-    void GetArkDeopt(uintptr_t callSiteAddr, uint8_t *stackmapAddr, std::vector<ARKDeopt>& deopts) const;
+  explicit ArkStackMapParser(bool enableLog = false) { enableLog_ = enableLog; }
+  ~ArkStackMapParser() { enableLog_ = false; }
+  void GetConstInfo(uintptr_t callsite, LLVMStackMapType::ConstInfo &info,
+                    uint8_t *stackmapAddr = nullptr) const;
+  void GetMethodOffsetInfo(uintptr_t callSiteAddr,
+                           std::map<uint32_t, uint32_t> &info,
+                           uint8_t *stackmapAddr) const;
+  bool IteratorStackMap(const RootVisitor &visitor,
+                        const RootBaseAndDerivedVisitor &derivedVisitor,
+                        uintptr_t callSiteAddr, uintptr_t callsiteFp,
+                        uintptr_t callSiteSp, uint8_t *stackmapAddr) const;
+  void GetArkDeopt(uintptr_t callSiteAddr, uint8_t *stackmapAddr,
+                   std::vector<ARKDeopt> &deopts) const;
 
 private:
-    static constexpr size_t DEOPT_ENTRY_SIZE = 2;
-    static constexpr size_t GC_ENTRY_SIZE = 2;
+  static constexpr size_t DEOPT_ENTRY_SIZE = 2;
+  static constexpr size_t GC_ENTRY_SIZE = 2;
 
-    int BinaraySearch(CallsiteHeader *callsiteHead, uint32_t callsiteNum, uintptr_t callSiteAddr) const;
-    void GetArkDeopt(uint8_t *stackmapAddr, const CallsiteHeader& callsiteHead,
-                     std::vector<ARKDeopt>& deopt) const;
-    void ParseArkDeopt(const CallsiteHeader& callsiteHead, uint8_t *ptr, std::vector<ARKDeopt>& deopts) const;
-    void ParseArkStackMap(const CallsiteHeader& callsiteHead, uint8_t *ptr, ArkStackMap& stackMap) const;
+  int BinaraySearch(CallsiteHeader *callsiteHead, uint32_t callsiteNum,
+                    uintptr_t callSiteAddr) const;
+  void GetArkDeopt(uint8_t *stackmapAddr, const CallsiteHeader &callsiteHead,
+                   std::vector<ARKDeopt> &deopt) const;
+  void ParseArkDeopt(const CallsiteHeader &callsiteHead, uint8_t *ptr,
+                     std::vector<ARKDeopt> &deopts) const;
+  void ParseArkStackMap(const CallsiteHeader &callsiteHead, uint8_t *ptr,
+                        ArkStackMap &stackMap) const;
 #ifndef NDEBUG
-    void ParseArkStackMapAndDeopt(uint8_t *ptr, uint32_t length) const;
+  void ParseArkStackMapAndDeopt(uint8_t *ptr, uint32_t length) const;
 #endif
-    uintptr_t GetStackSlotAddress(const LLVMStackMapType::DwarfRegAndOffsetType info,
-                                  uintptr_t callSiteSp, uintptr_t callsiteFp) const;
-    friend class ArkStackMapBuilder;
-    bool enableLog_ {false};
+  uintptr_t
+  GetStackSlotAddress(const LLVMStackMapType::DwarfRegAndOffsetType info,
+                      uintptr_t callSiteSp, uintptr_t callsiteFp) const;
+  friend class ArkStackMapBuilder;
+  bool enableLog_{false};
 };
-}
-#endif  // ECMASCRIPT_ARK_STACKMAP_PARSER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_ARK_STACKMAP_PARSER_H

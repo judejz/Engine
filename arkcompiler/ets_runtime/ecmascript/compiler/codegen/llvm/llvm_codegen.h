@@ -46,105 +46,103 @@ class CompilerLog;
 class MethodLogList;
 class LLVMModule;
 
-enum class FPFlag : uint32_t {
-    ELIM_FP = 0,
-    RESERVE_FP = 1
-};
+enum class FPFlag : uint32_t { ELIM_FP = 0, RESERVE_FP = 1 };
 
 struct LOptions {
-    uint32_t optLevel : 2; // 2 bits for optimized level 0-4
-    uint32_t genFp : 1; // 1 bit for whether to generated frame pointer or not
-    uint32_t relocMode : 3; // 3 bits for relocation mode
-    // 3: default optLevel, 1: generating fp, 2: PIC mode
-    LOptions() : optLevel(3), genFp(static_cast<uint32_t>(FPFlag::RESERVE_FP)), relocMode(2) {};
-    LOptions(size_t level, FPFlag flag, size_t relocMode)
-        : optLevel(level), genFp(static_cast<uint32_t>(flag)), relocMode(relocMode) {};
+  uint32_t optLevel : 2;  // 2 bits for optimized level 0-4
+  uint32_t genFp : 1;     // 1 bit for whether to generated frame pointer or not
+  uint32_t relocMode : 3; // 3 bits for relocation mode
+  // 3: default optLevel, 1: generating fp, 2: PIC mode
+  LOptions()
+      : optLevel(3), genFp(static_cast<uint32_t>(FPFlag::RESERVE_FP)),
+        relocMode(2){};
+  LOptions(size_t level, FPFlag flag, size_t relocMode)
+      : optLevel(level), genFp(static_cast<uint32_t>(flag)),
+        relocMode(relocMode){};
 };
 
 class LLVMAssembler : public Assembler {
 public:
-    explicit LLVMAssembler(LLVMModule *lm, CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
-                           LOptions option = LOptions());
-    virtual ~LLVMAssembler();
-    void Run(const CompilerLog &log, bool fastCompileMode, bool isJit = false) override;
-    const LLVMExecutionEngineRef &GetEngine()
-    {
-        return engine_;
-    }
-    void Disassemble(const std::map<uintptr_t, std::string> &addr2name, uint64_t textOffset,
-                     const CompilerLog &log, const MethodLogList &logList, std::ostringstream &codeStream) const;
-    static void Disassemble(const std::map<uintptr_t, std::string> *addr2name,
-                            const std::string& triple, uint8_t *buf, size_t size);
-    static int GetFpDeltaPrevFramSp(LLVMValueRef fn, const CompilerLog &log);
-    static kungfu::CalleeRegAndOffsetVec GetCalleeReg2Offset(LLVMValueRef fn, const CompilerLog &log);
+  explicit LLVMAssembler(LLVMModule *lm,
+                         CodeInfo::CodeSpaceOnDemand &codeSpaceOnDemand,
+                         LOptions option = LOptions());
+  virtual ~LLVMAssembler();
+  void Run(const CompilerLog &log, bool fastCompileMode,
+           bool isJit = false) override;
+  const LLVMExecutionEngineRef &GetEngine() { return engine_; }
+  void Disassemble(const std::map<uintptr_t, std::string> &addr2name,
+                   uint64_t textOffset, const CompilerLog &log,
+                   const MethodLogList &logList,
+                   std::ostringstream &codeStream) const;
+  static void Disassemble(const std::map<uintptr_t, std::string> *addr2name,
+                          const std::string &triple, uint8_t *buf, size_t size);
+  static int GetFpDeltaPrevFramSp(LLVMValueRef fn, const CompilerLog &log);
+  static kungfu::CalleeRegAndOffsetVec
+  GetCalleeReg2Offset(LLVMValueRef fn, const CompilerLog &log);
 
-    void *GetFuncPtrFromCompiledModule(LLVMValueRef function)
-    {
-        return LLVMGetPointerToGlobal(engine_, function);
-    }
+  void *GetFuncPtrFromCompiledModule(LLVMValueRef function) {
+    return LLVMGetPointerToGlobal(engine_, function);
+  }
 
-    void SetObjFile(const llvm::object::ObjectFile *obj)
-    {
-        objFile_ = obj;
-    }
+  void SetObjFile(const llvm::object::ObjectFile *obj) { objFile_ = obj; }
+
 private:
-    class AOTEventListener : public llvm::JITEventListener {
-      public:
-        AOTEventListener(LLVMAssembler* as) : as_(as)
-        {
-        }
-        void notifyObjectLoaded([[maybe_unused]] ObjectKey key, const llvm::object::ObjectFile &objFile,
-                                [[maybe_unused]] const llvm::RuntimeDyld::LoadedObjectInfo &objInfo)
-        {
-            as_->SetObjFile(&objFile);
-        }
-      private:
-        LLVMAssembler* GetAssembler() const
-        {
-            return as_;
-        }
+  class AOTEventListener : public llvm::JITEventListener {
+  public:
+    AOTEventListener(LLVMAssembler *as) : as_(as) {}
+    void notifyObjectLoaded(
+        [[maybe_unused]] ObjectKey key, const llvm::object::ObjectFile &objFile,
+        [[maybe_unused]] const llvm::RuntimeDyld::LoadedObjectInfo &objInfo) {
+      as_->SetObjFile(&objFile);
+    }
 
-        LLVMAssembler* as_ {nullptr};
-    };
+  private:
+    LLVMAssembler *GetAssembler() const { return as_; }
 
-    void UseRoundTripSectionMemoryManager(bool isJit);
-    bool BuildMCJITEngine();
-    void BuildAndRunPasses();
-    void BuildAndRunPassesFastMode();
-    void Initialize(LOptions option);
-    static void PrintInstAndStep(uint64_t &pc, uint8_t **byteSp, uintptr_t &numBytes, size_t instSize,
-                                 uint64_t textOffset, char *outString, std::ostringstream &codeStream,
-                                 bool logFlag = true);
-    uint64_t GetTextSectionIndex() const;
+    LLVMAssembler *as_{nullptr};
+  };
 
-    LLVMMCJITCompilerOptions options_ {};
-    LLVMModule *llvmModule_ {nullptr};
-    LLVMModuleRef module_ {nullptr};
-    const llvm::object::ObjectFile* objFile_ {nullptr};
-    LLVMExecutionEngineRef engine_ {nullptr};
-    AOTEventListener listener_;
-    char *error_ {nullptr};
+  void UseRoundTripSectionMemoryManager(bool isJit);
+  bool BuildMCJITEngine();
+  void BuildAndRunPasses();
+  void BuildAndRunPassesFastMode();
+  void Initialize(LOptions option);
+  static void PrintInstAndStep(uint64_t &pc, uint8_t **byteSp,
+                               uintptr_t &numBytes, size_t instSize,
+                               uint64_t textOffset, char *outString,
+                               std::ostringstream &codeStream,
+                               bool logFlag = true);
+  uint64_t GetTextSectionIndex() const;
+
+  LLVMMCJITCompilerOptions options_{};
+  LLVMModule *llvmModule_{nullptr};
+  LLVMModuleRef module_{nullptr};
+  const llvm::object::ObjectFile *objFile_{nullptr};
+  LLVMExecutionEngineRef engine_{nullptr};
+  AOTEventListener listener_;
+  char *error_{nullptr};
 };
 
 class LLVMIRGeneratorImpl : public CodeGeneratorImpl {
 public:
-    LLVMIRGeneratorImpl(LLVMModule *module, bool enableLog)
-        : module_(module), enableLog_(enableLog) {}
-    ~LLVMIRGeneratorImpl() override = default;
-    void GenerateCodeForStub(Circuit *circuit, const ControlFlowGraph &graph, size_t index,
-                             const CompilationConfig *cfg) override;
-    void GenerateCode(Circuit *circuit, const ControlFlowGraph &graph, const CompilationConfig *cfg,
-        const MethodLiteral *methodLiteral, const JSPandaFile *jsPandaFile, const std::string &methodName,
-        const FrameType frameType, bool enableOptInlining, bool enableBranchProfiling) override;
+  LLVMIRGeneratorImpl(LLVMModule *module, bool enableLog)
+      : module_(module), enableLog_(enableLog) {}
+  ~LLVMIRGeneratorImpl() override = default;
+  void GenerateCodeForStub(Circuit *circuit, const ControlFlowGraph &graph,
+                           size_t index, const CompilationConfig *cfg) override;
+  void GenerateCode(Circuit *circuit, const ControlFlowGraph &graph,
+                    const CompilationConfig *cfg,
+                    const MethodLiteral *methodLiteral,
+                    const JSPandaFile *jsPandaFile,
+                    const std::string &methodName, const FrameType frameType,
+                    bool enableOptInlining,
+                    bool enableBranchProfiling) override;
 
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
 private:
-    LLVMModule *module_;
-    bool enableLog_ {false};
+  LLVMModule *module_;
+  bool enableLog_{false};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_LLVM_CODEGEN_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_LLVM_CODEGEN_H

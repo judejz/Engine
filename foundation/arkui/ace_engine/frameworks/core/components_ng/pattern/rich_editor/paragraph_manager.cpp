@@ -34,7 +34,7 @@ float ParagraphManager::GetHeight() const
 float ParagraphManager::GetMaxIntrinsicWidth() const
 {
     float res = 0.0f;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         res = std::max(res, info.paragraph->GetMaxIntrinsicWidth());
     }
     return res;
@@ -42,7 +42,7 @@ float ParagraphManager::GetMaxIntrinsicWidth() const
 bool ParagraphManager::DidExceedMaxLines() const
 {
     bool res = false;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         res |= info.paragraph->DidExceedMaxLines();
     }
     return res;
@@ -50,7 +50,7 @@ bool ParagraphManager::DidExceedMaxLines() const
 float ParagraphManager::GetLongestLine() const
 {
     float res = 0.0f;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         res = std::max(res, info.paragraph->GetLongestLine());
     }
     return res;
@@ -58,7 +58,7 @@ float ParagraphManager::GetLongestLine() const
 float ParagraphManager::GetMaxWidth() const
 {
     float res = 0.0f;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         res = std::max(res, info.paragraph->GetMaxWidth());
     }
     return res;
@@ -66,7 +66,7 @@ float ParagraphManager::GetMaxWidth() const
 float ParagraphManager::GetTextWidth() const
 {
     float res = 0.0f;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         res = std::max(res, info.paragraph->GetTextWidth());
     }
     return res;
@@ -75,7 +75,7 @@ float ParagraphManager::GetTextWidth() const
 float ParagraphManager::GetTextWidthIncludeIndent() const
 {
     float res = 0.0f;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         auto width = info.paragraph->GetTextWidth();
         if (info.paragraph->GetLineCount() == 1) {
             width += static_cast<float>(info.paragraphStyle.indent.ConvertToPx());
@@ -91,7 +91,7 @@ float ParagraphManager::GetTextWidthIncludeIndent() const
 size_t ParagraphManager::GetLineCount() const
 {
     size_t count = 0;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         count += info.paragraph->GetLineCount();
     }
     return count;
@@ -118,8 +118,8 @@ int32_t ParagraphManager::GetIndex(Offset offset, bool clamp) const
 
 PositionWithAffinity ParagraphManager::GetGlyphPositionAtCoordinate(Offset offset)
 {
-    TAG_LOGI(AceLogTag::ACE_TEXT,
-        "Get Glyph Position, coordinate = [%{public}.2f %{public}.2f]", offset.GetX(), offset.GetY());
+    TAG_LOGI(AceLogTag::ACE_TEXT, "Get Glyph Position, coordinate = [%{public}.2f %{public}.2f]", offset.GetX(),
+        offset.GetY());
     PositionWithAffinity finalResult(0, TextAffinity::UPSTREAM);
     CHECK_NULL_RETURN(!paragraphs_.empty(), finalResult);
     if (LessNotEqual(offset.GetY(), 0.0)) {
@@ -145,9 +145,8 @@ PositionWithAffinity ParagraphManager::GetGlyphPositionAtCoordinate(Offset offse
     auto result = info.paragraph->GetGlyphPositionAtCoordinate(offset);
     finalResult.position_ = static_cast<size_t>(info.end);
     finalResult.affinity_ = static_cast<TextAffinity>(result.affinity_);
-    TAG_LOGI(AceLogTag::ACE_TEXT,
-        "Current paragraph, final position = %{public}zu and affinity = %{public}d", finalResult.position_,
-        finalResult.affinity_);
+    TAG_LOGI(AceLogTag::ACE_TEXT, "Current paragraph, final position = %{public}zu and affinity = %{public}d",
+        finalResult.position_, finalResult.affinity_);
     return finalResult;
 }
 
@@ -155,7 +154,7 @@ int32_t ParagraphManager::GetGlyphIndexByCoordinate(Offset offset, bool isSelect
 {
     CHECK_NULL_RETURN(!paragraphs_.empty(), 0);
     for (auto it = paragraphs_.begin(); it != paragraphs_.end(); ++it) {
-        auto &&info = *it;
+        auto&& info = *it;
         if (LessOrEqual(offset.GetY(), info.paragraph->GetHeight())) {
             return info.paragraph->GetGlyphIndexByCoordinate(offset, isSelectionPos) + info.start;
         }
@@ -172,7 +171,7 @@ bool ParagraphManager::GetWordBoundary(int32_t offset, int32_t& start, int32_t& 
     auto startIndex = 0;
     auto endIndex = 0;
     for (auto it = paragraphs_.begin(); it != paragraphs_.end(); ++it) {
-        auto &&info = *it;
+        auto&& info = *it;
         if (LessNotEqual(offset, info.end)) {
             auto flag = info.paragraph->GetWordBoundary(offsetIndex, start, end);
             start += startIndex;
@@ -195,7 +194,7 @@ bool ParagraphManager::CalcCaretMetricsByPosition(
     auto offsetY = 0.0f;
     auto result = false;
     for (auto it = paragraphs_.begin(); it != paragraphs_.end(); ++it) {
-        auto &&info = *it;
+        auto&& info = *it;
         if (textAffinity == TextAffinity::UPSTREAM || std::next(it) == paragraphs_.end()) {
             if (LessOrEqual(extent, info.end)) {
                 result = info.paragraph->CalcCaretMetricsByPosition(offsetIndex, caretCaretMetric, textAffinity);
@@ -236,14 +235,14 @@ LineMetrics ParagraphManager::GetLineMetricsByRectF(RectF rect, int32_t paragrap
 TextLineMetrics ParagraphManager::GetLineMetrics(size_t lineNumber)
 {
     if (lineNumber > GetLineCount() - 1) {
-        TAG_LOGE(AceLogTag::ACE_TEXT,
-            "GetLineMetrics failed, lineNumber is greater than max lines:%{public}zu", lineNumber);
+        TAG_LOGE(
+            AceLogTag::ACE_TEXT, "GetLineMetrics failed, lineNumber is greater than max lines:%{public}zu", lineNumber);
         return TextLineMetrics();
     }
     size_t endIndex = 0;
     double paragraphsHeight = 0.0;
     size_t lineNumberParam = lineNumber;
-    for (auto &&info : paragraphs_) {
+    for (auto&& info : paragraphs_) {
         auto lineCount = info.paragraph->GetLineCount();
         if (lineNumber > lineCount - 1) {
             lineNumber -= lineCount;
@@ -389,8 +388,8 @@ OffsetF ParagraphManager::ComputeCursorInfoByClick(
     auto&& paragraph = it->paragraph;
 
     CaretMetricsF caretCaretMetric;
-    auto touchOffsetInCurrentParagraph = OffsetF(static_cast<float>(lastTouchOffset.GetX()),
-        static_cast<float>(lastTouchOffset.GetY() - y));
+    auto touchOffsetInCurrentParagraph =
+        OffsetF(static_cast<float>(lastTouchOffset.GetX()), static_cast<float>(lastTouchOffset.GetY() - y));
     TextAffinity textAffinity;
     paragraph->CalcCaretMetricsByPosition(relativeIndex, caretCaretMetric, touchOffsetInCurrentParagraph, textAffinity);
     selectLineHeight = caretCaretMetric.height;

@@ -16,21 +16,19 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATOR_GROUP_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_ANIMATOR_GROUP_H
 
-#include "core/animation/animator.h"
-#include "core/animation/status_listener.h"
-
 #include <map>
 #include <set>
+
+#include "core/animation/animator.h"
+#include "core/animation/status_listener.h"
 
 namespace OHOS::Ace {
 
 class ACE_EXPORT AnimatorGroup : public AceType, public StatusListenable {
     DECLARE_ACE_TYPE(AnimatorGroup, AceType);
+
 public:
-    enum class AnimatorGroupStatus {
-        RUNNING,
-        STOPPED
-    };
+    enum class AnimatorGroupStatus { RUNNING, STOPPED };
     AnimatorGroup() = default;
     ~AnimatorGroup();
 
@@ -38,6 +36,7 @@ public:
     void RemoveAnimator(const RefPtr<Animator>& animator);
     void Play();
     void Stop();
+
 private:
     void OnAnimatorStop(const RefPtr<Animator>& animator);
     std::map<RefPtr<Animator>, BaseId::IdType> animators_;

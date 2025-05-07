@@ -14,11 +14,11 @@
  */
 
 #include "base/log/exception_handler.h"
-#include "base/utils/utils.h"
 
 #include "app_mgr_client.h"
 #include "application_data_manager.h"
 
+#include "base/utils/utils.h"
 #include "core/common/ace_application_info.h"
 
 namespace OHOS::Ace {
@@ -41,13 +41,10 @@ static void KillApplicationByUid()
     }
 }
 
-void ExceptionHandler::HandleJsException(
-    const std::string& exceptionMsg, const JsErrorObject& errorInfo)
+void ExceptionHandler::HandleJsException(const std::string& exceptionMsg, const JsErrorObject& errorInfo)
 {
     AppExecFwk::ErrorObject errorObject = {
-        .name = errorInfo.name,
-        .message = errorInfo.message,
-        .stack = errorInfo.stack
+        .name = errorInfo.name, .message = errorInfo.message, .stack = errorInfo.stack
     };
     auto hasErrorObserver = AppExecFwk::ApplicationDataManager::GetInstance().NotifyUnhandledException(exceptionMsg);
     auto isNotifySuccess = AppExecFwk::ApplicationDataManager::GetInstance().NotifyExceptionObject(errorObject);

@@ -31,5 +31,5 @@ public:
     MOCK_METHOD0(IsEnabled, bool());
     MOCK_METHOD0(SetFrameTraceLimit, void());
 };
-}
+} // namespace OHOS::Ace
 #endif

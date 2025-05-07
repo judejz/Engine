@@ -16,66 +16,65 @@
 #include "domain_manager.h"
 
 #include "common/log_wrapper.h"
-#include "tooling/client/manager/breakpoint_manager.h"
 #include "tooling/base/pt_json.h"
+#include "tooling/client/manager/breakpoint_manager.h"
 #include "tooling/client/session/session.h"
 
 using PtJson = panda::ecmascript::tooling::PtJson;
 using Result = panda::ecmascript::tooling::Result;
 namespace OHOS::ArkCompiler::Toolchain {
 DomainManager::DomainManager(uint32_t sessionId)
-    : sessionId_(sessionId), heapProfilerClient_(sessionId), profilerClient_(sessionId),
-      debuggerClient_(sessionId), runtimeClient_(sessionId), testClient_(sessionId)
-{
+    : sessionId_(sessionId), heapProfilerClient_(sessionId),
+      profilerClient_(sessionId), debuggerClient_(sessionId),
+      runtimeClient_(sessionId), testClient_(sessionId) {}
+
+void DomainManager::DispatcherReply(char *msg) {
+  std::string decMessage = std::string(msg);
+  std::unique_ptr<PtJson> json = PtJson::Parse(decMessage);
+  if (json == nullptr) {
+    LOGE("json parse error");
+    return;
+  }
+
+  if (!json->IsObject()) {
+    LOGE("json parse format error");
+    json->ReleaseRoot();
+    return;
+  }
+
+  std::string domain;
+  Result ret;
+  int32_t id;
+  ret = json->GetInt("id", &id);
+  if (ret == Result::SUCCESS) {
+    domain = GetDomainById(id);
+    RemoveDomainById(id);
+  }
+
+  std::string wholeMethod;
+  ret = json->GetString("method", &wholeMethod);
+  if (ret == Result::SUCCESS) {
+    std::string::size_type length = wholeMethod.length();
+    if (length == 0) {
+      return;
+    }
+    std::string::size_type indexPoint = 0;
+    indexPoint = wholeMethod.find_first_of('.', 0);
+    if (indexPoint == std::string::npos || indexPoint == 0 ||
+        indexPoint == length - 1) {
+      return;
+    }
+    domain = wholeMethod.substr(0, indexPoint);
+  }
+
+  if (domain == "HeapProfiler") {
+    heapProfilerClient_.RecvReply(std::move(json));
+  } else if (domain == "Profiler") {
+    profilerClient_.RecvProfilerResult(std::move(json));
+  } else if (domain == "Runtime") {
+    runtimeClient_.RecvReply(std::move(json));
+  } else if (domain == "Debugger") {
+    debuggerClient_.RecvReply(std::move(json));
+  }
 }
-
-void DomainManager::DispatcherReply(char* msg)
-{
-    std::string decMessage = std::string(msg);
-    std::unique_ptr<PtJson> json = PtJson::Parse(decMessage);
-    if (json == nullptr) {
-        LOGE("json parse error");
-        return;
-    }
-
-    if (!json->IsObject()) {
-        LOGE("json parse format error");
-        json->ReleaseRoot();
-        return;
-    }
-
-    std::string domain;
-    Result ret;
-    int32_t id;
-    ret = json->GetInt("id", &id);
-    if (ret == Result::SUCCESS) {
-        domain = GetDomainById(id);
-        RemoveDomainById(id);
-    }
-
-    std::string wholeMethod;
-    ret = json->GetString("method", &wholeMethod);
-    if (ret == Result::SUCCESS) {
-        std::string::size_type length = wholeMethod.length();
-        if (length == 0) {
-            return;
-        }
-        std::string::size_type indexPoint = 0;
-        indexPoint = wholeMethod.find_first_of('.', 0);
-        if (indexPoint == std::string::npos || indexPoint == 0 || indexPoint == length - 1) {
-            return;
-        }
-        domain = wholeMethod.substr(0, indexPoint);
-    }
-
-    if (domain == "HeapProfiler") {
-        heapProfilerClient_.RecvReply(std::move(json));
-    } else if (domain == "Profiler") {
-        profilerClient_.RecvProfilerResult(std::move(json));
-    } else if (domain == "Runtime") {
-        runtimeClient_.RecvReply(std::move(json));
-    } else if (domain == "Debugger") {
-        debuggerClient_.RecvReply(std::move(json));
-    }
-}
-}
+} // namespace OHOS::ArkCompiler::Toolchain

@@ -29,52 +29,56 @@
 namespace panda::ecmascript {
 class ModuleDataAccessor {
 public:
-    ModuleDataAccessor(const JSPandaFile *pandaFile, panda_file::File::EntityId module_data_id);
-    ~ModuleDataAccessor() = default;
-    DEFAULT_MOVE_CTOR(ModuleDataAccessor)
-    DEFAULT_COPY_CTOR(ModuleDataAccessor)
-    NO_MOVE_OPERATOR(ModuleDataAccessor);
-    NO_COPY_OPERATOR(ModuleDataAccessor);
+  ModuleDataAccessor(const JSPandaFile *pandaFile,
+                     panda_file::File::EntityId module_data_id);
+  ~ModuleDataAccessor() = default;
+  DEFAULT_MOVE_CTOR(ModuleDataAccessor)
+  DEFAULT_COPY_CTOR(ModuleDataAccessor)
+  NO_MOVE_OPERATOR(ModuleDataAccessor);
+  NO_COPY_OPERATOR(ModuleDataAccessor);
 
-    void EnumerateImportEntry(JSThread *thread, const JSHandle<TaggedArray> &requestModuleArray,
-                              JSHandle<SourceTextModule> &moduleRecord);
+  void EnumerateImportEntry(JSThread *thread,
+                            const JSHandle<TaggedArray> &requestModuleArray,
+                            JSHandle<SourceTextModule> &moduleRecord);
 
-    void EnumerateLocalExportEntry(JSThread *thread, JSHandle<SourceTextModule> &moduleRecord);
+  void EnumerateLocalExportEntry(JSThread *thread,
+                                 JSHandle<SourceTextModule> &moduleRecord);
 
-    void EnumerateIndirectExportEntry(JSThread *thread, const JSHandle<TaggedArray> &requestModuleArray,
-                                      JSHandle<SourceTextModule> &moduleRecord);
+  void
+  EnumerateIndirectExportEntry(JSThread *thread,
+                               const JSHandle<TaggedArray> &requestModuleArray,
+                               JSHandle<SourceTextModule> &moduleRecord);
 
-    void EnumerateStarExportEntry(JSThread *thread, const JSHandle<TaggedArray> &requestModuleArray,
-                                  JSHandle<SourceTextModule> &moduleRecord);
-    JSHandle<TaggedArray> CreatEntries(JSThread *thread, uint32_t regularImportNum, SharedTypes sharedType);
+  void EnumerateStarExportEntry(JSThread *thread,
+                                const JSHandle<TaggedArray> &requestModuleArray,
+                                JSHandle<SourceTextModule> &moduleRecord);
+  JSHandle<TaggedArray> CreatEntries(JSThread *thread,
+                                     uint32_t regularImportNum,
+                                     SharedTypes sharedType);
 
-    panda_file::File::EntityId GetModuleDataId() const
-    {
-        return moduleDataId_;
-    }
+  panda_file::File::EntityId GetModuleDataId() const { return moduleDataId_; }
 
-    const std::vector<uint32_t>& getRequestModules() const
-    {
-        return moduleRequests_;
-    }
+  const std::vector<uint32_t> &getRequestModules() const {
+    return moduleRequests_;
+  }
 
 private:
-    void ReadRegularImportEntry(Span<const uint8_t> *sp, ObjectFactory *factory,
+  void ReadRegularImportEntry(Span<const uint8_t> *sp, ObjectFactory *factory,
+                              const JSHandle<TaggedArray> &requestModuleArray,
+                              JSMutableHandle<JSTaggedValue> &importName,
+                              JSMutableHandle<JSTaggedValue> &localName,
+                              JSMutableHandle<JSTaggedValue> &moduleRequest);
+
+  void ReadNamespaceImportEntry(Span<const uint8_t> *sp, ObjectFactory *factory,
                                 const JSHandle<TaggedArray> &requestModuleArray,
-                                JSMutableHandle<JSTaggedValue> &importName,
                                 JSMutableHandle<JSTaggedValue> &localName,
                                 JSMutableHandle<JSTaggedValue> &moduleRequest);
 
-    void ReadNamespaceImportEntry(Span<const uint8_t> *sp, ObjectFactory *factory,
-                                  const JSHandle<TaggedArray> &requestModuleArray,
-                                  JSMutableHandle<JSTaggedValue> &localName,
-                                  JSMutableHandle<JSTaggedValue> &moduleRequest);
-
-    const JSPandaFile *pandaFile_;
-    panda_file::File::EntityId moduleDataId_;
-    uint32_t numModuleRequests_;
-    std::vector<uint32_t> moduleRequests_;
-    Span<const uint8_t> entryDataSp_ {nullptr, nullptr};
+  const JSPandaFile *pandaFile_;
+  panda_file::File::EntityId moduleDataId_;
+  uint32_t numModuleRequests_;
+  std::vector<uint32_t> moduleRequests_;
+  Span<const uint8_t> entryDataSp_{nullptr, nullptr};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JSPANDAFILE_ACCESSOR_MODULE_DATA_ACCESSOR_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JSPANDAFILE_ACCESSOR_MODULE_DATA_ACCESSOR_H

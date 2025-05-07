@@ -16,36 +16,38 @@
 #ifndef TRANSACT_SURFACE_DELEGATOR_STUB
 #define TRANSACT_SURFACE_DELEGATOR_STUB
 
-#include <map>
-#include <iremote_stub.h>
-#include "surface.h"
 #include "itransact_surface_delegator.h"
+#include "surface.h"
+#include <iremote_stub.h>
+#include <map>
 
 namespace OHOS {
 typedef struct NativeHandle {
-    int version;
-    int numFds;
-    int numInts;
-    int data[0];
-}NativeHandleT;
+  int version;
+  int numFds;
+  int numInts;
+  int data[0];
+} NativeHandleT;
 
-class TransactSurfaceDelegatorStub : public IRemoteStub<ITransactSurfaceDelegator> {
+class TransactSurfaceDelegatorStub
+    : public IRemoteStub<ITransactSurfaceDelegator> {
 public:
-    ~TransactSurfaceDelegatorStub() = default;
-    void SetSurface(sptr<Surface> surface);
-    bool SetClient(sptr<IRemoteObject> client);
+  ~TransactSurfaceDelegatorStub() = default;
+  void SetSurface(sptr<Surface> surface);
+  bool SetClient(sptr<IRemoteObject> client);
 
 protected:
-    TransactSurfaceDelegatorStub() = default;
-    NativeHandleT *ReadNativeHandle(MessageParcel &input);
-    NativeHandleT *ReadNativeHandleWithoutVersion(MessageParcel &input);
-    int32_t SendMessage(int32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    sptr<Surface> surface_ = nullptr;
+  TransactSurfaceDelegatorStub() = default;
+  NativeHandleT *ReadNativeHandle(MessageParcel &input);
+  NativeHandleT *ReadNativeHandleWithoutVersion(MessageParcel &input);
+  int32_t SendMessage(int32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option);
+  sptr<Surface> surface_ = nullptr;
 
 private:
-    int32_t SendSelfProxy();
-    sptr<IRemoteObject> client_ = nullptr;
+  int32_t SendSelfProxy();
+  sptr<IRemoteObject> client_ = nullptr;
 };
 } // namespace OHOS
 
-#endif //TRANSACT_SURFACE_DELEGATOR_STUB
+#endif // TRANSACT_SURFACE_DELEGATOR_STUB

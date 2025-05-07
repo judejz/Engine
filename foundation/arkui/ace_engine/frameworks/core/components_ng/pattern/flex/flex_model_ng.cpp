@@ -112,8 +112,7 @@ void FlexModelNG::CreateWrap()
 
 RefPtr<FrameNode> FlexModelNG::CreateFrameNode(int32_t nodeId)
 {
-    auto frameNode = FrameNode::CreateFrameNode(
-        V2::FLEX_ETS_TAG, nodeId, AceType::MakeRefPtr<FlexLayoutPattern>());
+    auto frameNode = FrameNode::CreateFrameNode(V2::FLEX_ETS_TAG, nodeId, AceType::MakeRefPtr<FlexLayoutPattern>());
     auto pattern = frameNode->GetPattern<FlexLayoutPattern>();
     auto layoutProperty = frameNode->GetLayoutProperty<FlexLayoutProperty>();
     layoutProperty->UpdateFlexDirection(FlexDirection::ROW);

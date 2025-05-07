@@ -16,53 +16,44 @@
 #ifndef ECMASCRIPT_MEM_CLOCK_SCOPE_H
 #define ECMASCRIPT_MEM_CLOCK_SCOPE_H
 
-#include <ctime>
 #include <chrono>
+#include <ctime>
 
 namespace panda::ecmascript {
 class ClockScope {
-using Clock = std::chrono::high_resolution_clock;
-using Duration = std::chrono::duration<uint64_t, std::nano>;
+  using Clock = std::chrono::high_resolution_clock;
+  using Duration = std::chrono::duration<uint64_t, std::nano>;
 
 public:
-    ClockScope()
-    {
-        start_ = Clock::now();
-    }
+  ClockScope() { start_ = Clock::now(); }
 
-    void Reset()
-    {
-        start_ = Clock::now();
-    }
+  void Reset() { start_ = Clock::now(); }
 
-    Duration GetPauseTime() const
-    {
-        return Clock::now() - start_;
-    }
+  Duration GetPauseTime() const { return Clock::now() - start_; }
 
-    float TotalSpentTime() const
-    {
-        auto duration = std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - start_);
-        return (float) duration.count() / MILLION_TIME;
-    }
+  float TotalSpentTime() const {
+    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(
+        Clock::now() - start_);
+    return (float)duration.count() / MILLION_TIME;
+  }
 
-    int TotalSpentTimeInMicroseconds() const
-    {
-        return std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - start_).count();
-    }
+  int TotalSpentTimeInMicroseconds() const {
+    return std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() -
+                                                                 start_)
+        .count();
+  }
 
-    double GetCurTime() const
-    {
-        auto curTime_ = Duration(start_.time_since_epoch());
-        return (double) curTime_.count() / MILLION_TIME;
-    }
+  double GetCurTime() const {
+    auto curTime_ = Duration(start_.time_since_epoch());
+    return (double)curTime_.count() / MILLION_TIME;
+  }
 
 private:
-    NO_COPY_SEMANTIC(ClockScope);
-    NO_MOVE_SEMANTIC(ClockScope);
+  NO_COPY_SEMANTIC(ClockScope);
+  NO_MOVE_SEMANTIC(ClockScope);
 
-    Clock::time_point start_;
-    static constexpr uint32_t MILLION_TIME = 1000;
+  Clock::time_point start_;
+  static constexpr uint32_t MILLION_TIME = 1000;
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MEM_CLOCK_SCOPE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MEM_CLOCK_SCOPE_H

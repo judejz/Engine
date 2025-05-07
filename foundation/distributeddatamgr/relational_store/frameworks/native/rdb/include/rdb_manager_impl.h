@@ -20,12 +20,12 @@
 #include <memory>
 #include <mutex>
 
-#include "refbase.h"
+#include "concurrent_map.h"
+#include "irdb_service.h"
 #include "iremote_object.h"
 #include "iremote_proxy.h"
-#include "concurrent_map.h"
 #include "rdb_types.h"
-#include "irdb_service.h"
+#include "refbase.h"
 
 namespace OHOS::DistributedRdb {
 class RdbService;
@@ -33,49 +33,53 @@ class RdbServiceProxy;
 class RdbStoreDataServiceProxy;
 class RdbManagerImpl {
 public:
-    static constexpr int RETRY_INTERVAL = 1;
-    static constexpr int WAIT_TIME = 2;
+  static constexpr int RETRY_INTERVAL = 1;
+  static constexpr int WAIT_TIME = 2;
 
-    static RdbManagerImpl &GetInstance();
+  static RdbManagerImpl &GetInstance();
 
-    std::pair<int32_t, std::shared_ptr<RdbService>> GetRdbService(const RdbSyncerParam &param);
+  std::pair<int32_t, std::shared_ptr<RdbService>>
+  GetRdbService(const RdbSyncerParam &param);
 
-    void OnRemoteDied();
+  void OnRemoteDied();
 
-    class ServiceDeathRecipient : public IRemoteObject::DeathRecipient {
-    public:
-        explicit ServiceDeathRecipient(RdbManagerImpl* owner) : owner_(owner) {}
-        void OnRemoteDied(const wptr<IRemoteObject> &object) override
-        {
-            if (owner_ != nullptr) {
-                owner_->OnRemoteDied();
-            }
-        }
-    private:
-        RdbManagerImpl* owner_;
-    };
+  class ServiceDeathRecipient : public IRemoteObject::DeathRecipient {
+  public:
+    explicit ServiceDeathRecipient(RdbManagerImpl *owner) : owner_(owner) {}
+    void OnRemoteDied(const wptr<IRemoteObject> &object) override {
+      if (owner_ != nullptr) {
+        owner_->OnRemoteDied();
+      }
+    }
+
+  private:
+    RdbManagerImpl *owner_;
+  };
 
 private:
-    RdbManagerImpl();
+  RdbManagerImpl();
 
-    ~RdbManagerImpl();
+  ~RdbManagerImpl();
 
-    void ResetServiceHandle();
+  void ResetServiceHandle();
 
-    static std::shared_ptr<RdbStoreDataServiceProxy> GetDistributedDataManager(const std::string &bundleName);
+  static std::shared_ptr<RdbStoreDataServiceProxy>
+  GetDistributedDataManager(const std::string &bundleName);
 
-    std::mutex mutex_;
-    std::shared_ptr<RdbStoreDataServiceProxy> distributedDataMgr_;
-    std::shared_ptr<RdbService> rdbService_;
-    RdbSyncerParam param_;
+  std::mutex mutex_;
+  std::shared_ptr<RdbStoreDataServiceProxy> distributedDataMgr_;
+  std::shared_ptr<RdbService> rdbService_;
+  RdbSyncerParam param_;
 };
 
-class RdbStoreDataServiceProxy : public IRemoteProxy<DistributedRdb::IKvStoreDataService> {
+class RdbStoreDataServiceProxy
+    : public IRemoteProxy<DistributedRdb::IKvStoreDataService> {
 public:
-    explicit RdbStoreDataServiceProxy(const sptr<IRemoteObject> &impl);
-    ~RdbStoreDataServiceProxy() = default;
-    sptr<IRemoteObject> GetFeatureInterface(const std::string &name) override;
-    int32_t RegisterDeathObserver(const std::string &bundleName, sptr<IRemoteObject> observer) override;
+  explicit RdbStoreDataServiceProxy(const sptr<IRemoteObject> &impl);
+  ~RdbStoreDataServiceProxy() = default;
+  sptr<IRemoteObject> GetFeatureInterface(const std::string &name) override;
+  int32_t RegisterDeathObserver(const std::string &bundleName,
+                                sptr<IRemoteObject> observer) override;
 };
 } // namespace OHOS::DistributedRdb
 #endif

@@ -24,39 +24,28 @@
 namespace panda::ecmascript::kungfu {
 class StubCompiler {
 public:
-    StubCompiler(std::string &triple, std::string &filePath, size_t optLevel, size_t relocMode,
-                 CompilerLog *log, MethodLogList *logList)
-        : triple_(triple),
-          filePath_(filePath),
-          optLevel_(optLevel),
-          relocMode_(relocMode),
-          log_(log),
-          logList_(logList)
-    {
-    }
+  StubCompiler(std::string &triple, std::string &filePath, size_t optLevel,
+               size_t relocMode, CompilerLog *log, MethodLogList *logList)
+      : triple_(triple), filePath_(filePath), optLevel_(optLevel),
+        relocMode_(relocMode), log_(log), logList_(logList) {}
 
-    ~StubCompiler() = default;
+  ~StubCompiler() = default;
 
-    bool BuildStubModuleAndSave() const;
+  bool BuildStubModuleAndSave() const;
 
-    CompilerLog *GetLog() const
-    {
-        return log_;
-    }
+  CompilerLog *GetLog() const { return log_; }
 
-    MethodLogList *GetLogList() const
-    {
-        return logList_;
-    }
+  MethodLogList *GetLogList() const { return logList_; }
+
 private:
-    void RunPipeline(LLVMModule *module, NativeAreaAllocator *allocator) const;
-    void InitializeCS() const;
-    std::string triple_ {};
-    std::string filePath_ {};
-    size_t optLevel_ {3}; // 3 : default backend optimization level
-    size_t relocMode_ {2}; // 2 : default relocation mode-- PIC
-    CompilerLog *log_ {nullptr};
-    MethodLogList *logList_ {nullptr};
+  void RunPipeline(LLVMModule *module, NativeAreaAllocator *allocator) const;
+  void InitializeCS() const;
+  std::string triple_{};
+  std::string filePath_{};
+  size_t optLevel_{3};  // 3 : default backend optimization level
+  size_t relocMode_{2}; // 2 : default relocation mode-- PIC
+  CompilerLog *log_{nullptr};
+  MethodLogList *logList_{nullptr};
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_STUB_COMPILER_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_STUB_COMPILER_H

@@ -23,26 +23,27 @@ namespace panda::abc2program {
 
 class AbcModuleArrayProcessor : public AbcFileEntityProcessor {
 public:
-    AbcModuleArrayProcessor(panda_file::File::EntityId entity_id,
-                            Abc2ProgramEntityContainer &entity_container);
+    AbcModuleArrayProcessor(panda_file::File::EntityId entity_id, Abc2ProgramEntityContainer &entity_container);
     void FillProgramData() override;
+
 private:
     void FillModuleRequests(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        const std::vector<uint32_t> &request_modules_offset);
+                            const std::vector<uint32_t> &request_modules_offset);
     void FillRegularImportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        uint32_t &request_module_idx, uint32_t &import_name_offset, uint32_t &local_name_offset);
+                                uint32_t &request_module_idx, uint32_t &import_name_offset,
+                                uint32_t &local_name_offset);
     void FillNamespaceImportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        uint32_t &request_module_idx, uint32_t &local_name_offset);
+                                  uint32_t &request_module_idx, uint32_t &local_name_offset);
     void FillLocalExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        uint32_t export_name_offset, uint32_t &local_name_offset);
+                              uint32_t export_name_offset, uint32_t &local_name_offset);
     void FillIndirectExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        uint32_t export_name_offset, uint32_t request_module_idx, uint32_t import_name_offset);
+                                 uint32_t export_name_offset, uint32_t request_module_idx, uint32_t import_name_offset);
     void FillStarExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        uint32_t request_module_idx);
+                             uint32_t request_module_idx);
     void FillEntrySize(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-        const std::vector<uint32_t> &num_vec);
+                       const std::vector<uint32_t> &num_vec);
     std::unique_ptr<panda_file::ModuleDataAccessor> module_data_accessor_;
 };
-} // namespace panda::abc2program
+}  // namespace panda::abc2program
 
-#endif // ABC2PROGRAM_ABC_MODULE_ARRAY_PROCESSOR_H
+#endif  // ABC2PROGRAM_ABC_MODULE_ARRAY_PROCESSOR_H

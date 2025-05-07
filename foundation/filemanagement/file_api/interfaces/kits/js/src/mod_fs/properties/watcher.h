@@ -20,7 +20,7 @@ namespace OHOS::FileManagement::ModuleFileIO {
 
 class Watcher final {
 public:
-    static napi_value CreateWatcher(napi_env env, napi_callback_info info);
+  static napi_value CreateWatcher(napi_env env, napi_callback_info info);
 };
 } // namespace OHOS::FileManagement::ModuleFileIO
 #endif

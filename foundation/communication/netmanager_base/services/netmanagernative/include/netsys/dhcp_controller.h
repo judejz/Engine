@@ -16,8 +16,8 @@
 #ifndef INCLUDE_DHCP_CONTROLLER_H
 #define INCLUDE_DHCP_CONTROLLER_H
 
-#include "i_notify_callback.h"
 #include "dhcp_c_api.h"
+#include "i_notify_callback.h"
 
 namespace OHOS {
 namespace nmd {
@@ -30,6 +30,7 @@ public:
         static void OnSuccess(int status, const char *ifname, DhcpResult *result);
         static void OnFailed(int status, const char *ifname, const char *reason);
         static void SetDhcpController(DhcpController *dhcpController);
+
     private:
         static DhcpController *dhcpController_;
     };

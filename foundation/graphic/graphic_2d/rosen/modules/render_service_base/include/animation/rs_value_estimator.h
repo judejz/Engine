@@ -54,26 +54,28 @@ public:
         return 0.0f;
     }
 
-    virtual float EstimateFraction(const std::shared_ptr<RSInterpolator>& interpolator,
-        float targetFraction, int duration)
+    virtual float EstimateFraction(
+        const std::shared_ptr<RSInterpolator>& interpolator, float targetFraction, int duration)
     {
         return 0.0f;
     }
 
     virtual void InitCurveAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue,
-        const std::shared_ptr<RSRenderPropertyBase>& endValue,
-        const std::shared_ptr<RSRenderPropertyBase>& lastValue) {}
+        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue,
+        const std::shared_ptr<RSRenderPropertyBase>& lastValue)
+    {}
 
     virtual void InitKeyframeAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>,
-        std::shared_ptr<RSInterpolator>>>& keyframes,
-        const std::shared_ptr<RSRenderPropertyBase>& lastValue) {}
-    
+        std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>&
+            keyframes,
+        const std::shared_ptr<RSRenderPropertyBase>& lastValue)
+    {}
+
     virtual void InitDurationKeyframeAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        std::vector<std::tuple<float, float, std::shared_ptr<RSRenderPropertyBase>,
-        std::shared_ptr<RSInterpolator>>>& keyframes,
-        const std::shared_ptr<RSRenderPropertyBase>& lastValue) {}
+        std::vector<std::tuple<float, float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>&
+            keyframes,
+        const std::shared_ptr<RSRenderPropertyBase>& lastValue)
+    {}
 
     virtual void UpdateAnimationValue(const float fraction, const bool isAdditive) = 0;
 };
@@ -85,8 +87,7 @@ public:
     virtual ~RSCurveValueEstimator() = default;
 
     void InitCurveAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue,
-        const std::shared_ptr<RSRenderPropertyBase>& endValue,
+        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue,
         const std::shared_ptr<RSRenderPropertyBase>& lastValue) override
     {
         auto animatableProperty = std::static_pointer_cast<RSRenderAnimatableProperty<T>>(property);
@@ -125,8 +126,8 @@ public:
         return 0.0f;
     }
 
-    float EstimateFraction(const std::shared_ptr<RSInterpolator>& interpolator,
-        float targetFraction, int duration) override
+    float EstimateFraction(
+        const std::shared_ptr<RSInterpolator>& interpolator, float targetFraction, int duration) override
     {
         if (interpolator == nullptr || duration <= 0) {
             return FRACTION_MIN;
@@ -148,6 +149,7 @@ public:
         }
         return FRACTION_MIN;
     }
+
 private:
     T startValue_ {};
     T endValue_ {};
@@ -167,8 +169,8 @@ public:
     virtual ~RSKeyframeValueEstimator() = default;
 
     void InitKeyframeAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>,
-        std::shared_ptr<RSInterpolator>>>& keyframes,
+        std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>&
+            keyframes,
         const std::shared_ptr<RSRenderPropertyBase>& lastValue) override
     {
         auto animatableProperty = std::static_pointer_cast<RSRenderAnimatableProperty<T>>(property);
@@ -186,8 +188,8 @@ public:
     }
 
     void InitDurationKeyframeAnimationValue(const std::shared_ptr<RSRenderPropertyBase>& property,
-        std::vector<std::tuple<float, float, std::shared_ptr<RSRenderPropertyBase>,
-        std::shared_ptr<RSInterpolator>>>& keyframes,
+        std::vector<std::tuple<float, float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>&
+            keyframes,
         const std::shared_ptr<RSRenderPropertyBase>& lastValue) override
     {
         auto animatableProperty = std::static_pointer_cast<RSRenderAnimatableProperty<T>>(property);
@@ -467,8 +469,9 @@ public:
             return nullptr;
         }
         constexpr float TIME_INTERVAL = 1e-6f; // 1 microsecond
-        T velocity = (springModel_->CalculateDisplacement(time + TIME_INTERVAL) -
-            springModel_->CalculateDisplacement(time)) * (1 / TIME_INTERVAL);
+        T velocity =
+            (springModel_->CalculateDisplacement(time + TIME_INTERVAL) - springModel_->CalculateDisplacement(time)) *
+            (1 / TIME_INTERVAL);
         return std::make_shared<RSRenderAnimatableProperty<T>>(velocity);
     }
 

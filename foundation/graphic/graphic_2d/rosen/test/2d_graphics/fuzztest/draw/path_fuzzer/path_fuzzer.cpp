@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "draw/path.h"
 #include "utils/rect.h"
 

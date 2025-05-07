@@ -32,7 +32,7 @@ public:
     std::string GetDeviceName() override;
 
     void SetDeviceId(int32_t id);
-  
+
     void SetDeviceName(std::string name);
 
 #if defined(NWEB_AUDIO_ENABLE)

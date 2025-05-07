@@ -19,17 +19,18 @@
 #include "cf_type.h"
 
 typedef enum {
-    CF_ABILITY_TYPE_ADAPTER = 1,
-    CF_ABILITY_TYPE_OBJECT = 2,
+  CF_ABILITY_TYPE_ADAPTER = 1,
+  CF_ABILITY_TYPE_OBJECT = 2,
 } CfAbilityType;
 
 #define CF_ABILITY_MAX_SIZE 128
 #define CF_ABILITY_SHIFT 24
-#define CF_ABILITY(abilityType, objType) (((abilityType) << CF_ABILITY_SHIFT) | (objType))
+#define CF_ABILITY(abilityType, objType)                                       \
+  (((abilityType) << CF_ABILITY_SHIFT) | (objType))
 
 typedef struct {
-    uint32_t id;
-    CfBase *func;
+  uint32_t id;
+  CfBase *func;
 } CfAbility;
 
 #ifdef __cplusplus

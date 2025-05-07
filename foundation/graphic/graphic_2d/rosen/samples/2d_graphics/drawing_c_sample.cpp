@@ -14,10 +14,14 @@
  */
 
 #include <algorithm>
-#include <iostream>
-#include <surface.h>
 #include <cmath>
+#include <iostream>
 #include <securec.h>
+#include <surface.h>
+
+#include "core/transaction/rs_interfaces.h"
+#include "core/ui/rs_display_node.h"
+#include "core/ui/rs_surface_node.h"
 
 #include "command/rs_base_node_command.h"
 #include "command/rs_display_node_command.h"
@@ -28,20 +32,16 @@
 #include "ui/rs_node.h"
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_ui_director.h"
-#include "core/transaction/rs_interfaces.h"
-#include "core/ui/rs_display_node.h"
-#include "core/ui/rs_surface_node.h"
 // temporary debug
-#include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
-#include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
-
+#include "drawing_bitmap.h"
+#include "drawing_brush.h"
 #include "drawing_canvas.h"
 #include "drawing_color.h"
-#include "drawing_bitmap.h"
 #include "drawing_path.h"
 #include "drawing_pen.h"
-#include "drawing_brush.h"
 #include "drawing_types.h"
+#include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_frame_ohos.h"
+#include "foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos/rs_surface_ohos.h"
 
 #include "utils/log.h"
 
@@ -124,10 +124,10 @@ static void TestDrawPathPro(OH_Drawing_Canvas* cCanvas, uint32_t width, uint32_t
     LOGI("+++++++ TestDrawPathPro");
 }
 
-static void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
+static void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
     OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat {COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
 
     OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
@@ -175,7 +175,7 @@ static void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t widt
         return;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     LOGI("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
 

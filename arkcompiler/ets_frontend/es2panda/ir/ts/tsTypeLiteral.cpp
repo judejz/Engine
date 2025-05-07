@@ -15,64 +15,63 @@
 
 #include "tsTypeLiteral.h"
 
-#include <ir/astDump.h>
-#include <ir/ts/tsPropertySignature.h>
-#include <ir/expressions/identifier.h>
-#include <binder/variable.h>
 #include <binder/declaration.h>
+#include <binder/variable.h>
+#include <ir/astDump.h>
+#include <ir/expressions/identifier.h>
+#include <ir/ts/tsPropertySignature.h>
 #include <typescript/checker.h>
 #include <typescript/types/signature.h>
 
 namespace panda::es2panda::ir {
 
-void TSTypeLiteral::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : members_) {
-        cb(it);
-    }
+void TSTypeLiteral::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : members_) {
+    cb(it);
+  }
 }
 
-void TSTypeLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSTypeLiteral"}, {"members", members_}});
+void TSTypeLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSTypeLiteral"}, {"members", members_}});
 }
 
 void TSTypeLiteral::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSTypeLiteral::Check(checker::Checker *checker) const
-{
-    for (auto *it : members_) {
-        it->Check(checker);
-    }
+checker::Type *TSTypeLiteral::Check(checker::Checker *checker) const {
+  for (auto *it : members_) {
+    it->Check(checker);
+  }
 
-    checker::Type *type = GetType(checker);
-    checker->CheckIndexConstraints(type);
+  checker::Type *type = GetType(checker);
+  checker->CheckIndexConstraints(type);
 
-    return nullptr;
+  return nullptr;
 }
 
-checker::Type *TSTypeLiteral::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
+checker::Type *TSTypeLiteral::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-    checker::ObjectDescriptor *desc = checker->Allocator()->New<checker::ObjectDescriptor>(checker->Allocator());
-    checker::Type *type = checker->Allocator()->New<checker::ObjectLiteralType>(desc);
-    CHECK_NOT_NULL(type);
-    type->SetVariable(Variable());
+  checker::ObjectDescriptor *desc =
+      checker->Allocator()->New<checker::ObjectDescriptor>(
+          checker->Allocator());
+  checker::Type *type =
+      checker->Allocator()->New<checker::ObjectLiteralType>(desc);
+  CHECK_NOT_NULL(type);
+  type->SetVariable(Variable());
 
-    checker->NodeCache().insert({this, type});
+  checker->NodeCache().insert({this, type});
 
-    return type;
+  return type;
 }
 
-void TSTypeLiteral::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = members_.begin(); iter != members_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSTypeLiteral::UpdateSelf(const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = members_.begin(); iter != members_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

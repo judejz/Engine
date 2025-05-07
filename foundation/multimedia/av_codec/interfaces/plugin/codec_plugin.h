@@ -16,56 +16,61 @@
 #ifndef PLUGINS_CODEC_PLUGIN_H
 #define PLUGINS_CODEC_PLUGIN_H
 
-#include <vector>
-#include <memory>
-#include "meta/media_types.h"
 #include "buffer/avbuffer.h"
-#include "plugin/plugin_base.h"
-#include "plugin/plugin_event.h"
-#include "plugin/plugin_definition.h"
-#include "meta/meta.h"
 #include "common/status.h"
+#include "meta/media_types.h"
+#include "meta/meta.h"
+#include "plugin/plugin_base.h"
+#include "plugin/plugin_definition.h"
+#include "plugin/plugin_event.h"
+#include <memory>
+#include <vector>
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 class DataCallback {
 public:
-    virtual ~DataCallback() = default;
+  virtual ~DataCallback() = default;
 
-    virtual void OnInputBufferDone(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
+  virtual void
+  OnInputBufferDone(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
 
-    virtual void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) = 0;
+  virtual void
+  OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) = 0;
 
-    virtual void OnEvent(const std::shared_ptr<Plugins::PluginEvent> event) = 0;
+  virtual void OnEvent(const std::shared_ptr<Plugins::PluginEvent> event) = 0;
 };
 
 class CodecPlugin : public Plugins::PluginBase {
 public:
-    explicit CodecPlugin(std::string name) : PluginBase(std::move(name)) {}
-    virtual Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) = 0;
+  explicit CodecPlugin(std::string name) : PluginBase(std::move(name)) {}
+  virtual Status
+  GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) = 0;
 
-    virtual Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) = 0;
+  virtual Status
+  GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) = 0;
 
-    virtual Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
+  virtual Status
+  QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
 
-    virtual Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) = 0;
+  virtual Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) = 0;
 
-    virtual Status SetParameter(const std::shared_ptr<Meta> &parameter) = 0;
+  virtual Status SetParameter(const std::shared_ptr<Meta> &parameter) = 0;
 
-    virtual Status GetParameter(std::shared_ptr<Meta> &parameter) = 0;
+  virtual Status GetParameter(std::shared_ptr<Meta> &parameter) = 0;
 
-    virtual Status Start() = 0;
+  virtual Status Start() = 0;
 
-    virtual Status Stop() = 0;
+  virtual Status Stop() = 0;
 
-    virtual Status Flush() = 0;
+  virtual Status Flush() = 0;
 
-    virtual Status Reset() = 0;
+  virtual Status Reset() = 0;
 
-    virtual Status Release() = 0;
+  virtual Status Release() = 0;
 
-    virtual Status SetDataCallback(DataCallback *dataCallback) = 0;
+  virtual Status SetDataCallback(DataCallback *dataCallback) = 0;
 };
 
 /// Codec plugin api major number.
@@ -75,7 +80,8 @@ public:
 #define CODEC_API_VERSION_MINOR (0)
 
 /// Codec plugin version
-#define CODEC_API_VERSION MAKE_VERSION(CODEC_API_VERSION_MAJOR, CODEC_API_VERSION_MINOR)
+#define CODEC_API_VERSION                                                      \
+  MAKE_VERSION(CODEC_API_VERSION_MAJOR, CODEC_API_VERSION_MINOR)
 
 /**
  * @brief Describes the codec plugin information.
@@ -84,11 +90,11 @@ public:
  * @version 1.0
  */
 struct CodecPluginDef : public PluginDefBase {
-    CodecPluginDef()
-    {
-        apiVersion = CODEC_API_VERSION;         ///< Codec plugin version
-        pluginType = PluginType::AUDIO_DECODER; ///< Plugin type, MUST be AUDIO_DECODER.
-    }
+  CodecPluginDef() {
+    apiVersion = CODEC_API_VERSION; ///< Codec plugin version
+    pluginType =
+        PluginType::AUDIO_DECODER; ///< Plugin type, MUST be AUDIO_DECODER.
+  }
 };
 } // namespace Plugins
 } // namespace Media

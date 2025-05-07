@@ -22,48 +22,45 @@
 namespace panda::ecmascript {
 class JSWeakRef : public JSObject {
 public:
-    static JSWeakRef *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsJSWeakRef());
-        return static_cast<JSWeakRef *>(object);
-    }
+  static JSWeakRef *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsJSWeakRef());
+    return static_cast<JSWeakRef *>(object);
+  }
 
-    // 26.1.4.1 WeakRefDeref ( weakRef )
-    static JSTaggedValue WeakRefDeref(JSThread *thread, const JSHandle<JSWeakRef> &weakRef)
-    {
-        // 1. Let target be weakRef.[[WeakRefTarget]].
-        // 2. If target is not empty, then
-        //     a. Perform ! AddToKeptObjects(target).
-        //     b. Return target.
-        // 3. Return undefined.
-        JSHandle<JSTaggedValue> target(thread, weakRef->GetFromWeak());
-        if (!target->IsUndefined()) {
-            thread->GetCurrentEcmaContext()->AddToKeptObjects(target);
-        }
-        return target.GetTaggedValue();
+  // 26.1.4.1 WeakRefDeref ( weakRef )
+  static JSTaggedValue WeakRefDeref(JSThread *thread,
+                                    const JSHandle<JSWeakRef> &weakRef) {
+    // 1. Let target be weakRef.[[WeakRefTarget]].
+    // 2. If target is not empty, then
+    //     a. Perform ! AddToKeptObjects(target).
+    //     b. Return target.
+    // 3. Return undefined.
+    JSHandle<JSTaggedValue> target(thread, weakRef->GetFromWeak());
+    if (!target->IsUndefined()) {
+      thread->GetCurrentEcmaContext()->AddToKeptObjects(target);
     }
+    return target.GetTaggedValue();
+  }
 
-    void SetToWeak(JSThread *thread, JSTaggedValue value)
-    {
-        ALLOW_LOCAL_TO_SHARE_WEAK_REF_HANDLE;
-        JSTaggedValue weakObj = JSTaggedValue(value.CreateAndGetWeakRef());
-        ASSERT(weakObj.IsWeak());
-        SetWeakObject(thread, weakObj);
+  void SetToWeak(JSThread *thread, JSTaggedValue value) {
+    ALLOW_LOCAL_TO_SHARE_WEAK_REF_HANDLE;
+    JSTaggedValue weakObj = JSTaggedValue(value.CreateAndGetWeakRef());
+    ASSERT(weakObj.IsWeak());
+    SetWeakObject(thread, weakObj);
+  }
+
+  JSTaggedValue GetFromWeak() const {
+    JSTaggedValue weakObj = GetWeakObject();
+    if (!weakObj.IsUndefined()) {
+      return JSTaggedValue(weakObj.GetWeakReferent());
     }
+    return weakObj;
+  }
+  static constexpr size_t WEAK_OBJECT_OFFSET = JSObject::SIZE;
+  ACCESSORS(WeakObject, WEAK_OBJECT_OFFSET, SIZE)
 
-    JSTaggedValue GetFromWeak() const
-    {
-        JSTaggedValue weakObj = GetWeakObject();
-        if (!weakObj.IsUndefined()) {
-            return JSTaggedValue(weakObj.GetWeakReferent());
-        }
-        return weakObj;
-    }
-    static constexpr size_t WEAK_OBJECT_OFFSET = JSObject::SIZE;
-    ACCESSORS(WeakObject, WEAK_OBJECT_OFFSET, SIZE)
-
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, WEAK_OBJECT_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, WEAK_OBJECT_OFFSET, SIZE)
+  DECL_DUMP()
 };
-} // namespace
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_JS_WEAK_REF_H

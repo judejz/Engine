@@ -16,8 +16,8 @@
 #ifndef ES2PANDA_AOT_DEPEND_RELATION_H
 #define ES2PANDA_AOT_DEPEND_RELATION_H
 #include <map>
-#include <string>
 #include <queue>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -29,35 +29,41 @@ namespace panda::es2panda::aot {
 
 class DepsRelationResolver {
 public:
-    explicit DepsRelationResolver(const std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo,
-                                  const std::unique_ptr<panda::es2panda::aot::Options> &options,
-                                  std::map<std::string, std::unordered_set<std::string>> &resolvedDepsRelation)
-        : progsInfo_(progsInfo), resolvedDepsRelation_(resolvedDepsRelation),
+  explicit DepsRelationResolver(
+      const std::map<std::string, panda::es2panda::util::ProgramCache *>
+          &progsInfo,
+      const std::unique_ptr<panda::es2panda::aot::Options> &options,
+      std::map<std::string, std::unordered_set<std::string>>
+          &resolvedDepsRelation)
+      : progsInfo_(progsInfo), resolvedDepsRelation_(resolvedDepsRelation),
         compileContextInfo_(options->CompilerOptions().compileContextInfo),
-        dumpDepsInfo_(options->CompilerOptions().dumpDepsInfo)
-    {
-    }
+        dumpDepsInfo_(options->CompilerOptions().dumpDepsInfo) {}
 
-    ~DepsRelationResolver() = default;
-    void CollectStaticImportDepsRelation(const panda::pandasm::Program &program, const std::string &recordName);
-    void CollectDynamicImportDepsRelation(const panda::pandasm::Program &program, const std::string &recordName);
-    bool Resolve();
+  ~DepsRelationResolver() = default;
+  void CollectStaticImportDepsRelation(const panda::pandasm::Program &program,
+                                       const std::string &recordName);
+  void CollectDynamicImportDepsRelation(const panda::pandasm::Program &program,
+                                        const std::string &recordName);
+  bool Resolve();
 
 private:
-    void FillRecord2ProgramMap(std::unordered_map<std::string, std::string> &record2ProgramMap);
-    bool CollectCommonjsRecords(const std::vector<panda::pandasm::Field> &fieldList,
-                                const std::string &progKey, const std::string &recordName);
-    void CollectDepsIfNeeded(const std::string &ohmurl);
-    void DumpDepsRelations();
+  void FillRecord2ProgramMap(
+      std::unordered_map<std::string, std::string> &record2ProgramMap);
+  bool
+  CollectCommonjsRecords(const std::vector<panda::pandasm::Field> &fieldList,
+                         const std::string &progKey,
+                         const std::string &recordName);
+  void CollectDepsIfNeeded(const std::string &ohmurl);
+  void DumpDepsRelations();
 
-    const std::map<std::string, panda::es2panda::util::ProgramCache *> &progsInfo_;
-    std::map<std::string, std::unordered_set<std::string>> &resolvedDepsRelation_;
-    CompileContextInfo &compileContextInfo_;
-    std::queue<std::string> depsToBeResolved_ {};
-    std::unordered_set<std::string> resolvedRecords_ {};
-    bool dumpDepsInfo_ {false};
+  const std::map<std::string, panda::es2panda::util::ProgramCache *>
+      &progsInfo_;
+  std::map<std::string, std::unordered_set<std::string>> &resolvedDepsRelation_;
+  CompileContextInfo &compileContextInfo_;
+  std::queue<std::string> depsToBeResolved_{};
+  std::unordered_set<std::string> resolvedRecords_{};
+  bool dumpDepsInfo_{false};
 };
 } // namespace panda::es2panda::aot
 
 #endif
-

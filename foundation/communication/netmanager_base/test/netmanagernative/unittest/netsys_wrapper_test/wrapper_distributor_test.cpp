@@ -41,8 +41,7 @@ mutex EXTERN_MUTEX;
 
 class NotifyCallbackImp : public NotifyCallbackStub {
 public:
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName,
-                                      int flags, int scope) override
+    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags, int scope) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             flags_ = flags;
@@ -50,8 +49,7 @@ public:
         return NETMANAGER_EXT_SUCCESS;
     }
 
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName,
-                                      int flags, int scope) override
+    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int flags, int scope) override
     {
         if (ifName == WIFI_AP_DEFAULT_IFACE_NAME) {
             flags_ = flags;
@@ -114,7 +112,7 @@ public:
     }
 
     vector<std::string> ifnameContainer_;
-    std::string  alertName_;
+    std::string alertName_;
     int flags_ = 0;
     bool isWifiInterfaceChanged_ = false;
     bool isWifiLinkStateUp_ = false;
@@ -144,16 +142,16 @@ void WrapperDistributorTest::TearDown() {}
 HWTEST_F(WrapperDistributorTest, SocketErrorTest001, TestSize.Level1)
 {
     int32_t testSocket = -1;
-    std::unique_ptr<WrapperDistributor> receiver = std::make_unique<WrapperDistributor>(testSocket, TEST_FORMAT,
-                                                                                        EXTERN_MUTEX);
+    std::unique_ptr<WrapperDistributor> receiver =
+        std::make_unique<WrapperDistributor>(testSocket, TEST_FORMAT, EXTERN_MUTEX);
     ASSERT_NE(receiver, nullptr);
 }
 
 HWTEST_F(WrapperDistributorTest, FormatErrorTest001, TestSize.Level1)
 {
     int32_t testFormat = 6;
-    std::unique_ptr<WrapperDistributor> distributor = std::make_unique<WrapperDistributor>(TEST_SOCKET, testFormat,
-                                                                                           EXTERN_MUTEX);
+    std::unique_ptr<WrapperDistributor> distributor =
+        std::make_unique<WrapperDistributor>(TEST_SOCKET, testFormat, EXTERN_MUTEX);
     ASSERT_NE(distributor, nullptr);
 }
 
@@ -177,7 +175,7 @@ HWTEST_F(WrapperDistributorTest, RegisterNetlinkCallbacksTest001, TestSize.Level
 
 HWTEST_F(WrapperDistributorTest, RegisterNetlinkCallbacksTest002, TestSize.Level1)
 {
-    std::shared_ptr<NetsysEventMessage> message =  nullptr;
+    std::shared_ptr<NetsysEventMessage> message = nullptr;
     instance_->HandleDecodeSuccess(message);
 
     auto callbacks_ = std::make_shared<std::vector<sptr<NetsysNative::INotifyCallback>>>();

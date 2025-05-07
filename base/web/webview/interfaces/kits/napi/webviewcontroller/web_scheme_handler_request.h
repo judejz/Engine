@@ -19,11 +19,10 @@
 #include <string>
 #include <uv.h>
 
+#include "arkweb_scheme_handler.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "napi/native_node_api.h"
-
-#include "arkweb_scheme_handler.h"
 #include "refbase.h"
 
 namespace OHOS {
@@ -45,6 +44,7 @@ public:
     ArkWeb_HttpBodyStream* GetHttpBodyStream();
     int32_t GetRequestResourceType();
     char* GetFrameUrl();
+
 private:
     napi_env env_;
     char* url_ = nullptr;
@@ -83,6 +83,7 @@ public:
     {
         return response_;
     }
+
 private:
     napi_env env_;
     ArkWeb_Response* response_ = nullptr;
@@ -93,24 +94,20 @@ public:
     explicit WebSchemeHandler(napi_env env);
     ~WebSchemeHandler();
 
-    static const ArkWeb_SchemeHandler* GetArkWebSchemeHandler(
-        WebSchemeHandler* handler);
-    static WebSchemeHandler* GetWebSchemeHandler(
-        const ArkWeb_SchemeHandler* handler);
+    static const ArkWeb_SchemeHandler* GetArkWebSchemeHandler(WebSchemeHandler* handler);
+    static WebSchemeHandler* GetWebSchemeHandler(const ArkWeb_SchemeHandler* handler);
 
-    void RequestStart(ArkWeb_ResourceRequest* request,
-                      const ArkWeb_ResourceHandler* ArkWeb_ResourceHandler,
-                      bool* intercept);
+    void RequestStart(
+        ArkWeb_ResourceRequest* request, const ArkWeb_ResourceHandler* ArkWeb_ResourceHandler, bool* intercept);
     void RequestStop(const ArkWeb_ResourceRequest* resourceRequest);
 
     void PutRequestStart(napi_env, napi_value callback);
     void PutRequestStop(napi_env, napi_value callback);
 
     napi_ref delegate_ = nullptr;
-    static std::unordered_map<WebSchemeHandler*, const ArkWeb_SchemeHandler*>
-        webSchemeHandlerMap_;
-    static std::unordered_map<const ArkWeb_SchemeHandler*, WebSchemeHandler*>
-        arkWebSchemeHandlerMap_;
+    static std::unordered_map<WebSchemeHandler*, const ArkWeb_SchemeHandler*> webSchemeHandlerMap_;
+    static std::unordered_map<const ArkWeb_SchemeHandler*, WebSchemeHandler*> arkWebSchemeHandlerMap_;
+
 private:
     typedef struct RequestStopParam {
         napi_env env_;
@@ -142,6 +139,7 @@ public:
     {
         isFinished_ = true;
     }
+
 private:
     bool isFinished_ = false;
     ArkWeb_ResourceHandler* handler_ = nullptr;
@@ -151,10 +149,8 @@ private:
 class WebHttpBodyStream {
 public:
     explicit WebHttpBodyStream(napi_env env);
-    static void HttpBodyStreamReadCallback(
-        const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bytesRead);
-    static void HttpBodyStreamInitCallback(
-        const ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_NetError result);
+    static void HttpBodyStreamReadCallback(const ArkWeb_HttpBodyStream* httpBodyStream, uint8_t* buffer, int bytesRead);
+    static void HttpBodyStreamInitCallback(const ArkWeb_HttpBodyStream* httpBodyStream, ArkWeb_NetError result);
     WebHttpBodyStream(napi_env env, ArkWeb_HttpBodyStream* stream);
     ~WebHttpBodyStream();
     void Init(napi_ref jsCallback, napi_deferred deferred);
@@ -167,6 +163,7 @@ public:
 
     void ExecuteInit(ArkWeb_NetError result);
     void ExecuteRead(uint8_t* buffer, int bytesRead);
+
 private:
     struct InitParam {
         napi_env env;
@@ -195,6 +192,6 @@ private:
     napi_env env_;
     ArkWeb_HttpBodyStream* stream_ = nullptr;
 };
-}
-}
+} // namespace NWeb
+} // namespace OHOS
 #endif

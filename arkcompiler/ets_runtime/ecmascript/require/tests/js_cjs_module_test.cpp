@@ -24,99 +24,109 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class CjsModuleTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override
-    {
-        TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
-    }
+  void SetUp() override {
+    TestHelper::CreateEcmaVMWithScope(instance, thread, scope);
+  }
 
-    void TearDown() override
-    {
-        TestHelper::DestroyEcmaVMWithScope(instance, scope);
-    }
+  void TearDown() override {
+    TestHelper::DestroyEcmaVMWithScope(instance, scope);
+  }
 
-    EcmaVM *instance {nullptr};
-    EcmaHandleScope *scope {nullptr};
-    JSThread *thread {nullptr};
+  EcmaVM *instance{nullptr};
+  EcmaHandleScope *scope{nullptr};
+  JSThread *thread{nullptr};
 };
 
 /**
  * @tc.name: SearchFromModuleCache
- * @tc.desc: Call "SearchFromModuleCache" function: return the corresponding module.exports,
- * if Module(store in GlobalEnv) contains the module which named "xxx". Else, return Hole.
- * by checking returned value.
+ * @tc.desc: Call "SearchFromModuleCache" function: return the corresponding
+ * module.exports, if Module(store in GlobalEnv) contains the module which named
+ * "xxx". Else, return Hole. by checking returned value.
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(CjsModuleTest, SearchFromModuleCache)
-{
-    JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    auto vm = thread->GetEcmaVM();
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+HWTEST_F_L0(CjsModuleTest, SearchFromModuleCache) {
+  JSHandle<GlobalEnv> env = thread->GetEcmaVM()->GetGlobalEnv();
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  auto vm = thread->GetEcmaVM();
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
 
-    JSHandle<CjsModuleCache> cache = CjsModuleCache::Create(thread, CjsModuleCache::DEAULT_DICTIONART_CAPACITY);
-    JSHandle<CjsModule> module1 = factory->NewCjsModule();
-    JSHandle<CjsModule> module2 = factory->NewCjsModule();
-    JSHandle<JSTaggedValue> fileName1(factory->NewFromUtf8("ark/js_runtime/test1.js"));
-    JSHandle<JSTaggedValue> fileName2(factory->NewFromUtf8("ark/js_runtime/test2.js"));
-    JSHandle<JSTaggedValue> fileName3(factory->NewFromUtf8("ark/js_runtime/test3.js"));
-    JSHandle<EcmaString> exports(factory->NewFromUtf8("export string"));
-    JSHandle<JSTaggedValue> dirName(factory->NewFromUtf8("ark/js_runtime"));
-    CjsModule::InitializeModule(thread, module1, fileName1, dirName);
-    CjsModule::InitializeModule(thread, module2, fileName2, dirName);
-    JSHandle<JSTaggedValue> exportsName = globalConst->GetHandledCjsExportsString();
-    SlowRuntimeStub::StObjByName(thread, module1.GetTaggedValue(), exportsName.GetTaggedValue(),
-                                 exports.GetTaggedValue());
-    SlowRuntimeStub::StObjByName(thread, module2.GetTaggedValue(), exportsName.GetTaggedValue(),
-                                 exports.GetTaggedValue());
+  JSHandle<CjsModuleCache> cache = CjsModuleCache::Create(
+      thread, CjsModuleCache::DEAULT_DICTIONART_CAPACITY);
+  JSHandle<CjsModule> module1 = factory->NewCjsModule();
+  JSHandle<CjsModule> module2 = factory->NewCjsModule();
+  JSHandle<JSTaggedValue> fileName1(
+      factory->NewFromUtf8("ark/js_runtime/test1.js"));
+  JSHandle<JSTaggedValue> fileName2(
+      factory->NewFromUtf8("ark/js_runtime/test2.js"));
+  JSHandle<JSTaggedValue> fileName3(
+      factory->NewFromUtf8("ark/js_runtime/test3.js"));
+  JSHandle<EcmaString> exports(factory->NewFromUtf8("export string"));
+  JSHandle<JSTaggedValue> dirName(factory->NewFromUtf8("ark/js_runtime"));
+  CjsModule::InitializeModule(thread, module1, fileName1, dirName);
+  CjsModule::InitializeModule(thread, module2, fileName2, dirName);
+  JSHandle<JSTaggedValue> exportsName =
+      globalConst->GetHandledCjsExportsString();
+  SlowRuntimeStub::StObjByName(thread, module1.GetTaggedValue(),
+                               exportsName.GetTaggedValue(),
+                               exports.GetTaggedValue());
+  SlowRuntimeStub::StObjByName(thread, module2.GetTaggedValue(),
+                               exportsName.GetTaggedValue(),
+                               exports.GetTaggedValue());
 
-    cache = CjsModuleCache::PutIfAbsentAndReset(thread, cache, fileName1, JSHandle<JSTaggedValue>(module1));
-    cache = CjsModuleCache::PutIfAbsentAndReset(thread, cache, fileName2, JSHandle<JSTaggedValue>(module2));
-    JSHandle<JSTaggedValue> moduleObj(env->GetCjsModuleFunction());
-    JSHandle<JSTaggedValue> cacheName = globalConst->GetHandledCjsCacheString();
-    SlowRuntimeStub::StObjByName(thread, moduleObj.GetTaggedValue(), cacheName.GetTaggedValue(),
-                                 cache.GetTaggedValue());
-    JSHandle<JSTaggedValue> test1 = CjsModule::SearchFromModuleCache(thread, fileName1);
-    EXPECT_TRUE(test1->IsString());
-    EXPECT_EQ(EcmaStringAccessor::Compare(vm, JSHandle<EcmaString>(exports), JSHandle<EcmaString>(test1)), 0);
+  cache = CjsModuleCache::PutIfAbsentAndReset(thread, cache, fileName1,
+                                              JSHandle<JSTaggedValue>(module1));
+  cache = CjsModuleCache::PutIfAbsentAndReset(thread, cache, fileName2,
+                                              JSHandle<JSTaggedValue>(module2));
+  JSHandle<JSTaggedValue> moduleObj(env->GetCjsModuleFunction());
+  JSHandle<JSTaggedValue> cacheName = globalConst->GetHandledCjsCacheString();
+  SlowRuntimeStub::StObjByName(thread, moduleObj.GetTaggedValue(),
+                               cacheName.GetTaggedValue(),
+                               cache.GetTaggedValue());
+  JSHandle<JSTaggedValue> test1 =
+      CjsModule::SearchFromModuleCache(thread, fileName1);
+  EXPECT_TRUE(test1->IsString());
+  EXPECT_EQ(EcmaStringAccessor::Compare(vm, JSHandle<EcmaString>(exports),
+                                        JSHandle<EcmaString>(test1)),
+            0);
 
-    JSHandle<JSTaggedValue> test2 = CjsModule::SearchFromModuleCache(thread, fileName3);
-    EXPECT_TRUE(test2->IsHole());
+  JSHandle<JSTaggedValue> test2 =
+      CjsModule::SearchFromModuleCache(thread, fileName3);
+  EXPECT_TRUE(test2->IsHole());
 }
 
 /**
  * @tc.name: PutIntoCache
- * @tc.desc: Call "PutIntoCache" function, put module into Module(store in GlobalEnv).
+ * @tc.desc: Call "PutIntoCache" function, put module into Module(store in
+ * GlobalEnv).
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(CjsModuleTest, PutIntoCache)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    auto *globalConst = thread->GlobalConstants();
-    auto vm = thread->GetEcmaVM();
+HWTEST_F_L0(CjsModuleTest, PutIntoCache) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  auto *globalConst = thread->GlobalConstants();
+  auto vm = thread->GetEcmaVM();
 
-    JSHandle<CjsModule> module = factory->NewCjsModule();
-    JSHandle<JSTaggedValue> fileName(factory->NewFromUtf8("ark/js_runtime/test.js"));
-    JSHandle<JSTaggedValue> dirName(factory->NewFromUtf8("./ark/js_runtime"));
-    JSHandle<EcmaString> exports(factory->NewFromUtf8("test"));
-    CjsModule::InitializeModule(thread, module, fileName, dirName);
+  JSHandle<CjsModule> module = factory->NewCjsModule();
+  JSHandle<JSTaggedValue> fileName(
+      factory->NewFromUtf8("ark/js_runtime/test.js"));
+  JSHandle<JSTaggedValue> dirName(factory->NewFromUtf8("./ark/js_runtime"));
+  JSHandle<EcmaString> exports(factory->NewFromUtf8("test"));
+  CjsModule::InitializeModule(thread, module, fileName, dirName);
 
-    JSHandle<JSTaggedValue> exportsName = globalConst->GetHandledCjsExportsString();
-    SlowRuntimeStub::StObjByName(thread, module.GetTaggedValue(), exportsName.GetTaggedValue(),
-                                 exports.GetTaggedValue());
-    CjsModule::PutIntoCache(thread, module, fileName);
-    JSHandle<JSTaggedValue> test = CjsModule::SearchFromModuleCache(thread, fileName);
-    EXPECT_EQ(EcmaStringAccessor::Compare(vm, exports, JSHandle<EcmaString>(test)), 0);
+  JSHandle<JSTaggedValue> exportsName =
+      globalConst->GetHandledCjsExportsString();
+  SlowRuntimeStub::StObjByName(thread, module.GetTaggedValue(),
+                               exportsName.GetTaggedValue(),
+                               exports.GetTaggedValue());
+  CjsModule::PutIntoCache(thread, module, fileName);
+  JSHandle<JSTaggedValue> test =
+      CjsModule::SearchFromModuleCache(thread, fileName);
+  EXPECT_EQ(
+      EcmaStringAccessor::Compare(vm, exports, JSHandle<EcmaString>(test)), 0);
 }
 } // namespace panda::test

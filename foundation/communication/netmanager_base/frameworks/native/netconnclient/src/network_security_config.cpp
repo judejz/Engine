@@ -15,20 +15,20 @@
 
 #include "network_security_config.h"
 
-#include <sys/stat.h>
-#include <fstream>
 #include <dirent.h>
-#include <unistd.h>
 #include <dlfcn.h>
+#include <fstream>
 #include <regex>
-#include <sstream>
 #include <securec.h>
+#include <sstream>
+#include <sys/stat.h>
+#include <unistd.h>
 
-#include "openssl/evp.h"
-#include "net_mgr_log_wrapper.h"
-#include "net_manager_constants.h"
-#include "netmanager_base_common_utils.h"
 #include "net_bundle.h"
+#include "net_manager_constants.h"
+#include "net_mgr_log_wrapper.h"
+#include "netmanager_base_common_utils.h"
+#include "openssl/evp.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -380,7 +380,7 @@ __attribute__((no_sanitize("cfi"))) int32_t NetworkSecurityConfig::GetJsonFromBu
     return NETMANAGER_SUCCESS;
 }
 
-void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, TrustAnchors &trustAnchors)
+void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON *const root, TrustAnchors &trustAnchors)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -397,7 +397,7 @@ void NetworkSecurityConfig::ParseJsonTrustAnchors(const cJSON* const root, Trust
     return;
 }
 
-void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vector<Domain> &domains)
+void NetworkSecurityConfig::ParseJsonDomains(const cJSON *const root, std::vector<Domain> &domains)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -427,7 +427,7 @@ void NetworkSecurityConfig::ParseJsonDomains(const cJSON* const root, std::vecto
     return;
 }
 
-void NetworkSecurityConfig::ParseJsonPinSet(const cJSON* const root, PinSet &pinSet)
+void NetworkSecurityConfig::ParseJsonPinSet(const cJSON *const root, PinSet &pinSet)
 {
     if (root == nullptr) {
         return;
@@ -465,7 +465,7 @@ void NetworkSecurityConfig::ParseJsonPinSet(const cJSON* const root, PinSet &pin
     }
 }
 
-void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON* const root, BaseConfig &baseConfig)
+void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON *const root, BaseConfig &baseConfig)
 {
     if (root == nullptr) {
         return;
@@ -479,7 +479,7 @@ void NetworkSecurityConfig::ParseJsonBaseConfig(const cJSON* const root, BaseCon
     ParseJsonTrustAnchors(trustAnchors, baseConfig.trustAnchors_);
 }
 
-void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON* const root, std::vector<DomainConfig> &domainConfigs)
+void NetworkSecurityConfig::ParseJsonDomainConfigs(const cJSON *const root, std::vector<DomainConfig> &domainConfigs)
 {
     if (!cJSON_IsArray(root)) {
         return;
@@ -613,8 +613,8 @@ int32_t NetworkSecurityConfig::GetTrustAnchorsForHostName(const std::string &hos
     }
 
     TrustAnchors *pTrustAnchors = nullptr;
-    for (auto &domainConfig: domainConfigs_) {
-        for (const auto &domain: domainConfig.domains_) {
+    for (auto &domainConfig : domainConfigs_) {
+        for (const auto &domain : domainConfig.domains_) {
             if (hostname == domain.domainName_) {
                 pTrustAnchors = &domainConfig.trustAnchors_;
                 break;

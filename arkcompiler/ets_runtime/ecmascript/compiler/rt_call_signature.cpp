@@ -15,49 +15,50 @@
 
 #include "ecmascript/compiler/rt_call_signature.h"
 
-#include "ecmascript/compiler/call_signature.h"
 #include "ecmascript/compiler/assembler_module.h"
+#include "ecmascript/compiler/call_signature.h"
 #include "ecmascript/stubs/runtime_stubs.h"
 
 namespace panda::ecmascript::kungfu {
-CallSignature RuntimeStubCSigns::callSigns_[RuntimeStubCSigns::NUM_OF_RTSTUBS_WITHOUT_GC];
+CallSignature
+    RuntimeStubCSigns::callSigns_[RuntimeStubCSigns::NUM_OF_RTSTUBS_WITHOUT_GC];
 CallSignature RuntimeStubCSigns::optimizedCallSign_;
 CallSignature RuntimeStubCSigns::optimizedFastCallSign_;
 
-void RuntimeStubCSigns::Initialize()
-{
-#define INIT_SIGNATURES(name)                                        \
-    name##CallSignature::Initialize(&callSigns_[ID_##name]);         \
-    callSigns_[ID_##name].SetName(std::string("RTStub_") + #name);   \
-    callSigns_[ID_##name].SetID(ID_##name);                          \
-    assert(callSigns_[ID_##name].IsRuntimeNGCStub() ||               \
-           callSigns_[ID_##name].IsRuntimeStub() ||                  \
-           callSigns_[ID_##name].IsDeoptStub()   ||                  \
-           callSigns_[ID_##name].IsRuntimeVAStub());
+void RuntimeStubCSigns::Initialize() {
+#define INIT_SIGNATURES(name)                                                  \
+  name##CallSignature::Initialize(&callSigns_[ID_##name]);                     \
+  callSigns_[ID_##name].SetName(std::string("RTStub_") + #name);               \
+  callSigns_[ID_##name].SetID(ID_##name);                                      \
+  assert(callSigns_[ID_##name].IsRuntimeNGCStub() ||                           \
+         callSigns_[ID_##name].IsRuntimeStub() ||                              \
+         callSigns_[ID_##name].IsDeoptStub() ||                                \
+         callSigns_[ID_##name].IsRuntimeVAStub());
 
-    RUNTIME_STUB_WITHOUT_GC_LIST(INIT_SIGNATURES)
-    RUNTIME_ASM_STUB_LIST(INIT_SIGNATURES)
+  RUNTIME_STUB_WITHOUT_GC_LIST(INIT_SIGNATURES)
+  RUNTIME_ASM_STUB_LIST(INIT_SIGNATURES)
 #undef INIT_SIGNATURES
 
-#define INIT_ASM_SIGNATURES(name)                                                     \
-    callSigns_[RuntimeStubCSigns::ID_##name].SetName(std::string("RTStub_") + #name); \
-    callSigns_[RuntimeStubCSigns::ID_##name].SetConstructor(                          \
-        []([[maybe_unused]] void* arg) {                                              \
-            return static_cast<void*>(new name##Stub());                              \
-    });
+#define INIT_ASM_SIGNATURES(name)                                              \
+  callSigns_[RuntimeStubCSigns::ID_##name].SetName(std::string("RTStub_") +    \
+                                                   #name);                     \
+  callSigns_[RuntimeStubCSigns::ID_##name].SetConstructor(                     \
+      []([[maybe_unused]] void *arg) {                                         \
+        return static_cast<void *>(new name##Stub());                          \
+      });
 
-    RUNTIME_ASM_STUB_LIST(INIT_ASM_SIGNATURES)
+  RUNTIME_ASM_STUB_LIST(INIT_ASM_SIGNATURES)
 #undef INIT_ASM_SIGNATURES
-    JSOptimizedCallCallSignature::Initialize(&optimizedCallSign_);
-    JSOptimizedFastCallCallSignature::Initialize(&optimizedFastCallSign_);
+  JSOptimizedCallCallSignature::Initialize(&optimizedCallSign_);
+  JSOptimizedFastCallCallSignature::Initialize(&optimizedFastCallSign_);
 }
 
-void RuntimeStubCSigns::GetASMCSigns(std::vector<const CallSignature*>& outputCallSigns)
-{
-#define INIT_ASM_SIGNATURES(name) \
-    outputCallSigns.push_back(&callSigns_[RuntimeStubCSigns::ID_##name]);
+void RuntimeStubCSigns::GetASMCSigns(
+    std::vector<const CallSignature *> &outputCallSigns) {
+#define INIT_ASM_SIGNATURES(name)                                              \
+  outputCallSigns.push_back(&callSigns_[RuntimeStubCSigns::ID_##name]);
 
-    RUNTIME_ASM_STUB_LIST(INIT_ASM_SIGNATURES)
+  RUNTIME_ASM_STUB_LIST(INIT_ASM_SIGNATURES)
 #undef INIT_ASM_SIGNATURES
 }
 } // namespace panda::ecmascript::kungfu

@@ -38,8 +38,7 @@ public:
     void PublishCommonEvent(
         const std::string& event, const std::string& commonEventPublishData, AsyncCallbackInfo* ptr);
     void SubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber);
-    void UnSubscribeCommonEvent(
-        const std::shared_ptr<CommonEventSubscriber>& subscriber, AsyncCallbackInfo* ptr);
+    void UnSubscribeCommonEvent(const std::shared_ptr<CommonEventSubscriber>& subscriber, AsyncCallbackInfo* ptr);
 };
 } // namespace Plugin
 } // namespace OHOS

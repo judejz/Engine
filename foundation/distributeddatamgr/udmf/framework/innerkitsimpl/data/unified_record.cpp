@@ -17,60 +17,29 @@
 
 namespace OHOS {
 namespace UDMF {
-UnifiedRecord::UnifiedRecord()
-{
-    dataType_ = UD_BUTT;
+UnifiedRecord::UnifiedRecord() { dataType_ = UD_BUTT; }
+
+UnifiedRecord::UnifiedRecord(UDType type) { dataType_ = type; }
+
+UnifiedRecord::UnifiedRecord(UDType type, ValueType value) {
+  dataType_ = type;
+  value_ = value;
 }
 
-UnifiedRecord::UnifiedRecord(UDType type)
-{
-    dataType_ = type;
-}
+UDType UnifiedRecord::GetType() const { return this->dataType_; }
 
-UnifiedRecord::UnifiedRecord(UDType type, ValueType value)
-{
-    dataType_ = type;
-    value_ = value;
-}
+void UnifiedRecord::SetType(const UDType &type) { this->dataType_ = type; }
 
-UDType UnifiedRecord::GetType() const
-{
-    return this->dataType_;
-}
+int64_t UnifiedRecord::GetSize() { return 0; }
 
-void UnifiedRecord::SetType(const UDType &type)
-{
-    this->dataType_ = type;
-}
+std::string UnifiedRecord::GetUid() const { return this->uid_; }
 
-int64_t UnifiedRecord::GetSize()
-{
-    return 0;
-}
+void UnifiedRecord::SetUid(const std::string &id) { this->uid_ = id; }
 
-std::string UnifiedRecord::GetUid() const
-{
-    return this->uid_;
-}
+ValueType UnifiedRecord::GetValue() { return value_; }
 
-void UnifiedRecord::SetUid(const std::string &id)
-{
-    this->uid_ = id;
-}
+void UnifiedRecord::SetValue(const ValueType &value) { value_ = value; }
 
-ValueType UnifiedRecord::GetValue()
-{
-    return value_;
-}
-
-void UnifiedRecord::SetValue(const ValueType &value)
-{
-    value_ = value;
-}
-
-ValueType UnifiedRecord::GetOriginValue()
-{
-    return value_;
-}
+ValueType UnifiedRecord::GetOriginValue() { return value_; }
 } // namespace UDMF
 } // namespace OHOS

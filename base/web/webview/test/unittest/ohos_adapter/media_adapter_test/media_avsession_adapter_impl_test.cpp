@@ -417,9 +417,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
     auto avSessionMock = std::make_shared<AVSessionMock>();
     auto avSessionMock_dummy = std::make_shared<AVSessionMock>();
     g_adapter->avSession_ = avSessionMock;
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       g_adapter->avSession_));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), g_adapter->avSession_));
 
     bool ret = g_adapter->CreateAVSession(type);
     EXPECT_EQ(ret, false);
@@ -446,15 +444,11 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
     EXPECT_EQ(ret, true);
 
     g_adapter->avSession_ = avSessionMock;
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       avSessionMock_dummy));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), avSessionMock_dummy));
     ret = g_adapter->CreateAVSession(type);
     EXPECT_EQ(ret, true);
 
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       g_adapter->avSession_));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), g_adapter->avSession_));
     ret = g_adapter->CreateAVSession(type);
     EXPECT_EQ(ret, false);
 
@@ -489,9 +483,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
     EXPECT_EQ(g_adapter->avSession_, nullptr);
 
     g_adapter->avSession_ = nullptr;
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       g_adapter->avSession_));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), g_adapter->avSession_));
     g_adapter->DestroyAVSession();
 
     g_adapter->avSessionMap.clear();
@@ -661,12 +653,10 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
     auto metadataMock = std::make_shared<MetaDataMock>();
     g_adapter->avSession_ = avSessionMock;
 
-    EXPECT_CALL(*avSessionMock, SetAVMetaData(_)).WillOnce(
-        ::testing::Return(RET_ERROR));
+    EXPECT_CALL(*avSessionMock, SetAVMetaData(_)).WillOnce(::testing::Return(RET_ERROR));
     g_adapter->SetMetadata(metadataMock);
 
-    EXPECT_CALL(*avSessionMock, SetAVMetaData(_)).WillOnce(
-        ::testing::Return(RET_SUCCESS));
+    EXPECT_CALL(*avSessionMock, SetAVMetaData(_)).WillOnce(::testing::Return(RET_SUCCESS));
     g_adapter->SetMetadata(metadataMock);
 
     g_adapter->avSession_ = nullptr;
@@ -737,8 +727,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
 
     g_adapter->avSession_ = nullptr;
     g_adapter->avMetadata_->SetDuration(temp2);
-    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(
-        ::testing::Return(temp2));
+    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(::testing::Return(temp2));
     g_adapter->SetPlaybackPosition(positionMock);
 
     auto avSessionMock = std::make_shared<AVSessionMock>();
@@ -746,19 +735,15 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
     g_adapter->avMetadata_->SetDuration(temp1);
     g_adapter->avPlaybackState_->SetDuration(temp1);
     g_adapter->avPlaybackState_->SetPosition({ temp1, temp1 });
-    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(
-        ::testing::Return(temp1));
-    EXPECT_CALL(*positionMock, GetElapsedTime()).WillRepeatedly(
-        ::testing::Return(temp1));
-    EXPECT_CALL(*positionMock, GetUpdateTime()).WillRepeatedly(
-        ::testing::Return(temp1));
+    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(::testing::Return(temp1));
+    EXPECT_CALL(*positionMock, GetElapsedTime()).WillRepeatedly(::testing::Return(temp1));
+    EXPECT_CALL(*positionMock, GetUpdateTime()).WillRepeatedly(::testing::Return(temp1));
     g_adapter->SetPlaybackPosition(positionMock);
     EXPECT_NE(g_adapter->avSession_, nullptr);
 
     g_adapter->avSession_ = avSessionMock;
     g_adapter->avMetadata_->SetDuration(temp1);
-    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(
-        ::testing::Return(temp2));
+    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(::testing::Return(temp2));
     g_adapter->SetPlaybackPosition(positionMock);
 }
 
@@ -954,12 +939,9 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
 
     g_adapter->avPlaybackState_->SetDuration(temp1);
     g_adapter->avPlaybackState_->SetPosition({ temp1, temp1 });
-    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(
-        ::testing::Return(temp1));
-    EXPECT_CALL(*positionMock, GetElapsedTime()).WillRepeatedly(
-        ::testing::Return(temp1));
-    EXPECT_CALL(*positionMock, GetUpdateTime()).WillRepeatedly(
-        ::testing::Return(temp2));
+    EXPECT_CALL(*positionMock, GetDuration()).WillRepeatedly(::testing::Return(temp1));
+    EXPECT_CALL(*positionMock, GetElapsedTime()).WillRepeatedly(::testing::Return(temp1));
+    EXPECT_CALL(*positionMock, GetUpdateTime()).WillRepeatedly(::testing::Return(temp2));
     ret = g_adapter->UpdatePlaybackStateCache(positionMock);
     EXPECT_EQ(ret, true);
 }
@@ -970,9 +952,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapt
  * @tc.type: FUNC.
  * @tc.require:
  */
-HWTEST_F(MediaAVSessionAdapterImplTest,
-         NWebMediaAdapterTest_MediaAVSessionAdapterImpl_0014,
-         TestSize.Level1)
+HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapterImpl_0014, TestSize.Level1)
 {
     auto avSessionKey = std::make_shared<MediaAVSessionKey>();
     g_adapter->avSessionKey_ = avSessionKey;
@@ -983,21 +963,14 @@ HWTEST_F(MediaAVSessionAdapterImplTest,
     g_adapter->avSessionMap.clear();
     g_adapter->DestroyAndEraseSession();
 
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       nullptr));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), nullptr));
     g_adapter->DestroyAndEraseSession();
 
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       g_adapter->avSession_));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), g_adapter->avSession_));
     g_adapter->DestroyAndEraseSession();
 
-    g_adapter->avSessionMap.insert(
-        std::make_pair(g_adapter->avSessionKey_->ToString(),
-                       g_adapter->avSession_));
-    EXPECT_CALL(*avSessionMock, Destroy()).WillRepeatedly(
-        ::testing::Return(RET_ERROR));
+    g_adapter->avSessionMap.insert(std::make_pair(g_adapter->avSessionKey_->ToString(), g_adapter->avSession_));
+    EXPECT_CALL(*avSessionMock, Destroy()).WillRepeatedly(::testing::Return(RET_ERROR));
     g_adapter->DestroyAndEraseSession();
 }
 
@@ -1007,9 +980,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest,
  * @tc.type: FUNC.
  * @tc.require:
  */
-HWTEST_F(MediaAVSessionAdapterImplTest,
-        NWebMediaAdapterTest_MediaAVSessionAdapterImpl_0015,
-        TestSize.Level1)
+HWTEST_F(MediaAVSessionAdapterImplTest, NWebMediaAdapterTest_MediaAVSessionAdapterImpl_0015, TestSize.Level1)
 {
     auto avSessionKeyMock = std::make_shared<MediaAVSessionKeyMock>();
     g_adapter->avSessionKey_ = avSessionKeyMock;
@@ -1019,8 +990,7 @@ HWTEST_F(MediaAVSessionAdapterImplTest,
     bool ret = g_adapter->CreateNewSession(type);
     EXPECT_EQ(ret, true);
 
-    EXPECT_CALL(*avSessionKeyMock, GetElement()).WillRepeatedly(
-        ::testing::Return(nullptr));
+    EXPECT_CALL(*avSessionKeyMock, GetElement()).WillRepeatedly(::testing::Return(nullptr));
     ret = g_adapter->CreateNewSession(type);
     EXPECT_EQ(ret, false);
 }

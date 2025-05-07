@@ -231,18 +231,20 @@ void Resource::CallResRegisterMethod(
     auto resRegister = context->GetPlatformResRegister();
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask([method, param, weakRes, callback] {
-        auto resRegister = weakRes.Upgrade();
-        if (resRegister == nullptr) {
-            LOGE("resRegister is nullptr");
-            return;
-        }
-        std::string result;
-        resRegister->OnMethodCall(method, param, result);
-        if (callback) {
-            callback(result);
-        }
-    }, "ArkUIVideoCallResRegisterMethod");
+    platformTaskExecutor.PostTask(
+        [method, param, weakRes, callback] {
+            auto resRegister = weakRes.Upgrade();
+            if (resRegister == nullptr) {
+                LOGE("resRegister is nullptr");
+                return;
+            }
+            std::string result;
+            resRegister->OnMethodCall(method, param, result);
+            if (callback) {
+                callback(result);
+            }
+        },
+        "ArkUIVideoCallResRegisterMethod");
 }
 
 void Resource::CallSyncResRegisterMethod(

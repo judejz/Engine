@@ -35,24 +35,23 @@ using namespace testing::ext;
 } // namespace
 class TouchDrawingManagerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
-    void SetUp(void)
-    {
-        // 创建displayInfo_
-        DisplayInfo info;
-        info.id = 1;
-        info.x =1;
-        info.y = 1;
-        info.width = 1;
-        info.height = 1;
-        int32_t displayDpi = 240;
-        info.dpi = displayDpi;
-        info.name = "xx";
-        info.uniq = "xx";
-        info.direction = DIRECTION0;
-        TOUCH_DRAWING_MGR->UpdateDisplayInfo(info);
-    } // void SetUp(void)
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
+  void SetUp(void) {
+    // 创建displayInfo_
+    DisplayInfo info;
+    info.id = 1;
+    info.x = 1;
+    info.y = 1;
+    info.width = 1;
+    info.height = 1;
+    int32_t displayDpi = 240;
+    info.dpi = displayDpi;
+    info.name = "xx";
+    info.uniq = "xx";
+    info.direction = DIRECTION0;
+    TOUCH_DRAWING_MGR->UpdateDisplayInfo(info);
+  } // void SetUp(void)
 };
 
 /**
@@ -61,24 +60,24 @@ public:
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    EXPECT_NE(pointerEvent, nullptr);
+HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  EXPECT_NE(pointerEvent, nullptr);
 
-    PointerEvent::PointerItem item;
-    item.SetPointerId(0);
-    int32_t displayX = 100;
-    int32_t displayY = 100;
-    item.SetDisplayX(displayX);
-    item.SetDisplayY(displayY);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
-    pointerEvent->SetTargetDisplayId(0);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->AddPointerItem(item);
-    EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->TouchDrawHandler(pointerEvent));
+  PointerEvent::PointerItem item;
+  item.SetPointerId(0);
+  int32_t displayX = 100;
+  int32_t displayY = 100;
+  item.SetDisplayX(displayX);
+  item.SetDisplayY(displayY);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_DOWN);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
+  pointerEvent->SetTargetDisplayId(0);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->AddPointerItem(item);
+  EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->TouchDrawHandler(pointerEvent));
 }
 
 /**
@@ -87,24 +86,24 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_001, 
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    auto pointerEvent = PointerEvent::Create();
-    EXPECT_NE(pointerEvent, nullptr);
+HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_002,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  auto pointerEvent = PointerEvent::Create();
+  EXPECT_NE(pointerEvent, nullptr);
 
-    PointerEvent::PointerItem item;
-    item.SetPointerId(0);
-    int32_t displayX = 200;
-    int32_t displayY = 200;
-    item.SetDisplayX(displayX);
-    item.SetDisplayY(displayY);
-    pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
-    pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
-    pointerEvent->SetTargetDisplayId(0);
-    pointerEvent->SetPointerId(0);
-    pointerEvent->AddPointerItem(item);
-    EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->TouchDrawHandler(pointerEvent));
+  PointerEvent::PointerItem item;
+  item.SetPointerId(0);
+  int32_t displayX = 200;
+  int32_t displayY = 200;
+  item.SetDisplayX(displayX);
+  item.SetDisplayY(displayY);
+  pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_UP);
+  pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
+  pointerEvent->SetTargetDisplayId(0);
+  pointerEvent->SetPointerId(0);
+  pointerEvent->AddPointerItem(item);
+  EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->TouchDrawHandler(pointerEvent));
 }
 
 /**
@@ -113,15 +112,17 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_TouchDrawHandler_002, 
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_001, TestSize.Level1)
-{
-    int32_t width = 100;
-    int32_t height = 200;
-    int32_t physicalX = 50;
-    int32_t physicalY = 60;
-    TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(DIRECTION0, width, height, physicalX, physicalY);
-    EXPECT_EQ(physicalX, 50);
-    EXPECT_EQ(physicalY, 60);
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_001,
+         TestSize.Level1) {
+  int32_t width = 100;
+  int32_t height = 200;
+  int32_t physicalX = 50;
+  int32_t physicalY = 60;
+  TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(
+      DIRECTION0, width, height, physicalX, physicalY);
+  EXPECT_EQ(physicalX, 50);
+  EXPECT_EQ(physicalY, 60);
 }
 
 /**
@@ -130,15 +131,17 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreen
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_002, TestSize.Level1)
-{
-    int32_t width = 100;
-    int32_t height = 200;
-    int32_t physicalX = 50;
-    int32_t physicalY = 60;
-    TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(DIRECTION90, width, height, physicalX, physicalY);
-    EXPECT_EQ(physicalX, 60);
-    EXPECT_EQ(physicalY, 50);
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_002,
+         TestSize.Level1) {
+  int32_t width = 100;
+  int32_t height = 200;
+  int32_t physicalX = 50;
+  int32_t physicalY = 60;
+  TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(
+      DIRECTION90, width, height, physicalX, physicalY);
+  EXPECT_EQ(physicalX, 60);
+  EXPECT_EQ(physicalY, 50);
 }
 
 /**
@@ -147,15 +150,17 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreen
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_003, TestSize.Level1)
-{
-    int32_t width = 100;
-    int32_t height = 200;
-    int32_t physicalX = 50;
-    int32_t physicalY = 60;
-    TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(DIRECTION180, width, height, physicalX, physicalY);
-    EXPECT_EQ(physicalX, 50);
-    EXPECT_EQ(physicalY, 140);
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_003,
+         TestSize.Level1) {
+  int32_t width = 100;
+  int32_t height = 200;
+  int32_t physicalX = 50;
+  int32_t physicalY = 60;
+  TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(
+      DIRECTION180, width, height, physicalX, physicalY);
+  EXPECT_EQ(physicalX, 50);
+  EXPECT_EQ(physicalY, 140);
 }
 
 /**
@@ -164,15 +169,17 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreen
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_004, TestSize.Level1)
-{
-    int32_t width = 100;
-    int32_t height = 200;
-    int32_t physicalX = 50;
-    int32_t physicalY = 60;
-    TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(DIRECTION270, width, height, physicalX, physicalY);
-    EXPECT_EQ(physicalX, 140);
-    EXPECT_EQ(physicalY, 50);
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_GetOriginalTouchScreenCoordinates_004,
+         TestSize.Level1) {
+  int32_t width = 100;
+  int32_t height = 200;
+  int32_t physicalX = 50;
+  int32_t physicalY = 60;
+  TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(
+      DIRECTION270, width, height, physicalX, physicalY);
+  EXPECT_EQ(physicalX, 140);
+  EXPECT_EQ(physicalY, 50);
 }
 
 /**
@@ -181,23 +188,23 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_GetOriginalTouchScreen
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_IsValidAction_001, TestSize.Level1)
-{
-    TouchDrawingManager manager;
-    bool ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_DOWN);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_DOWN);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_MOVE);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_MOVE);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_UP);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_UP);
-    EXPECT_TRUE(ret);
-    ret = manager.IsValidAction(100);
-    EXPECT_FALSE(ret);
+HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_IsValidAction_001,
+         TestSize.Level1) {
+  TouchDrawingManager manager;
+  bool ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_DOWN);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_DOWN);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_MOVE);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_MOVE);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_UP);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(PointerEvent::POINTER_ACTION_PULL_UP);
+  EXPECT_TRUE(ret);
+  ret = manager.IsValidAction(100);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -206,25 +213,28 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_IsValidAction_001, Tes
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateDisplayInfo_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    int32_t DENSITY_BASELINE = 160;
-    int32_t INDEPENDENT_INNER_PIXELS = 20;
-    int32_t INDEPENDENT_OUTER_PIXELS = 21;
-    int32_t INDEPENDENT_WIDTH_PIXELS = 2;
-    int32_t CALCULATE_MIDDLE = 2;
-    TouchDrawingManager manager;
-    DisplayInfo displayInfo;
-    displayInfo.dpi = 160;
-    manager.UpdateDisplayInfo(displayInfo);
-    EXPECT_EQ(manager.bubble_.innerCircleRadius,
-    displayInfo.dpi * INDEPENDENT_INNER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
-    EXPECT_EQ(manager.bubble_.outerCircleRadius,
-    displayInfo.dpi * INDEPENDENT_OUTER_PIXELS / DENSITY_BASELINE / CALCULATE_MIDDLE);
-    EXPECT_EQ(manager.bubble_.outerCircleWidth,
-    static_cast<float>(displayInfo.dpi * INDEPENDENT_WIDTH_PIXELS) / DENSITY_BASELINE);
-    EXPECT_NO_FATAL_FAILURE(manager.UpdateDisplayInfo(displayInfo));
+HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateDisplayInfo_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  int32_t DENSITY_BASELINE = 160;
+  int32_t INDEPENDENT_INNER_PIXELS = 20;
+  int32_t INDEPENDENT_OUTER_PIXELS = 21;
+  int32_t INDEPENDENT_WIDTH_PIXELS = 2;
+  int32_t CALCULATE_MIDDLE = 2;
+  TouchDrawingManager manager;
+  DisplayInfo displayInfo;
+  displayInfo.dpi = 160;
+  manager.UpdateDisplayInfo(displayInfo);
+  EXPECT_EQ(manager.bubble_.innerCircleRadius,
+            displayInfo.dpi * INDEPENDENT_INNER_PIXELS / DENSITY_BASELINE /
+                CALCULATE_MIDDLE);
+  EXPECT_EQ(manager.bubble_.outerCircleRadius,
+            displayInfo.dpi * INDEPENDENT_OUTER_PIXELS / DENSITY_BASELINE /
+                CALCULATE_MIDDLE);
+  EXPECT_EQ(manager.bubble_.outerCircleWidth,
+            static_cast<float>(displayInfo.dpi * INDEPENDENT_WIDTH_PIXELS) /
+                DENSITY_BASELINE);
+  EXPECT_NO_FATAL_FAILURE(manager.UpdateDisplayInfo(displayInfo));
 }
 
 /**
@@ -233,11 +243,11 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateDisplayInfo_001,
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_SetPointerPositionState_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_SetPointerPositionState_001, TestSize.Level1) {
+  CALL_TEST_DEBUG;
 
-    EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->SetPointerPositionState(false));
+  EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->SetPointerPositionState(false));
 }
 
 /**
@@ -246,10 +256,10 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_SetPointerPositionStat
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_SetPointerPositionState_002, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->SetPointerPositionState(true));
+HWTEST_F(TouchDrawingManagerTest,
+         TouchDrawingManagerTest_SetPointerPositionState_002, TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->SetPointerPositionState(true));
 }
 
 /**
@@ -258,10 +268,10 @@ HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_SetPointerPositionStat
  * @tc.type: Function
  * @tc.require:
  */
-HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateLabels_001, TestSize.Level1)
-{
-    CALL_TEST_DEBUG;
-    EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->UpdateLabels());
+HWTEST_F(TouchDrawingManagerTest, TouchDrawingManagerTest_UpdateLabels_001,
+         TestSize.Level1) {
+  CALL_TEST_DEBUG;
+  EXPECT_NO_FATAL_FAILURE(TOUCH_DRAWING_MGR->UpdateLabels());
 }
 } // namespace MMI
 } // namespace OHOS

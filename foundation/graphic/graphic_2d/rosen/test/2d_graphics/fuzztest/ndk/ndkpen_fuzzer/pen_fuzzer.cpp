@@ -18,10 +18,6 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-#include "rosen_text/typography.h"
-#include "rosen_text/typography_create.h"
-
 #include "drawing_filter.h"
 #include "drawing_matrix.h"
 #include "drawing_path.h"
@@ -31,16 +27,20 @@
 #include "drawing_shader_effect.h"
 #include "drawing_shadow_layer.h"
 #include "drawing_types.h"
+#include "get_object.h"
+#include "rosen_text/typography.h"
+#include "rosen_text/typography_create.h"
+
 #include "draw/brush.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t MAX_ARRAY_SIZE = 5000;
-    constexpr uint32_t PATH_CONST = 2;
-    constexpr uint32_t PATH_THREE = 3;
-    constexpr uint32_t PATH_TWENTY_NINE = 29;
+constexpr uint32_t MAX_ARRAY_SIZE = 5000;
+constexpr uint32_t PATH_CONST = 2;
+constexpr uint32_t PATH_THREE = 3;
+constexpr uint32_t PATH_TWENTY_NINE = 29;
 } // namespace
 
 void PenFuzzTest000(const uint8_t* data, size_t size)
@@ -113,7 +113,7 @@ void PenFuzzTest001(const uint8_t* data, size_t size)
     OH_Drawing_PenSetShaderEffect(nullptr, cShaderEffect);
     OH_Drawing_PenSetShaderEffect(pen, nullptr);
     OH_Drawing_PenSetShaderEffect(pen, cShaderEffect);
-        
+
     OH_Drawing_ShaderEffectDestroy(cShaderEffect);
     OH_Drawing_PenDestroy(pen);
 }
@@ -148,8 +148,8 @@ void PenFuzzTest002(const uint8_t* data, size_t size)
     OH_Drawing_PenGetFilter(pen, nullptr);
     OH_Drawing_PenGetFilter(pen, cFilter);
 
-    OH_Drawing_PenSetBlendMode(nullptr,  static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
-    OH_Drawing_PenSetBlendMode(pen,  static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
+    OH_Drawing_PenSetBlendMode(nullptr, static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
+    OH_Drawing_PenSetBlendMode(pen, static_cast<OH_Drawing_BlendMode>(cBlendMode % PATH_TWENTY_NINE));
 
     OH_Drawing_Path* src = OH_Drawing_PathCreate();
     OH_Drawing_Path* dst = OH_Drawing_PathCreate();

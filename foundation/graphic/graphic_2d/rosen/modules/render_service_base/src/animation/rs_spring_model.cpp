@@ -101,8 +101,8 @@ float RSSpringModel<std::shared_ptr<RSRenderPropertyBase>>::EstimateDuration() c
             return 0.0f;
         }
         double tempCoeffA = 1.0 / (dampingRatio * naturalAngularVelocity);
-        double tempCoeffB = toFloat((initialVelocity_ + initialOffset_ * dampingRatio * naturalAngularVelocity) *
-                                    (1 / dampedAngularVelocity));
+        double tempCoeffB = toFloat(
+            (initialVelocity_ + initialOffset_ * dampingRatio * naturalAngularVelocity) * (1 / dampedAngularVelocity));
         double tempCoeffC = sqrt(initialOffset * initialOffset + tempCoeffB * tempCoeffB);
         if (ROSEN_EQ(tempCoeffC, 0.0)) {
             return 0.0f;

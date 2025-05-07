@@ -14,6 +14,7 @@
  */
 
 #include "progress_notify.h"
+
 #include "log.h"
 #include "napi_utils.h"
 #include "task_info_json.h"
@@ -21,8 +22,7 @@
 namespace OHOS::Plugin::Request {
 ProgressNotify::ProgressNotify(napi_env env, napi_value cb, Version version, Action action)
     : JsNotify(env, cb, version, action)
-{
-}
+{}
 
 void ProgressNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
 {
@@ -50,7 +50,7 @@ void ProgressNotify::HandleCallback(napi_env env, napi_value cb, const std::stri
     REQUEST_HILOGI("ProgressNotify::HandleCallback end");
 }
 
-int64_t ProgressNotify::GetProcessSize(const TaskInfo &info) const
+int64_t ProgressNotify::GetProcessSize(const TaskInfo& info) const
 {
     int64_t result = info.progress.totalProcessed;
     if (action_ == Action::DOWNLOAD) {
@@ -59,7 +59,7 @@ int64_t ProgressNotify::GetProcessSize(const TaskInfo &info) const
     return result;
 }
 
-int64_t ProgressNotify::GetTotalSize(const TaskInfo &info) const
+int64_t ProgressNotify::GetTotalSize(const TaskInfo& info) const
 {
     int64_t sum = 0;
     for (auto item : info.progress.sizes) {
@@ -67,4 +67,4 @@ int64_t ProgressNotify::GetTotalSize(const TaskInfo &info) const
     }
     return sum;
 }
-}
+} // namespace OHOS::Plugin::Request

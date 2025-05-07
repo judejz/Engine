@@ -175,11 +175,9 @@ InnerEvent::Pointer InnerEvent::Get(const EventId& innerEventId, int64_t param)
         event->innerEventId_ = innerEventId;
         event->param_ = param;
         if (innerEventId.index() == TYPE_U32_INDEX) {
-            HILOG_INFO("InnerEventId is %{public}u",
-                std::get<uint32_t>(innerEventId));
+            HILOG_INFO("InnerEventId is %{public}u", std::get<uint32_t>(innerEventId));
         } else {
-            HILOG_INFO("InnerEventId is %{public}s",
-                std::get<std::string>(innerEventId).c_str());
+            HILOG_INFO("InnerEventId is %{public}s", std::get<std::string>(innerEventId).c_str());
         }
     }
     return event;

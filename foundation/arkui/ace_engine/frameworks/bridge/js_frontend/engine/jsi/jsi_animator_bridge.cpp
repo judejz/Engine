@@ -87,8 +87,8 @@ inline int32_t GetCurrentPageId(shared_ptr<JsRuntime>& runtime, shared_ptr<JsVal
     return pageId < 0 ? 0 : pageId;
 }
 
-void HandleJsAnimatorContext(const shared_ptr<JsRuntime>& runtime, int32_t pageId, int32_t bridgeId,
-    AnimatorOperation operation)
+void HandleJsAnimatorContext(
+    const shared_ptr<JsRuntime>& runtime, int32_t pageId, int32_t bridgeId, AnimatorOperation operation)
 {
     if (!runtime) {
         LOGE("Handle JsAnimationContext failed, runtime is null.");
@@ -238,8 +238,8 @@ void CallAnimationFrameJs(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, shared_p
     jsFunc->Call(runtime, runtime->GetGlobal(), argv, argv.size());
 }
 
-void AddListenerForEventCallback(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, const RefPtr<Animator>& animator,
-    shared_ptr<JsRuntime> runtime)
+void AddListenerForEventCallback(
+    const WeakPtr<JsiAnimatorBridge>& bridgeWeak, const RefPtr<Animator>& animator, shared_ptr<JsRuntime> runtime)
 {
     std::weak_ptr<JsRuntime> weakRuntime(runtime);
     animator->AddStartListener([weakRuntime, bridgeWeak] {
@@ -249,10 +249,12 @@ void AddListenerForEventCallback(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, c
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([bridgeWeak, weakRuntime]() mutable {
-            LOGI("call animation onstart event");
-            CallAnimationStartJs(bridgeWeak, weakRuntime.lock());
-        }, "ArkUIAnimationStartEvent");
+        jsTaskExecutor.PostTask(
+            [bridgeWeak, weakRuntime]() mutable {
+                LOGI("call animation onstart event");
+                CallAnimationStartJs(bridgeWeak, weakRuntime.lock());
+            },
+            "ArkUIAnimationStartEvent");
     });
     animator->AddStopListener([weakRuntime, bridgeWeak] {
         auto delegate = GetFrontendDelegate(weakRuntime);
@@ -261,10 +263,12 @@ void AddListenerForEventCallback(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, c
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([bridgeWeak, weakRuntime]() mutable {
-            LOGI("call animation onfinish event");
-            CallAnimationFinishJs(bridgeWeak, weakRuntime.lock());
-        }, "ArkUIAnimationStopEvent");
+        jsTaskExecutor.PostTask(
+            [bridgeWeak, weakRuntime]() mutable {
+                LOGI("call animation onfinish event");
+                CallAnimationFinishJs(bridgeWeak, weakRuntime.lock());
+            },
+            "ArkUIAnimationStopEvent");
     });
     animator->AddIdleListener([weakRuntime, bridgeWeak] {
         auto delegate = GetFrontendDelegate(weakRuntime);
@@ -273,10 +277,12 @@ void AddListenerForEventCallback(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, c
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([bridgeWeak, weakRuntime]() mutable {
-            LOGI("call animation oncancel event");
-            CallAnimationCancelJs(bridgeWeak, weakRuntime.lock());
-        }, "ArkUIAnimationCancelEvent");
+        jsTaskExecutor.PostTask(
+            [bridgeWeak, weakRuntime]() mutable {
+                LOGI("call animation oncancel event");
+                CallAnimationCancelJs(bridgeWeak, weakRuntime.lock());
+            },
+            "ArkUIAnimationCancelEvent");
     });
     animator->AddRepeatListener([weakRuntime, bridgeWeak] {
         auto delegate = GetFrontendDelegate(weakRuntime);
@@ -285,10 +291,12 @@ void AddListenerForEventCallback(const WeakPtr<JsiAnimatorBridge>& bridgeWeak, c
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([bridgeWeak, weakRuntime]() mutable {
-            LOGI("call animation onrepeat event");
-            CallAnimationRepeatJs(bridgeWeak, weakRuntime.lock());
-        }, "ArkUIAnimationRepeat");
+        jsTaskExecutor.PostTask(
+            [bridgeWeak, weakRuntime]() mutable {
+                LOGI("call animation onrepeat event");
+                CallAnimationRepeatJs(bridgeWeak, weakRuntime.lock());
+            },
+            "ArkUIAnimationRepeat");
     });
 }
 
@@ -423,8 +431,8 @@ shared_ptr<JsValue> JsiAnimatorBridgeUtils::JsAnimatorReset(shared_ptr<JsRuntime
     const std::vector<shared_ptr<JsValue>>& argv, int32_t argc)
 {
     if (argv.empty()) {
-        runtime->ThrowError("Parameter error. The number of parameters must be greater than or equal to 1.",
-            ERROR_CODE_PARAM_INVALID);
+        runtime->ThrowError(
+            "Parameter error. The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return runtime->NewUndefined();
     }
     const shared_ptr<JsValue>& paramObj = argv[0];
@@ -482,8 +490,8 @@ JsiAnimatorBridge::~JsiAnimatorBridge()
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
             [&animator]() {
-              LOGI("release animator on UI thread");
-              animator.Reset();
+                LOGI("release animator on UI thread");
+                animator.Reset();
             },
             TaskExecutor::TaskType::UI, "ArkUIAnimatorRelease");
     }

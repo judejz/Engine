@@ -22,6 +22,6 @@ class Target;
 
 Target &getTheAArch64Target();
 
-}
+} // namespace maplebe
 
 #endif

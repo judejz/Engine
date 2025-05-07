@@ -23,20 +23,19 @@ namespace FileManagement {
 namespace LibN {
 class NRef {
 public:
-    NRef();
-    NRef(NVal val);
-    ~NRef();
-    explicit operator bool() const;
-    NVal Deref(napi_env env);
-    void CleanJsEnv()
-    {
-        env_ = nullptr;
-        ref_ = nullptr;
-    }
+  NRef();
+  NRef(NVal val);
+  ~NRef();
+  explicit operator bool() const;
+  NVal Deref(napi_env env);
+  void CleanJsEnv() {
+    env_ = nullptr;
+    ref_ = nullptr;
+  }
 
 private:
-    napi_env env_ = nullptr;
-    napi_ref ref_ = nullptr;
+  napi_env env_ = nullptr;
+  napi_ref ref_ = nullptr;
 };
 } // namespace LibN
 } // namespace FileManagement

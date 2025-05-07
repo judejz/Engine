@@ -26,8 +26,8 @@ constexpr double DEFAULT_SPRING_DAMPING = 45.0;
 
 } // namespace
 
-ScrollMotion::ScrollMotion(double position, double velocity, const ExtentPair& extent,
-    const ExtentPair& initExtent, const RefPtr<SpringProperty>& spring)
+ScrollMotion::ScrollMotion(double position, double velocity, const ExtentPair& extent, const ExtentPair& initExtent,
+    const RefPtr<SpringProperty>& spring)
     : position_(position), velocity_(velocity), leadingExtent_(extent.Leading()), trailingExtent_(extent.Trailing())
 {
     if (spring && spring->IsValid()) {

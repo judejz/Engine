@@ -15,8 +15,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_UI_RS_DISPLAY_NODE_H
 #define RENDER_SERVICE_CLIENT_CORE_UI_RS_DISPLAY_NODE_H
 
-#include "ui/rs_node.h"
 #include "screen_manager/screen_types.h"
+#include "ui/rs_node.h"
 
 namespace OHOS {
 namespace Rosen {

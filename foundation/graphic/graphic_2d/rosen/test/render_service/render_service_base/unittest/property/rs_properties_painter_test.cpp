@@ -15,6 +15,11 @@
 
 #include <gtest/gtest.h>
 
+#include "skia_adapter/skia_surface.h"
+#include "skia_image.h"
+#include "skia_image_info.h"
+#include "skia_runtime_effect.h"
+
 #include "common/rs_obj_abs_geometry.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_node.h"
@@ -24,10 +29,6 @@
 #include "render/rs_foreground_effect_filter.h"
 #include "render/rs_shadow.h"
 #include "render/rs_skia_filter.h"
-#include "skia_adapter/skia_surface.h"
-#include "skia_image.h"
-#include "skia_image_info.h"
-#include "skia_runtime_effect.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -619,7 +620,7 @@ HWTEST_F(RSPropertiesPainterTest, DrawContentLight001, TestSize.Level1)
     RSProperties properties;
     auto lightBuilder = RSPropertiesPainter::GetPhongShaderBuilder();
     Drawing::Brush brush;
-    float lightIntensityArray[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f}; // for test
+    float lightIntensityArray[] = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f }; // for test
     RSPropertiesPainter::DrawContentLight(properties, canvas, lightBuilder, brush, lightIntensityArray);
     EXPECT_NE(lightBuilder, nullptr);
 }
@@ -964,7 +965,7 @@ HWTEST_F(RSPropertiesPainterTest, DrawLightInner001, TestSize.Level1)
     auto newLightSource = std::make_shared<RSLightSource>();
     std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>> lightSourcesAndPosVec;
     std::shared_ptr<RSObjAbsGeometry> geoPtr;
-    Vector4f lightPos = {1.f, 1.f, 1.f, 1.f}; // for test
+    Vector4f lightPos = { 1.f, 1.f, 1.f, 1.f }; // for test
     lightSourcesAndPosVec.push_back(std::make_pair(newLightSource, lightPos));
     RSPropertiesPainter::DrawLightInner(properties, canvas, lightBuilder, lightSourcesAndPosVec, geoPtr);
     EXPECT_EQ(geoPtr, nullptr);
@@ -1235,7 +1236,7 @@ HWTEST_F(RSPropertiesPainterTest, DrawParticle001, TestSize.Level1)
     RSPropertiesPainter::DrawParticle(properties, drCanvas);
     EXPECT_TRUE(true);
 
-    Vector2f position = {1.0f, 1.0f};
+    Vector2f position = { 1.0f, 1.0f };
     newv->SetPosition(position);
     RSPropertiesPainter::DrawParticle(properties, drCanvas);
     EXPECT_TRUE(true);

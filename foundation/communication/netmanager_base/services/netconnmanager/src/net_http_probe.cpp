@@ -21,10 +21,10 @@
 #include <unistd.h>
 
 #include "fwmark_client.h"
-#include "netsys_controller.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
 #include "net_proxy_userinfo.h"
+#include "netsys_controller.h"
 
 #define NETPROBE_CURL_EASY_SET_OPTION(handle, opt, data)                                                     \
     do {                                                                                                     \
@@ -548,7 +548,7 @@ void NetHttpProbe::RecvHttpProbeResponse()
         curl_easy_getinfo(curlMsg->easy_handle, CURLINFO_RESPONSE_CODE, &responseCode);
 
         std::string redirectUrl;
-        char* url = nullptr;
+        char *url = nullptr;
         curl_easy_getinfo(curlMsg->easy_handle, CURLINFO_REDIRECT_URL, &url);
         if (url != nullptr) {
             redirectUrl = url;

@@ -16,6 +16,7 @@
 #include "bridge_wrap.h"
 
 #include "bridge_manager.h"
+
 #include "plugins/interfaces/native/inner_api/plugin_utils_inner.h"
 
 namespace OHOS::Plugin::Bridge {

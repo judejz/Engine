@@ -16,9 +16,10 @@
 #ifndef RENDER_SERVICE_CORE_RS_RCD_RENDER_MANAGER_H
 #define RENDER_SERVICE_CORE_RS_RCD_RENDER_MANAGER_H
 
-#include "pipeline/rs_processor.h"
 #include "rs_rcd_surface_render_node.h"
+
 #include "pipeline/round_corner_display/rs_round_corner_config.h"
+#include "pipeline/rs_processor.h"
 
 namespace OHOS {
 namespace Rosen {

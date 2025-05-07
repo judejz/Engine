@@ -14,16 +14,15 @@
  */
 
 #include "ecmascript/global_env.h"
-#include "ecmascript/js_async_generator_object.h"
 #include "ecmascript/interpreter/slow_runtime_stub.h"
+#include "ecmascript/js_async_generator_object.h"
 #include "ecmascript/tests/test_helper.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 
 namespace panda::test {
-class JSAsyncGeneratorObjectTest : public BaseTestWithScope<false> {
-};
+class JSAsyncGeneratorObjectTest : public BaseTestWithScope<false> {};
 
 /**
  * @tc.name: GeneratorValidate
@@ -31,14 +30,14 @@ class JSAsyncGeneratorObjectTest : public BaseTestWithScope<false> {
  * @tc.type: FUNC
  * @tc.require:issueI5JIGT
  */
-HWTEST_F_L0(JSAsyncGeneratorObjectTest, AsyncGeneratorValidate_001)
-{
-    auto vm = thread->GetEcmaVM();
-    auto factory = vm->GetFactory();
-    auto env = vm->GetGlobalEnv();
-    JSHandle<JSAsyncGeneratorObject> asyncGenObj =
-        factory->NewJSAsyncGeneratorObject(env->GetAsyncGeneratorFunctionFunction());
-    JSAsyncGeneratorState state = asyncGenObj->GetAsyncGeneratorState();
-    EXPECT_EQ(state, JSAsyncGeneratorState::UNDEFINED);
+HWTEST_F_L0(JSAsyncGeneratorObjectTest, AsyncGeneratorValidate_001) {
+  auto vm = thread->GetEcmaVM();
+  auto factory = vm->GetFactory();
+  auto env = vm->GetGlobalEnv();
+  JSHandle<JSAsyncGeneratorObject> asyncGenObj =
+      factory->NewJSAsyncGeneratorObject(
+          env->GetAsyncGeneratorFunctionFunction());
+  JSAsyncGeneratorState state = asyncGenObj->GetAsyncGeneratorState();
+  EXPECT_EQ(state, JSAsyncGeneratorState::UNDEFINED);
 }
 } // namespace panda::test

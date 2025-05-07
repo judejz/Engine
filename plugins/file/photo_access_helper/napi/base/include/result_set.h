@@ -21,30 +21,30 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 class ResultSet {
 public:
     EXPORT ResultSet() {};
     EXPORT virtual ~ResultSet() {};
-    
-    virtual int GetRowCount(int &count) = 0;
-    virtual int GetAllColumnNames(std::vector<std::string> &columnNames) = 0;
-    virtual int GetBlob(int columnIndex, std::vector<uint8_t> &blob) = 0;
-    virtual int GetString(int columnIndex, std::string &value) = 0;
-    virtual int GetInt(int columnIndex, int &value) = 0;
-    virtual int GetLong(int columnIndex, int64_t &value) = 0;
-    virtual int GetDouble(int columnIndex, double &value) = 0;
+
+    virtual int GetRowCount(int& count) = 0;
+    virtual int GetAllColumnNames(std::vector<std::string>& columnNames) = 0;
+    virtual int GetBlob(int columnIndex, std::vector<uint8_t>& blob) = 0;
+    virtual int GetString(int columnIndex, std::string& value) = 0;
+    virtual int GetInt(int columnIndex, int& value) = 0;
+    virtual int GetLong(int columnIndex, int64_t& value) = 0;
+    virtual int GetDouble(int columnIndex, double& value) = 0;
     virtual int GoToRow(int position) = 0;
     virtual int GoTo(int offset) = 0;
     virtual int GoToFirstRow() = 0;
     virtual int GoToLastRow() = 0;
     virtual int GoToNextRow() = 0;
-    virtual int IsAtLastRow(bool &result) = 0;
-    virtual int GetColumnCount(int &count) = 0;
-    virtual int GetColumnIndex(const std::string &columnName, int &columnIndex) = 0;
-    virtual int GetColumnName(int columnIndex, std::string &columnName) = 0;
+    virtual int IsAtLastRow(bool& result) = 0;
+    virtual int GetColumnCount(int& count) = 0;
+    virtual int GetColumnIndex(const std::string& columnName, int& columnIndex) = 0;
+    virtual int GetColumnName(int columnIndex, std::string& columnName) = 0;
     virtual int Close() = 0;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_RESULT_SET_H

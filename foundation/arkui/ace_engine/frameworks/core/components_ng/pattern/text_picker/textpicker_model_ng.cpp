@@ -39,8 +39,8 @@ namespace {
 constexpr float PICKER_MAXFONTSCALE = 1.0f;
 const int32_t BUFFER_NODE_NUMBER = 2;
 
-void SetDialogProperties(DialogProperties& properties, TextPickerDialog& textPickerDialog,
-                         const RefPtr<DialogTheme>& theme)
+void SetDialogProperties(
+    DialogProperties& properties, TextPickerDialog& textPickerDialog, const RefPtr<DialogTheme>& theme)
 {
     if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
         properties.alignment = theme->GetAlignment();
@@ -68,7 +68,7 @@ void SetDialogProperties(DialogProperties& properties, TextPickerDialog& textPic
 
     properties.maskRect = textPickerDialog.maskRect;
 }
-}
+} // namespace
 
 void TextPickerModelNG::Create(RefPtr<PickerTheme> pickerTheme, uint32_t columnKind)
 {
@@ -117,16 +117,15 @@ void TextPickerModelNG::SetDefaultAttributes(const RefPtr<PickerTheme>& pickerTh
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontStyle, selectedStyle.GetFontStyle());
 
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
-    ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
-        ConvertFontScaleValue(disappearStyle.GetFontSize()));
+    ACE_UPDATE_LAYOUT_PROPERTY(
+        TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearColor, disappearStyle.GetTextColor());
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearWeight, disappearStyle.GetFontWeight());
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontFamily, disappearStyle.GetFontFamilies());
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontStyle, disappearStyle.GetFontStyle());
 
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
-    ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-        ConvertFontScaleValue(normalStyle.GetFontSize()));
+    ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, Color, normalStyle.GetTextColor());
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, Weight, normalStyle.GetFontWeight());
     ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontFamily, normalStyle.GetFontFamilies());
@@ -139,11 +138,10 @@ RefPtr<FrameNode> TextPickerModelNG::CreateColumnNode(uint32_t columnKind, uint3
 {
     auto columnNode =
         FrameNode::GetOrCreateFrameNode(V2::COLUMN_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<TextPickerColumnPattern>(); });
+            []() { return AceType::MakeRefPtr<TextPickerColumnPattern>(); });
     if (columnKind == ICON) {
         for (uint32_t index = 0; index < showCount; index++) {
-            auto row = FrameNode::CreateFrameNode(
-                V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 AceType::MakeRefPtr<LinearLayoutPattern>(false));
             CHECK_NULL_RETURN(row, nullptr);
             auto layoutProps = row->GetLayoutProperty<LinearLayoutProperty>();
@@ -152,8 +150,7 @@ RefPtr<FrameNode> TextPickerModelNG::CreateColumnNode(uint32_t columnKind, uint3
             layoutProps->UpdateCrossAxisAlign(FlexAlign::CENTER);
 
             auto imageNode = FrameNode::CreateFrameNode(
-                V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-                AceType::MakeRefPtr<ImagePattern>());
+                V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
             CHECK_NULL_RETURN(imageNode, nullptr);
             imageNode->MountToParent(row);
             row->MountToParent(columnNode);
@@ -161,27 +158,23 @@ RefPtr<FrameNode> TextPickerModelNG::CreateColumnNode(uint32_t columnKind, uint3
     } else if (columnKind == TEXT) {
         for (uint32_t index = 0; index < showCount; index++) {
             auto textNode = FrameNode::CreateFrameNode(
-                V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-                AceType::MakeRefPtr<TextPattern>());
+                V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
             CHECK_NULL_RETURN(textNode, nullptr);
             textNode->MountToParent(columnNode);
         }
     } else if (columnKind == MIXTURE) {
         for (uint32_t index = 0; index < showCount; index++) {
-            auto row = FrameNode::CreateFrameNode(
-                V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
                 AceType::MakeRefPtr<LinearLayoutPattern>(false));
             CHECK_NULL_RETURN(row, nullptr);
 
             auto imageNode = FrameNode::CreateFrameNode(
-                V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-                AceType::MakeRefPtr<ImagePattern>());
+                V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
             CHECK_NULL_RETURN(imageNode, nullptr);
             imageNode->MountToParent(row);
 
             auto textNode = FrameNode::CreateFrameNode(
-                V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-                AceType::MakeRefPtr<TextPattern>());
+                V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
             CHECK_NULL_RETURN(textNode, nullptr);
             textNode->MountToParent(row);
             row->MountToParent(columnNode);
@@ -289,11 +282,11 @@ void TextPickerModelNG::SetDisappearTextStyle(const RefPtr<PickerTheme>& pickerT
     CHECK_NULL_VOID(pickerTheme);
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(disappearStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, DisappearColor, value.textColor.value_or(disappearStyle.GetTextColor()));
@@ -310,14 +303,12 @@ void TextPickerModelNG::SetNormalTextStyle(const RefPtr<PickerTheme>& pickerThem
     CHECK_NULL_VOID(pickerTheme);
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     }
-    ACE_UPDATE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()));
+    ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()));
     ACE_UPDATE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, Weight, value.fontWeight.value_or(normalStyle.GetFontWeight()));
     ACE_UPDATE_LAYOUT_PROPERTY(
@@ -331,11 +322,11 @@ void TextPickerModelNG::SetSelectedTextStyle(const RefPtr<PickerTheme>& pickerTh
     CHECK_NULL_VOID(pickerTheme);
     auto selectedStyle = pickerTheme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, SelectedColor, value.textColor.value_or(selectedStyle.GetTextColor()));
@@ -455,9 +446,9 @@ void TextPickerModelNG::SetCascadeColumns(const std::vector<NG::TextCascadePicke
     CHECK_NULL_VOID(textPickerPattern);
     std::vector<NG::TextCascadePickerOptions> reOptions;
     // Caculate max depth
-    size_t columnCount = options.empty()? 0 : 1;
+    size_t columnCount = options.empty() ? 0 : 1;
     for (size_t i = 0; i < options.size(); i++) {
-        size_t tmp  = textPickerPattern->ProcessCascadeOptionDepth(options[i]);
+        size_t tmp = textPickerPattern->ProcessCascadeOptionDepth(options[i]);
         if (tmp > columnCount) {
             columnCount = tmp;
         }
@@ -722,11 +713,11 @@ void TextPickerModelNG::SetNormalTextStyle(
     CHECK_NULL_VOID(pickerTheme);
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()), frameNode);
@@ -746,21 +737,16 @@ void TextPickerModelNG::SetSelectedTextStyle(
     auto selectedStyle = pickerTheme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
+            TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, SelectedColor,
-        value.textColor.value_or(selectedStyle.GetTextColor()), frameNode);
+        TextPickerLayoutProperty, SelectedColor, value.textColor.value_or(selectedStyle.GetTextColor()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, SelectedWeight,
-        value.fontWeight.value_or(selectedStyle.GetFontWeight()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, SelectedFontFamily,
+        TextPickerLayoutProperty, SelectedWeight, value.fontWeight.value_or(selectedStyle.GetFontWeight()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontFamily,
         value.fontFamily.value_or(selectedStyle.GetFontFamilies()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, SelectedFontStyle, value.fontStyle.value_or(selectedStyle.GetFontStyle()), frameNode);
@@ -774,23 +760,18 @@ void TextPickerModelNG::SetDisappearTextStyle(
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TextPickerLayoutProperty, DisappearFontSize,
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontSize,
             ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, DisappearColor, value.textColor.value_or(disappearStyle.GetTextColor()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, DisappearWeight,
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearWeight,
         value.fontWeight.value_or(disappearStyle.GetFontWeight()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, DisappearFontFamily,
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontFamily,
         value.fontFamily.value_or(disappearStyle.GetFontFamilies()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, DisappearFontStyle,
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearFontStyle,
         value.fontStyle.value_or(disappearStyle.GetFontStyle()), frameNode);
 }
 
@@ -826,17 +807,16 @@ PickerTextStyle TextPickerModelNG::getDisappearTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetDisappearOptionStyle();
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TextPickerLayoutProperty, DisappearFontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, DisappearFontSize,
+        pickerTextStyle.fontSize, frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, DisappearColor, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, DisappearWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, DisappearFontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, DisappearFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, DisappearFontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, DisappearFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -849,17 +829,16 @@ PickerTextStyle TextPickerModelNG::getNormalTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(false, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TextPickerLayoutProperty, FontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, FontSize, pickerTextStyle.fontSize,
+        frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, Color, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, Weight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, FontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, FontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, FontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, FontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -872,20 +851,19 @@ PickerTextStyle TextPickerModelNG::getSelectedTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(true, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TextPickerLayoutProperty, SelectedFontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, SelectedFontSize,
+        pickerTextStyle.fontSize, frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, SelectedColor, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TextPickerLayoutProperty, SelectedWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, SelectedFontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TextPickerLayoutProperty, SelectedFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, SelectedFontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TextPickerLayoutProperty, SelectedFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
- 
+
 int32_t TextPickerModelNG::getTextPickerSelectedIndex(FrameNode* frameNode)
 {
     CHECK_NULL_RETURN(frameNode, 0);
@@ -916,7 +894,7 @@ void TextPickerModelNG::SetRange(FrameNode* frameNode, const std::vector<NG::Ran
         rangeValue_.emplace_back(std::move(range));
     }
 }
- 
+
 void TextPickerModelNG::SetColumns(FrameNode* frameNode, const std::vector<NG::TextCascadePickerOptions>& options)
 {
     options_.clear();
@@ -929,9 +907,9 @@ void TextPickerModelNG::SetColumns(FrameNode* frameNode, const std::vector<NG::T
         SetCascadeColumnsNode(frameNode, options);
     }
 }
- 
-void TextPickerModelNG::SetUnCascadeColumnsNode(FrameNode* frameNode,
-    const std::vector<NG::TextCascadePickerOptions>& options)
+
+void TextPickerModelNG::SetUnCascadeColumnsNode(
+    FrameNode* frameNode, const std::vector<NG::TextCascadePickerOptions>& options)
 {
     CHECK_NULL_VOID(frameNode);
     if (frameNode->GetChildren().empty()) {
@@ -950,28 +928,28 @@ void TextPickerModelNG::SetUnCascadeColumnsNode(FrameNode* frameNode,
             stackNode->MountToParent(AceType::Claim(frameNode));
         }
     }
- 
+
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     CHECK_NULL_VOID(textPickerPattern);
     textPickerPattern->SetCascadeOptions(options, options);
 }
- 
-void TextPickerModelNG::SetCascadeColumnsNode(FrameNode* frameNode,
-    const std::vector<NG::TextCascadePickerOptions>& options)
+
+void TextPickerModelNG::SetCascadeColumnsNode(
+    FrameNode* frameNode, const std::vector<NG::TextCascadePickerOptions>& options)
 {
     CHECK_NULL_VOID(frameNode);
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     CHECK_NULL_VOID(textPickerPattern);
     std::vector<NG::TextCascadePickerOptions> reOptions;
     // Caculate max depth
-    size_t columnCount = options.empty()? 0 : 1;
+    size_t columnCount = options.empty() ? 0 : 1;
     for (size_t i = 0; i < options.size(); i++) {
-        size_t tmp  = textPickerPattern->ProcessCascadeOptionDepth(options[i]);
+        size_t tmp = textPickerPattern->ProcessCascadeOptionDepth(options[i]);
         if (tmp > columnCount) {
             columnCount = tmp;
         }
     }
- 
+
     // Create Node
     if (frameNode->GetChildren().empty()) {
         for (size_t i = 0; i < columnCount; i++) {
@@ -989,7 +967,7 @@ void TextPickerModelNG::SetCascadeColumnsNode(FrameNode* frameNode,
             stackNode->MountToParent(AceType::Claim(frameNode));
         }
     }
- 
+
     textPickerPattern->ProcessCascadeOptions(options, reOptions, 0);
     if (reOptions.size() < columnCount) {
         auto differ = columnCount - reOptions.size();
@@ -1001,7 +979,7 @@ void TextPickerModelNG::SetCascadeColumnsNode(FrameNode* frameNode,
     }
     textPickerPattern->SetCascadeOptions(options, reOptions);
 }
- 
+
 void TextPickerModelNG::SetValue(FrameNode* frameNode, const std::string& value)
 {
     CHECK_NULL_VOID(frameNode);
@@ -1012,7 +990,7 @@ void TextPickerModelNG::SetValue(FrameNode* frameNode, const std::string& value)
         TextPickerModelNG::SetSelected(frameNode, std::distance(rangeValue_.begin(), valueIterator));
     }
 }
- 
+
 void TextPickerModelNG::SetValues(FrameNode* frameNode, const std::vector<std::string>& values)
 {
     CHECK_NULL_VOID(frameNode);
@@ -1047,36 +1025,34 @@ void TextPickerModelNG::SetValues(FrameNode* frameNode, const std::vector<std::s
 void TextPickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const RefPtr<PickerTheme>& pickerTheme)
 {
     auto selectedStyle = pickerTheme->GetOptionStyle(true, false);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedFontSize,
-        ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        TextPickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedColor, selectedStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, SelectedWeight, selectedStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, SelectedFontFamily, selectedStyle.GetFontFamilies(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, SelectedFontStyle, selectedStyle.GetFontStyle(), frameNode);
- 
+
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, DisappearFontSize,
-        ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TextPickerLayoutProperty, DisappearColor, disappearStyle.GetTextColor(), frameNode);
+        TextPickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, DisappearColor, disappearStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, DisappearWeight, disappearStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, DisappearFontFamily, disappearStyle.GetFontFamilies(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TextPickerLayoutProperty, DisappearFontStyle, disappearStyle.GetFontStyle(), frameNode);
- 
+
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontSize,
-        ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        TextPickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, Color, normalStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, Weight, normalStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontFamily, normalStyle.GetFontFamilies(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, FontStyle, normalStyle.GetFontStyle(), frameNode);
- 
+
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextPickerLayoutProperty, CanLoop, true, frameNode);
 }
 
@@ -1157,7 +1133,7 @@ int32_t TextPickerModelNG::GetSelectedSize(FrameNode* frameNode)
     CHECK_NULL_RETURN(textPickerPattern, 0);
     return textPickerPattern->GetSelecteds().size();
 }
- 
+
 std::string TextPickerModelNG::getTextPickerValues(FrameNode* frameNode)
 {
     CHECK_NULL_RETURN(frameNode, "");
@@ -1171,7 +1147,7 @@ std::string TextPickerModelNG::getTextPickerValues(FrameNode* frameNode)
     result = result.substr(0, result.length() > 0 ? result.length() - 1 : 0);
     return result;
 }
- 
+
 std::vector<uint32_t> TextPickerModelNG::getTextPickerSelecteds(FrameNode* frameNode)
 {
     std::vector<uint32_t> defaultValue = { 0 };

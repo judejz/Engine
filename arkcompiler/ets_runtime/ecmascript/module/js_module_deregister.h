@@ -23,36 +23,43 @@
 namespace panda::ecmascript {
 class ModuleDeregister {
 public:
-    static inline void InitForDeregisterModule(JSHandle<JSTaggedValue> moduleRecord, bool executeFromJob)
-    {
-        if (!executeFromJob) {
-            return;
-        }
-        LoadingTypes moduleLoadingType = LoadingTypes::DYNAMITC_MODULE;
-        JSHandle<SourceTextModule> module = JSHandle<SourceTextModule>::Cast(moduleRecord);
-        module->SetLoadingTypes(moduleLoadingType);
-        module->SetRegisterCounts(1);
+  static inline void
+  InitForDeregisterModule(JSHandle<JSTaggedValue> moduleRecord,
+                          bool executeFromJob) {
+    if (!executeFromJob) {
+      return;
     }
+    LoadingTypes moduleLoadingType = LoadingTypes::DYNAMITC_MODULE;
+    JSHandle<SourceTextModule> module =
+        JSHandle<SourceTextModule>::Cast(moduleRecord);
+    module->SetLoadingTypes(moduleLoadingType);
+    module->SetRegisterCounts(1);
+  }
 
-    static inline void ProcessModuleReference(JSThread *thread, const JSHandle<JSTaggedValue> &nameSpVal)
-    {
-        JSHandle<ModuleNamespace> nameSp = JSHandle<ModuleNamespace>::Cast(nameSpVal);
-        JSHandle<SourceTextModule> moduleRecord(thread, nameSp->GetModule());
-        JSTaggedValue weakNameSp = JSTaggedValue(nameSpVal->CreateAndGetWeakRef());
-        moduleRecord->SetNamespace(thread, weakNameSp);
-    }
+  static inline void
+  ProcessModuleReference(JSThread *thread,
+                         const JSHandle<JSTaggedValue> &nameSpVal) {
+    JSHandle<ModuleNamespace> nameSp =
+        JSHandle<ModuleNamespace>::Cast(nameSpVal);
+    JSHandle<SourceTextModule> moduleRecord(thread, nameSp->GetModule());
+    JSTaggedValue weakNameSp = JSTaggedValue(nameSpVal->CreateAndGetWeakRef());
+    moduleRecord->SetNamespace(thread, weakNameSp);
+  }
 
-    static void FreeModuleRecord(void *env, void *pointer, void *hint);
+  static void FreeModuleRecord(void *env, void *pointer, void *hint);
 
-    static void RemoveModule(JSThread *thread, JSHandle<SourceTextModule> module);
+  static void RemoveModule(JSThread *thread, JSHandle<SourceTextModule> module);
 
-    static void ReviseLoadedModuleCount(JSThread *thread, const CString &moduleName);
+  static void ReviseLoadedModuleCount(JSThread *thread,
+                                      const CString &moduleName);
 
-    static void IncreaseRegisterCounts(JSThread *thread, JSHandle<SourceTextModule> module,
-        std::set<CString> &increaseModule);
+  static void IncreaseRegisterCounts(JSThread *thread,
+                                     JSHandle<SourceTextModule> module,
+                                     std::set<CString> &increaseModule);
 
-    static void DecreaseRegisterCounts(JSThread *thread, JSHandle<SourceTextModule> module,
-        std::set<CString> &decreaseModule);
+  static void DecreaseRegisterCounts(JSThread *thread,
+                                     JSHandle<SourceTextModule> module,
+                                     std::set<CString> &decreaseModule);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_MODULE_JS_MODULE_DEREGISTER_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_MODULE_JS_MODULE_DEREGISTER_H

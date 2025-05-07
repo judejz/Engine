@@ -28,13 +28,13 @@
 #include <unordered_map>
 
 #include "directory_ex.h"
-#include "media_column.h"
 #include "log.h"
+#include "media_column.h"
+#include "media_file_utils.h"
 #include "medialibrary_db_const.h"
 #include "medialibrary_errno.h"
 #include "medialibrary_type_const.h"
 #include "string_ex.h"
-#include "media_file_utils.h"
 
 using namespace std;
 
@@ -44,10 +44,10 @@ static const mode_t CHOWN_RW_USR_GRP = 0660;
 constexpr size_t DISPLAYNAME_MAX = 255;
 const int32_t OPEN_FDS = 64;
 const std::string PATH_PARA = "path=";
-constexpr size_t EMPTY_DIR_ENTRY_COUNT = 2;  // Empty dir has 2 entry: . and ..
+constexpr size_t EMPTY_DIR_ENTRY_COUNT = 2; // Empty dir has 2 entry: . and ..
 constexpr size_t DEFAULT_TIME_SIZE = 32;
 
-string MediaFileUtils::GetFileName(const string &filePath)
+string MediaFileUtils::GetFileName(const string& filePath)
 {
     string fileName;
 
@@ -63,7 +63,7 @@ string MediaFileUtils::GetFileName(const string &filePath)
     return fileName;
 }
 
-bool MediaFileUtils::IsDirectory(const string &dirName, shared_ptr<int> errCodePtr)
+bool MediaFileUtils::IsDirectory(const string& dirName, shared_ptr<int> errCodePtr)
 {
     struct stat statInfo {};
 
@@ -79,7 +79,7 @@ bool MediaFileUtils::IsDirectory(const string &dirName, shared_ptr<int> errCodeP
     return false;
 }
 
-int32_t MediaFileUtils::CheckStringSize(const string &str, const size_t max)
+int32_t MediaFileUtils::CheckStringSize(const string& str, const size_t max)
 {
     size_t size = str.length();
     if (size == 0) {
@@ -91,13 +91,13 @@ int32_t MediaFileUtils::CheckStringSize(const string &str, const size_t max)
     return E_OK;
 }
 
-static inline bool RegexCheck(const string &str, const string &regexStr)
+static inline bool RegexCheck(const string& str, const string& regexStr)
 {
     const regex express(regexStr);
     return regex_search(str, express);
 }
 
-static inline int32_t CheckTitle(const string &title)
+static inline int32_t CheckTitle(const string& title)
 {
     static const string TITLE_REGEX_CHECK = R"([\.\\/:*?"'`<>|{}\[\]])";
     if (RegexCheck(title, TITLE_REGEX_CHECK)) {
@@ -107,7 +107,7 @@ static inline int32_t CheckTitle(const string &title)
     return E_OK;
 }
 
-int32_t MediaFileUtils::CheckDisplayName(const string &displayName)
+int32_t MediaFileUtils::CheckDisplayName(const string& displayName)
 {
     int err = CheckStringSize(displayName, DISPLAYNAME_MAX);
     if (err < 0) {
@@ -123,7 +123,7 @@ int32_t MediaFileUtils::CheckDisplayName(const string &displayName)
     return CheckTitle(title);
 }
 
-int32_t MediaFileUtils::CheckFileDisplayName(const string &displayName)
+int32_t MediaFileUtils::CheckFileDisplayName(const string& displayName)
 {
     int err = CheckStringSize(displayName, DISPLAYNAME_MAX);
     if (err < 0) {
@@ -140,7 +140,7 @@ int32_t MediaFileUtils::CheckFileDisplayName(const string &displayName)
     return E_OK;
 }
 
-void MediaFileUtils::FormatRelativePath(string &relativePath)
+void MediaFileUtils::FormatRelativePath(string& relativePath)
 {
     if (relativePath.empty()) {
         return;
@@ -153,7 +153,7 @@ void MediaFileUtils::FormatRelativePath(string &relativePath)
     }
 }
 
-int32_t MediaFileUtils::CheckAlbumName(const string &albumName)
+int32_t MediaFileUtils::CheckAlbumName(const string& albumName)
 {
     int err = CheckStringSize(albumName, DISPLAYNAME_MAX);
     if (err < 0) {
@@ -168,7 +168,7 @@ int32_t MediaFileUtils::CheckAlbumName(const string &albumName)
     return E_OK;
 }
 
-string MediaFileUtils::GetTitleFromDisplayName(const string &displayName)
+string MediaFileUtils::GetTitleFromDisplayName(const string& displayName)
 {
     string title;
     if (!displayName.empty()) {
@@ -181,12 +181,12 @@ string MediaFileUtils::GetTitleFromDisplayName(const string &displayName)
     return title;
 }
 
-string MediaFileUtils::GetNetworkIdFromUri(const string &uri)
+string MediaFileUtils::GetNetworkIdFromUri(const string& uri)
 {
     return "";
 }
 
-string MediaFileUtils::UpdatePath(const string &path, const string &uri)
+string MediaFileUtils::UpdatePath(const string& path, const string& uri)
 {
     string retStr = path;
     LOGI("MediaFileUtils::UpdatePath path = %{private}s, uri = %{private}s", path.c_str(), uri.c_str());
@@ -220,7 +220,7 @@ string MediaFileUtils::UpdatePath(const string &path, const string &uri)
     return retStr;
 }
 
-MediaType MediaFileUtils::GetMediaType(const string &filePath)
+MediaType MediaFileUtils::GetMediaType(const string& filePath)
 {
     if (filePath.empty()) {
         return MEDIA_TYPE_ALL;
@@ -228,13 +228,13 @@ MediaType MediaFileUtils::GetMediaType(const string &filePath)
     return Media::MEDIA_TYPE_IMAGE;
 }
 
-string MediaFileUtils::SplitByChar(const string &str, const char split)
+string MediaFileUtils::SplitByChar(const string& str, const char split)
 {
     size_t splitIndex = str.find_last_of(split);
     return (splitIndex == string::npos) ? ("") : (str.substr(splitIndex + 1));
 }
 
-string MediaFileUtils::GetExtensionFromPath(const string &path)
+string MediaFileUtils::GetExtensionFromPath(const string& path)
 {
     string extention = SplitByChar(path, '.');
     if (!extention.empty()) {
@@ -262,12 +262,12 @@ std::string MediaFileUtils::GetMediaTypeUri(MediaType mediaType)
     }
 }
 
-bool MediaFileUtils::StartsWith(const std::string &str, const std::string &prefix)
+bool MediaFileUtils::StartsWith(const std::string& str, const std::string& prefix)
 {
     return str.compare(0, prefix.size(), prefix) == 0;
 }
 
-void MediaFileUtils::UriAppendKeyValue(string &uri, const string &key, std::string value)
+void MediaFileUtils::UriAppendKeyValue(string& uri, const string& key, std::string value)
 {
     string uriKey = key + '=';
     if (uri.find(uriKey) != string::npos) {
@@ -285,7 +285,7 @@ void MediaFileUtils::UriAppendKeyValue(string &uri, const string &key, std::stri
     }
 }
 
-string MediaFileUtils::GetExtraUri(const string &displayName, const string &path, const bool isNeedEncode)
+string MediaFileUtils::GetExtraUri(const string& displayName, const string& path, const bool isNeedEncode)
 {
     string extraUri = "/" + GetTitleFromDisplayName(GetFileName(path)) + "/" + displayName;
     if (!isNeedEncode) {
@@ -294,18 +294,15 @@ string MediaFileUtils::GetExtraUri(const string &displayName, const string &path
     return MediaFileUtils::Encode(extraUri);
 }
 
-string MediaFileUtils::GetUriByExtrConditions(const string &prefix, const string &fileId, const string &suffix)
+string MediaFileUtils::GetUriByExtrConditions(const string& prefix, const string& fileId, const string& suffix)
 {
     return prefix + fileId + suffix;
 }
 
-string MediaFileUtils::Encode(const string &uri)
+string MediaFileUtils::Encode(const string& uri)
 {
-    const unordered_set<char> uriCompentsSet = {
-        ';', ',', '/', '?', ':', '@', '&',
-        '=', '+', '$', '-', '_', '.', '!',
-        '~', '*', '(', ')', '\''
-    };
+    const unordered_set<char> uriCompentsSet = { ';', ',', '/', '?', ':', '@', '&', '=', '+', '$', '-', '_', '.', '!',
+        '~', '*', '(', ')', '\'' };
     const int32_t encodeLen = 2;
     ostringstream outPutStream;
     outPutStream.fill('0');
@@ -324,7 +321,7 @@ string MediaFileUtils::Encode(const string &uri)
     return outPutStream.str();
 }
 
-string MediaFileUtils::RemoveDocsFromRelativePath(const string &relativePath)
+string MediaFileUtils::RemoveDocsFromRelativePath(const string& relativePath)
 {
     if (MediaFileUtils::StartsWith(relativePath, DOCS_PATH)) {
         return relativePath.substr(DOCS_PATH.size());

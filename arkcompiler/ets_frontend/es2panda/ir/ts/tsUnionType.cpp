@@ -15,60 +15,56 @@
 
 #include "tsUnionType.h"
 
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void TSUnionType::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : types_) {
-        cb(it);
-    }
+void TSUnionType::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : types_) {
+    cb(it);
+  }
 }
 
-void TSUnionType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSUnionType"}, {"types", types_}});
+void TSUnionType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSUnionType"}, {"types", types_}});
 }
 
 void TSUnionType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSUnionType::Check(checker::Checker *checker) const
-{
-    for (auto *it : types_) {
-        it->Check(checker);
-    }
+checker::Type *TSUnionType::Check(checker::Checker *checker) const {
+  for (auto *it : types_) {
+    it->Check(checker);
+  }
 
-    GetType(checker);
-    return nullptr;
+  GetType(checker);
+  return nullptr;
 }
 
-checker::Type *TSUnionType::GetType(checker::Checker *checker) const
-{
-    auto found = checker->NodeCache().find(this);
-    if (found != checker->NodeCache().end()) {
-        return found->second;
-    }
+checker::Type *TSUnionType::GetType(checker::Checker *checker) const {
+  auto found = checker->NodeCache().find(this);
+  if (found != checker->NodeCache().end()) {
+    return found->second;
+  }
 
-    ArenaVector<checker::Type *> types(checker->Allocator()->Adapter());
+  ArenaVector<checker::Type *> types(checker->Allocator()->Adapter());
 
-    for (auto *it : types_) {
-        types.push_back(it->AsTypeNode()->GetType(checker));
-    }
+  for (auto *it : types_) {
+    types.push_back(it->AsTypeNode()->GetType(checker));
+  }
 
-    checker::Type *type = checker->CreateUnionType(std::move(types));
+  checker::Type *type = checker->CreateUnionType(std::move(types));
 
-    checker->NodeCache().insert({this, type});
+  checker->NodeCache().insert({this, type});
 
-    return type;
+  return type;
 }
 
-void TSUnionType::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = types_.begin(); iter != types_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSUnionType::UpdateSelf(const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = types_.begin(); iter != types_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -13,11 +13,10 @@
  * limitations under the License.
  */
 
-#include "dynamic_font_provider.h"
-
 #include <gtest/gtest.h>
 #include <iostream>
 
+#include "dynamic_font_provider.h"
 #include "dynamic_font_style_set.h"
 #include "param_test_macros.h"
 #include "texgine_exception.h"
@@ -45,8 +44,6 @@ void InitMyMockVars(Style style)
     memoryStream = std::move(style.memoryStream);
     typeface = style.typeface;
 }
-
-
 
 class DynamicFontProviderTest : public testing::Test {
 public:
@@ -98,7 +95,7 @@ HWTEST_F(DynamicFontProviderTest, LoadFont2, TestSize.Level1)
  */
 HWTEST_F(DynamicFontProviderTest, LoadFont3, TestSize.Level1)
 {
-    InitMyMockVars({.memoryStream = nullptr});
+    InitMyMockVars({ .memoryStream = nullptr });
     // APIERROR
     EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF3", this, 4), 0); });
 }
@@ -111,7 +108,7 @@ HWTEST_F(DynamicFontProviderTest, LoadFont3, TestSize.Level1)
  */
 HWTEST_F(DynamicFontProviderTest, LoadFont4, TestSize.Level1)
 {
-    InitMyMockVars({.typeface = nullptr});
+    InitMyMockVars({ .typeface = nullptr });
     EXPECT_NO_THROW({ EXPECT_EQ(dynamicFontProvider->LoadFont("LF4", this, 4), 0); });
 }
 

@@ -549,8 +549,7 @@ int32_t OH_ArkWebSchemeHandler_SetOnRequestStart(
     return g_SchemeHandlerApi->impl_OH_ArkWebSchemeHandler_SetOnRequestStart(schemeHandler, onRequestStart);
 }
 
-int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(
-    ArkWeb_SchemeHandler* schemeHandler, ArkWeb_OnRequestStop onRequestStop)
+int32_t OH_ArkWebSchemeHandler_SetOnRequestStop(ArkWeb_SchemeHandler* schemeHandler, ArkWeb_OnRequestStop onRequestStop)
 {
     if (!g_SchemeHandlerApi || !g_SchemeHandlerApi->impl_OH_ArkWebSchemeHandler_SetOnRequestStop) {
         WVLOG_E("OH_ArkWebSchemeHandler_SetOnRequestStop not found.");
@@ -802,8 +801,7 @@ void OH_ArkWeb_ReleaseByteArray(uint8_t* byteArray)
     return g_SchemeHandlerApi->impl_OH_ArkWeb_ReleaseByteArray(byteArray);
 }
 
-int32_t OH_ArkWebSchemeHandler_SetFromEts(
-    ArkWeb_SchemeHandler* schemeHandler, bool fromEts)
+int32_t OH_ArkWebSchemeHandler_SetFromEts(ArkWeb_SchemeHandler* schemeHandler, bool fromEts)
 {
     if (!g_SchemeHandlerApi || !g_SchemeHandlerApi->impl_OH_ArkWebSchemeHandler_SetFromEts) {
         WVLOG_E("impl_OH_ArkWebSchemeHandler_SetFromEts not found.");

@@ -16,13 +16,13 @@
 #ifndef RECORDERSETDATASOURCE_FUZZER
 #define RECORDERSETDATASOURCE_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetdatasource_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetDataSourceFuzzer : public TestRecorder {
 public:
-    RecorderSetDataSourceFuzzer();
-    ~RecorderSetDataSourceFuzzer();
-    bool FuzzRecorderSetDataSource(uint8_t *data, size_t size);
+  RecorderSetDataSourceFuzzer();
+  ~RecorderSetDataSourceFuzzer();
+  bool FuzzRecorderSetDataSource(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetSource(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

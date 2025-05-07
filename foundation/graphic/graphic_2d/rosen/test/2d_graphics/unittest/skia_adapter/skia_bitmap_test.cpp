@@ -14,14 +14,16 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
+#include "include/core/SkBitmap.h"
+#include "include/core/SkImageInfo.h"
+#include "skia_adapter/skia_bitmap.h"
+
 #include "draw/surface.h"
 #include "effect/color_space.h"
 #include "image/bitmap.h"
 #include "image/image_info.h"
-#include "include/core/SkBitmap.h"
-#include "include/core/SkImageInfo.h"
-#include "skia_adapter/skia_bitmap.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -52,8 +54,7 @@ HWTEST_F(SkiaBitmapTest, Build001, TestSize.Level1)
 {
     int width = 100;
     int height = 50;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888,
-        AlphaType::ALPHATYPE_PREMUL};
+    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
     SkiaBitmap skiaBitmap;
     skiaBitmap.Build(width, height, bitmapFormat, 0);
 }
@@ -68,8 +69,7 @@ HWTEST_F(SkiaBitmapTest, Build002, TestSize.Level1)
 {
     int width = 100;
     int height = 50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888,
-        ALPHATYPE_PREMUL, nullptr};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr };
     SkiaBitmap skiaBitmap;
     skiaBitmap.Build(offscreenInfo, 0);
 }
@@ -291,8 +291,7 @@ HWTEST_F(SkiaBitmapTest, TryAllocPixels001, TestSize.Level1)
 {
     int width = 100;
     int height = 50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888,
-        ALPHATYPE_PREMUL, nullptr};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr };
     SkiaBitmap skiaBitmap;
     skiaBitmap.TryAllocPixels(offscreenInfo);
 }
@@ -310,8 +309,7 @@ HWTEST_F(SkiaBitmapTest, Serialize001, TestSize.Level1)
     skiaBitmap.Deserialize(nullptr);
     skiaBitmap.Deserialize(std::make_shared<Data>());
 
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888,
-        AlphaType::ALPHATYPE_PREMUL};
+    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
     skiaBitmap.Build(100, 50, bitmapFormat, 0); // 100:width, 50:height
     skiaBitmap.ClearWithColor(0xFF000000);
     skiaBitmap.Serialize();
@@ -328,7 +326,7 @@ HWTEST_F(SkiaBitmapTest, Build003, TestSize.Level1)
 {
     const int width = -100;
     const int height = -50;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL};
+    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
     SkiaBitmap skiaBitmap;
     bool build = skiaBitmap.Build(width, height, bitmapFormat, 0);
     ASSERT_FALSE(build);
@@ -344,7 +342,7 @@ HWTEST_F(SkiaBitmapTest, Build004, TestSize.Level1)
 {
     const int width = -100;
     const int height = -50;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr };
     SkiaBitmap skiaBitmap;
     bool build = skiaBitmap.Build(offscreenInfo, 0);
     ASSERT_FALSE(build);
@@ -361,7 +359,7 @@ HWTEST_F(SkiaBitmapTest, SetInfo, TestSize.Level1)
     const int width = 100;
     const int height = 50;
     SkiaBitmap skiaBitmap;
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, nullptr };
     skiaBitmap.SetInfo(offscreenInfo);
     ASSERT_EQ(ColorType::COLORTYPE_RGBA_8888, skiaBitmap.GetColorType());
     ASSERT_EQ(AlphaType::ALPHATYPE_PREMUL, skiaBitmap.GetAlphaType());
@@ -432,7 +430,7 @@ HWTEST_F(SkiaBitmapTest, Serialize002, TestSize.Level1)
     const int height = 50;
     SkiaBitmap skiaBitmap;
     std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace };
     bool build = skiaBitmap.Build(offscreenInfo, 0);
     ASSERT_TRUE(build);
     std::shared_ptr<Data> result = skiaBitmap.Serialize();
@@ -451,7 +449,7 @@ HWTEST_F(SkiaBitmapTest, Serialize003, TestSize.Level1)
     const int height = 50;
     SkiaBitmap skiaBitmap;
     std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateSRGB();
-    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace};
+    ImageInfo offscreenInfo = { width, height, COLORTYPE_RGBA_8888, ALPHATYPE_PREMUL, colorSpace };
     bool build = skiaBitmap.Build(offscreenInfo, 0);
     ASSERT_TRUE(build);
     std::shared_ptr<Data> result = skiaBitmap.Serialize();
@@ -469,7 +467,7 @@ HWTEST_F(SkiaBitmapTest, Deserialize, TestSize.Level1)
     const int width = 100;
     const int height = 50;
     SkiaBitmap skiaBitmap;
-    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL};
+    BitmapFormat bitmapFormat = { ColorType::COLORTYPE_BGRA_8888, AlphaType::ALPHATYPE_PREMUL };
     skiaBitmap.Build(width, height, bitmapFormat, 0);
     std::shared_ptr<Data> data = skiaBitmap.Serialize();
     ASSERT_TRUE(data != nullptr);

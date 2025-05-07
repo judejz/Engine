@@ -30,38 +30,40 @@
 #include "screen_status_listener.h"
 
 namespace OHOS::ArkCompiler {
-enum class ServiceRunningState {
-    STATE_NOT_START,
-    STATE_RUNNING
-};
-class AotCompilerService : public SystemAbility, public AotCompilerInterfaceStub {
-    DECLARE_SYSTEM_ABILITY(AotCompilerService)
-    DECLARE_DELAYED_SINGLETON(AotCompilerService)
+enum class ServiceRunningState { STATE_NOT_START, STATE_RUNNING };
+class AotCompilerService : public SystemAbility,
+                           public AotCompilerInterfaceStub {
+  DECLARE_SYSTEM_ABILITY(AotCompilerService)
+  DECLARE_DELAYED_SINGLETON(AotCompilerService)
 public:
-    AotCompilerService(int32_t systemAbilityId, bool runOnCreate);
-    int32_t AotCompiler(const std::unordered_map<std::string, std::string> &argsMap,
-                        std::vector<int16_t> &sigData) override;
-    int32_t StopAotCompiler() override;
-    int32_t GetAOTVersion(std::string& sigData) override;
-    int32_t NeedReCompile(const std::string& args, bool& sigData) override;
-protected:
-    void OnStart() override;
-    void OnStop() override;
-private:
-    bool Init();
-    void RemoveUnloadTask(const std::string &taskId);
-    void DelayUnloadTask(const std::string &taskId, const int32_t delayTime);
-    void RegisterPowerDisconnectedListener();
-    void RegisterScreenStatusSubscriber();
-    void UnRegisterPowerDisconnectedListener();
-    void UnRegisterScreenStatusSubscriber();
+  AotCompilerService(int32_t systemAbilityId, bool runOnCreate);
+  int32_t
+  AotCompiler(const std::unordered_map<std::string, std::string> &argsMap,
+              std::vector<int16_t> &sigData) override;
+  int32_t StopAotCompiler() override;
+  int32_t GetAOTVersion(std::string &sigData) override;
+  int32_t NeedReCompile(const std::string &args, bool &sigData) override;
 
-    std::shared_ptr<AppExecFwk::EventHandler> unLoadHandler_ { nullptr };
-    ServiceRunningState state_;
-    std::shared_ptr<PowerDisconnectedListener> powerDisconnectedListener_ { nullptr };
-    std::shared_ptr<ScreenStatusSubscriber> screenStatusSubscriber_ { nullptr };
-    bool isPowerEventSubscribered_ { false };
-    bool isScreenStatusSubscribered_ { false };
+protected:
+  void OnStart() override;
+  void OnStop() override;
+
+private:
+  bool Init();
+  void RemoveUnloadTask(const std::string &taskId);
+  void DelayUnloadTask(const std::string &taskId, const int32_t delayTime);
+  void RegisterPowerDisconnectedListener();
+  void RegisterScreenStatusSubscriber();
+  void UnRegisterPowerDisconnectedListener();
+  void UnRegisterScreenStatusSubscriber();
+
+  std::shared_ptr<AppExecFwk::EventHandler> unLoadHandler_{nullptr};
+  ServiceRunningState state_;
+  std::shared_ptr<PowerDisconnectedListener> powerDisconnectedListener_{
+      nullptr};
+  std::shared_ptr<ScreenStatusSubscriber> screenStatusSubscriber_{nullptr};
+  bool isPowerEventSubscribered_{false};
+  bool isScreenStatusSubscribered_{false};
 };
 } // namespace OHOS::ArkCompiler
 #endif // OHOS_ARKCOMPILER_AOTCOMPILER_SERVICE_H

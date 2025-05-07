@@ -20,47 +20,47 @@
 
 namespace panda::es2panda::ir {
 
-void ImportDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    cb(source_);
+void ImportDeclaration::Iterate(const NodeTraverser &cb) const {
+  cb(source_);
 
-    for (auto *it : specifiers_) {
-        cb(it);
-    }
+  for (auto *it : specifiers_) {
+    cb(it);
+  }
 
-    if (assertClause_) {
-        cb(assertClause_);
-    }
+  if (assertClause_) {
+    cb(assertClause_);
+  }
 }
 
-void ImportDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ImportDeclaration"},
-                 {"source", source_},
-                 {"specifiers", specifiers_},
-                 {"assertClause", AstDumper::Optional(assertClause_)},
-                 {"isType", AstDumper::Optional(IsType())},
-                 {"isLazy", AstDumper::Optional(isLazy_)}});
+void ImportDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ImportDeclaration"},
+               {"source", source_},
+               {"specifiers", specifiers_},
+               {"assertClause", AstDumper::Optional(assertClause_)},
+               {"isType", AstDumper::Optional(IsType())},
+               {"isLazy", AstDumper::Optional(isLazy_)}});
 }
 
-void ImportDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
-
-checker::Type *ImportDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
+void ImportDeclaration::Compile([[maybe_unused]] compiler::PandaGen *pg) const {
 }
 
-void ImportDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
-
-    for (auto iter = specifiers_.begin(); iter != specifiers_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter));
-    }
-
-    if (assertClause_) {
-        assertClause_ = std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
-    }
+checker::Type *
+ImportDeclaration::Check([[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
 }
 
-}  // namespace panda::es2panda::ir
+void ImportDeclaration::UpdateSelf(const NodeUpdater &cb,
+                                   [[maybe_unused]] binder::Binder *binder) {
+  source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
+
+  for (auto iter = specifiers_.begin(); iter != specifiers_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter));
+  }
+
+  if (assertClause_) {
+    assertClause_ =
+        std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
+  }
+}
+
+} // namespace panda::es2panda::ir

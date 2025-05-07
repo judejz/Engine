@@ -13,53 +13,49 @@
  * limitations under the License.
  */
 
-#include <message_option.h>
-#include <message_parcel.h>
 #include "consumer_surface_delegator.h"
 #include "buffer_log.h"
 #include "sync_fence.h"
+#include <message_option.h>
+#include <message_parcel.h>
 
 namespace OHOS {
-sptr<ConsumerSurfaceDelegator> ConsumerSurfaceDelegator::Create()
-{
-    return sptr<ConsumerSurfaceDelegator>(new ConsumerSurfaceDelegator());
+sptr<ConsumerSurfaceDelegator> ConsumerSurfaceDelegator::Create() {
+  return sptr<ConsumerSurfaceDelegator>(new ConsumerSurfaceDelegator());
 }
 
-GSError ConsumerSurfaceDelegator::DequeueBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
-                                                struct IBufferProducer::RequestBufferReturnValue& retval)
-{
-    return GSERROR_OK;
+GSError ConsumerSurfaceDelegator::DequeueBuffer(
+    const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
+    struct IBufferProducer::RequestBufferReturnValue &retval) {
+  return GSERROR_OK;
 }
 
-GSError ConsumerSurfaceDelegator::QueueBuffer(sptr<SurfaceBuffer>& buffer, int32_t fenceFd)
-{
-    return GSERROR_OK;
+GSError ConsumerSurfaceDelegator::QueueBuffer(sptr<SurfaceBuffer> &buffer,
+                                              int32_t fenceFd) {
+  return GSERROR_OK;
 }
 
-GSError ConsumerSurfaceDelegator::ReleaseBuffer(int slot, int releaseFenceFd)
-{
-    return GSERROR_OK;
+GSError ConsumerSurfaceDelegator::ReleaseBuffer(int slot, int releaseFenceFd) {
+  return GSERROR_OK;
 }
 
-GSError ConsumerSurfaceDelegator::CancelBuffer(sptr<SurfaceBuffer>& buffer)
-{
-    return GSERROR_OK;
+GSError ConsumerSurfaceDelegator::CancelBuffer(sptr<SurfaceBuffer> &buffer) {
+  return GSERROR_OK;
 }
 
-GSError ConsumerSurfaceDelegator::DetachBuffer(sptr<SurfaceBuffer>& buffer)
-{
-    return GSERROR_OK;
+GSError ConsumerSurfaceDelegator::DetachBuffer(sptr<SurfaceBuffer> &buffer) {
+  return GSERROR_OK;
 }
 
-bool ConsumerSurfaceDelegator::SetBufferQueue(BufferQueue* bufferQueue)
-{
-    bufferQueue_ = bufferQueue;
-    return true;
+bool ConsumerSurfaceDelegator::SetBufferQueue(BufferQueue *bufferQueue) {
+  bufferQueue_ = bufferQueue;
+  return true;
 }
 
 int ConsumerSurfaceDelegator::OnRemoteRequest(uint32_t code,
-    MessageParcel& data, MessageParcel& reply, MessageOption& option)
-{
-    return ERR_NONE;
+                                              MessageParcel &data,
+                                              MessageParcel &reply,
+                                              MessageOption &option) {
+  return ERR_NONE;
 }
 } // namespace OHOS

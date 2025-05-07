@@ -23,191 +23,188 @@
 
 namespace panda::es2panda::checker {
 
-const ir::TSQualifiedName *Checker::ResolveLeftMostQualifiedName(const ir::TSQualifiedName *qualifiedName)
-{
-    const ir::TSQualifiedName *iter = qualifiedName;
+const ir::TSQualifiedName *Checker::ResolveLeftMostQualifiedName(
+    const ir::TSQualifiedName *qualifiedName) {
+  const ir::TSQualifiedName *iter = qualifiedName;
 
-    while (iter->Left()->IsTSQualifiedName()) {
-        iter = iter->Left()->AsTSQualifiedName();
-    }
+  while (iter->Left()->IsTSQualifiedName()) {
+    iter = iter->Left()->AsTSQualifiedName();
+  }
 
-    return iter;
+  return iter;
 }
 
-const ir::MemberExpression *Checker::ResolveLeftMostMemberExpression(const ir::MemberExpression *expr)
-{
-    const ir::MemberExpression *iter = expr;
+const ir::MemberExpression *
+Checker::ResolveLeftMostMemberExpression(const ir::MemberExpression *expr) {
+  const ir::MemberExpression *iter = expr;
 
-    while (iter->Object()->IsMemberExpression()) {
-        iter = iter->Object()->AsMemberExpression();
-    }
+  while (iter->Object()->IsMemberExpression()) {
+    iter = iter->Object()->AsMemberExpression();
+  }
 
-    return iter;
+  return iter;
 }
 
-bool Checker::InAssignment(const ir::AstNode *node)
-{
-    const ir::AstNode *parent = node;
+bool Checker::InAssignment(const ir::AstNode *node) {
+  const ir::AstNode *parent = node;
 
-    while (parent->Parent()) {
-        if (parent->Parent()->IsAssignmentExpression()) {
-            return parent->Parent()->AsAssignmentExpression()->Left() == parent;
-        }
-
-        if (parent->Parent()->IsBinaryExpression()) {
-            const ir::BinaryExpression *binaryExpr = parent->Parent()->AsBinaryExpression();
-            return IsAssignmentOperator(binaryExpr->OperatorType()) && binaryExpr->Left() == parent;
-        }
-
-        if (parent->Parent()->IsUpdateExpression()) {
-            return true;
-        }
-
-        parent = parent->Parent();
+  while (parent->Parent()) {
+    if (parent->Parent()->IsAssignmentExpression()) {
+      return parent->Parent()->AsAssignmentExpression()->Left() == parent;
     }
+
+    if (parent->Parent()->IsBinaryExpression()) {
+      const ir::BinaryExpression *binaryExpr =
+          parent->Parent()->AsBinaryExpression();
+      return IsAssignmentOperator(binaryExpr->OperatorType()) &&
+             binaryExpr->Left() == parent;
+    }
+
+    if (parent->Parent()->IsUpdateExpression()) {
+      return true;
+    }
+
+    parent = parent->Parent();
+  }
+  return false;
+}
+
+bool Checker::IsAssignmentOperator(lexer::TokenType op) {
+  switch (op) {
+  case lexer::TokenType::PUNCTUATOR_LESS_THAN_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_GREATER_THAN_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_MULTIPLY_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_EXPONENTIATION_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_DIVIDE_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_MOD_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_MINUS_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_LEFT_SHIFT_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_RIGHT_SHIFT_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_UNSIGNED_RIGHT_SHIFT_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_BITWISE_AND_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_BITWISE_OR_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_BITWISE_XOR_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_PLUS_EQUAL:
+  case lexer::TokenType::PUNCTUATOR_SUBSTITUTION:
+    return true;
+  default:
     return false;
+  }
 }
 
-bool Checker::IsAssignmentOperator(lexer::TokenType op)
-{
-    switch (op) {
-        case lexer::TokenType::PUNCTUATOR_LESS_THAN_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_GREATER_THAN_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_MULTIPLY_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_EXPONENTIATION_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_DIVIDE_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_MOD_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_MINUS_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_LEFT_SHIFT_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_RIGHT_SHIFT_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_UNSIGNED_RIGHT_SHIFT_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_BITWISE_AND_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_BITWISE_OR_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_BITWISE_XOR_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_PLUS_EQUAL:
-        case lexer::TokenType::PUNCTUATOR_SUBSTITUTION:
-            return true;
-        default:
-            return false;
+bool Checker::IsLiteralType(const Type *type) {
+  if (type->IsBooleanType()) {
+    return true;
+  }
+
+  if (type->IsUnionType()) {
+    auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
+    bool result = true;
+    for (auto *it : constituentTypes) {
+      result &= it->HasTypeFlag(TypeFlag::UNIT);
     }
+    return result;
+  }
+
+  return type->HasTypeFlag(TypeFlag::UNIT);
 }
 
-bool Checker::IsLiteralType(const Type *type)
-{
-    if (type->IsBooleanType()) {
-        return true;
+const ir::AstNode *Checker::FindAncestorGivenByType(const ir::AstNode *node,
+                                                    ir::AstNodeType type) {
+  node = node->Parent();
+
+  while (node->Type() != type) {
+    if (node->Parent()) {
+      node = node->Parent();
+      continue;
     }
 
+    return nullptr;
+  }
+
+  return node;
+}
+
+const ir::AstNode *Checker::FindAncestorUntilGivenType(const ir::AstNode *node,
+                                                       ir::AstNodeType stop) {
+  while (node->Parent()->Type() != stop) {
+    if (node->Parent()) {
+      node = node->Parent();
+      continue;
+    }
+
+    return nullptr;
+  }
+
+  return node;
+}
+
+bool Checker::MaybeTypeOfKind(const Type *type, TypeFlag flags) {
+  if (type->HasTypeFlag(flags)) {
+    return true;
+  }
+
+  if (type->HasTypeFlag(TypeFlag::UNION_OR_INTERSECTION)) {
     if (type->IsUnionType()) {
-        auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
-        bool result = true;
-        for (auto *it : constituentTypes) {
-            result &= it->HasTypeFlag(TypeFlag::UNIT);
+      const auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
+      for (auto *it : constituentTypes) {
+        if (MaybeTypeOfKind(it, flags)) {
+          return true;
         }
-        return result;
+      }
     }
+  }
 
-    return type->HasTypeFlag(TypeFlag::UNIT);
+  return false;
 }
 
-const ir::AstNode *Checker::FindAncestorGivenByType(const ir::AstNode *node, ir::AstNodeType type)
-{
-    node = node->Parent();
+bool Checker::MaybeTypeOfKind(const Type *type,
+                              ObjectType::ObjectTypeKind kind) {
+  if (type->IsObjectType() && type->AsObjectType()->Kind() == kind) {
+    return true;
+  }
 
-    while (node->Type() != type) {
-        if (node->Parent()) {
-            node = node->Parent();
-            continue;
+  if (type->HasTypeFlag(TypeFlag::UNION_OR_INTERSECTION)) {
+    if (type->IsUnionType()) {
+      const auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
+      for (auto *it : constituentTypes) {
+        if (MaybeTypeOfKind(it, kind)) {
+          return true;
         }
-
-        return nullptr;
+      }
     }
+  }
 
-    return node;
+  return false;
 }
 
-const ir::AstNode *Checker::FindAncestorUntilGivenType(const ir::AstNode *node, ir::AstNodeType stop)
-{
-    while (node->Parent()->Type() != stop) {
-        if (node->Parent()) {
-            node = node->Parent();
-            continue;
-        }
-
-        return nullptr;
-    }
-
-    return node;
-}
-
-bool Checker::MaybeTypeOfKind(const Type *type, TypeFlag flags)
-{
-    if (type->HasTypeFlag(flags)) {
-        return true;
-    }
-
-    if (type->HasTypeFlag(TypeFlag::UNION_OR_INTERSECTION)) {
-        if (type->IsUnionType()) {
-            const auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
-            for (auto *it : constituentTypes) {
-                if (MaybeTypeOfKind(it, flags)) {
-                    return true;
-                }
-            }
-        }
-    }
-
+bool Checker::IsConstantMemberAccess(const ir::Expression *expr) {
+  switch (expr->Type()) {
+  case ir::AstNodeType::IDENTIFIER: {
+    return true;
+  }
+  case ir::AstNodeType::MEMBER_EXPRESSION: {
+    bool res = IsConstantMemberAccess(expr->AsMemberExpression()->Object());
+    return !expr->AsMemberExpression()->IsComputed()
+               ? res
+               : (res && IsStringLike(expr->AsMemberExpression()->Property()));
+  }
+  default:
     return false;
+  }
 }
 
-bool Checker::MaybeTypeOfKind(const Type *type, ObjectType::ObjectTypeKind kind)
-{
-    if (type->IsObjectType() && type->AsObjectType()->Kind() == kind) {
-        return true;
-    }
+bool Checker::IsStringLike(const ir::Expression *expr) {
+  if (expr->IsStringLiteral()) {
+    return true;
+  }
 
-    if (type->HasTypeFlag(TypeFlag::UNION_OR_INTERSECTION)) {
-        if (type->IsUnionType()) {
-            const auto &constituentTypes = type->AsUnionType()->ConstituentTypes();
-            for (auto *it : constituentTypes) {
-                if (MaybeTypeOfKind(it, kind)) {
-                    return true;
-                }
-            }
-        }
-    }
+  if (expr->IsTemplateLiteral() &&
+      expr->AsTemplateLiteral()->Quasis().empty()) {
+    return true;
+  }
 
-    return false;
+  return false;
 }
 
-bool Checker::IsConstantMemberAccess(const ir::Expression *expr)
-{
-    switch (expr->Type()) {
-        case ir::AstNodeType::IDENTIFIER: {
-            return true;
-        }
-        case ir::AstNodeType::MEMBER_EXPRESSION: {
-            bool res = IsConstantMemberAccess(expr->AsMemberExpression()->Object());
-            return !expr->AsMemberExpression()->IsComputed()
-                       ? res
-                       : (res && IsStringLike(expr->AsMemberExpression()->Property()));
-        }
-        default:
-            return false;
-    }
-}
-
-bool Checker::IsStringLike(const ir::Expression *expr)
-{
-    if (expr->IsStringLiteral()) {
-        return true;
-    }
-
-    if (expr->IsTemplateLiteral() && expr->AsTemplateLiteral()->Quasis().empty()) {
-        return true;
-    }
-
-    return false;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

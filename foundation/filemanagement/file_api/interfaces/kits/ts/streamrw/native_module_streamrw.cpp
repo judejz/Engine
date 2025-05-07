@@ -21,31 +21,26 @@ extern const char _binary_streamrw_js_end[];
 extern const char _binary_streamrw_abc_start[];
 extern const char _binary_streamrw_abc_end[];
 
-static napi_value Init(napi_env env, napi_value exports)
-{
-    return exports;
-}
+static napi_value Init(napi_env env, napi_value exports) { return exports; }
 
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamrw_GetJSCode(const char **buf, int *bufLen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_streamrw_js_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_file_streamrw_GetJSCode(const char **buf, int *bufLen) {
+  if (buf != nullptr) {
+    *buf = _binary_streamrw_js_start;
+  }
 
-    if (bufLen != nullptr) {
-        *bufLen = _binary_streamrw_js_end - _binary_streamrw_js_start;
-    }
+  if (bufLen != nullptr) {
+    *bufLen = _binary_streamrw_js_end - _binary_streamrw_js_start;
+  }
 }
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamrw_GetABCCode(const char** buf, int* buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_streamrw_abc_start;
-    }
-    if (buflen != nullptr) {
-        *buflen = _binary_streamrw_abc_end - _binary_streamrw_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_file_streamrw_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_streamrw_abc_start;
+  }
+  if (buflen != nullptr) {
+    *buflen = _binary_streamrw_abc_end - _binary_streamrw_abc_start;
+  }
 }
 
 static napi_module_with_js streamrwModule = {
@@ -54,12 +49,11 @@ static napi_module_with_js streamrwModule = {
     .nm_filename = nullptr,
     .nm_register_func = Init,
     .nm_modname = "streamrw",
-    .nm_priv = ((void*)0),
+    .nm_priv = ((void *)0),
     .nm_get_abc_code = NAPI_file_streamrw_GetABCCode,
     .nm_get_js_code = NAPI_file_streamrw_GetJSCode,
 };
 
-extern "C" __attribute__ ((constructor)) void StreamrwRegisterModule()
-{
-    napi_module_with_js_register(&streamrwModule);
+extern "C" __attribute__((constructor)) void StreamrwRegisterModule() {
+  napi_module_with_js_register(&streamrwModule);
 }

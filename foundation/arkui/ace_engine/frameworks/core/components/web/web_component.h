@@ -324,7 +324,7 @@ public:
     }
 
     using OnWindowNewImpl = std::function<void(const std::shared_ptr<BaseEventInfo>& info)>;
-    void SetWindowNewEvent(OnWindowNewImpl && onWindowNewImpl)
+    void SetWindowNewEvent(OnWindowNewImpl&& onWindowNewImpl)
     {
         if (onWindowNewImpl == nullptr) {
             return;
@@ -736,7 +736,7 @@ public:
         }
         return false;
     }
-    void SetOnSslErrorRequestImpl(OnSslErrorRequestImpl && onSslErrorRequestImpl)
+    void SetOnSslErrorRequestImpl(OnSslErrorRequestImpl&& onSslErrorRequestImpl)
     {
         if (onSslErrorRequestImpl == nullptr) {
             return;
@@ -753,7 +753,7 @@ public:
         return false;
     }
 
-    void SetOnAllSslErrorRequestImpl(OnAllSslErrorRequestImpl && onAllSslErrorRequestImpl)
+    void SetOnAllSslErrorRequestImpl(OnAllSslErrorRequestImpl&& onAllSslErrorRequestImpl)
     {
         if (onAllSslErrorRequestImpl == nullptr) {
             return;
@@ -769,7 +769,7 @@ public:
         }
         return false;
     }
-    void SetOnSslSelectCertRequestImpl(OnSslSelectCertRequestImpl && impl)
+    void SetOnSslSelectCertRequestImpl(OnSslSelectCertRequestImpl&& impl)
     {
         if (!impl) {
             return;
@@ -1193,7 +1193,7 @@ private:
     int32_t parentNWebId_ = -1;
     OverScrollMode OverScrollMode_ = OverScrollMode::NEVER;
     CopyOptions CopyOptionMode_ = CopyOptions::Distributed;
-    std::tuple<bool, bool> native_video_player_config_{false, false};
+    std::tuple<bool, bool> native_video_player_config_ { false, false };
     std::string shared_render_process_token_;
 };
 

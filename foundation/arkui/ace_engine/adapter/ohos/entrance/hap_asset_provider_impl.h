@@ -31,6 +31,7 @@
 namespace OHOS::Ace {
 class ACE_EXPORT HapAssetProviderImpl : public AssetProviderImpl {
     DECLARE_ACE_TYPE(HapAssetProviderImpl, AssetProviderImpl);
+
 public:
     HapAssetProviderImpl() = default;
     ~HapAssetProviderImpl() override = default;

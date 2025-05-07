@@ -15,9 +15,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_SYSTEM_FONT_MANAGER_H
 #define FOUNDATION_ACE_ADAPTER_CAPABILITY_JAVA_JNI_SYSTEM_FONT_MANAGER_H
 
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
 
 #include "core/common/font_manager.h"
 
@@ -32,6 +32,7 @@ public:
 
     void GetSystemFontList(std::vector<std::string>& fontList);
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
+
 private:
     void GetSystemFontInfoMap();
 

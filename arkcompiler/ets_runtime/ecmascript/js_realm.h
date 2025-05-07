@@ -21,18 +21,17 @@
 namespace panda::ecmascript {
 class JSRealm : public JSObject {
 public:
-    static JSRealm *Cast(TaggedObject *object)
-    {
-        return static_cast<JSRealm *>(object);
-    }
+  static JSRealm *Cast(TaggedObject *object) {
+    return static_cast<JSRealm *>(object);
+  }
 
-    static constexpr size_t VALUE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Value, VALUE_OFFSET, GLOBAL_ENV_OFFSET)
-    ACCESSORS(GlobalEnv, GLOBAL_ENV_OFFSET, SIZE)
+  static constexpr size_t VALUE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Value, VALUE_OFFSET, GLOBAL_ENV_OFFSET)
+  ACCESSORS(GlobalEnv, GLOBAL_ENV_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VALUE_OFFSET, SIZE)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, VALUE_OFFSET, SIZE)
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSREALM_H
+#endif // ECMASCRIPT_JSREALM_H

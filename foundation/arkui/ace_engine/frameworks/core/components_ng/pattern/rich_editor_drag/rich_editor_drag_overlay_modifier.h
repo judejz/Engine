@@ -120,16 +120,15 @@ private:
     void PaintImage(DrawingContext& context);
     void PaintImageNode(DrawingContext& context, const RefPtr<FrameNode>& imageNode,
         const RefPtr<ImagePattern>& pattern, const OffsetF& offset);
-    void PaintFrameNode(DrawingContext& context, const RefPtr<FrameNode>& frameNode,
-        const RefPtr<Pattern>& pattern, const OffsetF& offset);
+    void PaintFrameNode(DrawingContext& context, const RefPtr<FrameNode>& frameNode, const RefPtr<Pattern>& pattern,
+        const OffsetF& offset);
     void PaintBackground(const RSPath& path, RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern,
         RefPtr<RichEditorPattern> richEditorPattern);
-    void PaintSelBackground(RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern,
-        RefPtr<RichEditorPattern> richEditorPattern);
+    void PaintSelBackground(
+        RSCanvas& canvas, RefPtr<TextDragPattern> textDragPattern, RefPtr<RichEditorPattern> richEditorPattern);
     void PaintHandle(RSCanvas& canvas, const RectF& handleRect, bool isFirstHandle, float startX, float startY);
     void PaintHandleRing(RSCanvas& canvas);
-    void PaintHandleHold(RSCanvas& canvas, const RectF& handleRect, const OffsetF& startPoint,
-        const OffsetF& endPoint);
+    void PaintHandleHold(RSCanvas& canvas, const RectF& handleRect, const OffsetF& startPoint, const OffsetF& endPoint);
     void PaintShadow(const RSPath& path, const Shadow& shadow, RSCanvas& canvas);
     Color GetDragBackgroundColor(const Color& defaultColor);
 

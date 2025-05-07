@@ -16,9 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_SESSION_ADAPTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_SESSION_ADAPTER_H
 
-#include "base/memory/ace_type.h"
-
 #include "base/geometry/ng/point_t.h"
+#include "base/memory/ace_type.h"
 #include "base/utils/type_definition.h"
 
 namespace OHOS::Ace {
@@ -34,15 +33,16 @@ public:
     AccessibilitySessionAdapter() = default;
     ~AccessibilitySessionAdapter() override = default;
 
-    virtual void TransferHoverEvent(const PointF& point, SourceType source,
-        AccessibilityHoverEventType eventType, TimeStamp time) { }
+    virtual void TransferHoverEvent(
+        const PointF& point, SourceType source, AccessibilityHoverEventType eventType, TimeStamp time)
+    {}
 
     virtual bool IgnoreHostNode() const;
 
     /*
-    * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
-    * {param} node: not-null
-    */
+     * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
+     * {param} node: not-null
+     */
     static RefPtr<AccessibilitySessionAdapter> GetSessionAdapter(const RefPtr<FrameNode>& node);
 };
 } // namespace NG

@@ -18,11 +18,11 @@
 
 #include <climits>
 #include <cstdint>
+#include <functional>
+#include <hilog_base.h>
 #include <iostream>
 #include <optional>
 #include <vector>
-#include <functional>
-#include <hilog_base.h>
 
 #define OUTPUT_SOCKET_NAME "hilogOutput"
 #define CONTROL_SOCKET_NAME "hilogControl"
@@ -47,67 +47,67 @@ constexpr uint32_t JOB_ID_MIN = 10;
 constexpr uint32_t JOB_ID_MAX = UINT_MAX;
 constexpr uint32_t WAITING_DATA_MS = 5000;
 
-template <typename T>
-using OptRef = std::optional<std::reference_wrapper<T>>;
+template <typename T> using OptRef = std::optional<std::reference_wrapper<T>>;
 
 template <typename T>
 using OptCRef = std::optional<std::reference_wrapper<const T>>;
 
-#define CONTENT_LEN(pMsg) ((pMsg)->len - sizeof(HilogMsg) - (pMsg)->tagLen) /* include '\0' */
+#define CONTENT_LEN(pMsg)                                                      \
+  ((pMsg)->len - sizeof(HilogMsg) - (pMsg)->tagLen) /* include '\0' */
 #define CONTENT_PTR(pMsg) ((pMsg)->tag + (pMsg)->tagLen)
 
-#define likely(x)      __builtin_expect(!!(x), 1)
-#define unlikely(x)    __builtin_expect(!!(x), 0)
+#define likely(x) __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
 
 /*
  * ********************************************
  *  Error codes list
  *  Error codes _values_ are pinned down.
  * ********************************************
-*/
+ */
 typedef enum {
-    SUCCESS_CONTINUE = 1,
-    ERR_LOG_LEVEL_INVALID  = -2,
-    ERR_LOG_TYPE_INVALID = -3,
-    ERR_INVALID_RQST_CMD = -4,
-    ERR_INVALID_DOMAIN_STR = -5,
-    ERR_QUERY_TYPE_INVALID = -8,
-    ERR_LOG_PERSIST_FILE_SIZE_INVALID = -11,
-    ERR_LOG_PERSIST_FILE_NAME_INVALID = -12,
-    ERR_LOG_PERSIST_COMPRESS_BUFFER_EXP = -13,
-    ERR_LOG_PERSIST_DIR_OPEN_FAIL = -14,
-    ERR_LOG_PERSIST_COMPRESS_INIT_FAIL = -15,
-    ERR_LOG_PERSIST_FILE_OPEN_FAIL = -16,
-    ERR_LOG_PERSIST_JOBID_FAIL = -18,
-    ERR_DOMAIN_INVALID = -19,
-    ERR_MSG_LEN_INVALID = -21,
-    ERR_LOG_PERSIST_FILE_PATH_INVALID = -25,
-    ERR_LOG_PERSIST_JOBID_INVALID = -28,
-    ERR_BUFF_SIZE_INVALID = -30,
-    ERR_COMMAND_INVALID = -31,
-    ERR_LOG_PERSIST_TASK_EXISTED = -32,
-    ERR_LOG_FILE_NUM_INVALID = -34,
-    ERR_NOT_NUMBER_STR = -35,
-    ERR_TOO_MANY_ARGUMENTS = -36,
-    ERR_DUPLICATE_OPTION = -37,
-    ERR_INVALID_ARGUMENT = -38,
-    ERR_TOO_MANY_DOMAINS = -39,
-    ERR_INVALID_SIZE_STR = -40,
-    ERR_TOO_MANY_PIDS = -41,
-    ERR_TOO_MANY_TAGS = -42,
-    ERR_TAG_STR_TOO_LONG = -43,
-    ERR_REGEX_STR_TOO_LONG = -44,
-    ERR_FILE_NAME_TOO_LONG = -45,
-    ERR_SOCKET_CLIENT_INIT_FAIL = -46,
-    ERR_SOCKET_WRITE_MSG_HEADER_FAIL = -47,
-    ERR_SOCKET_WRITE_CMD_FAIL = -48,
-    ERR_SOCKET_RECEIVE_RSP = -49,
-    ERR_PERSIST_TASK_EMPTY = -50,
-    ERR_JOBID_NOT_EXSIST = -60,
-    ERR_TOO_MANY_JOBS = -61,
-    ERR_STATS_NOT_ENABLE = -62,
-    ERR_NO_RUNNING_TASK = -63,
-    ERR_NO_PID_PERMISSION = -64,
+  SUCCESS_CONTINUE = 1,
+  ERR_LOG_LEVEL_INVALID = -2,
+  ERR_LOG_TYPE_INVALID = -3,
+  ERR_INVALID_RQST_CMD = -4,
+  ERR_INVALID_DOMAIN_STR = -5,
+  ERR_QUERY_TYPE_INVALID = -8,
+  ERR_LOG_PERSIST_FILE_SIZE_INVALID = -11,
+  ERR_LOG_PERSIST_FILE_NAME_INVALID = -12,
+  ERR_LOG_PERSIST_COMPRESS_BUFFER_EXP = -13,
+  ERR_LOG_PERSIST_DIR_OPEN_FAIL = -14,
+  ERR_LOG_PERSIST_COMPRESS_INIT_FAIL = -15,
+  ERR_LOG_PERSIST_FILE_OPEN_FAIL = -16,
+  ERR_LOG_PERSIST_JOBID_FAIL = -18,
+  ERR_DOMAIN_INVALID = -19,
+  ERR_MSG_LEN_INVALID = -21,
+  ERR_LOG_PERSIST_FILE_PATH_INVALID = -25,
+  ERR_LOG_PERSIST_JOBID_INVALID = -28,
+  ERR_BUFF_SIZE_INVALID = -30,
+  ERR_COMMAND_INVALID = -31,
+  ERR_LOG_PERSIST_TASK_EXISTED = -32,
+  ERR_LOG_FILE_NUM_INVALID = -34,
+  ERR_NOT_NUMBER_STR = -35,
+  ERR_TOO_MANY_ARGUMENTS = -36,
+  ERR_DUPLICATE_OPTION = -37,
+  ERR_INVALID_ARGUMENT = -38,
+  ERR_TOO_MANY_DOMAINS = -39,
+  ERR_INVALID_SIZE_STR = -40,
+  ERR_TOO_MANY_PIDS = -41,
+  ERR_TOO_MANY_TAGS = -42,
+  ERR_TAG_STR_TOO_LONG = -43,
+  ERR_REGEX_STR_TOO_LONG = -44,
+  ERR_FILE_NAME_TOO_LONG = -45,
+  ERR_SOCKET_CLIENT_INIT_FAIL = -46,
+  ERR_SOCKET_WRITE_MSG_HEADER_FAIL = -47,
+  ERR_SOCKET_WRITE_CMD_FAIL = -48,
+  ERR_SOCKET_RECEIVE_RSP = -49,
+  ERR_PERSIST_TASK_EMPTY = -50,
+  ERR_JOBID_NOT_EXSIST = -60,
+  ERR_TOO_MANY_JOBS = -61,
+  ERR_STATS_NOT_ENABLE = -62,
+  ERR_NO_RUNNING_TASK = -63,
+  ERR_NO_PID_PERMISSION = -64,
 } ErrorCode;
 
 #endif /* HILOG_COMMON_H */

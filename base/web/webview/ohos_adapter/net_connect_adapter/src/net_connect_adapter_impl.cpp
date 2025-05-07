@@ -71,7 +71,7 @@ int32_t NetConnectAdapterImpl::UnregisterNetConnCallback(int32_t id)
     return 0;
 }
 
-int32_t NetConnectAdapterImpl::GetDefaultNetConnect(NetConnectType &type, NetConnectSubtype &subtype)
+int32_t NetConnectAdapterImpl::GetDefaultNetConnect(NetConnectType& type, NetConnectSubtype& subtype)
 {
     NetHandle netHandle;
     int32_t ret = NetConnClient::GetInstance().GetDefaultNet(netHandle);
@@ -114,7 +114,7 @@ int32_t NetConnectAdapterImpl::GetDefaultNetConnect(NetConnectType &type, NetCon
     return 0;
 }
 
-std::vector<std::string> NetConnectAdapterImpl::GetDnsServersInternal(const NetHandle &netHandle)
+std::vector<std::string> NetConnectAdapterImpl::GetDnsServersInternal(const NetHandle& netHandle)
 {
     std::vector<std::string> servers;
     NetLinkInfo info;
@@ -124,13 +124,14 @@ std::vector<std::string> NetConnectAdapterImpl::GetDnsServersInternal(const NetH
         return servers;
     }
     WVLOG_D("get net properties for dns servers success, net id = %{public}d, "
-        "netinfo = %{public}s.", netHandle.GetNetId(), info.ToString(" ").c_str());
+            "netinfo = %{public}s.",
+        netHandle.GetNetId(), info.ToString(" ").c_str());
 
-    for (const auto &dns : info.dnsList_) {
+    for (const auto& dns : info.dnsList_) {
         servers.emplace_back(dns.address_);
     }
-    WVLOG_I("get dns servers success, net id = %{public}d, servers size = %{public}d.",
-        netHandle.GetNetId(), static_cast<int32_t>(servers.size()));
+    WVLOG_I("get dns servers success, net id = %{public}d, servers size = %{public}d.", netHandle.GetNetId(),
+        static_cast<int32_t>(servers.size()));
     return servers;
 }
 

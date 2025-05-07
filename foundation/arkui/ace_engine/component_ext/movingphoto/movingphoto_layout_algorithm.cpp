@@ -14,6 +14,7 @@
  */
 
 #include "movingphoto_layout_algorithm.h"
+
 #include "movingphoto_layout_property.h"
 #include "movingphoto_pattern.h"
 

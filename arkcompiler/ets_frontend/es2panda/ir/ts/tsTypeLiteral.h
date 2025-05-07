@@ -20,37 +20,33 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSTypeLiteral : public TypeNode {
 public:
-    explicit TSTypeLiteral(ArenaVector<Expression *> &&members)
-        : TypeNode(AstNodeType::TS_TYPE_LITERAL), members_(std::move(members))
-    {
-    }
+  explicit TSTypeLiteral(ArenaVector<Expression *> &&members)
+      : TypeNode(AstNodeType::TS_TYPE_LITERAL), members_(std::move(members)) {}
 
-    const ArenaVector<Expression *> &Members() const
-    {
-        return members_;
-    }
+  const ArenaVector<Expression *> &Members() const { return members_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    checker::Type *GetType(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  checker::Type *GetType(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    ArenaVector<Expression *> members_;
+  ArenaVector<Expression *> members_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

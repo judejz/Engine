@@ -17,8 +17,8 @@
 #define RENDER_SERVICE_BASE_COMMON_RS_PROPERTY_TRACE_H
 
 #include <set>
-#include <unordered_map>
 #include <sys/stat.h>
+#include <unordered_map>
 
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
@@ -30,7 +30,7 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPropertyTrace {
 public:
-    static RSPropertyTrace &GetInstance()
+    static RSPropertyTrace& GetInstance()
     {
         return instance_;
     };
@@ -38,6 +38,7 @@ public:
     void PropertiesDisplayByTrace(const NodeId& id, const std::shared_ptr<RSObjAbsGeometry>& boundsGeometry);
     void TracePropertiesByNodeName(const NodeId& id, const std::string& nodeName, const RSProperties& properties);
     void RefreshNodeTraceInfo();
+
 private:
     RSPropertyTrace() = default;
     ~RSPropertyTrace() = default;
@@ -56,8 +57,8 @@ private:
 
     void AddTraceFlag(const std::string& str);
 
-    bool needWriteAllNode_ {false};
-    bool needTraceAllNode_ {false};
+    bool needWriteAllNode_ { false };
+    bool needTraceAllNode_ { false };
     static RSPropertyTrace instance_;
     std::set<NodeId> nodeIdSet_;
     std::set<std::string> nodeNameSet_;

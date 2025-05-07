@@ -132,4 +132,4 @@ BorderImageEdge& BorderImage::GetBorderImageEdge(BorderImageDirection direction)
             return borderImageLeft_;
     }
 }
-}
+} // namespace OHOS::Ace

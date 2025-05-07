@@ -34,49 +34,50 @@ namespace Media {
 namespace Pipeline {
 class VideoCaptureFilter : public FilterBase {
 public:
-    explicit VideoCaptureFilter(const std::string& name);
-    ~VideoCaptureFilter() override;
+  explicit VideoCaptureFilter(const std::string &name);
+  ~VideoCaptureFilter() override;
 
-    std::vector<WorkMode> GetWorkModes() override;
-    ErrorCode SetParameter(int32_t key, const Plugin::Any& value) override;
-    ErrorCode GetParameter(int32_t key, Plugin::Any& value) override;
-    ErrorCode Prepare() override;
-    ErrorCode Start() override;
-    ErrorCode Stop() override;
-    ErrorCode Pause() override;
-    ErrorCode Resume() override;
-    ErrorCode SendEos();
+  std::vector<WorkMode> GetWorkModes() override;
+  ErrorCode SetParameter(int32_t key, const Plugin::Any &value) override;
+  ErrorCode GetParameter(int32_t key, Plugin::Any &value) override;
+  ErrorCode Prepare() override;
+  ErrorCode Start() override;
+  ErrorCode Stop() override;
+  ErrorCode Pause() override;
+  ErrorCode Resume() override;
+  ErrorCode SendEos();
+
 private:
-    void InitPorts() override;
-    ErrorCode InitAndConfigPlugin(const std::shared_ptr<Plugin::Meta>& videoMeta);
-    void ReadLoop();
-    ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name,
-                           Plugin::PluginManager& manager);
-    ErrorCode FindPlugin();
-    bool DoNegotiate(const CapabilitySet& outCaps);
-    ErrorCode DoConfigure();
-    void SendBuffer(const std::shared_ptr<AVBuffer>& buffer);
+  void InitPorts() override;
+  ErrorCode InitAndConfigPlugin(const std::shared_ptr<Plugin::Meta> &videoMeta);
+  void ReadLoop();
+  ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo> &info,
+                         const std::string &name,
+                         Plugin::PluginManager &manager);
+  ErrorCode FindPlugin();
+  bool DoNegotiate(const CapabilitySet &outCaps);
+  ErrorCode DoConfigure();
+  void SendBuffer(const std::shared_ptr<AVBuffer> &buffer);
 
-    std::shared_ptr<OSAL::Task> taskPtr_ {nullptr};
-    std::shared_ptr<Plugin::Source> plugin_ {nullptr};
-    std::shared_ptr<Allocator> pluginAllocator_ {nullptr};
-    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ {nullptr};
-    Plugin::SrcInputType inputType_ {};
-    bool inputTypeSpecified_ {false};
-    std::string mime_ {"video/raw"};
-    uint32_t videoWidth_ {0};
-    uint32_t videoHeight_ {0};
-    double captureRate_ {0};
-    int64_t bitRate_ {0};
-    uint32_t frameRate_ {0};
-    Plugin::VideoPixelFormat pixelFormat_ {Plugin::VideoPixelFormat::YUV420P};
-    Capability capNegWithDownstream_ {};
-    std::atomic<bool> isEos_ {false};
-    OSAL::Mutex pushMutex_ {};
+  std::shared_ptr<OSAL::Task> taskPtr_{nullptr};
+  std::shared_ptr<Plugin::Source> plugin_{nullptr};
+  std::shared_ptr<Allocator> pluginAllocator_{nullptr};
+  std::shared_ptr<Plugin::PluginInfo> pluginInfo_{nullptr};
+  Plugin::SrcInputType inputType_{};
+  bool inputTypeSpecified_{false};
+  std::string mime_{"video/raw"};
+  uint32_t videoWidth_{0};
+  uint32_t videoHeight_{0};
+  double captureRate_{0};
+  int64_t bitRate_{0};
+  uint32_t frameRate_{0};
+  Plugin::VideoPixelFormat pixelFormat_{Plugin::VideoPixelFormat::YUV420P};
+  Capability capNegWithDownstream_{};
+  std::atomic<bool> isEos_{false};
+  OSAL::Mutex pushMutex_{};
 };
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS
 #endif
 #endif // MEDIA_PIPELINE_VIDEO_CAPTURE_FILTER_H
-

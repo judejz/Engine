@@ -21,39 +21,35 @@
 #include "ecmascript/compiler/circuit.h"
 #include "ecmascript/compiler/compilation_env.h"
 #include "ecmascript/compiler/gate_accessor.h"
-#include "ecmascript/compiler/mcr_lowering.h"
 #include "ecmascript/compiler/graph_linearizer.h"
+#include "ecmascript/compiler/mcr_lowering.h"
 #include "ecmascript/mem/chunk_containers.h"
 namespace panda::ecmascript::kungfu {
 class StateSplitLinearizer {
 public:
-    StateSplitLinearizer(CompilationEnv* env, Circuit *circuit, RPOVisitor *visitor, CompilationConfig *cmpCfg,
-                         bool enableLog, const std::string& name, Chunk* chunk)
-        : enableLog_(enableLog), methodName_(name), circuit_(circuit),
+  StateSplitLinearizer(CompilationEnv *env, Circuit *circuit,
+                       RPOVisitor *visitor, CompilationConfig *cmpCfg,
+                       bool enableLog, const std::string &name, Chunk *chunk)
+      : enableLog_(enableLog), methodName_(name), circuit_(circuit),
         graphLinearizer_(circuit, enableLog, name, chunk, false, true),
         lcrLowering_(env, circuit, visitor, cmpCfg, chunk) {}
 
-    void Run();
+  void Run();
+
 private:
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    const std::string& GetMethodName() const
-    {
-        return methodName_;
-    }
+  const std::string &GetMethodName() const { return methodName_; }
 
-    void LinearizeStateSplit();
+  void LinearizeStateSplit();
 
-    bool enableLog_ {false};
-    std::string methodName_;
-    Circuit* circuit_ {nullptr};
-    GraphLinearizer graphLinearizer_;
-    MCRLowering lcrLowering_;
-    friend class StateDependBuilder;
+  bool enableLog_{false};
+  std::string methodName_;
+  Circuit *circuit_{nullptr};
+  GraphLinearizer graphLinearizer_;
+  MCRLowering lcrLowering_;
+  friend class StateDependBuilder;
 };
-};  // namespace panda::ecmascript::kungfu
+}; // namespace panda::ecmascript::kungfu
 
-#endif  // ECMASCRIPT_COMPILER_STATE_SPLIT_LINEARIZER_H
+#endif // ECMASCRIPT_COMPILER_STATE_SPLIT_LINEARIZER_H

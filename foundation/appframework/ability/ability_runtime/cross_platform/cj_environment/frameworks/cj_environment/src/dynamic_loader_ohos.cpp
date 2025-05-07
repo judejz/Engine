@@ -13,14 +13,14 @@
  * limitations under the License.
  */
 
-#include "dynamic_loader.h"
+#include <cstdio>
+#include <dlfcn.h>
+#include <securec.h>
+#include <string>
+#include <unordered_set>
 
 #include "cj_hilog.h"
-#include <dlfcn.h>
-#include <cstdio>
-#include <securec.h>
-#include <unordered_set>
-#include <string>
+#include "dynamic_loader.h"
 
 namespace {
 constexpr auto ERROR_BUF_SIZE = 255;
@@ -117,7 +117,7 @@ static void InitSharedLibsSonames()
     }
     g_sharedLibsSonames[cursor] = '\0';
 }
-}
+} // namespace
 
 extern "C" {
 void DynamicInitNamespace(Dl_namespace* ns, void* parent, const char* entries, const char* name)
@@ -173,7 +173,7 @@ void DynamicInitNamespace(Dl_namespace* ns, void* parent, const char* entries, c
     HasInited.insert(std::string(name));
 }
 
-void* DynamicLoadLibrary(Dl_namespace *ns, const char* dlPath, unsigned int mode)
+void* DynamicLoadLibrary(Dl_namespace* ns, const char* dlPath, unsigned int mode)
 {
     if (ns == nullptr) {
         dlns_get("cj_app", ns);

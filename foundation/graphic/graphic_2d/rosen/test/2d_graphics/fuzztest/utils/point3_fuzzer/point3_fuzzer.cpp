@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/point3.h"
 
 namespace OHOS {
@@ -60,8 +61,10 @@ void Point3FuzzTest000(const uint8_t* data, size_t size)
     point3 = point3_1 * scale;
     point3 = point3_1 / divisor;
 
-    if (point3 == point3_1) {}
-    if (point3 != point3_1) {}
+    if (point3 == point3_1) {
+    }
+    if (point3 != point3_1) {
+    }
 }
 } // namespace Drawing
 } // namespace Rosen

@@ -14,6 +14,7 @@
  */
 
 #include <cstddef>
+
 #include "gtest/gtest.h"
 #include "skia_adapter/skia_hm_symbol.h"
 

@@ -22,11 +22,11 @@ namespace OHOS {
 namespace Media {
 class FilemangementLibnTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -30,7 +30,7 @@ namespace OHOS::NWeb {
 namespace {
 const int32_t DEFAULT_WIDTH = 1396;
 const int32_t DEFAULT_HEIGHT = 1396;
-}
+} // namespace
 class EncoderCallbackImplTest : public testing::Test {};
 
 class EncoderCallbackAdapterMock : public CodecCallbackAdapter {
@@ -367,14 +367,12 @@ HWTEST_F(MediaCodecEncoderAdapterImplTest, MediaCodecEncoderAdapterImpl_Surface_
     const std::string mimetype = "video/avc";
     EXPECT_EQ(mediaCodecEncoderAdapterImpl->CreateVideoCodecByMime(mimetype), CodecCodeAdapter::OK);
     EXPECT_EQ(mediaCodecEncoderAdapterImpl->Configure(config_), CodecCodeAdapter::OK);
-    std::shared_ptr<ProducerSurfaceAdapter> surfaceAdapter =
-        mediaCodecEncoderAdapterImpl->CreateInputSurface();
+    std::shared_ptr<ProducerSurfaceAdapter> surfaceAdapter = mediaCodecEncoderAdapterImpl->CreateInputSurface();
     ASSERT_NE(surfaceAdapter, nullptr);
     int32_t fence = -1;
     auto configAdapter = std::make_shared<BufferRequestConfigAdapterMock>();
     EXPECT_NE(configAdapter, nullptr);
-    std::shared_ptr<SurfaceBufferAdapter> SurfaceBufferAdapter = 
-        surfaceAdapter->RequestBuffer(fence, configAdapter);
+    std::shared_ptr<SurfaceBufferAdapter> SurfaceBufferAdapter = surfaceAdapter->RequestBuffer(fence, configAdapter);
     EXPECT_NE(SurfaceBufferAdapter, nullptr);
 
     auto fulshConfigAdapter = std::make_shared<BufferFlushConfigAdapterMock>();

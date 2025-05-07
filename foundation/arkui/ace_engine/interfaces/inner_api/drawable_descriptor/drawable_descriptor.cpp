@@ -16,12 +16,11 @@
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
 #include "application_context.h"
 #endif
-#include "drawable_descriptor.h"
-
 #include <cstddef>
 #include <memory>
 #include <string>
 
+#include "drawable_descriptor.h"
 #include "include/core/SkSamplingOptions.h"
 #include "third_party/cJSON/cJSON.h"
 
@@ -269,8 +268,7 @@ bool LayeredDrawableDescriptor::GetDefaultMask()
     Media::SourceOptions opts;
     uint32_t errorCode = 0;
     std::unique_ptr<Media::ImageSource> imageSource =
-        Media::ImageSource::CreateImageSource(
-            defaultMaskData_.get(), defaultMaskDataLength_, opts, errorCode);
+        Media::ImageSource::CreateImageSource(defaultMaskData_.get(), defaultMaskDataLength_, opts, errorCode);
     Media::DecodeOptions decodeOpts;
     decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
     if (imageSource) {
@@ -284,21 +282,21 @@ bool LayeredDrawableDescriptor::GetDefaultMask()
     return true;
 }
 
-void LayeredDrawableDescriptor::InitLayeredParam(std::pair<std::unique_ptr<uint8_t[]>, size_t> &foregroundInfo,
-    std::pair<std::unique_ptr<uint8_t[]>, size_t> &backgroundInfo)
+void LayeredDrawableDescriptor::InitLayeredParam(std::pair<std::unique_ptr<uint8_t[]>, size_t>& foregroundInfo,
+    std::pair<std::unique_ptr<uint8_t[]>, size_t>& backgroundInfo)
 {
     Media::SourceOptions opts;
     uint32_t errorCode = 0;
-    auto foreground = Media::ImageSource::CreateImageSource(foregroundInfo.first.get(), foregroundInfo.second, opts,
-        errorCode);
+    auto foreground =
+        Media::ImageSource::CreateImageSource(foregroundInfo.first.get(), foregroundInfo.second, opts, errorCode);
     if (errorCode == 0) {
         Media::DecodeOptions decodeOpts;
         decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
         auto pixelMapPtr = foreground->CreatePixelMap(decodeOpts, errorCode);
         foreground_ = std::shared_ptr<Media::PixelMap>(pixelMapPtr.release());
     }
-    auto background = Media::ImageSource::CreateImageSource(backgroundInfo.first.get(), backgroundInfo.second, opts,
-        errorCode);
+    auto background =
+        Media::ImageSource::CreateImageSource(backgroundInfo.first.get(), backgroundInfo.second, opts, errorCode);
     if (errorCode == 0) {
         Media::DecodeOptions decodeOpts;
         decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
@@ -315,8 +313,7 @@ bool LayeredDrawableDescriptor::GetMaskByPath()
     }
     Media::SourceOptions opts;
     uint32_t errorCode = 0;
-    std::unique_ptr<Media::ImageSource> imageSource =
-        Media::ImageSource::CreateImageSource(maskPath_, opts, errorCode);
+    std::unique_ptr<Media::ImageSource> imageSource = Media::ImageSource::CreateImageSource(maskPath_, opts, errorCode);
     Media::DecodeOptions decodeOpts;
     decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
     if (imageSource) {
@@ -538,8 +535,7 @@ void LayeredDrawableDescriptor::BlendForeground(Rosen::Drawing::Canvas& bitmapCa
     auto dstOffsetX = static_cast<float>((background->GetWidth() - destWidth) * HALF);
     auto dstOffsetY = static_cast<float>((background->GetHeight() - destHeight) * HALF);
     Rosen::Drawing::Rect rsSrcRect(0.0, 0.0, foreground->GetWidth(), foreground->GetHeight());
-    Rosen::Drawing::Rect rsDstRect(dstOffsetX, dstOffsetY,
-        destWidth + dstOffsetX, destHeight + dstOffsetY);
+    Rosen::Drawing::Rect rsDstRect(dstOffsetX, dstOffsetY, destWidth + dstOffsetX, destHeight + dstOffsetY);
     brush.SetBlendMode(Rosen::Drawing::BlendMode::SRC_ATOP);
     bitmapCanvas.AttachBrush(brush);
     image.BuildFromBitmap(*foreground);
@@ -598,10 +594,8 @@ bool LayeredDrawableDescriptor::CreatePixelMap()
     return false;
 }
 
-bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(
-    const std::shared_ptr<Media::PixelMap> layeredPixelMap,
-    const std::shared_ptr<Media::PixelMap> badgedPixelMap,
-    std::shared_ptr<Media::PixelMap> &compositePixelMap)
+bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(const std::shared_ptr<Media::PixelMap> layeredPixelMap,
+    const std::shared_ptr<Media::PixelMap> badgedPixelMap, std::shared_ptr<Media::PixelMap>& compositePixelMap)
 {
     HILOGE("not support");
     return false;
@@ -614,7 +608,7 @@ bool LayeredDrawableDescriptor::CreatePixelMap()
     // meaning this descriptor is not created by resource manager,
     // therefore some params might not be valid.
     // Otherwise if HasParamCustomized() false,
-    // meaning this descriptor is created by resource manager or 
+    // meaning this descriptor is created by resource manager or
     // napi directly but has no param passed in, then we should return if any param is missing
     std::shared_ptr<Rosen::Drawing::Bitmap> foreground;
     std::shared_ptr<Rosen::Drawing::Bitmap> background;
@@ -635,10 +629,8 @@ bool LayeredDrawableDescriptor::CreatePixelMap()
     return false;
 }
 
-bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(
-    const std::shared_ptr<Media::PixelMap> layeredPixelMap,
-    const std::shared_ptr<Media::PixelMap> badgedPixelMap,
-    std::shared_ptr<Media::PixelMap> &compositePixelMap)
+bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(const std::shared_ptr<Media::PixelMap> layeredPixelMap,
+    const std::shared_ptr<Media::PixelMap> badgedPixelMap, std::shared_ptr<Media::PixelMap>& compositePixelMap)
 {
     if ((layeredPixelMap == nullptr) || (badgedPixelMap == nullptr)) {
         HILOGE("failed due to nullptr");
@@ -661,8 +653,8 @@ bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(
         Rosen::Drawing::Rect dstRect(0, 0, SIDE, SIDE);
         Rosen::Drawing::Image image;
         image.BuildFromBitmap(*layeredBitmap);
-        bitmapCanvas.DrawImageRect(image, srcRect, dstRect,
-            Rosen::Drawing::SamplingOptions(), Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+        bitmapCanvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
+            Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         bitmapCanvas.DetachBrush();
     }
     std::shared_ptr<Rosen::Drawing::Bitmap> badgedBitmap = ImageConverter::PixelMapToBitmap(badgedPixelMap);
@@ -674,16 +666,16 @@ bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(
             SIDE + BADGED_SIDE_Y - badgedBitmap->GetHeight(), SIDE + BADGED_SIDE_X, SIDE + BADGED_SIDE_Y);
         Rosen::Drawing::Image image;
         image.BuildFromBitmap(*badgedBitmap);
-        bitmapCanvas.DrawImageRect(image, srcRect, dstRect,
-            Rosen::Drawing::SamplingOptions(), Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+        bitmapCanvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
+            Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         bitmapCanvas.DetachBrush();
     }
     bitmapCanvas.ReadPixels(imageInfo, tempCache.GetPixels(), tempCache.GetRowBytes(), 0, 0);
     Media::InitializationOptions initializationOptions;
     initializationOptions.alphaType = layeredPixelMap->GetAlphaType();
     initializationOptions.pixelFormat = Media::PixelFormat::BGRA_8888;
-    compositePixelMap = ImageConverter::BitmapToPixelMap(std::make_shared<Rosen::Drawing::Bitmap>(tempCache),
-        initializationOptions);
+    compositePixelMap =
+        ImageConverter::BitmapToPixelMap(std::make_shared<Rosen::Drawing::Bitmap>(tempCache), initializationOptions);
     return true;
 }
 #endif

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef FOUNDATION_ACE_NAPI_MOCK_NATIVE_MODULE_MANAGER_H
 #define FOUNDATION_ACE_NAPI_MOCK_NATIVE_MODULE_MANAGER_H
 
@@ -26,8 +25,8 @@
 #define NAPI_PATH_MAX 4096
 
 void MockCheckModuleLoadable(bool loadable);
-void MockFindNativeModuleByDisk(NativeModule *module);
-void MockFindNativeModuleByCache(NativeModule *module);
+void MockFindNativeModuleByDisk(NativeModule* module);
+void MockFindNativeModuleByCache(NativeModule* module);
 void MockLoadModuleLibrary(LIBHANDLE handle);
 void MockResetModuleManagerState();
 

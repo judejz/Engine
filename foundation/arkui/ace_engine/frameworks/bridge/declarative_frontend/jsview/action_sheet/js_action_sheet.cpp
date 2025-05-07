@@ -335,7 +335,7 @@ void JSActionSheet::Show(const JSCallbackInfo& args)
     auto onLanguageChange = [execContext, obj, parseContent = ParseTitleAndMessage, parseButton = ParseConfirmButton,
                                 parseShadow = ParseShadow, parseBorderProps = ParseBorderWidthAndColor,
                                 parseRadius = ParseRadius, parseAlignment = ParseDialogAlignment,
-                                parseOffset = ParseOffset,  parseMaskRect = ParseMaskRect,
+                                parseOffset = ParseOffset, parseMaskRect = ParseMaskRect,
                                 node = dialogNode](DialogProperties& dialogProps) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execContext);
         ACE_SCORING_EVENT("ActionSheet.property.onLanguageChange");

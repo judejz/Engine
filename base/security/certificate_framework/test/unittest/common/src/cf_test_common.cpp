@@ -17,28 +17,28 @@
 
 #include <cstring>
 
-bool CertframeworkTest::CompareBlob(const CfBlob *first, const CfBlob *second)
-{
-    if (first == nullptr || second == nullptr || first->data == nullptr || second->data == nullptr ||
-        first->size != second->size) {
-        return false;
-    }
+bool CertframeworkTest::CompareBlob(const CfBlob *first, const CfBlob *second) {
+  if (first == nullptr || second == nullptr || first->data == nullptr ||
+      second->data == nullptr || first->size != second->size) {
+    return false;
+  }
 
-    return (memcmp(first->data, second->data, first->size) == 0);
+  return (memcmp(first->data, second->data, first->size) == 0);
 }
 
-bool CertframeworkTest::CompareOidArray(const CfBlobArray *firstArray, const CfBlobArray *secondArray)
-{
-    if ((firstArray == nullptr) || (secondArray == nullptr) || (firstArray->count != secondArray->count)) {
-        return false;
-    }
+bool CertframeworkTest::CompareOidArray(const CfBlobArray *firstArray,
+                                        const CfBlobArray *secondArray) {
+  if ((firstArray == nullptr) || (secondArray == nullptr) ||
+      (firstArray->count != secondArray->count)) {
+    return false;
+  }
 
-    CfBlob *firstOids = firstArray->data;
-    CfBlob *secondOids = secondArray->data;
-    for (uint32_t i = 0; i < firstArray->count; i++) {
-        if (CompareBlob(&firstOids[i], &secondOids[i]) != true) {
-            return false;
-        }
+  CfBlob *firstOids = firstArray->data;
+  CfBlob *secondOids = secondArray->data;
+  for (uint32_t i = 0; i < firstArray->count; i++) {
+    if (CompareBlob(&firstOids[i], &secondOids[i]) != true) {
+      return false;
     }
-    return true;
+  }
+  return true;
 }

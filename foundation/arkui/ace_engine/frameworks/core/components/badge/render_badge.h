@@ -37,8 +37,8 @@ public:
 
     void Update(const RefPtr<Component>& component) override;
     void PerformLayout() override;
-    virtual Size CalculateTextSize(const std::string& text, const TextStyle& textStyle,
-        RefPtr<RenderText>& renderText) = 0;
+    virtual Size CalculateTextSize(
+        const std::string& text, const TextStyle& textStyle, RefPtr<RenderText>& renderText) = 0;
 
     const RefPtr<BadgeComponent>& GetBadgeComponent() const
     {

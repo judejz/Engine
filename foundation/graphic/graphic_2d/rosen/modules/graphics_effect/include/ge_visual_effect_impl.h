@@ -30,15 +30,7 @@ namespace Drawing {
 
 class GEVisualEffectImpl {
 public:
-    enum class FilterType {
-        NONE,
-        KAWASE_BLUR,
-        GREY, AIBAR,
-        LINEAR_GRADIENT_BLUR,
-        WATER_RIPPLE,
-        MAGNIFIER,
-        MAX
-    };
+    enum class FilterType { NONE, KAWASE_BLUR, GREY, AIBAR, LINEAR_GRADIENT_BLUR, WATER_RIPPLE, MAGNIFIER, MAX };
 
     GEVisualEffectImpl(const std::string& name);
 
@@ -121,7 +113,7 @@ public:
     {
         magnifierParams_ = std::make_shared<GEMagnifierShaderFilterParams>();
     }
- 
+
     const std::shared_ptr<GEMagnifierShaderFilterParams>& GetMagnifierParams() const
     {
         return magnifierParams_;

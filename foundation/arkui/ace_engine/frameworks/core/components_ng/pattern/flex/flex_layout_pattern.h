@@ -90,7 +90,7 @@ public:
     {
         return isWrap_;
     }
-    
+
     void SetIsWrap(bool isWrap)
     {
         isWrap_ = isWrap;

@@ -21,29 +21,25 @@
 #include <surface.h>
 
 #include "common/rs_rect.h"
+#include "pipeline/round_corner_display/rs_round_corner_config.h"
 #include "pipeline/rs_render_node.h"
 #include "pipeline/rs_surface_handler.h"
-#include "pipeline/round_corner_display/rs_round_corner_config.h"
 #ifdef NEW_RENDER_CONTEXT
-#include "rs_render_surface.h"
 #include "render_context_base.h"
+#include "rs_render_surface.h"
 #else
 #include "platform/drawing/rs_surface.h"
 #include "render_context/render_context.h"
 #endif
-#include "sync_fence.h"
 #include <filesystem>
+
 #include "include/core/SkBitmap.h"
+#include "sync_fence.h"
 
 namespace OHOS {
 namespace Rosen {
 
-
-enum class RCDSurfaceType : uint32_t {
-    BOTTOM,
-    TOP,
-    INVALID
-};
+enum class RCDSurfaceType : uint32_t { BOTTOM, TOP, INVALID };
 
 struct RcdExtInfo {
     bool surfaceCreated = false;
@@ -139,7 +135,7 @@ public:
 private:
     float GetSurfaceWidth() const;
     float GetSurfaceHeight() const;
-    bool FillHardwareResource(HardwareLayerInfo &cldLayerInfo, int height, int width, int stride, uint8_t *img);
+    bool FillHardwareResource(HardwareLayerInfo& cldLayerInfo, int height, int width, int stride, uint8_t* img);
     HardwareLayerInfo cldLayerInfo;
     Drawing::Bitmap layerBitmap;
 

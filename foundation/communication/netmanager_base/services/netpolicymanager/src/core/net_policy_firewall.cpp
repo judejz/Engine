@@ -156,7 +156,7 @@ int32_t NetPolicyFirewall::UpdatePowerSavePolicy(bool enable)
     if (enable) {
         powerSaveFirewallRule_->SetAllowedList();
     } else {
-        powerSaveFirewallRule_->ClearFirewallAllRules();  // power save mode off, clear firewall all reules
+        powerSaveFirewallRule_->ClearFirewallAllRules(); // power save mode off, clear firewall all reules
     }
     NetmanagerHiTrace::NetmanagerStartSyncTrace("Update power save firewall status start");
     powerSaveFirewallRule_->EnableFirewall(enable);
@@ -176,14 +176,14 @@ void NetPolicyFirewall::ResetPolicies()
 {
     if (deviceIdleFirewallRule_ == nullptr) {
         NETMGR_LOG_E("deviceIdleFirewallRule_ is nullptr");
-        return ;
+        return;
     }
     deviceIdleFirewallRule_->ClearAllowedList();
     deviceIdleFirewallRule_->ClearDeniedList();
 
     if (powerSaveFirewallRule_ == nullptr) {
         NETMGR_LOG_E("powerSaveFirewallRule_ is nullptr");
-        return ;
+        return;
     }
     powerSaveFirewallRule_->ClearAllowedList();
     powerSaveFirewallRule_->ClearDeniedList();

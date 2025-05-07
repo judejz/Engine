@@ -55,14 +55,13 @@ struct SheetKey {
 
     bool operator==(const SheetKey& other) const
     {
-        return isStartUpByUIContext == other.isStartUpByUIContext &&
-            hasValidTargetNode == other.hasValidTargetNode &&
-            contentId == other.contentId && targetId == other.targetId;
+        return isStartUpByUIContext == other.isStartUpByUIContext && hasValidTargetNode == other.hasValidTargetNode &&
+               contentId == other.contentId && targetId == other.targetId;
     }
 
-    bool isStartUpByUIContext = false;  // Indicates whether the sheet is started by UIContext
-    bool hasValidTargetNode = true;     // If sheet was start-up by UIContext and without targetId, this flag is FALSE
-    int32_t contentId = -1;             // Indicates the uniqueID of componentContent when isStartUpByUIContext is TRUE
+    bool isStartUpByUIContext = false; // Indicates whether the sheet is started by UIContext
+    bool hasValidTargetNode = true;    // If sheet was start-up by UIContext and without targetId, this flag is FALSE
+    int32_t contentId = -1;            // Indicates the uniqueID of componentContent when isStartUpByUIContext is TRUE
     int32_t targetId = -1;
 };
 
@@ -116,7 +115,7 @@ struct SheetStyle {
     std::optional<ScrollSizeMode> scrollSizeMode;
     std::optional<NG::BorderWidthProperty> borderWidth; // border width
     std::optional<NG::BorderColorProperty> borderColor; // border color
-    std::optional<NG::BorderStyleProperty> borderStyle;  // border style
+    std::optional<NG::BorderStyleProperty> borderStyle; // border style
     std::optional<Shadow> shadow;
     std::optional<Dimension> width;
     std::optional<int32_t> instanceId; // uiContext instanceId
@@ -152,8 +151,8 @@ struct SheetStyle {
         sheetType = sheetStyle.sheetType.has_value() ? sheetStyle.sheetType : sheetType;
         backgroundColor = sheetStyle.backgroundColor.has_value() ? sheetStyle.backgroundColor : backgroundColor;
         maskColor = sheetStyle.maskColor.has_value() ? sheetStyle.maskColor : maskColor;
-        backgroundBlurStyle = sheetStyle.backgroundBlurStyle.has_value() ?
-            sheetStyle.backgroundBlurStyle : backgroundBlurStyle;
+        backgroundBlurStyle =
+            sheetStyle.backgroundBlurStyle.has_value() ? sheetStyle.backgroundBlurStyle : backgroundBlurStyle;
         sheetTitle = sheetStyle.sheetTitle.has_value() ? sheetStyle.sheetTitle : sheetTitle;
         sheetSubtitle = sheetStyle.sheetSubtitle.has_value() ? sheetStyle.sheetSubtitle : sheetSubtitle;
         detents = !sheetStyle.detents.empty() ? sheetStyle.detents : detents;

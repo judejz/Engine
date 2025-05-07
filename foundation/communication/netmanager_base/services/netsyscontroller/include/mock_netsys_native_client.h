@@ -16,16 +16,16 @@
 #ifndef MOCK_NETSYS_NATIVE_CLIENT_H
 #define MOCK_NETSYS_NATIVE_CLIENT_H
 
-#include <string>
-#include <vector>
-#include <unordered_set>
 #include <cstring>
-#include <netdb.h>
 #include <linux/if.h>
+#include <netdb.h>
+#include <string>
+#include <unordered_set>
+#include <vector>
 
+#include "net_all_capabilities.h"
 #include "netsys_controller_callback.h"
 #include "netsys_controller_define.h"
-#include "net_all_capabilities.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -129,7 +129,7 @@ public:
      * @return Return the return value of the netsys interface call
      */
     int32_t NetworkAddRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-        const std::string &nextHop);
+                            const std::string &nextHop);
 
     /**
      * @brief Remove route
@@ -141,7 +141,7 @@ public:
      * @return Return the return value of the netsys interface call
      */
     int32_t NetworkRemoveRoute(int32_t netId, const std::string &ifName, const std::string &destination,
-        const std::string &nextHop);
+                               const std::string &nextHop);
 
     /**
      * @brief Turn off the device
@@ -214,7 +214,7 @@ public:
      * @return Return the return value of the netsys interface call
      */
     int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-        const std::vector<std::string> &servers, const std::vector<std::string> &domains);
+                              const std::vector<std::string> &servers, const std::vector<std::string> &domains);
     /**
      * @brief Get dns server param info
      *
@@ -225,8 +225,8 @@ public:
      * @param retryCount
      * @return Return the return value of the netsys interface call
      */
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-        std::vector<std::string> &domains, uint16_t &baseTimeoutMsec, uint8_t &retryCount);
+    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers, std::vector<std::string> &domains,
+                              uint16_t &baseTimeoutMsec, uint8_t &retryCount);
 
     /**
      * @brief Create dns cache before set dns
@@ -357,14 +357,14 @@ public:
      *
      * @return Return the return value of the netsys interface call
      */
-    int32_t  SetDefaultNetWork(int32_t   netId);
+    int32_t SetDefaultNetWork(int32_t netId);
 
     /**
      * @brief clear default network netId.
      *
      * @return Return the return value of the netsys interface call
      */
-    int32_t  ClearDefaultNetWorkNetId();
+    int32_t ClearDefaultNetWorkNetId();
 
     /**
      * @brief Obtains the NIC list.
@@ -429,12 +429,12 @@ public:
      */
     int32_t SetBlocking(int32_t ifaceFd, bool isBlock);
     /**
-    * @brief Start Dhcp Client.
-    *
-    * @param iface interface file description
-    * @param bIpv6 network blocking
-    * @return.
-    */
+     * @brief Start Dhcp Client.
+     *
+     * @param iface interface file description
+     * @param bIpv6 network blocking
+     * @return.
+     */
     int32_t StartDhcpClient(const std::string &iface, bool bIpv6);
     /**
      * @brief Stop Dhcp Client.
@@ -445,11 +445,11 @@ public:
      */
     int32_t StopDhcpClient(const std::string &iface, bool bIpv6);
     /**
-    * @brief Register Notify Callback
-    *
-    * @param callback
-    * @return .
-    */
+     * @brief Register Notify Callback
+     *
+     * @param callback
+     * @return .
+     */
     int32_t RegisterCallback(sptr<NetsysControllerCallback> callback);
     /**
      * @brief start dhcpservice.
@@ -470,11 +470,12 @@ public:
 
     int32_t SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on);
     int32_t SetEnableIpv6(const std::string &interfaceName, const uint32_t on);
+
 private:
     int64_t GetIfaceBytes(const std::string &interfaceName, const std::string &filename);
     int64_t GetAllBytes(const std::string &filename);
     int32_t AddRoute(const std::string &ip, const std::string &mask, const std::string &gateWay,
-        const std::string &devName);
+                     const std::string &devName);
 
 private:
     std::unordered_set<std::string> mockApi_;

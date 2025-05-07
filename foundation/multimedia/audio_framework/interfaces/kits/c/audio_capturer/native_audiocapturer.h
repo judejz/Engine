@@ -38,8 +38,8 @@
 #ifndef NATIVE_AUDIOCAPTURER_H
 #define NATIVE_AUDIOCAPTURER_H
 
-#include <time.h>
 #include "native_audiostream_base.h"
+#include <time.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -52,7 +52,7 @@ extern "C" {
  * @param capturer reference created by OH_AudioStreamBuilder_GenerateCapturer()
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer);
+OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer *capturer);
 
 /*
  * Request to start the capturer stream.
@@ -63,7 +63,7 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer);
  * @param capturer reference created by OH_AudioStreamBuilder_GenerateCapturer()
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer);
+OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer *capturer);
 
 /*
  * Request to pause the capturer stream.
@@ -74,7 +74,7 @@ OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer);
  * @param capturer reference created by OH_AudioStreamBuilder_GenerateCapturer()
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer);
+OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer *capturer);
 
 /*
  * Request to stop the capturer stream.
@@ -85,7 +85,7 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer);
  * @param capturer reference created by OH_AudioStreamBuilder_GenerateCapturer()
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer);
+OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer *capturer);
 
 /*
  * Request to flush the capturer stream.
@@ -95,7 +95,7 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer);
  * @param capturer reference created by OH_AudioStreamBuilder_GenerateCapturer()
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer);
+OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer *capturer);
 
 /*
  * Query the current state of the capturer client.
@@ -108,7 +108,9 @@ OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer);
  * @param state Pointer to a variable that will be set for the state value.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetCurrentState(OH_AudioCapturer* capturer, OH_AudioStream_State* state);
+OH_AudioStream_Result
+OH_AudioCapturer_GetCurrentState(OH_AudioCapturer *capturer,
+                                 OH_AudioStream_State *state);
 
 /*
  * Query the latency mode of the capturer client.
@@ -116,11 +118,13 @@ OH_AudioStream_Result OH_AudioCapturer_GetCurrentState(OH_AudioCapturer* capture
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param latencyMode Pointer to a variable that will be set for the latency mode.
+ * @param latencyMode Pointer to a variable that will be set for the latency
+ * mode.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetLatencyMode(OH_AudioCapturer* capturer,
-    OH_AudioStream_LatencyMode* latencyMode);
+OH_AudioStream_Result
+OH_AudioCapturer_GetLatencyMode(OH_AudioCapturer *capturer,
+                                OH_AudioStream_LatencyMode *latencyMode);
 
 /*
  * Query the stream id of the capturer client.
@@ -131,12 +135,14 @@ OH_AudioStream_Result OH_AudioCapturer_GetLatencyMode(OH_AudioCapturer* capturer
  * @param stramId Pointer to a variable that will be set for the stream id.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetStreamId(OH_AudioCapturer* capturer, uint32_t* streamId);
+OH_AudioStream_Result OH_AudioCapturer_GetStreamId(OH_AudioCapturer *capturer,
+                                                   uint32_t *streamId);
 
 /*
  * Query the sample rate value of the capturer client.
  *
- * This function will return the capturer sample rate value without updating the state.
+ * This function will return the capturer sample rate value without updating the
+ * state.
  *
  * @since 10
  *
@@ -144,7 +150,8 @@ OH_AudioStream_Result OH_AudioCapturer_GetStreamId(OH_AudioCapturer* capturer, u
  * @param rate The state value to be updated
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetSamplingRate(OH_AudioCapturer* capturer, int32_t* rate);
+OH_AudioStream_Result
+OH_AudioCapturer_GetSamplingRate(OH_AudioCapturer *capturer, int32_t *rate);
 
 /*
  * Query the channel count of the capturer client.
@@ -152,10 +159,13 @@ OH_AudioStream_Result OH_AudioCapturer_GetSamplingRate(OH_AudioCapturer* capture
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param channelCount Pointer to a variable that will be set for the channel count.
+ * @param channelCount Pointer to a variable that will be set for the channel
+ * count.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetChannelCount(OH_AudioCapturer* capturer, int32_t* channelCount);
+OH_AudioStream_Result
+OH_AudioCapturer_GetChannelCount(OH_AudioCapturer *capturer,
+                                 int32_t *channelCount);
 
 /*
  * Query the sample format of the capturer client.
@@ -163,11 +173,13 @@ OH_AudioStream_Result OH_AudioCapturer_GetChannelCount(OH_AudioCapturer* capture
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param sampleFormat Pointer to a variable that will be set for the sample format.
+ * @param sampleFormat Pointer to a variable that will be set for the sample
+ * format.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetSampleFormat(OH_AudioCapturer* capturer,
-    OH_AudioStream_SampleFormat* sampleFormat);
+OH_AudioStream_Result
+OH_AudioCapturer_GetSampleFormat(OH_AudioCapturer *capturer,
+                                 OH_AudioStream_SampleFormat *sampleFormat);
 
 /*
  * Query the encoding type of the capturer client.
@@ -175,11 +187,13 @@ OH_AudioStream_Result OH_AudioCapturer_GetSampleFormat(OH_AudioCapturer* capture
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param encodingType Pointer to a variable that will be set for the encoding type.
+ * @param encodingType Pointer to a variable that will be set for the encoding
+ * type.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetEncodingType(OH_AudioCapturer* capturer,
-    OH_AudioStream_EncodingType* encodingType);
+OH_AudioStream_Result
+OH_AudioCapturer_GetEncodingType(OH_AudioCapturer *capturer,
+                                 OH_AudioStream_EncodingType *encodingType);
 
 /*
  * Query the capturer info of the capturer client.
@@ -187,14 +201,17 @@ OH_AudioStream_Result OH_AudioCapturer_GetEncodingType(OH_AudioCapturer* capture
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param sourceType Pointer to a variable that will be set for the stream sourceType.
+ * @param sourceType Pointer to a variable that will be set for the stream
+ * sourceType.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetCapturerInfo(OH_AudioCapturer* capturer,
-    OH_AudioStream_SourceType* sourceType);
+OH_AudioStream_Result
+OH_AudioCapturer_GetCapturerInfo(OH_AudioCapturer *capturer,
+                                 OH_AudioStream_SourceType *sourceType);
 
 /*
- * Query the frame size in callback, it is a fixed length of the buffer returned by each callback.
+ * Query the frame size in callback, it is a fixed length of the buffer returned
+ * by each callback.
  *
  * @since 10
  *
@@ -202,7 +219,9 @@ OH_AudioStream_Result OH_AudioCapturer_GetCapturerInfo(OH_AudioCapturer* capture
  * @param frameSize Pointer to a variable that will be set for the frame size.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetFrameSizeInCallback(OH_AudioCapturer* capturer, int32_t* frameSize);
+OH_AudioStream_Result
+OH_AudioCapturer_GetFrameSizeInCallback(OH_AudioCapturer *capturer,
+                                        int32_t *frameSize);
 
 /*
  * Query the the time at which a particular frame was presented
@@ -215,30 +234,38 @@ OH_AudioStream_Result OH_AudioCapturer_GetFrameSizeInCallback(OH_AudioCapturer* 
  * @param timestamp Pointer to a variable to receive the timestamp
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetTimestamp(OH_AudioCapturer* capturer,
-    clockid_t clockId, int64_t* framePosition, int64_t* timestamp);
+OH_AudioStream_Result OH_AudioCapturer_GetTimestamp(OH_AudioCapturer *capturer,
+                                                    clockid_t clockId,
+                                                    int64_t *framePosition,
+                                                    int64_t *timestamp);
 
 /*
- * Query the the number of frames that have been read since the stream was created.
+ * Query the the number of frames that have been read since the stream was
+ * created.
  *
  * @since 10
  *
  * @param capturer Reference created by OH_AudioStreamBuilder_GenerateCapturer()
- * @param frames Pointer to a variable that will be set for the frame count number.
+ * @param frames Pointer to a variable that will be set for the frame count
+ * number.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetFramesRead(OH_AudioCapturer* capturer, int64_t* frames);
+OH_AudioStream_Result OH_AudioCapturer_GetFramesRead(OH_AudioCapturer *capturer,
+                                                     int64_t *frames);
 
 /**
  * @brief Gets the overflow count on this stream.
  *
  * @since 12
  *
- * @param capturer Capturer generated by OH_AudioStreamBuilder_GenerateCapturer()
- * @param count Pointer to a variable that will be set for the overflow count number.
+ * @param capturer Capturer generated by
+ * OH_AudioStreamBuilder_GenerateCapturer()
+ * @param count Pointer to a variable that will be set for the overflow count
+ * number.
  * @return {@link #AUDIOSTREAM_SUCCESS} or an undesired error.
  */
-OH_AudioStream_Result OH_AudioCapturer_GetOverflowCount(OH_AudioCapturer* capturer, uint32_t* count);
+OH_AudioStream_Result
+OH_AudioCapturer_GetOverflowCount(OH_AudioCapturer *capturer, uint32_t *count);
 
 #ifdef __cplusplus
 }

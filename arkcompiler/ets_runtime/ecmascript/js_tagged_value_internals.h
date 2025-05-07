@@ -22,11 +22,13 @@ namespace panda::ecmascript {
 
 using JSTaggedType = uint64_t;
 
-//  Every double with all of its exponent bits set and its highest mantissa bit set is a quiet NaN.
-//  That leaves 51 bits unaccounted for. We’ll avoid one of those so that we don’t step on Intel’s
-//  “QNaN Floating-Point Indefinite” value, leaving us 50 bits. Those remaining bits can be anything.
-//  so we use a special quietNaN as TaggedInt tag(highest 16bits as 0xFFFF), and need to encode double
-//  to the value will begin with a 16-bit pattern within the range 0x0001..0xFFFE.
+//  Every double with all of its exponent bits set and its highest mantissa bit
+//  set is a quiet NaN. That leaves 51 bits unaccounted for. We’ll avoid one of
+//  those so that we don’t step on Intel’s “QNaN Floating-Point Indefinite”
+//  value, leaving us 50 bits. Those remaining bits can be anything. so we use a
+//  special quietNaN as TaggedInt tag(highest 16bits as 0xFFFF), and need to
+//  encode double to the value will begin with a 16-bit pattern within the range
+//  0x0001..0xFFFE.
 
 //  Nan-boxing pointer is used and the first four bytes are used as tag:
 //    Object:             [0x0000] [48 bit direct pointer]
@@ -46,47 +48,58 @@ using JSTaggedType = uint64_t;
 
 class JSTaggedValueInternals {
 public:
-    static constexpr size_t BIT_PER_BYTE = 8;
-    static constexpr size_t TAG_BITS_SIZE = 16;  // 16 means bit numbers of 0xFFFF
-    static constexpr size_t TAG_BITS_SHIFT = base::BitNumbers<JSTaggedType>() - TAG_BITS_SIZE;
-    static_assert((TAG_BITS_SHIFT + TAG_BITS_SIZE) == sizeof(JSTaggedType) * BIT_PER_BYTE, "Insufficient bits!");
-    static constexpr JSTaggedType TAG_MARK = 0xFFFFULL << TAG_BITS_SHIFT;
-    // int tag
-    static constexpr JSTaggedType TAG_INT = TAG_MARK;
-    static constexpr JSTaggedType TAG_INT32_INC_MAX = INT32_MAX + 1ULL;
-    static constexpr JSTaggedType TAG_INT32_DEC_MIN = INT32_MIN - 1ULL;
-    // object tag
-    static constexpr JSTaggedType TAG_OBJECT = 0x0000ULL << TAG_BITS_SHIFT;
-    // weak object tag
-    static constexpr JSTaggedType TAG_WEAK = TAG_OBJECT | 0x01ULL;
-    // special tag
-    static constexpr JSTaggedType TAG_NULL = 0x01ULL;
-    static constexpr JSTaggedType TAG_SPECIAL = 0x02ULL;
-    static constexpr JSTaggedType TAG_BOOLEAN = 0x04ULL;
-    static constexpr JSTaggedType TAG_EXCEPTION = 0x08ULL;
-    static constexpr JSTaggedType TAG_OPTIMIZED_OUT = 0x12ULL;
-    // tag mask
-    static constexpr JSTaggedType TAG_SPECIAL_MASK = TAG_MARK | TAG_SPECIAL;
-    static constexpr JSTaggedType TAG_BOOLEAN_MASK = TAG_SPECIAL | TAG_BOOLEAN;
-    static constexpr JSTaggedType TAG_HEAPOBJECT_MASK = TAG_MARK | TAG_SPECIAL | TAG_BOOLEAN;
-    static constexpr JSTaggedType TAG_WEAK_MASK = TAG_HEAPOBJECT_MASK | TAG_WEAK;
-    // special value
-    static constexpr JSTaggedType VALUE_HOLE = 0x05ULL;
-    static constexpr JSTaggedType VALUE_NULL = TAG_OBJECT | TAG_SPECIAL | TAG_NULL;
-    static constexpr JSTaggedType VALUE_FALSE = TAG_BOOLEAN_MASK | static_cast<JSTaggedType>(false);
-    static constexpr JSTaggedType VALUE_TRUE = TAG_BOOLEAN_MASK | static_cast<JSTaggedType>(true);
-    static constexpr JSTaggedType VALUE_UNDEFINED = TAG_SPECIAL;
-    static constexpr JSTaggedType VALUE_EXCEPTION = TAG_SPECIAL | TAG_EXCEPTION;
-    static constexpr JSTaggedType VALUE_ZERO = TAG_INT | 0x00ULL;
-    static constexpr JSTaggedType VALUE_OPTIMIZED_OUT = TAG_SPECIAL | TAG_OPTIMIZED_OUT;
+  static constexpr size_t BIT_PER_BYTE = 8;
+  static constexpr size_t TAG_BITS_SIZE = 16; // 16 means bit numbers of 0xFFFF
+  static constexpr size_t TAG_BITS_SHIFT =
+      base::BitNumbers<JSTaggedType>() - TAG_BITS_SIZE;
+  static_assert((TAG_BITS_SHIFT + TAG_BITS_SIZE) ==
+                    sizeof(JSTaggedType) * BIT_PER_BYTE,
+                "Insufficient bits!");
+  static constexpr JSTaggedType TAG_MARK = 0xFFFFULL << TAG_BITS_SHIFT;
+  // int tag
+  static constexpr JSTaggedType TAG_INT = TAG_MARK;
+  static constexpr JSTaggedType TAG_INT32_INC_MAX = INT32_MAX + 1ULL;
+  static constexpr JSTaggedType TAG_INT32_DEC_MIN = INT32_MIN - 1ULL;
+  // object tag
+  static constexpr JSTaggedType TAG_OBJECT = 0x0000ULL << TAG_BITS_SHIFT;
+  // weak object tag
+  static constexpr JSTaggedType TAG_WEAK = TAG_OBJECT | 0x01ULL;
+  // special tag
+  static constexpr JSTaggedType TAG_NULL = 0x01ULL;
+  static constexpr JSTaggedType TAG_SPECIAL = 0x02ULL;
+  static constexpr JSTaggedType TAG_BOOLEAN = 0x04ULL;
+  static constexpr JSTaggedType TAG_EXCEPTION = 0x08ULL;
+  static constexpr JSTaggedType TAG_OPTIMIZED_OUT = 0x12ULL;
+  // tag mask
+  static constexpr JSTaggedType TAG_SPECIAL_MASK = TAG_MARK | TAG_SPECIAL;
+  static constexpr JSTaggedType TAG_BOOLEAN_MASK = TAG_SPECIAL | TAG_BOOLEAN;
+  static constexpr JSTaggedType TAG_HEAPOBJECT_MASK =
+      TAG_MARK | TAG_SPECIAL | TAG_BOOLEAN;
+  static constexpr JSTaggedType TAG_WEAK_MASK = TAG_HEAPOBJECT_MASK | TAG_WEAK;
+  // special value
+  static constexpr JSTaggedType VALUE_HOLE = 0x05ULL;
+  static constexpr JSTaggedType VALUE_NULL =
+      TAG_OBJECT | TAG_SPECIAL | TAG_NULL;
+  static constexpr JSTaggedType VALUE_FALSE =
+      TAG_BOOLEAN_MASK | static_cast<JSTaggedType>(false);
+  static constexpr JSTaggedType VALUE_TRUE =
+      TAG_BOOLEAN_MASK | static_cast<JSTaggedType>(true);
+  static constexpr JSTaggedType VALUE_UNDEFINED = TAG_SPECIAL;
+  static constexpr JSTaggedType VALUE_EXCEPTION = TAG_SPECIAL | TAG_EXCEPTION;
+  static constexpr JSTaggedType VALUE_ZERO = TAG_INT | 0x00ULL;
+  static constexpr JSTaggedType VALUE_OPTIMIZED_OUT =
+      TAG_SPECIAL | TAG_OPTIMIZED_OUT;
 
-    static constexpr size_t INT_SIGN_BIT_OFFSET = 31;
-    static constexpr size_t DOUBLE_ENCODE_OFFSET_BIT = 48;
-    static constexpr JSTaggedType DOUBLE_ENCODE_OFFSET = 1ULL << DOUBLE_ENCODE_OFFSET_BIT;
-    // Tagged +0.0 = IEEE754 representation of +0.0 + offset
-    static constexpr JSTaggedType VALUE_POSITIVE_ZERO = 0x0000'0000'0000'0000uLL + DOUBLE_ENCODE_OFFSET;
-    // Tagged -0.0 = IEEE754 representation of -0.0 + offset
-    static constexpr JSTaggedType VALUE_NEGATIVE_ZERO = 0x8000'0000'0000'0000uLL + DOUBLE_ENCODE_OFFSET;
+  static constexpr size_t INT_SIGN_BIT_OFFSET = 31;
+  static constexpr size_t DOUBLE_ENCODE_OFFSET_BIT = 48;
+  static constexpr JSTaggedType DOUBLE_ENCODE_OFFSET =
+      1ULL << DOUBLE_ENCODE_OFFSET_BIT;
+  // Tagged +0.0 = IEEE754 representation of +0.0 + offset
+  static constexpr JSTaggedType VALUE_POSITIVE_ZERO =
+      0x0000'0000'0000'0000uLL + DOUBLE_ENCODE_OFFSET;
+  // Tagged -0.0 = IEEE754 representation of -0.0 + offset
+  static constexpr JSTaggedType VALUE_NEGATIVE_ZERO =
+      0x8000'0000'0000'0000uLL + DOUBLE_ENCODE_OFFSET;
 };
 } // namespace panda::ecmascript
 #endif // ECMASCRIPT_JS_TAGGED_VALUE_INTERNALS_H

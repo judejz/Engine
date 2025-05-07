@@ -25,10 +25,11 @@ namespace panda::es2panda::util {
 
 class Dumper {
 public:
-    static void DumpLiterals(std::map<std::string, panda::pandasm::LiteralArray> const &literalTable);
-    static void DumpStrings(std::set<std::string> const &strings);
+  static void DumpLiterals(
+      std::map<std::string, panda::pandasm::LiteralArray> const &literalTable);
+  static void DumpStrings(std::set<std::string> const &strings);
 };
 
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util
 
 #endif

@@ -32,8 +32,7 @@ struct ItemDivider final {
     bool operator==(const ItemDivider& itemDivider) const
     {
         return (strokeWidth == itemDivider.strokeWidth) && (startMargin == itemDivider.startMargin) &&
-               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) &&
-               (isRtl == itemDivider.isRtl);
+               (endMargin == itemDivider.endMargin) && (color == itemDivider.color) && (isRtl == itemDivider.isRtl);
     }
 };
 
@@ -46,6 +45,6 @@ struct DividerInfo {
     double dividerHeight = 0.0f;
     Color dividerColor = Color::TRANSPARENT;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_PICKER_TEXTPICKER_PROPERTIES_H

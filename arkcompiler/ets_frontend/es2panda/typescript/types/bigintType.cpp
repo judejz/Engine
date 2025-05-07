@@ -17,34 +17,26 @@
 
 namespace panda::es2panda::checker {
 
-void BigintType::ToString(std::stringstream &ss) const
-{
-    ss << "bigint";
+void BigintType::ToString(std::stringstream &ss) const { ss << "bigint"; }
+
+void BigintType::Identical(TypeRelation *relation, Type *other) {
+  if (other->IsBigintType()) {
+    relation->Result(true);
+  }
 }
 
-void BigintType::Identical(TypeRelation *relation, Type *other)
-{
-    if (other->IsBigintType()) {
-        relation->Result(true);
-    }
+void BigintType::AssignmentTarget(TypeRelation *relation, Type *source) {
+  if (source->IsBigintLiteralType()) {
+    relation->Result(true);
+  }
 }
 
-void BigintType::AssignmentTarget(TypeRelation *relation, Type *source)
-{
-    if (source->IsBigintLiteralType()) {
-        relation->Result(true);
-    }
+TypeFacts BigintType::GetTypeFacts() const { return TypeFacts::BIGINT_FACTS; }
+
+Type *BigintType::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                              [[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  return this;
 }
 
-TypeFacts BigintType::GetTypeFacts() const
-{
-    return TypeFacts::BIGINT_FACTS;
-}
-
-Type *BigintType::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                              [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    return this;
-}
-
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

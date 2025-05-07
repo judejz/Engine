@@ -29,8 +29,8 @@ namespace OHOS::Ace::Framework {
 class JsLocationButtonClickFunction : public JsFunction {
     DECLARE_ACE_TYPE(JsLocationButtonClickFunction, JsFunction)
 public:
-    explicit JsLocationButtonClickFunction(const JSRef<JSFunc>& jsFunction) :
-        JsFunction(JSRef<JSObject>(), jsFunction) {}
+    explicit JsLocationButtonClickFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction)
+    {}
 
     ~JsLocationButtonClickFunction() override {};
     void Execute() override

@@ -27,17 +27,16 @@
 
 namespace maplebe {
 using namespace maple;
-bool CgFrameFinalize::PhaseRun(maplebe::CGFunc &f)
-{
-    FrameFinalize *offsetAdjustment = nullptr;
+bool CgFrameFinalize::PhaseRun(maplebe::CGFunc &f) {
+  FrameFinalize *offsetAdjustment = nullptr;
 #if TARGAARCH64 || TARGRISCV64
-    offsetAdjustment = GetPhaseAllocator()->New<AArch64FPLROffsetAdjustment>(f);
+  offsetAdjustment = GetPhaseAllocator()->New<AArch64FPLROffsetAdjustment>(f);
 #endif
 #if TARGARM32
-    offsetAdjustment = GetPhaseAllocator()->New<Arm32FPLROffsetAdjustment>(f);
+  offsetAdjustment = GetPhaseAllocator()->New<Arm32FPLROffsetAdjustment>(f);
 #endif
-    offsetAdjustment->Run();
-    return false;
+  offsetAdjustment->Run();
+  return false;
 }
 
 } /* namespace maplebe */

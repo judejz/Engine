@@ -21,66 +21,58 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 class TaggedLiteral : public Literal {
 public:
-    explicit TaggedLiteral(LiteralTag tag) : Literal(AstNodeType::TAGGED_LITERAL), tag_(tag) {}
-    explicit TaggedLiteral(LiteralTag tag, util::StringView str)
-        : Literal(AstNodeType::TAGGED_LITERAL), str_(str), tag_(tag)
-    {
-    }
+  explicit TaggedLiteral(LiteralTag tag)
+      : Literal(AstNodeType::TAGGED_LITERAL), tag_(tag) {}
+  explicit TaggedLiteral(LiteralTag tag, util::StringView str)
+      : Literal(AstNodeType::TAGGED_LITERAL), str_(str), tag_(tag) {}
 
-    explicit TaggedLiteral(LiteralTag tag, uint16_t num)
-        : Literal(AstNodeType::TAGGED_LITERAL), num_(num), tag_(tag)
-    {
-    }
+  explicit TaggedLiteral(LiteralTag tag, uint16_t num)
+      : Literal(AstNodeType::TAGGED_LITERAL), num_(num), tag_(tag) {}
 
-    const util::StringView &Str() const
-    {
-        return str_;
-    }
+  const util::StringView &Str() const { return str_; }
 
-    bool operator==(const TaggedLiteral &other) const
-    {
-        return tag_ == other.tag_ && str_ == other.str_;
-    }
+  bool operator==(const TaggedLiteral &other) const {
+    return tag_ == other.tag_ && str_ == other.str_;
+  }
 
-    LiteralTag Tag() const override
-    {
-        return tag_;
-    }
+  LiteralTag Tag() const override { return tag_; }
 
-    const util::StringView &Method() const
-    {
-        ASSERT(tag_ == LiteralTag::ACCESSOR || tag_ == LiteralTag::METHOD || tag_ == LiteralTag::GENERATOR_METHOD ||
-               tag_ == LiteralTag::ASYNC_GENERATOR_METHOD || tag_== LiteralTag::GETTER || tag_ == LiteralTag::SETTER);
-        return str_;
-    }
+  const util::StringView &Method() const {
+    ASSERT(tag_ == LiteralTag::ACCESSOR || tag_ == LiteralTag::METHOD ||
+           tag_ == LiteralTag::GENERATOR_METHOD ||
+           tag_ == LiteralTag::ASYNC_GENERATOR_METHOD ||
+           tag_ == LiteralTag::GETTER || tag_ == LiteralTag::SETTER);
+    return str_;
+  }
 
-    uint16_t MethodAffiliate() const
-    {
-        ASSERT(tag_ == LiteralTag::METHODAFFILIATE);
-        return num_;
-    }
+  uint16_t MethodAffiliate() const {
+    ASSERT(tag_ == LiteralTag::METHODAFFILIATE);
+    return num_;
+  }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check([[maybe_unused]] checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *
+  Check([[maybe_unused]] checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    uint16_t num_ {};
-    util::StringView str_ {};
-    LiteralTag tag_ {LiteralTag::NULL_VALUE};
+  uint16_t num_{};
+  util::StringView str_{};
+  LiteralTag tag_{LiteralTag::NULL_VALUE};
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

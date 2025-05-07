@@ -19,32 +19,32 @@
 namespace OHOS {
 namespace QOS {
 enum class QosLevel {
-    QOS_BACKGROUND,
-    QOS_UTILITY,
-    QOS_DEFAULT,
-    QOS_USER_INITIATED,
-    QOS_DEADLINE_REQUEST,
-    QOS_USER_INTERACTIVE,
-    QOS_KEY_BACKGROUND,
-    QOS_MAX,
+  QOS_BACKGROUND,
+  QOS_UTILITY,
+  QOS_DEFAULT,
+  QOS_USER_INITIATED,
+  QOS_DEADLINE_REQUEST,
+  QOS_USER_INTERACTIVE,
+  QOS_KEY_BACKGROUND,
+  QOS_MAX,
 };
 
 class QosController {
 public:
-    static QosController& GetInstance();
+  static QosController &GetInstance();
 
-    int SetThreadQosForOtherThread(enum QosLevel level, int tid);
-    int ResetThreadQosForOtherThread(int tid);
-    int GetThreadQosForOtherThread(enum QosLevel &level, int tid);
+  int SetThreadQosForOtherThread(enum QosLevel level, int tid);
+  int ResetThreadQosForOtherThread(int tid);
+  int GetThreadQosForOtherThread(enum QosLevel &level, int tid);
 
 private:
-    QosController() = default;
-    ~QosController() = default;
+  QosController() = default;
+  ~QosController() = default;
 
-    QosController(const QosController&) = delete;
-    QosController& operator=(const QosController&) = delete;
-    QosController(QosController&&) = delete;
-    QosController& operator=(const QosController&&) = delete;
+  QosController(const QosController &) = delete;
+  QosController &operator=(const QosController &) = delete;
+  QosController(QosController &&) = delete;
+  QosController &operator=(const QosController &&) = delete;
 };
 
 int SetThreadQos(enum QosLevel level);

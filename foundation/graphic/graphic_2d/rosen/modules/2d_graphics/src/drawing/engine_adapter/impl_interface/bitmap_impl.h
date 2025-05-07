@@ -17,6 +17,7 @@
 #define BITMAPIMPL_H
 
 #include "base_impl.h"
+
 #include "draw/color.h"
 #include "image/image_info.h"
 #include "image/pixmap.h"
@@ -42,13 +43,13 @@ public:
     virtual ColorType GetColorType() const = 0;
     virtual AlphaType GetAlphaType() const = 0;
     virtual bool ExtractSubset(Bitmap& dst, const Rect& subset) const = 0;
-    virtual bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                            int32_t srcX, int32_t srcY) const = 0;
+    virtual bool ReadPixels(
+        const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const = 0;
     virtual void* GetPixels() const = 0;
     virtual void SetPixels(void* pixel) = 0;
     virtual void CopyPixels(Bitmap& dst, int srcLeft, int srcTop) const = 0;
-    virtual bool InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes,
-                               ReleaseProc releaseProc, void* context) = 0;
+    virtual bool InstallPixels(
+        const ImageInfo& info, void* pixels, size_t rowBytes, ReleaseProc releaseProc, void* context) = 0;
     virtual bool PeekPixels(Pixmap& pixmap) const = 0;
     virtual size_t ComputeByteSize() const = 0;
     virtual bool IsImmutable() = 0;

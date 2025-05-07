@@ -13,71 +13,73 @@
  * limitations under the License.
  */
 
-
 #ifndef ECMASCRIPT_LEXICAL_ENV_SPECIALIZATION_H
 #define ECMASCRIPT_LEXICAL_ENV_SPECIALIZATION_H
 
 #include "ecmascript/compiler/base/depend_chain_helper.h"
-#include "ecmascript/compiler/gate_accessor.h"
 #include "ecmascript/compiler/combined_pass_visitor.h"
+#include "ecmascript/compiler/gate_accessor.h"
 
 namespace panda::ecmascript::kungfu {
 class DependChains;
 class LexicalEnvSpecializationPass : public PassVisitor {
 public:
-    LexicalEnvSpecializationPass(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk, bool enableLog)
-        : PassVisitor(circuit, chunk, visitor), chunk_(chunk), dependChains_(chunk), specializeId_(chunk),
-        notdomStlexvar_(chunk), notDomCall_(chunk_), enableLog_(enableLog), acc_(circuit) {}
+  LexicalEnvSpecializationPass(Circuit *circuit, RPOVisitor *visitor,
+                               Chunk *chunk, bool enableLog)
+      : PassVisitor(circuit, chunk, visitor), chunk_(chunk),
+        dependChains_(chunk), specializeId_(chunk), notdomStlexvar_(chunk),
+        notDomCall_(chunk_), enableLog_(enableLog), acc_(circuit) {}
 
-    ~LexicalEnvSpecializationPass() = default;
+  ~LexicalEnvSpecializationPass() = default;
 
-    void Initialize() override;
-    GateRef VisitGate(GateRef gate) override;
-    bool SearchStLexVar(GateRef gate, GateRef ldLexVar, GateRef &result);
-    void PrintSpecializeId();
+  void Initialize() override;
+  GateRef VisitGate(GateRef gate) override;
+  bool SearchStLexVar(GateRef gate, GateRef ldLexVar, GateRef &result);
+  void PrintSpecializeId();
+
 private:
-    DependChains* GetDependChain(GateRef dependIn)
-    {
-        size_t idx = acc_.GetId(dependIn);
-        ASSERT(idx <= circuit_->GetMaxGateId());
-        return dependChains_[idx];
-    }
+  DependChains *GetDependChain(GateRef dependIn) {
+    size_t idx = acc_.GetId(dependIn);
+    ASSERT(idx <= circuit_->GetMaxGateId());
+    return dependChains_[idx];
+  }
 
-    GateRef VisitDependEntry(GateRef gate);
-    GateRef UpdateDependChain(GateRef gate, DependChains* dependInfo);
-    GateRef TrySpecializeLdLexVar(GateRef gate);
-    GateRef VisitOther(GateRef gate);
-    GateRef VisitDependSelector(GateRef gate);
-    bool CheckStLexVar(GateRef gate, GateRef ldLexVar);
-    bool caclulateDistanceToTarget(GateRef startEnv, GateRef targetEnv, int32_t &dis);
-    void HasNotdomStLexVarOrCall(GateRef gate, GateRef next);
-    bool HasNotDomStLexvar(GateRef gate);
-    bool HasNotDomCall(GateRef gate);
-    bool HasNotDomIllegalOp(GateRef gate);
-    void LookUpNotDomStLexVarOrCall(GateRef current, GateRef next);
-    GateRef LookupStLexvarNode(DependChains* dependChain, GateRef gate);
+  GateRef VisitDependEntry(GateRef gate);
+  GateRef UpdateDependChain(GateRef gate, DependChains *dependInfo);
+  GateRef TrySpecializeLdLexVar(GateRef gate);
+  GateRef VisitOther(GateRef gate);
+  GateRef VisitDependSelector(GateRef gate);
+  bool CheckStLexVar(GateRef gate, GateRef ldLexVar);
+  bool caclulateDistanceToTarget(GateRef startEnv, GateRef targetEnv,
+                                 int32_t &dis);
+  void HasNotdomStLexVarOrCall(GateRef gate, GateRef next);
+  bool HasNotDomStLexvar(GateRef gate);
+  bool HasNotDomCall(GateRef gate);
+  bool HasNotDomIllegalOp(GateRef gate);
+  void LookUpNotDomStLexVarOrCall(GateRef current, GateRef next);
+  GateRef LookupStLexvarNode(DependChains *dependChain, GateRef gate);
 
-    Chunk *chunk_ {nullptr};
-    ChunkVector<DependChains*> dependChains_;
-    ChunkVector<size_t> specializeId_;
-    ChunkMap<GateRef, GateRef> notdomStlexvar_;
-    ChunkMap<GateRef, GateRef> notDomCall_;
-    bool enableLog_ {false};
-    GateAccessor acc_;
+  Chunk *chunk_{nullptr};
+  ChunkVector<DependChains *> dependChains_;
+  ChunkVector<size_t> specializeId_;
+  ChunkMap<GateRef, GateRef> notdomStlexvar_;
+  ChunkMap<GateRef, GateRef> notDomCall_;
+  bool enableLog_{false};
+  GateAccessor acc_;
 };
 
 class GetEnvSpecializationPass : public PassVisitor {
 public:
-    GetEnvSpecializationPass(Circuit* circuit, RPOVisitor* visitor, Chunk* chunk)
-        : PassVisitor(circuit, chunk, visitor),
-          acc_(circuit) {}
-    ~GetEnvSpecializationPass() = default;
+  GetEnvSpecializationPass(Circuit *circuit, RPOVisitor *visitor, Chunk *chunk)
+      : PassVisitor(circuit, chunk, visitor), acc_(circuit) {}
+  ~GetEnvSpecializationPass() = default;
 
-    GateRef VisitGate(GateRef gate) override;
+  GateRef VisitGate(GateRef gate) override;
+
 private:
-    GateRef TryGetReplaceEnv(GateRef func);
+  GateRef TryGetReplaceEnv(GateRef func);
 
-    GateAccessor acc_;
+  GateAccessor acc_;
 };
-}
+} // namespace panda::ecmascript::kungfu
 #endif // ECMASCRIPT_LEXICAL_ENV_SPECIALIZATION_H

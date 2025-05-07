@@ -192,7 +192,8 @@ struct SafeAreaExpandOpts {
             case SAFE_AREA_EDGE_ALL:
                 return "SAFE_AREA_EDGE_ALL";
             default:
-                return "SAFE_AREA_EDGE_OTHERS_" + std::to_string(edges);;
+                return "SAFE_AREA_EDGE_OTHERS_" + std::to_string(edges);
+                ;
         }
     }
 };

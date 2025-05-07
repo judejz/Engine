@@ -17,26 +17,28 @@
 #define RECORDER_LISTENER_STUB_H
 
 #include "i_standard_recorder_listener.h"
-#include "recorder.h"
 #include "monitor_client_object.h"
+#include "recorder.h"
 
 namespace OHOS {
 namespace Media {
 class RecorderListenerStub : public IRemoteStub<IStandardRecorderListener> {
 public:
-    RecorderListenerStub();
-    virtual ~RecorderListenerStub();
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnError(int32_t errorType, int32_t errorCode) override;
-    void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
-    void OnPhotoAssertAvailable(const std::string &uri) override;
-    void SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback);
-    void SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor);
+  RecorderListenerStub();
+  virtual ~RecorderListenerStub();
+  int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option) override;
+  void OnError(int32_t errorType, int32_t errorCode) override;
+  void OnInfo(int32_t type, int32_t extra) override;
+  void OnAudioCaptureChange(
+      const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
+  void OnPhotoAssertAvailable(const std::string &uri) override;
+  void SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback);
+  void SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor);
 
 private:
-    std::shared_ptr<RecorderCallback> callback_ = nullptr;
-    std::weak_ptr<MonitorClientObject> monitor_;
+  std::shared_ptr<RecorderCallback> callback_ = nullptr;
+  std::weak_ptr<MonitorClientObject> monitor_;
 };
 } // namespace Media
 } // namespace OHOS

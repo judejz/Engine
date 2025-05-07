@@ -60,7 +60,7 @@ typedef struct NativeWindowBuffer OHNativeWindowBuffer;
  * @since 11
  * @version 1.0
  */
-typedef void (*OH_OnFrameAvailable)(void *context);
+typedef void (*OH_OnFrameAvailable)(void* context);
 
 /**
  * @brief A listener for native image, use <b>OH_NativeImage_SetOnFrameAvailableListener</b> to register \n
@@ -70,10 +70,9 @@ typedef void (*OH_OnFrameAvailable)(void *context);
  * @version 1.0
  */
 typedef struct OH_OnFrameAvailableListener {
-    void *context;
+    void* context;
     OH_OnFrameAvailable onFrameAvailable;
 } OH_OnFrameAvailableListener;
-
 
 /**
  * @brief Create a <b>OH_NativeImage</b> related to an Opengl ES texture and target. \n
@@ -242,8 +241,8 @@ int32_t OH_NativeImage_GetTransformMatrixV2(OH_NativeImage* image, float matrix[
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeImage_AcquireNativeWindowBuffer(OH_NativeImage* image,
-    OHNativeWindowBuffer** nativeWindowBuffer, int* fenceFd);
+int32_t OH_NativeImage_AcquireNativeWindowBuffer(
+    OH_NativeImage* image, OHNativeWindowBuffer** nativeWindowBuffer, int* fenceFd);
 
 /**
  * @brief Release the <b>OHNativeWindowBuffer</b> to the buffer queue through an
@@ -261,8 +260,8 @@ int32_t OH_NativeImage_AcquireNativeWindowBuffer(OH_NativeImage* image,
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeImage_ReleaseNativeWindowBuffer(OH_NativeImage* image,
-    OHNativeWindowBuffer* nativeWindowBuffer, int fenceFd);
+int32_t OH_NativeImage_ReleaseNativeWindowBuffer(
+    OH_NativeImage* image, OHNativeWindowBuffer* nativeWindowBuffer, int fenceFd);
 
 /**
  * @brief Create a <b>OH_NativeImage</b> as surface consumer. \n

@@ -25,59 +25,55 @@
 namespace panda::ecmascript::kungfu {
 class AsyncFunctionLowering {
 public:
-    AsyncFunctionLowering(BytecodeCircuitBuilder *bcBuilder, Circuit *circuit, CompilationConfig *cmpCfg,
-                          bool enableLog, const std::string& name)
-        : bcBuilder_(bcBuilder), circuit_(circuit), builder_(circuit, cmpCfg), enableLog_(enableLog),
-          accessor_(circuit), argAccessor_(circuit), stateEntry_(GetEntryBBStateOut()),
-          dependEntry_(GetEntryBBDependOut()), methodName_(name)
-    {
-    }
+  AsyncFunctionLowering(BytecodeCircuitBuilder *bcBuilder, Circuit *circuit,
+                        CompilationConfig *cmpCfg, bool enableLog,
+                        const std::string &name)
+      : bcBuilder_(bcBuilder), circuit_(circuit), builder_(circuit, cmpCfg),
+        enableLog_(enableLog), accessor_(circuit), argAccessor_(circuit),
+        stateEntry_(GetEntryBBStateOut()), dependEntry_(GetEntryBBDependOut()),
+        methodName_(name) {}
 
-    ~AsyncFunctionLowering() = default;
+  ~AsyncFunctionLowering() = default;
 
-    void ProcessAll();
+  void ProcessAll();
 
-    bool IsAsyncRelated() const;
+  bool IsAsyncRelated() const;
 
-    const std::string& GetMethodName() const
-    {
-        return methodName_;
-    }
+  const std::string &GetMethodName() const { return methodName_; }
 
 private:
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    void ProcessJumpTable();
+  void ProcessJumpTable();
 
-    void RebuildGeneratorCfg(GateRef resumeGate, GateRef restoreOffsetGate, GateRef ifFalseCondition, GateRef newTarget,
-                             GateRef &firstState);
+  void RebuildGeneratorCfg(GateRef resumeGate, GateRef restoreOffsetGate,
+                           GateRef ifFalseCondition, GateRef newTarget,
+                           GateRef &firstState);
 
-    void UpdateValueSelector(GateRef prevLoopBeginGate, GateRef controlStateGate, GateRef prevBcOffsetPhiGate,
-                             bool genNewValuePhiGate = true);
+  void UpdateValueSelector(GateRef prevLoopBeginGate, GateRef controlStateGate,
+                           GateRef prevBcOffsetPhiGate,
+                           bool genNewValuePhiGate = true);
 
-    void CheckResumeInLoopBody(GateRef stateInGate, bool &resumeInLoopBody);
+  void CheckResumeInLoopBody(GateRef stateInGate, bool &resumeInLoopBody);
 
-    void ModifyStateInput(GateRef stateInGate, GateRef ifBranch, GateRef ifFalse);
+  void ModifyStateInput(GateRef stateInGate, GateRef ifBranch, GateRef ifFalse);
 
-    GateRef GetDependPhiFromLoopBegin(GateRef loopbegin) const;
+  GateRef GetDependPhiFromLoopBegin(GateRef loopbegin) const;
 
-    GateRef GetEntryBBStateOut() const;
+  GateRef GetEntryBBStateOut() const;
 
-    GateRef GetEntryBBDependOut() const;
+  GateRef GetEntryBBDependOut() const;
 
-    BytecodeCircuitBuilder *bcBuilder_;
-    Circuit *circuit_;
-    CircuitBuilder builder_;
-    bool enableLog_ {false};
-    GateAccessor accessor_;
-    ArgumentAccessor argAccessor_;
-    GateRef stateEntry_ {Circuit::NullGate()};
-    GateRef dependEntry_ {Circuit::NullGate()};
-    std::string methodName_;
+  BytecodeCircuitBuilder *bcBuilder_;
+  Circuit *circuit_;
+  CircuitBuilder builder_;
+  bool enableLog_{false};
+  GateAccessor accessor_;
+  ArgumentAccessor argAccessor_;
+  GateRef stateEntry_{Circuit::NullGate()};
+  GateRef dependEntry_{Circuit::NullGate()};
+  std::string methodName_;
 };
-}  // panda::ecmascript::kungfu
+} // namespace panda::ecmascript::kungfu
 
 #endif // ECMASCRIPT_COMPILER_ASYNC_FUNCTION_LOWRING_H_

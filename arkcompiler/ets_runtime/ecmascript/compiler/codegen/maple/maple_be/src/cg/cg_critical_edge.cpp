@@ -13,54 +13,51 @@
  * limitations under the License.
  */
 
-#include "cg.h"
 #include "cg_critical_edge.h"
+#include "cg.h"
 #include "cg_ssa.h"
 
 namespace maplebe {
-void CriticalEdge::SplitCriticalEdges()
-{
-    for (auto it = criticalEdges.begin(); it != criticalEdges.end(); ++it) {
-        cgFunc->GetTheCFG()->BreakCriticalEdge(*((*it).first), *((*it).second));
-    }
+void CriticalEdge::SplitCriticalEdges() {
+  for (auto it = criticalEdges.begin(); it != criticalEdges.end(); ++it) {
+    cgFunc->GetTheCFG()->BreakCriticalEdge(*((*it).first), *((*it).second));
+  }
 }
 
-void CriticalEdge::CollectCriticalEdges()
-{
-    constexpr int multiPredsNum = 2;
-    FOR_ALL_BB(bb, cgFunc) {
-        const auto &preds = bb->GetPreds();
-        if (preds.size() < multiPredsNum) {
-            continue;
-        }
-        // current BB is a merge
-        for (BB *pred : preds) {
-            if (pred->GetKind() == BB::kBBGoto || pred->GetKind() == BB::kBBIgoto) {
-                continue;
-            }
-            if (pred->GetSuccs().size() > 1) {
-                // pred has more than one succ
-                criticalEdges.push_back(std::make_pair(pred, bb));
-            }
-        }
+void CriticalEdge::CollectCriticalEdges() {
+  constexpr int multiPredsNum = 2;
+  FOR_ALL_BB(bb, cgFunc) {
+    const auto &preds = bb->GetPreds();
+    if (preds.size() < multiPredsNum) {
+      continue;
     }
+    // current BB is a merge
+    for (BB *pred : preds) {
+      if (pred->GetKind() == BB::kBBGoto || pred->GetKind() == BB::kBBIgoto) {
+        continue;
+      }
+      if (pred->GetSuccs().size() > 1) {
+        // pred has more than one succ
+        criticalEdges.push_back(std::make_pair(pred, bb));
+      }
+    }
+  }
 }
 
-bool CgCriticalEdge::PhaseRun(maplebe::CGFunc &f)
-{
-    if (Globals::GetInstance()->GetOptimLevel() >= CGOptions::kLevel2 && f.NumBBs() < kBBLimit) {
-        MemPool *memPool = GetPhaseMemPool();
-        CriticalEdge *split = memPool->New<CriticalEdge>(f, *memPool);
-        f.GetTheCFG()->InitInsnVisitor(f);
-        split->CollectCriticalEdges();
-        split->SplitCriticalEdges();
-    }
-    return false;
+bool CgCriticalEdge::PhaseRun(maplebe::CGFunc &f) {
+  if (Globals::GetInstance()->GetOptimLevel() >= CGOptions::kLevel2 &&
+      f.NumBBs() < kBBLimit) {
+    MemPool *memPool = GetPhaseMemPool();
+    CriticalEdge *split = memPool->New<CriticalEdge>(f, *memPool);
+    f.GetTheCFG()->InitInsnVisitor(f);
+    split->CollectCriticalEdges();
+    split->SplitCriticalEdges();
+  }
+  return false;
 }
 
-void CgCriticalEdge::GetAnalysisDependence(maple::AnalysisDep &aDep) const
-{
-    aDep.AddPreserved<CgSSAConstruct>();
+void CgCriticalEdge::GetAnalysisDependence(maple::AnalysisDep &aDep) const {
+  aDep.AddPreserved<CgSSAConstruct>();
 }
 MAPLE_TRANSFORM_PHASE_REGISTER_CANSKIP(CgCriticalEdge, cgsplitcriticaledge)
 } /* namespace maplebe */

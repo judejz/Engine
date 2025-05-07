@@ -51,7 +51,6 @@ HWTEST_F(RSCommonDefTest, New001, TestSize.Level1)
     delete memObject;
 }
 
-
 /**
  * @tc.name: operatorTest
  * @tc.desc: test results of operator new operator delete

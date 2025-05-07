@@ -22,30 +22,30 @@
 namespace panda::ecmascript::containers {
 class ContainersLinkedList : public base::BuiltinsBase {
 public:
-    static JSTaggedValue LinkedListConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue LinkedListConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLast(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Insert(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue AddFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Clone(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveByIndex(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveFirst(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveFirstFound(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveLast(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue RemoveLastFound(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue Length(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ConvertToArray(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
-    static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Add(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLast(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Insert(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue AddFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clear(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Clone(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Has(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Get(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetLastIndexOf(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveByIndex(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Remove(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveFirst(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveFirstFound(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveLast(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue RemoveLastFound(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Set(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Length(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ConvertToArray(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue ForEach(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetIteratorObj(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::containers
-#endif  // ECMASCRIPT_CONTAINERS_CONTAINERS_LINKED_LIST_H
+} // namespace panda::ecmascript::containers
+#endif // ECMASCRIPT_CONTAINERS_CONTAINERS_LINKED_LIST_H

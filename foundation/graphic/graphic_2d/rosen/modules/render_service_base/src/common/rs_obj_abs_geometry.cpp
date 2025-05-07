@@ -14,6 +14,7 @@
  */
 
 #include "common/rs_obj_abs_geometry.h"
+
 #include "utils/camera3d.h"
 
 namespace OHOS {
@@ -69,7 +70,7 @@ void RSObjAbsGeometry::UpdateMatrix(const Drawing::Matrix* parentMatrix, const s
     // If the view has no transformations or only 2D transformations, update the absolute matrix with 2D
     // transformations
     if (!trans_ || (ROSEN_EQ(trans_->translateZ_, 0.f) && ROSEN_EQ(trans_->rotationX_, 0.f) &&
-        ROSEN_EQ(trans_->rotationY_, 0.f) && trans_->quaternion_.IsIdentity())) {
+                       ROSEN_EQ(trans_->rotationY_, 0.f) && trans_->quaternion_.IsIdentity())) {
         UpdateAbsMatrix2D();
     } else {
         // Otherwise, update the absolute matrix with 3D transformations
@@ -97,7 +98,7 @@ void RSObjAbsGeometry::UpdateByMatrixFromSelf()
 
     // If the view has no transformations or only 2D transformations, update the absolute matrix with 2D transformations
     if (!trans_ || (ROSEN_EQ(trans_->translateZ_, 0.f) && ROSEN_EQ(trans_->rotationX_, 0.f) &&
-        ROSEN_EQ(trans_->rotationY_, 0.f) && trans_->quaternion_.IsIdentity())) {
+                       ROSEN_EQ(trans_->rotationY_, 0.f) && trans_->quaternion_.IsIdentity())) {
         UpdateAbsMatrix2D();
     } else {
         // Otherwise, update the absolute matrix with 3D transformations
@@ -123,53 +124,47 @@ bool RSObjAbsGeometry::IsNeedClientCompose() const
 }
 
 namespace {
-    void ApplySkewToMatrix44(const Transform& trans, Drawing::Matrix44& m44, bool preConcat)
-    {
-        if (!ROSEN_EQ(trans.skewX_, 0.f, EPSILON) || !ROSEN_EQ(trans.skewY_, 0.f, EPSILON)) {
-            Drawing::Matrix44 skewM44 {};
-            skewM44.SetMatrix44RowMajor({1.f, trans.skewX_, 0.f, 0.f,
-                trans.skewY_, 1.f, 0.f, 0.f,
-                0.f, 0.f, 1.f, 0.f,
-                0.f, 0.f, 0.f, 1.f});
-            if (preConcat) {
-                m44 = skewM44 * m44;
-            } else {
-                m44 = m44 * skewM44;
-            }
-        }
-    }
-
-    void ApplyPerspToMatrix(const Transform& trans, Drawing::Matrix& m, bool preConcat)
-    {
-        if (!ROSEN_EQ(trans.perspX_, 0.f, EPSILON) || !ROSEN_EQ(trans.perspY_, 0.f, EPSILON)) {
-            Drawing::Matrix perspM {};
-            perspM.SetMatrix(1.f, 0.f, 0.f,
-                0.f, 1.f, 0.f,
-                trans.perspX_, trans.perspY_, 1.f);
-            if (preConcat) {
-                m = perspM * m;
-            } else {
-                m = m * perspM;
-            }
-        }
-    }
-
-    void ApplyPerspToMatrix44(const Transform& trans, Drawing::Matrix44& m44, bool preConcat)
-    {
-        if (!ROSEN_EQ(trans.perspX_, 0.f, EPSILON) || !ROSEN_EQ(trans.perspY_, 0.f, EPSILON)) {
-            Drawing::Matrix44 perspM44 {};
-            perspM44.SetMatrix44RowMajor({1.f, 0.f, 0.f, 0.f,
-                0.f, 1.f, 0.f, 0.f,
-                0.f, 0.f, 1.f, 0.f,
-                trans.perspX_, trans.perspY_, 0.f, 1.f});
-            if (preConcat) {
-                m44 = perspM44 * m44;
-            } else {
-                m44 = m44 * perspM44;
-            }
+void ApplySkewToMatrix44(const Transform& trans, Drawing::Matrix44& m44, bool preConcat)
+{
+    if (!ROSEN_EQ(trans.skewX_, 0.f, EPSILON) || !ROSEN_EQ(trans.skewY_, 0.f, EPSILON)) {
+        Drawing::Matrix44 skewM44 {};
+        skewM44.SetMatrix44RowMajor(
+            { 1.f, trans.skewX_, 0.f, 0.f, trans.skewY_, 1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 1.f });
+        if (preConcat) {
+            m44 = skewM44 * m44;
+        } else {
+            m44 = m44 * skewM44;
         }
     }
 }
+
+void ApplyPerspToMatrix(const Transform& trans, Drawing::Matrix& m, bool preConcat)
+{
+    if (!ROSEN_EQ(trans.perspX_, 0.f, EPSILON) || !ROSEN_EQ(trans.perspY_, 0.f, EPSILON)) {
+        Drawing::Matrix perspM {};
+        perspM.SetMatrix(1.f, 0.f, 0.f, 0.f, 1.f, 0.f, trans.perspX_, trans.perspY_, 1.f);
+        if (preConcat) {
+            m = perspM * m;
+        } else {
+            m = m * perspM;
+        }
+    }
+}
+
+void ApplyPerspToMatrix44(const Transform& trans, Drawing::Matrix44& m44, bool preConcat)
+{
+    if (!ROSEN_EQ(trans.perspX_, 0.f, EPSILON) || !ROSEN_EQ(trans.perspY_, 0.f, EPSILON)) {
+        Drawing::Matrix44 perspM44 {};
+        perspM44.SetMatrix44RowMajor(
+            { 1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 0.f, 1.f, 0.f, trans.perspX_, trans.perspY_, 0.f, 1.f });
+        if (preConcat) {
+            m44 = perspM44 * m44;
+        } else {
+            m44 = m44 * perspM44;
+        }
+    }
+}
+} // namespace
 
 void RSObjAbsGeometry::UpdateAbsMatrix2D()
 {
@@ -220,11 +215,11 @@ void RSObjAbsGeometry::UpdateAbsMatrix3D()
         float y = trans_->quaternion_[1];
         float z = trans_->quaternion_[2];
         float w = trans_->quaternion_[3];
-        Drawing::Matrix44::Buffer buffer = {
-            1.f - 2.f * (y * y + z * z), 2.f * (x * y + z * w), 2.f * (x * z - y * w), 0,   // m00 ~ m30
-            2.f * (x * y - z * w), 1.f - 2.f * (x * x + z * z), 2.f * (y * z + x * w), 0,   // m01 ~ m31
-            2.f * (x * z + y * w), 2.f * (y * z - x * w), 1.f - 2.f * (x * x + y * y), 0,   // m02 ~ m32
-            0, 0, 0, 1 };                                                                   // m03 ~ m33
+        Drawing::Matrix44::Buffer buffer = { 1.f - 2.f * (y * y + z * z), 2.f * (x * y + z * w), 2.f * (x * z - y * w),
+            0,                                                                            // m00 ~ m30
+            2.f * (x * y - z * w), 1.f - 2.f * (x * x + z * z), 2.f * (y * z + x * w), 0, // m01 ~ m31
+            2.f * (x * z + y * w), 2.f * (y * z - x * w), 1.f - 2.f * (x * x + y * y), 0, // m02 ~ m32
+            0, 0, 0, 1 };                                                                 // m03 ~ m33
         Drawing::Matrix44 matrix4;
         matrix4.SetMatrix44ColMajor(buffer);
         matrix3D = matrix3D * matrix4;
@@ -313,13 +308,13 @@ RectI RSObjAbsGeometry::MapRect(const RectF& rect, const Drawing::Matrix& matrix
         absRect.width_ = static_cast<int>(std::ceil(dst.GetRight() - absRect.left_));
         absRect.height_ = static_cast<int>(std::ceil(dst.GetBottom() - absRect.top_));
     } else if (!ROSEN_EQ(matrix.Get(Drawing::Matrix::SKEW_X), 0.f) || (matrix.Get(Drawing::Matrix::SCALE_X) < 0) ||
-        !ROSEN_EQ(matrix.Get(Drawing::Matrix::SKEW_Y), 0.f) || (matrix.Get(Drawing::Matrix::SCALE_Y) < 0)) {
+               !ROSEN_EQ(matrix.Get(Drawing::Matrix::SKEW_Y), 0.f) || (matrix.Get(Drawing::Matrix::SCALE_Y) < 0)) {
         // Map the rectangle's points to the absolute matrix
         std::vector<Drawing::Point> p(RECT_POINT_NUM);
-        p[LEFT_TOP_POINT] = {rect.left_, rect.top_};
-        p[RIGHT_TOP_POINT] = {rect.left_ + rect.width_, rect.top_};
-        p[RIGHT_BOTTOM_POINT] = {rect.left_ + rect.width_, rect.top_ + rect.height_};
-        p[LEFT_BOTTOM_POINT] = {rect.left_, rect.top_ + rect.height_};
+        p[LEFT_TOP_POINT] = { rect.left_, rect.top_ };
+        p[RIGHT_TOP_POINT] = { rect.left_ + rect.width_, rect.top_ };
+        p[RIGHT_BOTTOM_POINT] = { rect.left_ + rect.width_, rect.top_ + rect.height_ };
+        p[LEFT_BOTTOM_POINT] = { rect.left_, rect.top_ + rect.height_ };
         matrix.MapPoints(p, p, RECT_POINT_NUM);
 
         Vector2f xRange = GetDataRange(p[LEFT_TOP_POINT].GetX(), p[RIGHT_TOP_POINT].GetX(),
@@ -382,7 +377,7 @@ Vector2f RSObjAbsGeometry::GetDataRange(float d0, float d1, float d2, float d3)
             max = d3;
         }
     }
-    return {min, max};
+    return { min, max };
 }
 
 void RSObjAbsGeometry::SetContextMatrix(const std::optional<Drawing::Matrix>& matrix)

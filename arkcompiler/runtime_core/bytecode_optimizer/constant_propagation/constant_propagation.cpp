@@ -191,8 +191,7 @@ void ConstantPropagation::VisitIfImm(GraphVisitor *v, Inst *inst)
     auto input_lattice = propagation->GetOrCreateDefaultLattice(input_inst);
     auto bb = inst->GetBasicBlock();
     // According to inst_builder_gen.cpp.erb, the input of the IfImm IR is always a Compare IR generates DataType::BOOL.
-    if (input_lattice->IsConstantElement() &&
-        input_lattice->AsConstant()->GetType() == ConstantValue::CONSTANT_BOOL) {
+    if (input_lattice->IsConstantElement() && input_lattice->AsConstant()->GetType() == ConstantValue::CONSTANT_BOOL) {
         auto cst = static_cast<uint64_t>(input_lattice->AsConstant()->GetValue<bool>());
         auto dstBlock =
             propagation->GetIfTargetBlock(inst->CastToIfImm(), cst) ? bb->GetTrueSuccessor() : bb->GetFalseSuccessor();
@@ -475,9 +474,8 @@ LatticeElement *ConstantPropagation::FoldingConstant(ConstantElement *lattice, R
             }
             auto cst = lattice->GetValue<bool>();
             bool is_true_ins = (id == RuntimeInterface::IntrinsicId::ISTRUE) ||
-                (id == RuntimeInterface::IntrinsicId::CALLRUNTIME_ISTRUE_PREF_IMM8);
-            return GetGraph()->GetLocalAllocator()->New<ConstantElement>(
-                is_true_ins ? cst : !cst);
+                               (id == RuntimeInterface::IntrinsicId::CALLRUNTIME_ISTRUE_PREF_IMM8);
+            return GetGraph()->GetLocalAllocator()->New<ConstantElement>(is_true_ins ? cst : !cst);
         }
         default:
             return BottomElement::GetInstance();
@@ -558,8 +556,7 @@ LatticeElement *ConstantPropagation::FoldingLdlocalmodulevar(compiler::Intrinsic
     constexpr uint32_t LOCAL_EXPORT_SLOT_IDX = 0;
     uint32_t local_export_slot = inst->GetImms()[LOCAL_EXPORT_SLOT_IDX];
     ConstantValue constant_value;
-    if (bytecodeopt::BytecodeAnalysisResults::GetLocalExportConstForRecord(record_name_,
-                                                                           local_export_slot,
+    if (bytecodeopt::BytecodeAnalysisResults::GetLocalExportConstForRecord(record_name_, local_export_slot,
                                                                            constant_value)) {
         return GetGraph()->GetLocalAllocator()->New<ConstantElement>(constant_value);
     }
@@ -571,8 +568,7 @@ LatticeElement *ConstantPropagation::FoldingLdexternalmodulevar(compiler::Intrin
     constexpr uint32_t REGULAR_IMPORT_SLOT_IDX = 0;
     auto regular_import_slot = inst->GetImms()[REGULAR_IMPORT_SLOT_IDX];
     ConstantValue constant_value;
-    if (bytecodeopt::BytecodeAnalysisResults::GetRegularImportConstForRecord(record_name_,
-                                                                             regular_import_slot,
+    if (bytecodeopt::BytecodeAnalysisResults::GetRegularImportConstForRecord(record_name_, regular_import_slot,
                                                                              constant_value)) {
         return GetGraph()->GetLocalAllocator()->New<ConstantElement>(constant_value);
     }
@@ -593,10 +589,8 @@ LatticeElement *ConstantPropagation::FoldingLdobjbyname(compiler::IntrinsicInst 
             std::string property_name = ir_interface_->GetStringIdByOffset(property_name_offset);
             uint32_t module_namespace_slot = object_inst->CastToIntrinsic()->GetImms()[MODULE_NAMESPACE_SLOT_IDX];
             ConstantValue constant_value;
-            if (bytecodeopt::BytecodeAnalysisResults::GetModuleNamespaceConstForRecord(record_name_,
-                                                                                       module_namespace_slot,
-                                                                                       property_name,
-                                                                                       constant_value)) {
+            if (bytecodeopt::BytecodeAnalysisResults::GetModuleNamespaceConstForRecord(
+                    record_name_, module_namespace_slot, property_name, constant_value)) {
                 return GetGraph()->GetLocalAllocator()->New<ConstantElement>(constant_value);
             }
         }

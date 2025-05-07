@@ -19,14 +19,14 @@
 #include <nlohmann/json.hpp>
 
 #include "datashare_predicates.h"
+#include "log.h"
 #include "media_column.h"
 #include "media_file_utils.h"
-#include "log.h"
 #include "medialibrary_db_const.h"
 #include "medialibrary_errno.h"
 #include "medialibrary_type_const.h"
-#include "values_bucket.h"
 #include "nlohmann/json.hpp"
+#include "values_bucket.h"
 
 using namespace std;
 
@@ -34,8 +34,7 @@ namespace OHOS {
 namespace Media {
 static constexpr int MAP_INT_MAX = 50;
 using json = nlohmann::json;
-FileAsset::FileAsset()
-    : albumUri_(DEFAULT_MEDIA_ALBUM_URI), resultNapiType_(ResultNapiType::TYPE_NAPI_MAX)
+FileAsset::FileAsset() : albumUri_(DEFAULT_MEDIA_ALBUM_URI), resultNapiType_(ResultNapiType::TYPE_NAPI_MAX)
 {
     member_.reserve(MAP_INT_MAX);
 }
@@ -60,42 +59,42 @@ void FileAsset::SetCount(int32_t count)
     member_[MEDIA_DATA_DB_COUNT] = count;
 }
 
-const string &FileAsset::GetUri() const
+const string& FileAsset::GetUri() const
 {
     return GetStrMember(MEDIA_DATA_DB_URI);
 }
 
-void FileAsset::SetUri(const string &uri)
+void FileAsset::SetUri(const string& uri)
 {
     member_[MEDIA_DATA_DB_URI] = uri;
 }
 
-const string &FileAsset::GetPath() const
+const string& FileAsset::GetPath() const
 {
     return GetStrMember(MEDIA_DATA_DB_FILE_PATH);
 }
 
-void FileAsset::SetPath(const string &path)
+void FileAsset::SetPath(const string& path)
 {
     member_[MEDIA_DATA_DB_FILE_PATH] = path;
 }
 
-const string &FileAsset::GetRelativePath() const
+const string& FileAsset::GetRelativePath() const
 {
     return GetStrMember(MEDIA_DATA_DB_RELATIVE_PATH);
 }
 
-void FileAsset::SetRelativePath(const string &relativePath)
+void FileAsset::SetRelativePath(const string& relativePath)
 {
     member_[MEDIA_DATA_DB_RELATIVE_PATH] = relativePath;
 }
 
-const string &FileAsset::GetMimeType() const
+const string& FileAsset::GetMimeType() const
 {
     return GetStrMember(MEDIA_DATA_DB_MIME_TYPE);
 }
 
-void FileAsset::SetMimeType(const string &mimeType)
+void FileAsset::SetMimeType(const string& mimeType)
 {
     member_[MEDIA_DATA_DB_MIME_TYPE] = mimeType;
 }
@@ -110,12 +109,12 @@ void FileAsset::SetMediaType(MediaType mediaType)
     member_[MEDIA_DATA_DB_MEDIA_TYPE] = mediaType;
 }
 
-const string &FileAsset::GetDisplayName() const
+const string& FileAsset::GetDisplayName() const
 {
     return GetStrMember(MEDIA_DATA_DB_NAME);
 }
 
-void FileAsset::SetDisplayName(const string &displayName)
+void FileAsset::SetDisplayName(const string& displayName)
 {
     member_[MEDIA_DATA_DB_NAME] = displayName;
 }
@@ -150,12 +149,12 @@ void FileAsset::SetDateModified(int64_t dateModified)
     member_[MEDIA_DATA_DB_DATE_MODIFIED] = dateModified;
 }
 
-const string &FileAsset::GetTitle() const
+const string& FileAsset::GetTitle() const
 {
     return GetStrMember(MEDIA_DATA_DB_TITLE);
 }
 
-void FileAsset::SetTitle(const string &title)
+void FileAsset::SetTitle(const string& title)
 {
     member_[MEDIA_DATA_DB_TITLE] = title;
 }
@@ -210,22 +209,22 @@ void FileAsset::SetAlbumId(int32_t albumId)
     member_[MEDIA_DATA_DB_BUCKET_ID] = albumId;
 }
 
-const string &FileAsset::GetAlbumName() const
+const string& FileAsset::GetAlbumName() const
 {
     return GetStrMember(MEDIA_DATA_DB_BUCKET_NAME);
 }
 
-void FileAsset::SetAlbumName(const string &albumName)
+void FileAsset::SetAlbumName(const string& albumName)
 {
     member_[MEDIA_DATA_DB_BUCKET_NAME] = albumName;
 }
 
-const string &FileAsset::GetAlbumUri() const
+const string& FileAsset::GetAlbumUri() const
 {
     return albumUri_;
 }
 
-void FileAsset::SetAlbumUri(const string &albumUri)
+void FileAsset::SetAlbumUri(const string& albumUri)
 {
     albumUri_ = albumUri;
 }
@@ -280,12 +279,12 @@ void FileAsset::SetLongitude(int64_t longitude)
     member_[MEDIA_DATA_DB_LONGITUDE] = longitude;
 }
 
-const string &FileAsset::GetSelfId() const
+const string& FileAsset::GetSelfId() const
 {
     return GetStrMember(MEDIA_DATA_DB_SELF_ID);
 }
 
-void FileAsset::SetSelfId(const string &selfId)
+void FileAsset::SetSelfId(const string& selfId)
 {
     member_[MEDIA_DATA_DB_SELF_ID] = selfId;
 }
@@ -305,12 +304,12 @@ void FileAsset::SetIsTrash(int32_t isTrash)
     member_[MEDIA_DATA_DB_IS_TRASH] = isTrash;
 }
 
-const string &FileAsset::GetRecyclePath() const
+const string& FileAsset::GetRecyclePath() const
 {
     return GetStrMember(MEDIA_DATA_DB_RECYCLE_PATH);
 }
 
-void FileAsset::SetRecyclePath(const string &recyclePath)
+void FileAsset::SetRecyclePath(const string& recyclePath)
 {
     member_[MEDIA_DATA_DB_RECYCLE_PATH] = recyclePath;
 }
@@ -320,7 +319,7 @@ const string FileAsset::GetOwnerPackage() const
     return GetStrMember(MEDIA_DATA_DB_OWNER_PACKAGE);
 }
 
-void FileAsset::SetOwnerPackage(const string &ownerPackage)
+void FileAsset::SetOwnerPackage(const string& ownerPackage)
 {
     member_[MEDIA_DATA_DB_OWNER_PACKAGE] = ownerPackage;
 }
@@ -335,7 +334,7 @@ const string FileAsset::GetPackageName() const
     return GetStrMember(MediaColumn::MEDIA_PACKAGE_NAME);
 }
 
-void FileAsset::SetPackageName(const string &packageName)
+void FileAsset::SetPackageName(const string& packageName)
 {
     member_[MediaColumn::MEDIA_PACKAGE_NAME] = packageName;
 }
@@ -355,12 +354,12 @@ void FileAsset::SetPhotoSubType(int32_t photoSubType)
     member_[PhotoColumn::PHOTO_SUBTYPE] = photoSubType;
 }
 
-const std::string &FileAsset::GetCameraShotKey() const
+const std::string& FileAsset::GetCameraShotKey() const
 {
     return GetStrMember(PhotoColumn::CAMERA_SHOT_KEY);
 }
 
-void FileAsset::SetCameraShotKey(const std::string &cameraShotKey)
+void FileAsset::SetCameraShotKey(const std::string& cameraShotKey)
 {
     member_[PhotoColumn::CAMERA_SHOT_KEY] = cameraShotKey;
 }
@@ -375,12 +374,12 @@ void FileAsset::SetHidden(bool isHidden)
     member_[MediaColumn::MEDIA_HIDDEN] = isHidden;
 }
 
-const std::string &FileAsset::GetFilePath() const
+const std::string& FileAsset::GetFilePath() const
 {
     return GetStrMember(MediaColumn::MEDIA_FILE_PATH);
 }
 
-void FileAsset::SetFilePath(const std::string &filePath)
+void FileAsset::SetFilePath(const std::string& filePath)
 {
     member_[MediaColumn::MEDIA_FILE_PATH] = filePath;
 }
@@ -395,27 +394,27 @@ void FileAsset::SetPhotoEditTime(int64_t photoEditTime)
     member_[PhotoColumn::PHOTO_EDIT_TIME] = photoEditTime;
 }
 
-unordered_map<string, variant<int32_t, int64_t, string, double>> &FileAsset::GetMemberMap()
+unordered_map<string, variant<int32_t, int64_t, string, double>>& FileAsset::GetMemberMap()
 {
     return member_;
 }
 
-variant<int32_t, int64_t, string, double> &FileAsset::GetMemberValue(const string &name)
+variant<int32_t, int64_t, string, double>& FileAsset::GetMemberValue(const string& name)
 {
     return member_[name];
 }
 
-const string &FileAsset::GetStrMember(const string &name) const
+const string& FileAsset::GetStrMember(const string& name) const
 {
     return (member_.count(name) > 0) ? get<string>(member_.at(name)) : DEFAULT_STR;
 }
 
-int32_t FileAsset::GetInt32Member(const string &name) const
+int32_t FileAsset::GetInt32Member(const string& name) const
 {
     return (member_.count(name) > 0) ? get<int32_t>(member_.at(name)) : DEFAULT_INT32;
 }
 
-int64_t FileAsset::GetInt64Member(const string &name) const
+int64_t FileAsset::GetInt64Member(const string& name) const
 {
     return (member_.count(name) > 0) ? get<int64_t>(member_.at(name)) : DEFAULT_INT64;
 }
@@ -425,12 +424,12 @@ int32_t FileAsset::GetPhotoIndex() const
     return GetInt32Member(PHOTO_INDEX);
 }
 
-void FileAsset::SetResultTypeMap(const string &colName, ResultSetDataType type)
+void FileAsset::SetResultTypeMap(const string& colName, ResultSetDataType type)
 {
     if (resultTypeMap_.count(colName) != 0) {
         return;
     }
     resultTypeMap_.insert(make_pair(colName, type));
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -93,5 +93,5 @@ private:
     size_t size_ = 0;
     size_t currentPos_ = 0;
 };
-} // OHOS::Plugin::Bridge
+} // namespace OHOS::Plugin::Bridge
 #endif

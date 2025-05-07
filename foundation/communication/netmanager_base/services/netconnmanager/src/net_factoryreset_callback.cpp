@@ -15,8 +15,8 @@
 
 #include "net_factoryreset_callback.h"
 
-#include "net_mgr_log_wrapper.h"
 #include "cpp/queue.h"
+#include "net_mgr_log_wrapper.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -38,9 +38,9 @@ int32_t NetFactoryResetCallback::RegisterNetFactoryResetCallbackAsync(const sptr
         NETMGR_LOG_E("FFRT Init Fail");
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
-    ffrt::task_handle ResetCallbackAsyncTask = factoryResetCallFfrtQueue_->submit_h([this, &callback, &ret]() {
-        ret = RegisterNetFactoryResetCallback(callback);
-    }, ffrt::task_attr().name("FfrtRegisterNetFactoryResetCallbackAsync"));
+    ffrt::task_handle ResetCallbackAsyncTask = factoryResetCallFfrtQueue_->submit_h(
+        [this, &callback, &ret]() { ret = RegisterNetFactoryResetCallback(callback); },
+        ffrt::task_attr().name("FfrtRegisterNetFactoryResetCallbackAsync"));
     factoryResetCallFfrtQueue_->wait(ResetCallbackAsyncTask);
     return ret;
 }
@@ -77,10 +77,9 @@ int32_t NetFactoryResetCallback::UnregisterNetFactoryResetCallbackAsync(const sp
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
     int32_t ret = NETMANAGER_SUCCESS;
-    ffrt::task_handle UnregisterNetFactoryResetCallbackAsync =
-        factoryResetCallFfrtQueue_->submit_h([this, &callback, &ret]() {
-            ret = UnregisterNetFactoryResetCallback(callback);
-        }, ffrt::task_attr().name("FfrtUnregisterNetFactoryResetCallbackAsync"));
+    ffrt::task_handle UnregisterNetFactoryResetCallbackAsync = factoryResetCallFfrtQueue_->submit_h(
+        [this, &callback, &ret]() { ret = UnregisterNetFactoryResetCallback(callback); },
+        ffrt::task_attr().name("FfrtUnregisterNetFactoryResetCallbackAsync"));
     factoryResetCallFfrtQueue_->wait(UnregisterNetFactoryResetCallbackAsync);
 
     return ret;
@@ -90,18 +89,17 @@ int32_t NetFactoryResetCallback::UnregisterNetFactoryResetCallback(const sptr<IN
 {
     NETMGR_LOG_I("Enter UnregisterNetFactoryResetCallback");
     auto it = std::remove_if(callbacks_.begin(), callbacks_.end(),
-        [callback](const sptr<INetFactoryResetCallback> &tempCallback) -> bool {
-            if (tempCallback == nullptr || tempCallback->AsObject() == nullptr ||
-                tempCallback->AsObject().GetRefPtr() == nullptr) {
-                return true;
-            }
-            return callback->AsObject().GetRefPtr() == tempCallback->AsObject().GetRefPtr();
-        });
+                             [callback](const sptr<INetFactoryResetCallback> &tempCallback) -> bool {
+                                 if (tempCallback == nullptr || tempCallback->AsObject() == nullptr ||
+                                     tempCallback->AsObject().GetRefPtr() == nullptr) {
+                                     return true;
+                                 }
+                                 return callback->AsObject().GetRefPtr() == tempCallback->AsObject().GetRefPtr();
+                             });
     callbacks_.erase(it, callbacks_.end());
     NETMGR_LOG_I("End UnregisterNetFactoryResetCallback");
     return NETMANAGER_SUCCESS;
 }
-
 
 int32_t NetFactoryResetCallback::NotifyNetFactoryResetAsync()
 {
@@ -111,9 +109,8 @@ int32_t NetFactoryResetCallback::NotifyNetFactoryResetAsync()
         NETMGR_LOG_E("FFRT Init Fail");
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
-    ffrt::task_handle  NotifyNetFactoryResetAsyncTask = factoryResetCallFfrtQueue_->submit_h([this, &ret]() {
-           ret = NotifyNetFactoryReset();
-    }, ffrt::task_attr().name("FfrtNotifyNetFactoryResetAsync"));
+    ffrt::task_handle NotifyNetFactoryResetAsyncTask = factoryResetCallFfrtQueue_->submit_h(
+        [this, &ret]() { ret = NotifyNetFactoryReset(); }, ffrt::task_attr().name("FfrtNotifyNetFactoryResetAsync"));
     factoryResetCallFfrtQueue_->wait(NotifyNetFactoryResetAsyncTask);
     return ret;
 }

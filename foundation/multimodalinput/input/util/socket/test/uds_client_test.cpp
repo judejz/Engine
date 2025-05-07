@@ -27,79 +27,66 @@ using namespace testing::ext;
 
 class UDSClientTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 class UDSClientUnitTest : public UDSClient {
 public:
-    void SetFd(int32_t fd)
-    {
-        fd_ = fd;
-    }
-    int32_t Socket()
-    {
-        return fd_;
-    }
+  void SetFd(int32_t fd) { fd_ = fd; }
+  int32_t Socket() { return fd_; }
 };
 
-HWTEST_F(UDSClientTest, ConnectTo_01, TestSize.Level1)
-{
-    UDSClientUnitTest udsClient;
-    int32_t retResult = udsClient.ConnectTo();
-    ASSERT_EQ(RET_ERR, retResult);
+HWTEST_F(UDSClientTest, ConnectTo_01, TestSize.Level1) {
+  UDSClientUnitTest udsClient;
+  int32_t retResult = udsClient.ConnectTo();
+  ASSERT_EQ(RET_ERR, retResult);
 }
 
-HWTEST_F(UDSClientTest, ConnectTo_02, TestSize.Level1)
-{
-    UDSClientUnitTest udsClient;
-    udsClient.SetFd(0);
-    int32_t retResult = udsClient.ConnectTo();
-    ASSERT_EQ(RET_OK, retResult);
+HWTEST_F(UDSClientTest, ConnectTo_02, TestSize.Level1) {
+  UDSClientUnitTest udsClient;
+  udsClient.SetFd(0);
+  int32_t retResult = udsClient.ConnectTo();
+  ASSERT_EQ(RET_OK, retResult);
 }
 
-HWTEST_F(UDSClientTest, SendMsg_001, TestSize.Level1)
-{
-    const char *buf = nullptr;
-    size_t size = 0;
+HWTEST_F(UDSClientTest, SendMsg_001, TestSize.Level1) {
+  const char *buf = nullptr;
+  size_t size = 0;
 
-    UDSClientUnitTest udsClientUt;
-    auto retResult = udsClientUt.SendMsg(buf, size);
-    ASSERT_FALSE(retResult);
+  UDSClientUnitTest udsClientUt;
+  auto retResult = udsClientUt.SendMsg(buf, size);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSClientTest, SendMsg_002, TestSize.Level1)
-{
-    const char *buf = "1234#";
-    size_t size = 5;
+HWTEST_F(UDSClientTest, SendMsg_002, TestSize.Level1) {
+  const char *buf = "1234#";
+  size_t size = 5;
 
-    UDSClientUnitTest udsClientUt;
-    auto retResult = udsClientUt.SendMsg(buf, size);
-    ASSERT_FALSE(retResult);
+  UDSClientUnitTest udsClientUt;
+  auto retResult = udsClientUt.SendMsg(buf, size);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSClientTest, SendMsg_type2_001, TestSize.Level1)
-{
-    NetPacket pkt(MmiMessageId::INVALID);
+HWTEST_F(UDSClientTest, SendMsg_type2_001, TestSize.Level1) {
+  NetPacket pkt(MmiMessageId::INVALID);
 
-    UDSClientUnitTest udsClientUt;
-    auto retResult = udsClientUt.SendMsg(pkt);
-    ASSERT_FALSE(retResult);
+  UDSClientUnitTest udsClientUt;
+  auto retResult = udsClientUt.SendMsg(pkt);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSClientTest, SendMsg_type2_002, TestSize.Level1)
-{
-    NetPacket pkt(static_cast<MmiMessageId>(222));
+HWTEST_F(UDSClientTest, SendMsg_type2_002, TestSize.Level1) {
+  NetPacket pkt(static_cast<MmiMessageId>(222));
 
-    UDSClientUnitTest udsClientUt;
-    auto retResult = udsClientUt.SendMsg(pkt);
-    ASSERT_FALSE(retResult);
+  UDSClientUnitTest udsClientUt;
+  auto retResult = udsClientUt.SendMsg(pkt);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSClientTest, Stop_001, TestSize.Level1)
-{
-    UDSClientUnitTest udsClientUt;
-    ASSERT_NO_FATAL_FAILURE(udsClientUt.Stop());
+HWTEST_F(UDSClientTest, Stop_001, TestSize.Level1) {
+  UDSClientUnitTest udsClientUt;
+  ASSERT_NO_FATAL_FAILURE(udsClientUt.Stop());
 }
 } // namespace MMI
 } // namespace OHOS

@@ -14,27 +14,28 @@
  */
 #ifndef MAPLE_UTIL_INCLUDE_BASE_GRAPH_NODE_H
 #define MAPLE_UTIL_INCLUDE_BASE_GRAPH_NODE_H
-#include "types_def.h"
 #include "mempool_allocator.h"
+#include "types_def.h"
 namespace maple {
 
 class BaseGraphNode {
 public:
-    virtual void GetOutNodes(std::vector<BaseGraphNode *> &outNodes) = 0;
-    virtual void GetOutNodes(std::vector<BaseGraphNode *> &outNodes) const = 0;
-    virtual void GetInNodes(std::vector<BaseGraphNode *> &outNodes) = 0;
-    virtual void GetInNodes(std::vector<BaseGraphNode *> &outNodes) const = 0;
-    virtual const std::string GetIdentity() = 0;
-    virtual uint32 GetID() const = 0;
+  virtual void GetOutNodes(std::vector<BaseGraphNode *> &outNodes) = 0;
+  virtual void GetOutNodes(std::vector<BaseGraphNode *> &outNodes) const = 0;
+  virtual void GetInNodes(std::vector<BaseGraphNode *> &outNodes) = 0;
+  virtual void GetInNodes(std::vector<BaseGraphNode *> &outNodes) const = 0;
+  virtual const std::string GetIdentity() = 0;
+  virtual uint32 GetID() const = 0;
 };
 
 // BaseGraphNode needs to be the base class of T
-template <typename T, std::enable_if_t<std::is_base_of<BaseGraphNode, T>::value, bool> = true>
-void ConvertToVectorOfBasePtr(const MapleVector<T *> &originVec, MapleVector<BaseGraphNode *> &targetVec)
-{
-    for (auto &item : originVec) {
-        targetVec.emplace_back(item);
-    }
+template <typename T, std::enable_if_t<std::is_base_of<BaseGraphNode, T>::value,
+                                       bool> = true>
+void ConvertToVectorOfBasePtr(const MapleVector<T *> &originVec,
+                              MapleVector<BaseGraphNode *> &targetVec) {
+  for (auto &item : originVec) {
+    targetVec.emplace_back(item);
+  }
 }
-}  // namespace maple
+} // namespace maple
 #endif /* MAPLE_UTIL_INCLUDE_BASE_GRAPH_NODE_H */

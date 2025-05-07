@@ -14,7 +14,9 @@
  */
 
 #include "request_utils.h"
+
 #include <chrono>
+
 #include "log.h"
 
 namespace OHOS::Plugin::Request {
@@ -33,12 +35,12 @@ std::string RequestUtils::GetVersionText(Version version)
     return "unknown_version";
 }
 
-std::string RequestUtils::GetEventType(int64_t tid, const std::string &type)
+std::string RequestUtils::GetEventType(int64_t tid, const std::string& type)
 {
     return type + ":" + std::to_string(tid);
 }
 
-bool RequestUtils::GetTaskId(const std::string &eventType, int64_t &taskId)
+bool RequestUtils::GetTaskId(const std::string& eventType, int64_t& taskId)
 {
     auto pos = eventType.find(':');
     if (pos == std::string::npos) {

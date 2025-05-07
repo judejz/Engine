@@ -16,11 +16,11 @@
 #ifndef OHOS_FILE_FS_STAT_IMPL_H
 #define OHOS_FILE_FS_STAT_IMPL_H
 
-#include "file_utils.h"
-#include "filemgmt_libhilog.h"
-#include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
 #include "fd_guard.h"
+#include "ffi_remote_data.h"
+#include "file_utils.h"
+#include "filemgmt_libhilog.h"
 #include "utils.h"
 #include "uv.h"
 
@@ -35,104 +35,66 @@ constexpr int S_PREMISSION = 00000777;
 
 class StatImpl : public OHOS::FFI::FFIData {
 public:
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+  OHOS::FFI::RuntimeType *GetRuntimeType() override { return GetClassType(); }
 
-    explicit StatImpl(uv_stat_t stat) : real_(std::move(stat)) {}
+  explicit StatImpl(uv_stat_t stat) : real_(std::move(stat)) {}
 
-    inline int64_t GetIno() const
-    {
-        return static_cast<int64_t>(real_.st_ino);
-    }
+  inline int64_t GetIno() const { return static_cast<int64_t>(real_.st_ino); }
 
-    inline int64_t GetMode() const
-    {
-        return static_cast<int64_t>(real_.st_mode & S_PREMISSION);
-    }
+  inline int64_t GetMode() const {
+    return static_cast<int64_t>(real_.st_mode & S_PREMISSION);
+  }
 
-    inline int64_t GetUid() const
-    {
-        return static_cast<int64_t>(real_.st_uid);
-    }
+  inline int64_t GetUid() const { return static_cast<int64_t>(real_.st_uid); }
 
-    inline int64_t GetGid() const
-    {
-        return static_cast<int64_t>(real_.st_gid);
-    }
+  inline int64_t GetGid() const { return static_cast<int64_t>(real_.st_gid); }
 
-    inline int64_t GetSize() const
-    {
-        return static_cast<int64_t>(real_.st_size);
-    }
+  inline int64_t GetSize() const { return static_cast<int64_t>(real_.st_size); }
 
-    inline int64_t GetAtime() const
-    {
-        return static_cast<int64_t>(real_.st_atim.tv_sec);
-    }
+  inline int64_t GetAtime() const {
+    return static_cast<int64_t>(real_.st_atim.tv_sec);
+  }
 
-    inline int64_t GetMtime() const
-    {
-        return static_cast<int64_t>(real_.st_mtim.tv_sec);
-    }
+  inline int64_t GetMtime() const {
+    return static_cast<int64_t>(real_.st_mtim.tv_sec);
+  }
 
-    inline int64_t GetCtime() const
-    {
-        return static_cast<int64_t>(real_.st_ctim.tv_sec);
-    }
+  inline int64_t GetCtime() const {
+    return static_cast<int64_t>(real_.st_ctim.tv_sec);
+  }
 
-    bool IsBlockDevice()
-    {
-        return CheckStatMode(S_IFBLK);
-    }
+  bool IsBlockDevice() { return CheckStatMode(S_IFBLK); }
 
-    bool IsCharacterDevice()
-    {
-        return CheckStatMode(S_IFCHR);
-    }
+  bool IsCharacterDevice() { return CheckStatMode(S_IFCHR); }
 
-    bool IsDirectory()
-    {
-        return CheckStatMode(S_IFDIR);
-    }
+  bool IsDirectory() { return CheckStatMode(S_IFDIR); }
 
-    bool IsFIFO()
-    {
-        return CheckStatMode(S_IFIFO);
-    }
+  bool IsFIFO() { return CheckStatMode(S_IFIFO); }
 
-    bool IsFile()
-    {
-        return CheckStatMode(S_IFREG);
-    }
+  bool IsFile() { return CheckStatMode(S_IFREG); }
 
-    bool IsSocket()
-    {
-        return CheckStatMode(S_IFSOCK);
-    }
+  bool IsSocket() { return CheckStatMode(S_IFSOCK); }
 
-    bool IsSymbolicLink()
-    {
-        return CheckStatMode(S_IFLNK);
-    }
+  bool IsSymbolicLink() { return CheckStatMode(S_IFLNK); }
 
-    bool CheckStatMode(mode_t mode)
-    {
-        bool check = (real_.st_mode & S_IFMT) == mode;
-        return check;
-    }
+  bool CheckStatMode(mode_t mode) {
+    bool check = (real_.st_mode & S_IFMT) == mode;
+    return check;
+  }
 
 private:
-    uv_stat_t real_;
+  uv_stat_t real_;
 
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
-    {
-        static OHOS::FFI::RuntimeType runtimeType = OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("StatImpl");
-        return &runtimeType;
-    }
+  friend class OHOS::FFI::RuntimeType;
+  friend class OHOS::FFI::TypeBase;
+  static OHOS::FFI::RuntimeType *GetClassType() {
+    static OHOS::FFI::RuntimeType runtimeType =
+        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("StatImpl");
+    return &runtimeType;
+  }
 };
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_STAT_IMPL_H

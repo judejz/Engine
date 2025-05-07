@@ -16,171 +16,177 @@
 #include "memberExpression.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
 #include <ir/base/classDefinition.h>
 #include <ir/expressions/identifier.h>
-#include <ir/expressions/privateIdentifier.h>
 #include <ir/expressions/literals/numberLiteral.h>
 #include <ir/expressions/literals/stringLiteral.h>
+#include <ir/expressions/privateIdentifier.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void MemberExpression::Iterate(const NodeTraverser &cb) const
-{
-    cb(object_);
-    cb(property_);
+void MemberExpression::Iterate(const NodeTraverser &cb) const {
+  cb(object_);
+  cb(property_);
 }
 
-void MemberExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "MemberExpression"},
-                 {"object", object_},
-                 {"property", property_},
-                 {"computed", computed_},
-                 {"optional", optional_}});
+void MemberExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "MemberExpression"},
+               {"object", object_},
+               {"property", property_},
+               {"computed", computed_},
+               {"optional", optional_}});
 }
 
-void MemberExpression::CompileObject(compiler::PandaGen *pg, compiler::VReg dest) const
-{
-    object_->Compile(pg);
-    pg->StoreAccumulator(this, dest);
-    pg->GetOptionalChain()->CheckNullish(optional_, dest);
+void MemberExpression::CompileObject(compiler::PandaGen *pg,
+                                     compiler::VReg dest) const {
+  object_->Compile(pg);
+  pg->StoreAccumulator(this, dest);
+  pg->GetOptionalChain()->CheckNullish(optional_, dest);
 }
 
-compiler::Operand MemberExpression::CompileKey(compiler::PandaGen *pg) const
-{
-    return pg->ToPropertyKey(property_, computed_);
+compiler::Operand MemberExpression::CompileKey(compiler::PandaGen *pg) const {
+  return pg->ToPropertyKey(property_, computed_);
 }
 
-void MemberExpression::Compile(compiler::PandaGen *pg) const
-{
-    compiler::RegScope rs(pg);
-    compiler::VReg objReg = pg->AllocReg();
-    Compile(pg, objReg);
+void MemberExpression::Compile(compiler::PandaGen *pg) const {
+  compiler::RegScope rs(pg);
+  compiler::VReg objReg = pg->AllocReg();
+  Compile(pg, objReg);
 }
 
-void MemberExpression::Compile(compiler::PandaGen *pg, compiler::VReg objReg) const
-{
-    CompileObject(pg, objReg);
-    if (AccessPrivateProperty()) {
-        auto name = property_->AsPrivateIdentifier()->Name();
-        auto result = pg->Scope()->FindPrivateName(name);
-        if (!result.result.isMethod) {
-            pg->LoadAccumulator(this, objReg);
-            pg->LoadPrivateProperty(this, result.lexLevel, result.result.slot);
-            return;
-        }
-        if (result.result.isSetter) {
-            pg->ThrowTypeError(this, "Property is not defined with Getter");
-        }
-        if (result.result.isStatic) {
-            pg->LoadLexicalVar(this, result.lexLevel, result.result.validateMethodSlot);
-            pg->Equal(this, objReg);
-            pg->ThrowTypeErrorIfFalse(this, "Object does not have private property");
-        } else {
-            pg->LoadAccumulator(this, objReg);
-            pg->LoadPrivateProperty(this, result.lexLevel, result.result.validateMethodSlot);
-        }
-        
-        if (result.result.isGetter) {
-            pg->LoadAccumulator(this, objReg);
-            pg->LoadPrivateProperty(this, result.lexLevel, result.result.slot);
-            return;
-        }
-        pg->LoadLexicalVar(this, result.lexLevel, result.result.slot);
-        return;
+void MemberExpression::Compile(compiler::PandaGen *pg,
+                               compiler::VReg objReg) const {
+  CompileObject(pg, objReg);
+  if (AccessPrivateProperty()) {
+    auto name = property_->AsPrivateIdentifier()->Name();
+    auto result = pg->Scope()->FindPrivateName(name);
+    if (!result.result.isMethod) {
+      pg->LoadAccumulator(this, objReg);
+      pg->LoadPrivateProperty(this, result.lexLevel, result.result.slot);
+      return;
     }
-    compiler::Operand prop = CompileKey(pg);
-
-    if (object_->IsSuperExpression()) {
-        pg->LoadSuperProperty(this, objReg, prop);
+    if (result.result.isSetter) {
+      pg->ThrowTypeError(this, "Property is not defined with Getter");
+    }
+    if (result.result.isStatic) {
+      pg->LoadLexicalVar(this, result.lexLevel,
+                         result.result.validateMethodSlot);
+      pg->Equal(this, objReg);
+      pg->ThrowTypeErrorIfFalse(this, "Object does not have private property");
     } else {
-        pg->LoadObjProperty(this, objReg, prop);
+      pg->LoadAccumulator(this, objReg);
+      pg->LoadPrivateProperty(this, result.lexLevel,
+                              result.result.validateMethodSlot);
     }
+
+    if (result.result.isGetter) {
+      pg->LoadAccumulator(this, objReg);
+      pg->LoadPrivateProperty(this, result.lexLevel, result.result.slot);
+      return;
+    }
+    pg->LoadLexicalVar(this, result.lexLevel, result.result.slot);
+    return;
+  }
+  compiler::Operand prop = CompileKey(pg);
+
+  if (object_->IsSuperExpression()) {
+    pg->LoadSuperProperty(this, objReg, prop);
+  } else {
+    pg->LoadObjProperty(this, objReg, prop);
+  }
 }
 
-checker::Type *MemberExpression::Check(checker::Checker *checker) const
-{
-    checker::Type *baseType = checker->CheckNonNullType(object_->Check(checker), object_->Start());
+checker::Type *MemberExpression::Check(checker::Checker *checker) const {
+  checker::Type *baseType =
+      checker->CheckNonNullType(object_->Check(checker), object_->Start());
 
-    if (computed_) {
-        checker::Type *indexType = property_->Check(checker);
-        checker::Type *indexedAccessType = checker->GetPropertyTypeForIndexType(baseType, indexType);
+  if (computed_) {
+    checker::Type *indexType = property_->Check(checker);
+    checker::Type *indexedAccessType =
+        checker->GetPropertyTypeForIndexType(baseType, indexType);
 
-        if (indexedAccessType) {
-            return indexedAccessType;
-        }
-
-        if (!indexType->HasTypeFlag(checker::TypeFlag::STRING_LIKE | checker::TypeFlag::NUMBER_LIKE)) {
-            checker->ThrowTypeError({"Type ", indexType, " cannot be used as index type"}, property_->Start());
-        }
-
-        if (indexType->IsNumberType()) {
-            checker->ThrowTypeError("No index signature with a parameter of type 'string' was found on type this type",
-                                    Start());
-        }
-
-        if (indexType->IsStringType()) {
-            checker->ThrowTypeError("No index signature with a parameter of type 'number' was found on type this type",
-                                    Start());
-        }
-
-        switch (property_->Type()) {
-            case ir::AstNodeType::IDENTIFIER: {
-                checker->ThrowTypeError(
-                    {"Property ", property_->AsIdentifier()->Name(), " does not exist on this type."},
-                    property_->Start());
-            }
-            case ir::AstNodeType::NUMBER_LITERAL: {
-                checker->ThrowTypeError(
-                    {"Property ", property_->AsNumberLiteral()->Str(), " does not exist on this type."},
-                    property_->Start());
-            }
-            case ir::AstNodeType::STRING_LITERAL: {
-                checker->ThrowTypeError(
-                    {"Property ", property_->AsStringLiteral()->Str(), " does not exist on this type."},
-                    property_->Start());
-            }
-            default: {
-                UNREACHABLE();
-            }
-        }
+    if (indexedAccessType) {
+      return indexedAccessType;
     }
 
-    binder::Variable *prop = checker->GetPropertyOfType(baseType, property_->AsIdentifier()->Name());
-
-    if (prop) {
-        checker::Type *propType = checker->GetTypeOfVariable(prop);
-        if (prop->HasFlag(binder::VariableFlags::READONLY)) {
-            propType->AddTypeFlag(checker::TypeFlag::READONLY);
-        }
-
-        return propType;
+    if (!indexType->HasTypeFlag(checker::TypeFlag::STRING_LIKE |
+                                checker::TypeFlag::NUMBER_LIKE)) {
+      checker->ThrowTypeError(
+          {"Type ", indexType, " cannot be used as index type"},
+          property_->Start());
     }
 
-    if (baseType->IsObjectType()) {
-        checker::ObjectType *objType = baseType->AsObjectType();
-
-        if (objType->StringIndexInfo()) {
-            checker::Type *indexType = objType->StringIndexInfo()->GetType();
-            if (objType->StringIndexInfo()->Readonly()) {
-                indexType->AddTypeFlag(checker::TypeFlag::READONLY);
-            }
-
-            return indexType;
-        }
+    if (indexType->IsNumberType()) {
+      checker->ThrowTypeError("No index signature with a parameter of type "
+                              "'string' was found on type this type",
+                              Start());
     }
 
-    checker->ThrowTypeError({"Property ", property_->AsIdentifier()->Name(), " does not exist on this type."},
-                            property_->Start());
-    return nullptr;
+    if (indexType->IsStringType()) {
+      checker->ThrowTypeError("No index signature with a parameter of type "
+                              "'number' was found on type this type",
+                              Start());
+    }
+
+    switch (property_->Type()) {
+    case ir::AstNodeType::IDENTIFIER: {
+      checker->ThrowTypeError({"Property ", property_->AsIdentifier()->Name(),
+                               " does not exist on this type."},
+                              property_->Start());
+    }
+    case ir::AstNodeType::NUMBER_LITERAL: {
+      checker->ThrowTypeError({"Property ", property_->AsNumberLiteral()->Str(),
+                               " does not exist on this type."},
+                              property_->Start());
+    }
+    case ir::AstNodeType::STRING_LITERAL: {
+      checker->ThrowTypeError({"Property ", property_->AsStringLiteral()->Str(),
+                               " does not exist on this type."},
+                              property_->Start());
+    }
+    default: {
+      UNREACHABLE();
+    }
+    }
+  }
+
+  binder::Variable *prop =
+      checker->GetPropertyOfType(baseType, property_->AsIdentifier()->Name());
+
+  if (prop) {
+    checker::Type *propType = checker->GetTypeOfVariable(prop);
+    if (prop->HasFlag(binder::VariableFlags::READONLY)) {
+      propType->AddTypeFlag(checker::TypeFlag::READONLY);
+    }
+
+    return propType;
+  }
+
+  if (baseType->IsObjectType()) {
+    checker::ObjectType *objType = baseType->AsObjectType();
+
+    if (objType->StringIndexInfo()) {
+      checker::Type *indexType = objType->StringIndexInfo()->GetType();
+      if (objType->StringIndexInfo()->Readonly()) {
+        indexType->AddTypeFlag(checker::TypeFlag::READONLY);
+      }
+
+      return indexType;
+    }
+  }
+
+  checker->ThrowTypeError({"Property ", property_->AsIdentifier()->Name(),
+                           " does not exist on this type."},
+                          property_->Start());
+  return nullptr;
 }
 
-void MemberExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    object_ = std::get<ir::AstNode *>(cb(object_))->AsExpression();
-    property_ = std::get<ir::AstNode *>(cb(property_))->AsExpression();
+void MemberExpression::UpdateSelf(const NodeUpdater &cb,
+                                  [[maybe_unused]] binder::Binder *binder) {
+  object_ = std::get<ir::AstNode *>(cb(object_))->AsExpression();
+  property_ = std::get<ir::AstNode *>(cb(property_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

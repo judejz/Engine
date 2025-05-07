@@ -16,28 +16,28 @@
 #ifndef SKIACANVAS_H
 #define SKIACANVAS_H
 
-#include "draw/canvas.h"
+#include "common/rs_macros.h"
+#include "include/core/HMSymbol.h"
 #include "include/core/SkBitmap.h"
 #include "include/core/SkCanvas.h"
-#include "include/core/HMSymbol.h"
 #include "include/core/SkImage.h"
 #include "include/core/SkMatrix.h"
 #include "include/core/SkPaint.h"
 #include "include/core/SkPicture.h"
 #include "include/core/SkPoint3.h"
-#include "include/core/SkRegion.h"
 #include "include/core/SkRRect.h"
+#include "include/core/SkRegion.h"
 #include "include/utils/SkShadowUtils.h"
 #include "skia_bitmap.h"
+#include "skia_canvas_op.h"
 #include "skia_image.h"
 #include "skia_matrix.h"
 #include "skia_paint.h"
 #include "skia_picture.h"
 #include "skia_region.h"
 #include "skia_vertices.h"
-#include "skia_canvas_op.h"
 
-#include "common/rs_macros.h"
+#include "draw/canvas.h"
 #include "impl_interface/core_canvas_impl.h"
 
 namespace OHOS {
@@ -69,8 +69,7 @@ public:
     int32_t GetWidth() const override;
     int32_t GetHeight() const override;
     ImageInfo GetImageInfo() override;
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-        int srcX, int srcY) override;
+    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int srcX, int srcY) override;
     bool ReadPixels(const Bitmap& dstBitmap, int srcX, int srcY) override;
 
     // shapes
@@ -92,14 +91,14 @@ public:
     void DrawShadowStyle(const Path& path, const Point3& planeParams, const Point3& devLightPos, scalar lightRadius,
         Color ambientColor, Color spotColor, ShadowFlags flag, bool isLimitElevation) override;
     void DrawRegion(const Region& region, const Paint& paint) override;
-    void DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-        const Point texCoords[4], BlendMode mode, const Paint& paint) override;
+    void DrawPatch(const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode,
+        const Paint& paint) override;
     void DrawVertices(const Vertices& vertices, BlendMode mode, const Paint& paint) override;
 
-    void DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-        FilterMode filter, const Brush* brush = nullptr) override;
-    void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-        FilterMode filter, const Paint& paint) override;
+    void DrawImageNine(const Image* image, const RectI& center, const Rect& dst, FilterMode filter,
+        const Brush* brush = nullptr) override;
+    void DrawImageLattice(
+        const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filter, const Paint& paint) override;
 
     // color
     void DrawColor(ColorQuad color, BlendMode mode) override;
@@ -115,8 +114,8 @@ public:
         const Paint& paint) override;
     void DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
         SrcRectConstraint constraint, const Paint& paint) override;
-    void DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling,
-        const Paint& paint) override;
+    void DrawImageRect(
+        const Image& image, const Rect& dst, const SamplingOptions& sampling, const Paint& paint) override;
     void DrawPicture(const Picture& picture) override;
 
     void DrawSVGDOM(const sk_sp<SkSVGDOM>& svgDom) override;

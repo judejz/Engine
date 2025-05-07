@@ -16,8 +16,8 @@
 #ifndef COMBINE_STATUS_H
 #define COMBINE_STATUS_H
 
-#include <set>
 #include <cstdint>
+#include <set>
 
 namespace DistributedDB {
 /*
@@ -26,29 +26,31 @@ namespace DistributedDB {
  */
 class CombineStatus {
 public:
-    void UpdateProgressId(uint64_t inProgressId);
-    uint64_t GetProgressId() const;
-    bool CheckProgress();
+  void UpdateProgressId(uint64_t inProgressId);
+  uint64_t GetProgressId() const;
+  bool CheckProgress();
 
-    void SetFragmentLen(uint32_t inFragLen);
-    void SetLastFragmentLen(uint32_t inLastFragLen);
-    uint32_t GetThisFragmentLength(uint16_t inFragNo) const;
-    uint32_t GetThisFragmentOffset(uint16_t inFragNo) const;
+  void SetFragmentLen(uint32_t inFragLen);
+  void SetLastFragmentLen(uint32_t inLastFragLen);
+  uint32_t GetThisFragmentLength(uint16_t inFragNo) const;
+  uint32_t GetThisFragmentOffset(uint16_t inFragNo) const;
 
-    void SetFragmentCount(uint16_t inFragCount);
-    bool IsFragNoAlreadyExist(uint16_t inFragNo) const;
-    void CheckInFragmentNo(uint16_t inFragNo);
-    bool IsCombineDone() const;
+  void SetFragmentCount(uint16_t inFragCount);
+  bool IsFragNoAlreadyExist(uint16_t inFragNo) const;
+  void CheckInFragmentNo(uint16_t inFragNo);
+  bool IsCombineDone() const;
 
 private:
-    uint64_t progressId_ = 0;
-    bool hasProgressFlag_ = true;
+  uint64_t progressId_ = 0;
+  bool hasProgressFlag_ = true;
 
-    uint32_t fragmentLen_ = 0; // Indicate the length of fragment that is split from a frame except the last one
-    uint32_t lastFragmentLen_ = 0; // Indicate the length of the last fragment that is split from a frame
+  uint32_t fragmentLen_ = 0; // Indicate the length of fragment that is split
+                             // from a frame except the last one
+  uint32_t lastFragmentLen_ =
+      0; // Indicate the length of the last fragment that is split from a frame
 
-    uint16_t fragmentCount_ = 0;
-    std::set<uint16_t> combinedFragmentNo_;
+  uint16_t fragmentCount_ = 0;
+  std::set<uint16_t> combinedFragmentNo_;
 };
 } // namespace DistributedDB
 

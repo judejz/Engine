@@ -22,52 +22,53 @@ namespace OHOS {
 namespace ImagePlugin {
 // defined in ISO/IEC 14496-15
 struct HvccConfig {
-    uint8_t version;
-    uint8_t generalProfileSpace;
-    uint8_t generalTierFlag;
-    uint8_t generalProfileIdc;
-    uint32_t generalProfileCompatibilityFlags;
-    uint64_t generalConstraintIndicatorFlags;
-    uint8_t generalLevelIdc;
-    uint16_t minSpatialSegmentationIdc;
-    uint8_t parallelismType;
-    uint8_t chromaFormat;
-    uint8_t bitDepthLuma;
-    uint8_t bitDepthChroma;
-    uint16_t avgFrameRate;
-    uint8_t constFrameRate;
-    uint8_t numTemporalLayers;
-    uint8_t temporalIdNested;
+  uint8_t version;
+  uint8_t generalProfileSpace;
+  uint8_t generalTierFlag;
+  uint8_t generalProfileIdc;
+  uint32_t generalProfileCompatibilityFlags;
+  uint64_t generalConstraintIndicatorFlags;
+  uint8_t generalLevelIdc;
+  uint16_t minSpatialSegmentationIdc;
+  uint8_t parallelismType;
+  uint8_t chromaFormat;
+  uint8_t bitDepthLuma;
+  uint8_t bitDepthChroma;
+  uint16_t avgFrameRate;
+  uint8_t constFrameRate;
+  uint8_t numTemporalLayers;
+  uint8_t temporalIdNested;
 };
 
 struct HvccNalArray {
-    uint8_t arrayCompleteness;
-    uint8_t nalUnitType;
-    std::vector<std::vector<uint8_t>> nalUnits;
+  uint8_t arrayCompleteness;
+  uint8_t nalUnitType;
+  std::vector<std::vector<uint8_t>> nalUnits;
 };
 
 class HeifHvccBox : public HeifBox {
 public:
-    HeifHvccBox() : HeifBox(BOX_TYPE_HVCC) {}
+  HeifHvccBox() : HeifBox(BOX_TYPE_HVCC) {}
 
-    bool GetHeaders(std::vector<uint8_t>* outData) const;
+  bool GetHeaders(std::vector<uint8_t> *outData) const;
 
-    void SetConfig(const HvccConfig& config) { config_ = config; }
+  void SetConfig(const HvccConfig &config) { config_ = config; }
 
-    const HvccConfig& GetConfig() const { return config_; }
+  const HvccConfig &GetConfig() const { return config_; }
 
-    void AppendNalData(const std::vector<uint8_t>& nalData);
+  void AppendNalData(const std::vector<uint8_t> &nalData);
 
-    heif_error Write(HeifStreamWriter& writer) const override;
+  heif_error Write(HeifStreamWriter &writer) const override;
 
 protected:
-    heif_error ParseContent(HeifStreamReader& reader) override;
-    heif_error ParseNalUnitArray(HeifStreamReader& reader, std::vector<std::vector<uint8_t>>& nalUnits);
+  heif_error ParseContent(HeifStreamReader &reader) override;
+  heif_error ParseNalUnitArray(HeifStreamReader &reader,
+                               std::vector<std::vector<uint8_t>> &nalUnits);
 
 private:
-    HvccConfig config_{};
-    uint8_t nalUnitLengthSize_ = 4;
-    std::vector<HvccNalArray> nalArrays_;
+  HvccConfig config_{};
+  uint8_t nalUnitLengthSize_ = 4;
+  std::vector<HvccNalArray> nalArrays_;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

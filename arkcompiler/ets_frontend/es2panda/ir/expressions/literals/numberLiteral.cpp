@@ -15,50 +15,48 @@
 
 #include "numberLiteral.h"
 
-#include <util/helpers.h>
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
+#include <util/helpers.h>
 
 namespace panda::es2panda::ir {
 
 void NumberLiteral::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void NumberLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "NumberLiteral"}, {"value", number_}});
+void NumberLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "NumberLiteral"}, {"value", number_}});
 }
 
-bool NumberLiteral::IsInteger() const
-{
-    return util::Helpers::IsInteger<int32_t>(number_);
+bool NumberLiteral::IsInteger() const {
+  return util::Helpers::IsInteger<int32_t>(number_);
 }
 
-void NumberLiteral::Compile(compiler::PandaGen *pg) const
-{
-    if (std::isnan(number_)) {
-        pg->LoadConst(this, compiler::Constant::JS_NAN);
-    } else if (!std::isfinite(number_)) {
-        pg->LoadConst(this, compiler::Constant::JS_INFINITY);
-    } else if (util::Helpers::IsInteger<int32_t>(number_)) {
-        pg->LoadAccumulatorInt(this, static_cast<int32_t>(number_));
-    } else {
-        pg->LoadAccumulatorFloat(this, number_);
-    }
+void NumberLiteral::Compile(compiler::PandaGen *pg) const {
+  if (std::isnan(number_)) {
+    pg->LoadConst(this, compiler::Constant::JS_NAN);
+  } else if (!std::isfinite(number_)) {
+    pg->LoadConst(this, compiler::Constant::JS_INFINITY);
+  } else if (util::Helpers::IsInteger<int32_t>(number_)) {
+    pg->LoadAccumulatorInt(this, static_cast<int32_t>(number_));
+  } else {
+    pg->LoadAccumulatorFloat(this, number_);
+  }
 }
 
-checker::Type *NumberLiteral::Check(checker::Checker *checker) const
-{
-    auto search = checker->NumberLiteralMap().find(number_);
-    if (search != checker->NumberLiteralMap().end()) {
-        return search->second;
-    }
+checker::Type *NumberLiteral::Check(checker::Checker *checker) const {
+  auto search = checker->NumberLiteralMap().find(number_);
+  if (search != checker->NumberLiteralMap().end()) {
+    return search->second;
+  }
 
-    auto *newNumLiteralType = checker->Allocator()->New<checker::NumberLiteralType>(number_);
-    checker->NumberLiteralMap().insert({number_, newNumLiteralType});
-    return newNumLiteralType;
+  auto *newNumLiteralType =
+      checker->Allocator()->New<checker::NumberLiteralType>(number_);
+  checker->NumberLiteralMap().insert({number_, newNumLiteralType});
+  return newNumLiteralType;
 }
 
-void NumberLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void NumberLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                               [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

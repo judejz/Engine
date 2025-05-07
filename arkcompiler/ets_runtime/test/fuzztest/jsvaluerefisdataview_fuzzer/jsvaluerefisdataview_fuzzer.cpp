@@ -13,34 +13,34 @@
  * limitations under the License.
  */
 
+#include "jsvaluerefisdataview_fuzzer.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsvaluerefisdataview_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void JSValueRefIsDataViewFuzzerTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, (int32_t)size);
-    Local<DataViewRef> dataView = DataViewRef::New(vm, arrayBuffer, 0, (int32_t)size - 1);
-    dataView->IsDataView(vm);
-    JSNApi::DestroyJSVM(vm);
+void JSValueRefIsDataViewFuzzerTest([[maybe_unused]] const uint8_t *data,
+                                    size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, (int32_t)size);
+  Local<DataViewRef> dataView =
+      DataViewRef::New(vm, arrayBuffer, 0, (int32_t)size - 1);
+  dataView->IsDataView(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSValueRefIsDataViewFuzzerTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSValueRefIsDataViewFuzzerTest(data, size);
+  return 0;
 }

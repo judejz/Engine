@@ -33,22 +33,31 @@ namespace UDMF {
  */
 class UdmfService {
 public:
-    DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.UDMF.UdmfService");
-    UdmfService() = default;
-    virtual ~UdmfService() = default;
+  DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.UDMF.UdmfService");
+  UdmfService() = default;
+  virtual ~UdmfService() = default;
 
-    virtual int32_t SetData(CustomOption &option, UnifiedData &unifiedData, std::string &key) = 0;
-    virtual int32_t GetData(const QueryOption &query, UnifiedData &unifiedData) = 0;
-    virtual int32_t GetBatchData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet) = 0;
-    virtual int32_t UpdateData(const QueryOption &query, UnifiedData &unifiedData) = 0;
-    virtual int32_t DeleteData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet) = 0;
-    virtual int32_t GetSummary(const QueryOption &query, Summary &summary) = 0;
-    virtual int32_t AddPrivilege(const QueryOption &query, Privilege &privilege) = 0;
-    virtual int32_t Sync(const QueryOption &query, const std::vector<std::string> &devices) = 0;
-    virtual int32_t IsRemoteData(const QueryOption &query, bool &result) = 0;
-    virtual int32_t SetAppShareOption(const std::string &intention, int32_t shareOption) = 0;
-    virtual int32_t GetAppShareOption(const std::string &intention, int32_t &shareOption) = 0;
-    virtual int32_t RemoveAppShareOption(const std::string &intention) = 0;
+  virtual int32_t SetData(CustomOption &option, UnifiedData &unifiedData,
+                          std::string &key) = 0;
+  virtual int32_t GetData(const QueryOption &query,
+                          UnifiedData &unifiedData) = 0;
+  virtual int32_t GetBatchData(const QueryOption &query,
+                               std::vector<UnifiedData> &unifiedDataSet) = 0;
+  virtual int32_t UpdateData(const QueryOption &query,
+                             UnifiedData &unifiedData) = 0;
+  virtual int32_t DeleteData(const QueryOption &query,
+                             std::vector<UnifiedData> &unifiedDataSet) = 0;
+  virtual int32_t GetSummary(const QueryOption &query, Summary &summary) = 0;
+  virtual int32_t AddPrivilege(const QueryOption &query,
+                               Privilege &privilege) = 0;
+  virtual int32_t Sync(const QueryOption &query,
+                       const std::vector<std::string> &devices) = 0;
+  virtual int32_t IsRemoteData(const QueryOption &query, bool &result) = 0;
+  virtual int32_t SetAppShareOption(const std::string &intention,
+                                    int32_t shareOption) = 0;
+  virtual int32_t GetAppShareOption(const std::string &intention,
+                                    int32_t &shareOption) = 0;
+  virtual int32_t RemoveAppShareOption(const std::string &intention) = 0;
 };
 } // namespace UDMF
 } // namespace OHOS

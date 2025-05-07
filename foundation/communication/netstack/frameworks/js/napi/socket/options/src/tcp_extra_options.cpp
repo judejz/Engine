@@ -18,95 +18,46 @@
 namespace OHOS::NetStack::Socket {
 TCPExtraOptions::SocketLinger::SocketLinger() : on_(false), linger_(0) {}
 
-void TCPExtraOptions::SocketLinger::SetOn(bool on)
-{
-    on_ = on;
+void TCPExtraOptions::SocketLinger::SetOn(bool on) { on_ = on; }
+
+void TCPExtraOptions::SocketLinger::SetLinger(uint32_t linger) {
+  linger_ = linger;
 }
 
-void TCPExtraOptions::SocketLinger::SetLinger(uint32_t linger)
-{
-    linger_ = linger;
+bool TCPExtraOptions::SocketLinger::IsOn() const { return on_; }
+
+uint32_t TCPExtraOptions::SocketLinger::GetLinger() const { return linger_; }
+
+TCPExtraOptions::TCPExtraOptions()
+    : keepAlive_(false), OOBInline_(false), TCPNoDelay_(false) {}
+
+void TCPExtraOptions::SetKeepAlive(bool keepAlive) { keepAlive_ = keepAlive; }
+
+void TCPExtraOptions::SetOOBInline(bool OOBInline) { OOBInline_ = OOBInline; }
+
+void TCPExtraOptions::SetTCPNoDelay(bool TCPNoDelay) {
+  TCPNoDelay_ = TCPNoDelay;
 }
 
-bool TCPExtraOptions::SocketLinger::IsOn() const
-{
-    return on_;
-}
+bool TCPExtraOptions::IsKeepAlive() const { return keepAlive_; }
 
-uint32_t TCPExtraOptions::SocketLinger::GetLinger() const
-{
-    return linger_;
-}
+bool TCPExtraOptions::IsOOBInline() const { return OOBInline_; }
 
-TCPExtraOptions::TCPExtraOptions() : keepAlive_(false), OOBInline_(false), TCPNoDelay_(false) {}
+bool TCPExtraOptions::IsTCPNoDelay() const { return TCPNoDelay_; }
 
-void TCPExtraOptions::SetKeepAlive(bool keepAlive)
-{
-    keepAlive_ = keepAlive;
-}
+bool TCPExtraOptions::AlreadySetKeepAlive() const { return keepAliveFlag_; }
 
-void TCPExtraOptions::SetOOBInline(bool OOBInline)
-{
-    OOBInline_ = OOBInline;
-}
+void TCPExtraOptions::SetKeepAliveFlag(bool flag) { keepAliveFlag_ = flag; }
 
-void TCPExtraOptions::SetTCPNoDelay(bool TCPNoDelay)
-{
-    TCPNoDelay_ = TCPNoDelay;
-}
+bool TCPExtraOptions::AlreadySetOobInline() const { return oobInlineFlag_; }
 
-bool TCPExtraOptions::IsKeepAlive() const
-{
-    return keepAlive_;
-}
+void TCPExtraOptions::SetOobInlineFlag(bool flag) { oobInlineFlag_ = flag; }
 
-bool TCPExtraOptions::IsOOBInline() const
-{
-    return OOBInline_;
-}
+bool TCPExtraOptions::AlreadySetTcpNoDelay() const { return tcpNoDelayFlag_; }
 
-bool TCPExtraOptions::IsTCPNoDelay() const
-{
-    return TCPNoDelay_;
-}
+void TCPExtraOptions::SetTcpNoDelayFlag(bool flag) { tcpNoDelayFlag_ = flag; }
 
-bool TCPExtraOptions::AlreadySetKeepAlive() const
-{
-    return keepAliveFlag_;
-}
+bool TCPExtraOptions::AlreadySetLinger() const { return lingerFlag_; }
 
-void TCPExtraOptions::SetKeepAliveFlag(bool flag)
-{
-    keepAliveFlag_ = flag;
-}
-
-bool TCPExtraOptions::AlreadySetOobInline() const
-{
-    return oobInlineFlag_;
-}
-
-void TCPExtraOptions::SetOobInlineFlag(bool flag)
-{
-    oobInlineFlag_ = flag;
-}
-
-bool TCPExtraOptions::AlreadySetTcpNoDelay() const
-{
-    return tcpNoDelayFlag_;
-}
-
-void TCPExtraOptions::SetTcpNoDelayFlag(bool flag)
-{
-    tcpNoDelayFlag_ = flag;
-}
-
-bool TCPExtraOptions::AlreadySetLinger() const
-{
-    return lingerFlag_;
-}
-
-void TCPExtraOptions::SetLingerFlag(bool flag)
-{
-    lingerFlag_ = flag;
-}
+void TCPExtraOptions::SetLingerFlag(bool flag) { lingerFlag_ = flag; }
 } // namespace OHOS::NetStack::Socket

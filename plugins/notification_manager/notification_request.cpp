@@ -15,10 +15,11 @@
 
 #include "notification_request.h"
 
-#include "ans_inner_errors.h"
-#include "log.h"
-#include "errors.h"
 #include <memory>
+
+#include "ans_inner_errors.h"
+#include "errors.h"
+#include "log.h"
 
 namespace OHOS {
 namespace Notification {
@@ -28,13 +29,13 @@ NotificationRequest::NotificationRequest(int32_t notificationId) : notificationI
     deliveryTime_ = GetNowSysTime();
 }
 
-NotificationRequest::NotificationRequest(const NotificationRequest &other)
+NotificationRequest::NotificationRequest(const NotificationRequest& other)
 {
     CopyBase(other);
     CopyOther(other);
 }
 
-NotificationRequest &NotificationRequest::operator=(const NotificationRequest &other)
+NotificationRequest& NotificationRequest::operator=(const NotificationRequest& other)
 {
     CopyBase(other);
     CopyOther(other);
@@ -42,8 +43,7 @@ NotificationRequest &NotificationRequest::operator=(const NotificationRequest &o
     return *this;
 }
 
-NotificationRequest::~NotificationRequest()
-{}
+NotificationRequest::~NotificationRequest() {}
 
 bool NotificationRequest::IsInProgress() const
 {
@@ -115,7 +115,7 @@ int64_t NotificationRequest::GetAutoDeletedTime() const
     return autoDeletedTime_;
 }
 
-void NotificationRequest::SetContent(const std::shared_ptr<NotificationContent> &content)
+void NotificationRequest::SetContent(const std::shared_ptr<NotificationContent>& content)
 {
     notificationContent_ = content;
 
@@ -167,7 +167,7 @@ void NotificationRequest::SetTapDismissed(bool isDismissed)
     tapDismissed_ = isDismissed;
 }
 
-void NotificationRequest::SetGroupName(const std::string &groupName)
+void NotificationRequest::SetGroupName(const std::string& groupName)
 {
     groupName_ = groupName;
 }
@@ -177,24 +177,24 @@ std::string NotificationRequest::GetGroupName() const
     return groupName_;
 }
 
-bool NotificationRequest::ToJson(nlohmann::json &jsonObject) const
+bool NotificationRequest::ToJson(nlohmann::json& jsonObject) const
 {
-    jsonObject["version"]         = 1;
+    jsonObject["version"] = 1;
 
-    jsonObject["id"]              = GetNotificationId();
-    jsonObject["deliveryTime"]    = GetDeliveryTime();
+    jsonObject["id"] = GetNotificationId();
+    jsonObject["deliveryTime"] = GetDeliveryTime();
     jsonObject["autoDeletedTime"] = GetAutoDeletedTime();
     jsonObject["notificationContentType"] = static_cast<int32_t>(GetNotificationType());
 
     jsonObject["showDeliveryTime"] = IsShowDeliveryTime();
-    jsonObject["groupName"]        = GetGroupName();
-    jsonObject["tapDismissed"]     = IsTapDismissed();
-    jsonObject["isOngoing"]        = IsInProgress();
-    jsonObject["isAlertOnce"]      = IsAlertOneTime();
-    jsonObject["isStopwatch"]      = IsShowStopwatch();
-    jsonObject["isCountdown"]      = IsCountdownTimer();
-    jsonObject["badgeNumber"]      = GetBadgeNumber();
-    
+    jsonObject["groupName"] = GetGroupName();
+    jsonObject["tapDismissed"] = IsTapDismissed();
+    jsonObject["isOngoing"] = IsInProgress();
+    jsonObject["isAlertOnce"] = IsAlertOneTime();
+    jsonObject["isStopwatch"] = IsShowStopwatch();
+    jsonObject["isCountdown"] = IsCountdownTimer();
+    jsonObject["badgeNumber"] = GetBadgeNumber();
+
     if (!ConvertObjectsToJson(jsonObject)) {
         LOGE("Cannot convert objects to JSON");
         return false;
@@ -203,7 +203,7 @@ bool NotificationRequest::ToJson(nlohmann::json &jsonObject) const
     return true;
 }
 
-bool NotificationRequest::ConvertObjectsToJson(nlohmann::json &jsonObject) const
+bool NotificationRequest::ConvertObjectsToJson(nlohmann::json& jsonObject) const
 {
     nlohmann::json contentObj;
     if (GetContent()) {
@@ -216,7 +216,6 @@ bool NotificationRequest::ConvertObjectsToJson(nlohmann::json &jsonObject) const
     return true;
 }
 
-
 int64_t NotificationRequest::GetNowSysTime()
 {
     std::chrono::time_point<std::chrono::system_clock> nowSys = std::chrono::system_clock::now();
@@ -226,7 +225,7 @@ int64_t NotificationRequest::GetNowSysTime()
     return duration;
 }
 
-void NotificationRequest::CopyBase(const NotificationRequest &other)
+void NotificationRequest::CopyBase(const NotificationRequest& other)
 {
     this->notificationId_ = other.notificationId_;
     this->badgeNumber_ = other.badgeNumber_;
@@ -236,7 +235,7 @@ void NotificationRequest::CopyBase(const NotificationRequest &other)
     this->notificationContentType_ = other.notificationContentType_;
 }
 
-void NotificationRequest::CopyOther(const NotificationRequest &other)
+void NotificationRequest::CopyOther(const NotificationRequest& other)
 {
     this->showDeliveryTime_ = other.showDeliveryTime_;
     this->tapDismissed_ = other.tapDismissed_;
@@ -246,5 +245,5 @@ void NotificationRequest::CopyOther(const NotificationRequest &other)
     this->inProgress_ = other.inProgress_;
     this->notificationContent_ = other.notificationContent_;
 }
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS

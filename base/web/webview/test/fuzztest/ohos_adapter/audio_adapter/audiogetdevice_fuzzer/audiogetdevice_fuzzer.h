@@ -18,4 +18,3 @@
 
 #define FUZZ_PROJECT_NAME "audiogetdevice_fuzzer"
 #endif /* TEST_FUZZTEST_AUDIO_GET_DEVICE_FUZZER_H */
-

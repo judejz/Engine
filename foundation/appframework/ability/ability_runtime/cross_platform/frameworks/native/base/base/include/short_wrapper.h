@@ -22,25 +22,23 @@ namespace OHOS {
 namespace AAFwk {
 class Short final : public Object, public IShort {
 public:
-    inline Short(short value) : value_(value)
-    {}
+    inline Short(short value) : value_(value) {}
 
-    inline ~Short()
-    {}
+    inline ~Short() {}
 
     IINTERFACE_DECL();
 
-    ErrCode GetValue(short &value) override; /* [out] */
+    ErrCode GetValue(short& value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+    bool Equals(IObject& other) override; /* [in] */
 
     std::string ToString() override;
 
     static sptr<IShort> Box(short value); /* [in] */
 
-    static short Unbox(IShort *object); /* [in] */
+    static short Unbox(IShort* object); /* [in] */
 
-    static sptr<IShort> Parse(const std::string &str); /* [in] */
+    static sptr<IShort> Parse(const std::string& str); /* [in] */
 
 public:
     static constexpr char SIGNATURE = 'S';
@@ -48,6 +46,6 @@ public:
 private:
     short value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_SHORT_WRAPPER_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_SHORT_WRAPPER_H

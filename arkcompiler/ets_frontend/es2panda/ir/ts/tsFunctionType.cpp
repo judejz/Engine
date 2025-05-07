@@ -17,68 +17,65 @@
 
 #include <binder/binder.h>
 #include <binder/scope.h>
-#include <typescript/checker.h>
-#include <typescript/types/signature.h>
 #include <ir/astDump.h>
 #include <ir/ts/tsTypeParameter.h>
 #include <ir/ts/tsTypeParameterDeclaration.h>
+#include <typescript/checker.h>
+#include <typescript/types/signature.h>
 
 namespace panda::es2panda::ir {
 
-void TSFunctionType::Iterate(const NodeTraverser &cb) const
-{
-    if (typeParams_) {
-        cb(typeParams_);
-    }
+void TSFunctionType::Iterate(const NodeTraverser &cb) const {
+  if (typeParams_) {
+    cb(typeParams_);
+  }
 
-    for (auto *it : params_) {
-        cb(it);
-    }
+  for (auto *it : params_) {
+    cb(it);
+  }
 
-    cb(returnType_);
+  cb(returnType_);
 }
 
-void TSFunctionType::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSFunctionType"},
-                 {"params", params_},
-                 {"typeParameters", AstDumper::Optional(typeParams_)},
-                 {"returnType", returnType_}});
+void TSFunctionType::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSFunctionType"},
+               {"params", params_},
+               {"typeParameters", AstDumper::Optional(typeParams_)},
+               {"returnType", returnType_}});
 }
 
 void TSFunctionType::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSFunctionType::Check(checker::Checker *checker) const
-{
-    checker::ScopeContext scopeCtx(checker, scope_);
+checker::Type *TSFunctionType::Check(checker::Checker *checker) const {
+  checker::ScopeContext scopeCtx(checker, scope_);
 
-    auto *signatureInfo = checker->Allocator()->New<checker::SignatureInfo>(checker->Allocator());
-    checker->CheckFunctionParameterDeclarations(params_, signatureInfo);
-    returnType_->Check(checker);
-    auto *callSignature =
-        checker->Allocator()->New<checker::Signature>(signatureInfo, returnType_->AsTypeNode()->GetType(checker));
+  auto *signatureInfo =
+      checker->Allocator()->New<checker::SignatureInfo>(checker->Allocator());
+  checker->CheckFunctionParameterDeclarations(params_, signatureInfo);
+  returnType_->Check(checker);
+  auto *callSignature = checker->Allocator()->New<checker::Signature>(
+      signatureInfo, returnType_->AsTypeNode()->GetType(checker));
 
-    return checker->CreateFunctionTypeWithSignature(callSignature);
+  return checker->CreateFunctionTypeWithSignature(callSignature);
 }
 
-checker::Type *TSFunctionType::GetType(checker::Checker *checker) const
-{
-    return checker->CheckTypeCached(this);
+checker::Type *TSFunctionType::GetType(checker::Checker *checker) const {
+  return checker->CheckTypeCached(this);
 }
 
-void TSFunctionType::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder)
-{
-    auto scopeCtx = binder::LexicalScope<binder::Scope>::Enter(binder, scope_);
+void TSFunctionType::UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) {
+  auto scopeCtx = binder::LexicalScope<binder::Scope>::Enter(binder, scope_);
 
-    if (typeParams_) {
-        typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))->AsTSTypeParameterDeclaration();
-    }
+  if (typeParams_) {
+    typeParams_ = std::get<ir::AstNode *>(cb(typeParams_))
+                      ->AsTSTypeParameterDeclaration();
+  }
 
-    for (auto iter = params_.begin(); iter != params_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+  for (auto iter = params_.begin(); iter != params_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 
-    returnType_ = std::get<ir::AstNode *>(cb(returnType_))->AsExpression();
+  returnType_ = std::get<ir::AstNode *>(cb(returnType_))->AsExpression();
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -58,6 +58,7 @@
 #include "ecmascript/builtins/builtins_weak_set.h"
 #include "ecmascript/compiler/aot_file/aot_file_manager.h"
 #include "ecmascript/containers/containers_arraylist.h"
+#include "ecmascript/containers/containers_bitvector.h"
 #include "ecmascript/containers/containers_deque.h"
 #include "ecmascript/containers/containers_hashmap.h"
 #include "ecmascript/containers/containers_hashset.h"
@@ -72,10 +73,10 @@
 #include "ecmascript/containers/containers_treemap.h"
 #include "ecmascript/containers/containers_treeset.h"
 #include "ecmascript/containers/containers_vector.h"
-#include "ecmascript/containers/containers_bitvector.h"
 #include "ecmascript/ecma_string_table.h"
 #include "ecmascript/global_env.h"
 #include "ecmascript/js_api/js_api_arraylist_iterator.h"
+#include "ecmascript/js_api/js_api_bitvector_iterator.h"
 #include "ecmascript/js_api/js_api_deque_iterator.h"
 #include "ecmascript/js_api/js_api_hashmap_iterator.h"
 #include "ecmascript/js_api/js_api_hashset_iterator.h"
@@ -89,7 +90,6 @@
 #include "ecmascript/js_api/js_api_tree_map_iterator.h"
 #include "ecmascript/js_api/js_api_tree_set_iterator.h"
 #include "ecmascript/js_api/js_api_vector_iterator.h"
-#include "ecmascript/js_api/js_api_bitvector_iterator.h"
 #include "ecmascript/js_array_iterator.h"
 #include "ecmascript/js_for_in_iterator.h"
 #include "ecmascript/js_hclass.h"
@@ -119,9 +119,9 @@
 #include "ecmascript/builtins/builtins_number_format.h"
 #include "ecmascript/builtins/builtins_plural_rules.h"
 #include "ecmascript/builtins/builtins_relative_time_format.h"
+#include "ecmascript/builtins/builtins_segment_iterator.h"
 #include "ecmascript/builtins/builtins_segmenter.h"
 #include "ecmascript/builtins/builtins_segments.h"
-#include "ecmascript/builtins/builtins_segment_iterator.h"
 #endif
 
 namespace panda::ecmascript {
@@ -212,7 +212,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(StringIterator::Next),
     reinterpret_cast<uintptr_t>(Function::FunctionPrototypeInvokeSelf),
     reinterpret_cast<uintptr_t>(Function::FunctionConstructor),
-    reinterpret_cast<uintptr_t>(JSFunction::AccessCallerArgumentsThrowTypeError),
+    reinterpret_cast<uintptr_t>(
+        JSFunction::AccessCallerArgumentsThrowTypeError),
     reinterpret_cast<uintptr_t>(Function::FunctionPrototypeApply),
     reinterpret_cast<uintptr_t>(Function::FunctionPrototypeBind),
     reinterpret_cast<uintptr_t>(Function::FunctionPrototypeCall),
@@ -390,7 +391,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(BuiltinsWeakSet::Has),
     reinterpret_cast<uintptr_t>(BuiltinsWeakRef::WeakRefConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsWeakRef::Deref),
-    reinterpret_cast<uintptr_t>(BuiltinsFinalizationRegistry::FinalizationRegistryConstructor),
+    reinterpret_cast<uintptr_t>(
+        BuiltinsFinalizationRegistry::FinalizationRegistryConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsFinalizationRegistry::Register),
     reinterpret_cast<uintptr_t>(BuiltinsFinalizationRegistry::Unregister),
     reinterpret_cast<uintptr_t>(BuiltinsArray::ArrayConstructor),
@@ -477,7 +479,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Includes),
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Int8ArrayConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Uint8ArrayConstructor),
-    reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Uint8ClampedArrayConstructor),
+    reinterpret_cast<uintptr_t>(
+        BuiltinsTypedArray::Uint8ClampedArrayConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Int16ArrayConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Uint16ArrayConstructor),
     reinterpret_cast<uintptr_t>(BuiltinsTypedArray::Int32ArrayConstructor),
@@ -534,7 +537,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(ArrayBuffer::IsView),
     reinterpret_cast<uintptr_t>(ArrayBuffer::Species),
     reinterpret_cast<uintptr_t>(ArrayBuffer::GetByteLength),
-    reinterpret_cast<uintptr_t>(SharedArrayBuffer::SharedArrayBufferConstructor),
+    reinterpret_cast<uintptr_t>(
+        SharedArrayBuffer::SharedArrayBufferConstructor),
     reinterpret_cast<uintptr_t>(SharedArrayBuffer::IsSharedArrayBuffer),
     reinterpret_cast<uintptr_t>(SharedArrayBuffer::Species),
     reinterpret_cast<uintptr_t>(SharedArrayBuffer::GetByteLength),
@@ -653,10 +657,14 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(GeneratorObject::GeneratorPrototypeReturn),
     reinterpret_cast<uintptr_t>(GeneratorObject::GeneratorPrototypeThrow),
     reinterpret_cast<uintptr_t>(GeneratorObject::GeneratorFunctionConstructor),
-    reinterpret_cast<uintptr_t>(AsyncGeneratorObject::AsyncGeneratorPrototypeNext),
-    reinterpret_cast<uintptr_t>(AsyncGeneratorObject::AsyncGeneratorPrototypeReturn),
-    reinterpret_cast<uintptr_t>(AsyncGeneratorObject::AsyncGeneratorPrototypeThrow),
-    reinterpret_cast<uintptr_t>(AsyncGeneratorObject::AsyncGeneratorFunctionConstructor),
+    reinterpret_cast<uintptr_t>(
+        AsyncGeneratorObject::AsyncGeneratorPrototypeNext),
+    reinterpret_cast<uintptr_t>(
+        AsyncGeneratorObject::AsyncGeneratorPrototypeReturn),
+    reinterpret_cast<uintptr_t>(
+        AsyncGeneratorObject::AsyncGeneratorPrototypeThrow),
+    reinterpret_cast<uintptr_t>(
+        AsyncGeneratorObject::AsyncGeneratorFunctionConstructor),
     reinterpret_cast<uintptr_t>(Promise::PromiseConstructor),
     reinterpret_cast<uintptr_t>(Promise::All),
     reinterpret_cast<uintptr_t>(Promise::Race),
@@ -676,7 +684,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(BuiltinsCjsModule::Compiler),
     reinterpret_cast<uintptr_t>(BuiltinsCjsModule::Load),
     reinterpret_cast<uintptr_t>(BuiltinsCjsModule::Require),
-    reinterpret_cast<uintptr_t>(BuiltinsCjsModule::GetExportsForCircularRequire),
+    reinterpret_cast<uintptr_t>(
+        BuiltinsCjsModule::GetExportsForCircularRequire),
     reinterpret_cast<uintptr_t>(BuiltinsCjsModule::UpdateChildren),
     reinterpret_cast<uintptr_t>(BuiltinsCjsModule::ResolveFilename),
     reinterpret_cast<uintptr_t>(BuiltinsCjsRequire::CjsRequireConstructor),
@@ -723,7 +732,8 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(NumberFormat::Format),
     reinterpret_cast<uintptr_t>(NumberFormat::FormatToParts),
     reinterpret_cast<uintptr_t>(NumberFormat::ResolvedOptions),
-    reinterpret_cast<uintptr_t>(RelativeTimeFormat::RelativeTimeFormatConstructor),
+    reinterpret_cast<uintptr_t>(
+        RelativeTimeFormat::RelativeTimeFormatConstructor),
     reinterpret_cast<uintptr_t>(RelativeTimeFormat::SupportedLocalesOf),
     reinterpret_cast<uintptr_t>(RelativeTimeFormat::Format),
     reinterpret_cast<uintptr_t>(RelativeTimeFormat::FormatToParts),
@@ -1032,947 +1042,1020 @@ static uintptr_t g_nativeTable[] = {
     reinterpret_cast<uintptr_t>(JSFunction::LengthGetter),
     reinterpret_cast<uintptr_t>(JSArray::LengthSetter),
     reinterpret_cast<uintptr_t>(JSArray::LengthGetter),
-    reinterpret_cast<uintptr_t>(JSPandaFileManager::GetInstance)
-};
+    reinterpret_cast<uintptr_t>(JSPandaFileManager::GetInstance)};
 
-void SnapshotProcessor::Initialize()
-{
-    auto heap = const_cast<Heap *>(vm_->GetHeap());
-    size_t oldSpaceCapacity = heap->GetOldSpace()->GetInitialCapacity();
-    oldLocalSpace_ = new LocalSpace(heap, oldSpaceCapacity, oldSpaceCapacity);
-    size_t nonMovableCapacity = heap->GetNonMovableSpace()->GetInitialCapacity();
-    nonMovableLocalSpace_ = new LocalSpace(heap, nonMovableCapacity, nonMovableCapacity);
-    size_t machineCodeCapacity = heap->GetMachineCodeSpace()->GetInitialCapacity();
-    machineCodeLocalSpace_ = new LocalSpace(heap, machineCodeCapacity, machineCodeCapacity);
-    size_t snapshotSpaceCapacity = heap->GetSnapshotSpace()->GetMaximumCapacity();
-    snapshotLocalSpace_ = new SnapshotSpace(heap, snapshotSpaceCapacity, snapshotSpaceCapacity);
-    hugeObjectLocalSpace_ = new HugeObjectSpace(heap, heap->GetHeapRegionAllocator(),
-                                                oldSpaceCapacity, oldSpaceCapacity);
+void SnapshotProcessor::Initialize() {
+  auto heap = const_cast<Heap *>(vm_->GetHeap());
+  size_t oldSpaceCapacity = heap->GetOldSpace()->GetInitialCapacity();
+  oldLocalSpace_ = new LocalSpace(heap, oldSpaceCapacity, oldSpaceCapacity);
+  size_t nonMovableCapacity = heap->GetNonMovableSpace()->GetInitialCapacity();
+  nonMovableLocalSpace_ =
+      new LocalSpace(heap, nonMovableCapacity, nonMovableCapacity);
+  size_t machineCodeCapacity =
+      heap->GetMachineCodeSpace()->GetInitialCapacity();
+  machineCodeLocalSpace_ =
+      new LocalSpace(heap, machineCodeCapacity, machineCodeCapacity);
+  size_t snapshotSpaceCapacity = heap->GetSnapshotSpace()->GetMaximumCapacity();
+  snapshotLocalSpace_ =
+      new SnapshotSpace(heap, snapshotSpaceCapacity, snapshotSpaceCapacity);
+  hugeObjectLocalSpace_ = new HugeObjectSpace(
+      heap, heap->GetHeapRegionAllocator(), oldSpaceCapacity, oldSpaceCapacity);
 }
 
-SnapshotProcessor::~SnapshotProcessor()
-{
-    pandaMethod_.clear();
-    stringVector_.clear();
-    deserializeStringVector_.clear();
-    regionIndexMap_.clear();
-    if (oldLocalSpace_ != nullptr) {
-        oldLocalSpace_->Reset();
-        delete oldLocalSpace_;
-        oldLocalSpace_ = nullptr;
-    }
-    if (nonMovableLocalSpace_ != nullptr) {
-        nonMovableLocalSpace_->Reset();
-        delete nonMovableLocalSpace_;
-        nonMovableLocalSpace_ = nullptr;
-    }
-    if (machineCodeLocalSpace_ != nullptr) {
-        machineCodeLocalSpace_->Reset();
-        delete machineCodeLocalSpace_;
-        machineCodeLocalSpace_ = nullptr;
-    }
-    if (snapshotLocalSpace_ != nullptr) {
-        snapshotLocalSpace_->Destroy();
-        delete snapshotLocalSpace_;
-        snapshotLocalSpace_ = nullptr;
-    }
-    if (hugeObjectLocalSpace_ != nullptr) {
-        hugeObjectLocalSpace_->Destroy();
-        delete hugeObjectLocalSpace_;
-        hugeObjectLocalSpace_ = nullptr;
-    }
+SnapshotProcessor::~SnapshotProcessor() {
+  pandaMethod_.clear();
+  stringVector_.clear();
+  deserializeStringVector_.clear();
+  regionIndexMap_.clear();
+  if (oldLocalSpace_ != nullptr) {
+    oldLocalSpace_->Reset();
+    delete oldLocalSpace_;
+    oldLocalSpace_ = nullptr;
+  }
+  if (nonMovableLocalSpace_ != nullptr) {
+    nonMovableLocalSpace_->Reset();
+    delete nonMovableLocalSpace_;
+    nonMovableLocalSpace_ = nullptr;
+  }
+  if (machineCodeLocalSpace_ != nullptr) {
+    machineCodeLocalSpace_->Reset();
+    delete machineCodeLocalSpace_;
+    machineCodeLocalSpace_ = nullptr;
+  }
+  if (snapshotLocalSpace_ != nullptr) {
+    snapshotLocalSpace_->Destroy();
+    delete snapshotLocalSpace_;
+    snapshotLocalSpace_ = nullptr;
+  }
+  if (hugeObjectLocalSpace_ != nullptr) {
+    hugeObjectLocalSpace_->Destroy();
+    delete hugeObjectLocalSpace_;
+    hugeObjectLocalSpace_ = nullptr;
+  }
 }
 
-void SnapshotProcessor::StopAllocate()
-{
-    oldLocalSpace_->Stop();
-    nonMovableLocalSpace_->Stop();
-    machineCodeLocalSpace_->Stop();
-    snapshotLocalSpace_->Stop();
+void SnapshotProcessor::StopAllocate() {
+  oldLocalSpace_->Stop();
+  nonMovableLocalSpace_->Stop();
+  machineCodeLocalSpace_->Stop();
+  snapshotLocalSpace_->Stop();
 }
 
-void SnapshotProcessor::WriteObjectToFile(std::fstream &writer)
-{
-    WriteSpaceObjectToFile(oldLocalSpace_, writer);
-    WriteSpaceObjectToFile(nonMovableLocalSpace_, writer);
-    WriteSpaceObjectToFile(machineCodeLocalSpace_, writer);
-    WriteSpaceObjectToFile(snapshotLocalSpace_, writer);
-    WriteHugeObjectToFile(hugeObjectLocalSpace_, writer);
+void SnapshotProcessor::WriteObjectToFile(std::fstream &writer) {
+  WriteSpaceObjectToFile(oldLocalSpace_, writer);
+  WriteSpaceObjectToFile(nonMovableLocalSpace_, writer);
+  WriteSpaceObjectToFile(machineCodeLocalSpace_, writer);
+  WriteSpaceObjectToFile(snapshotLocalSpace_, writer);
+  WriteHugeObjectToFile(hugeObjectLocalSpace_, writer);
 }
 
-void SnapshotProcessor::WriteSpaceObjectToFile(Space* space, std::fstream &writer)
-{
-    size_t regionCount = space->GetRegionCount();
-    if (regionCount > 0) {
-        auto lastRegion = space->GetCurrentRegion();
-        space->EnumerateRegions([this, &writer, lastRegion](Region *current) {
-            if (current != lastRegion) {
-                ASAN_UNPOISON_MEMORY_REGION(reinterpret_cast<void *>(ToUintPtr(current)), DEFAULT_REGION_SIZE);
-                ResetRegionUnusedRange(current);
-                SnapshotRegionHeadInfo info = GenerateRegionHeadInfo(current);
-                // Firstly, serialize the region head information into the file;
-                writer.write(reinterpret_cast<char *>(&info), SnapshotRegionHeadInfo::RegionHeadInfoSize());
-                // Secondly, write the valid region memory (exclude region head and GC bit set).
-                writer.write(reinterpret_cast<char *>(current->packedData_.begin_),
-                             ToUintPtr(current) + DEFAULT_REGION_SIZE - current->packedData_.begin_);
-                writer.flush();
-            }
-        });
-
-        SnapshotRegionHeadInfo info = GenerateRegionHeadInfo(lastRegion);
-        // Firstly, serialize the region object into the file;
-        writer.write(reinterpret_cast<char *>(&info), SnapshotRegionHeadInfo::RegionHeadInfoSize());
-        // Secondly, write the valid region memory (exclude region head and GC bit set).
-        writer.write(reinterpret_cast<char *>(lastRegion->packedData_.begin_),
-                     lastRegion->highWaterMark_ - lastRegion->packedData_.begin_);
-        writer.flush();
-    }
-}
-
-void SnapshotProcessor::WriteHugeObjectToFile(HugeObjectSpace* space, std::fstream &writer)
-{
-    space->EnumerateRegions([&writer](Region *region) {
-        SnapshotRegionHeadInfo info;
-        info.regionIndex_ = SnapshotHelper::GetHugeObjectRegionIndex(region->GetSnapshotData());
-        size_t objSize = SnapshotHelper::GetHugeObjectSize(region->GetSnapshotData());
-        info.aliveObjectSize_ = objSize;
+void SnapshotProcessor::WriteSpaceObjectToFile(Space *space,
+                                               std::fstream &writer) {
+  size_t regionCount = space->GetRegionCount();
+  if (regionCount > 0) {
+    auto lastRegion = space->GetCurrentRegion();
+    space->EnumerateRegions([this, &writer, lastRegion](Region *current) {
+      if (current != lastRegion) {
+        ASAN_UNPOISON_MEMORY_REGION(
+            reinterpret_cast<void *>(ToUintPtr(current)), DEFAULT_REGION_SIZE);
+        ResetRegionUnusedRange(current);
+        SnapshotRegionHeadInfo info = GenerateRegionHeadInfo(current);
         // Firstly, serialize the region head information into the file;
-        writer.write(reinterpret_cast<char *>(&info), SnapshotRegionHeadInfo::RegionHeadInfoSize());
-        // Secondly, write the valid region memory (exclude region head and GC bit set).
-        writer.write(reinterpret_cast<char *>(region->packedData_.begin_), objSize);
+        writer.write(reinterpret_cast<char *>(&info),
+                     SnapshotRegionHeadInfo::RegionHeadInfoSize());
+        // Secondly, write the valid region memory (exclude region head and GC
+        // bit set).
+        writer.write(reinterpret_cast<char *>(current->packedData_.begin_),
+                     ToUintPtr(current) + DEFAULT_REGION_SIZE -
+                         current->packedData_.begin_);
         writer.flush();
+      }
     });
+
+    SnapshotRegionHeadInfo info = GenerateRegionHeadInfo(lastRegion);
+    // Firstly, serialize the region object into the file;
+    writer.write(reinterpret_cast<char *>(&info),
+                 SnapshotRegionHeadInfo::RegionHeadInfoSize());
+    // Secondly, write the valid region memory (exclude region head and GC bit
+    // set).
+    writer.write(reinterpret_cast<char *>(lastRegion->packedData_.begin_),
+                 lastRegion->highWaterMark_ - lastRegion->packedData_.begin_);
+    writer.flush();
+  }
 }
 
-std::vector<uint32_t> SnapshotProcessor::StatisticsObjectSize()
-{
-    std::vector<uint32_t> objSizeVector;
-    objSizeVector.emplace_back(StatisticsSpaceObjectSize(oldLocalSpace_));
-    objSizeVector.emplace_back(StatisticsSpaceObjectSize(nonMovableLocalSpace_));
-    objSizeVector.emplace_back(StatisticsSpaceObjectSize(machineCodeLocalSpace_));
-    objSizeVector.emplace_back(StatisticsSpaceObjectSize(snapshotLocalSpace_));
-    objSizeVector.emplace_back(StatisticsHugeObjectSize(hugeObjectLocalSpace_));
-    return objSizeVector;
-}
-
-uint32_t SnapshotProcessor::StatisticsSpaceObjectSize(Space* space)
-{
-    size_t regionCount = space->GetRegionCount();
-    size_t objSize = 0U;
-    if (regionCount > 0) {
-        auto lastRegion = space->GetCurrentRegion();
-        size_t lastRegionSize = lastRegion->highWaterMark_ - lastRegion->packedData_.begin_;
-        objSize = (regionCount - 1) * (SnapshotRegionHeadInfo::RegionHeadInfoSize() +
-            Region::GetRegionAvailableSize()) + SnapshotRegionHeadInfo::RegionHeadInfoSize() + lastRegionSize;
-    }
-    ASSERT(objSize <= Constants::MAX_UINT_32);
-    return static_cast<uint32_t>(objSize);
-}
-
-uint32_t SnapshotProcessor::StatisticsHugeObjectSize(HugeObjectSpace* space)
-{
-    size_t objSize = 0U;
-    space->EnumerateRegions([&objSize](Region *region) {
-        objSize += SnapshotRegionHeadInfo::RegionHeadInfoSize();
-        uint64_t snapshotData = region->GetSnapshotData();
-        // huge object size is storaged in region param snapshotData_ high 32 bits
-        objSize += SnapshotHelper::GetHugeObjectSize(snapshotData);
-    });
-    return static_cast<uint32_t>(objSize);
-}
-
-void SnapshotProcessor::ProcessObjectQueue(CQueue<TaggedObject *> *queue,
-                                           std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    while (!queue->empty()) {
-        auto taggedObject = queue->front();
-        if (taggedObject == nullptr) {
-            break;
-        }
-        queue->pop();
-        SerializeObject(taggedObject, queue, data);
-    }
-
-    StopAllocate();
-}
-
-uintptr_t SnapshotProcessor::AllocateObjectToLocalSpace(Space *space, size_t objectSize)
-{
-    uintptr_t newObj = 0;
-    if (space->GetSpaceType() == MemSpaceType::HUGE_OBJECT_SPACE) {
-        newObj = reinterpret_cast<HugeObjectSpace *>(space)->Allocate(objectSize, vm_->GetAssociatedJSThread());
-    } else if (space->GetSpaceType() == MemSpaceType::SNAPSHOT_SPACE) {
-        newObj = reinterpret_cast<SnapshotSpace *>(space)->Allocate(objectSize);
-    } else {
-        newObj = reinterpret_cast<LocalSpace *>(space)->Allocate(objectSize);
-    }
-    auto current = space->GetCurrentRegion();
-    if (newObj == current->GetBegin()) {
-        // region param snapshotData_ low 32 bits is reused to record regionIndex
-        uint64_t snapshotData = regionIndex_;
-        if (current->InHugeObjectSpace()) {
-            // region param snapshotData_ high 32 bits is reused to record huge object size
-            snapshotData += SnapshotHelper::EncodeHugeObjectSize(objectSize);
-        }
-        current->SetSnapshotData(snapshotData);
-        regionIndex_++;
-    }
-    return newObj;
-}
-
-void SnapshotProcessor::SetObjectEncodeField(uintptr_t obj, size_t offset, uint64_t value)
-{
-    *reinterpret_cast<uint64_t *>(obj + offset) = value;
-}
-
-void SnapshotProcessor::DeserializeObjectExcludeString(uintptr_t oldSpaceBegin, size_t oldSpaceObjSize,
-                                                       size_t nonMovableObjSize, size_t machineCodeObjSize,
-                                                       size_t snapshotObjSize, size_t hugeSpaceObjSize)
-{
-    uintptr_t nonMovableBegin = oldSpaceBegin + oldSpaceObjSize;
-    uintptr_t machineCodeBegin = nonMovableBegin + nonMovableObjSize;
-    uintptr_t snapshotBegin = machineCodeBegin + machineCodeObjSize;
-    uintptr_t hugeObjBegin = snapshotBegin + snapshotObjSize;
-    auto heap = vm_->GetHeap();
-    auto oldSpace = heap->GetOldSpace();
-    auto nonMovableSpace = heap->GetNonMovableSpace();
-    auto machineCodeSpace = heap->GetMachineCodeSpace();
-    auto snapshotSpace = heap->GetSnapshotSpace();
-    auto hugeObjectSpace = heap->GetHugeObjectSpace();
-
-    DeserializeSpaceObject(oldSpaceBegin, oldSpace, oldSpaceObjSize);
-    DeserializeSpaceObject(nonMovableBegin, nonMovableSpace, nonMovableObjSize);
-    DeserializeSpaceObject(machineCodeBegin, machineCodeSpace, machineCodeObjSize);
-    DeserializeSpaceObject(snapshotBegin, snapshotSpace, snapshotObjSize);
-    DeserializeHugeSpaceObject(hugeObjBegin, hugeObjectSpace, hugeSpaceObjSize);
-    snapshotSpace->ResetAllocator();
-}
-
-void SnapshotProcessor::DeserializeSpaceObject(uintptr_t beginAddr, Space* space, size_t spaceObjSize)
-{
-    size_t numberOfRegions = 0U;
-    if (spaceObjSize != 0) {
-        numberOfRegions = (spaceObjSize - 1) / (Region::GetRegionAvailableSize() +
-            SnapshotRegionHeadInfo::RegionHeadInfoSize()) + 1;
-    }
-    for (size_t i = 0; i < numberOfRegions; i++) {
-        Region *region = vm_->GetHeapRegionAllocator()->AllocateAlignedRegion(
-            space, DEFAULT_REGION_SIZE, vm_->GetAssociatedJSThread(), const_cast<Heap *>(vm_->GetHeap()));
-        auto info = ToNativePtr<SnapshotRegionHeadInfo>(beginAddr +
-            i * (Region::GetRegionAvailableSize() + SnapshotRegionHeadInfo::RegionHeadInfoSize()));
-        uintptr_t objectBeginAddr = ToUintPtr(info) + SnapshotRegionHeadInfo::RegionHeadInfoSize();
-        size_t regionIndex = info->regionIndex_;
-        size_t liveObjectSize = info->aliveObjectSize_;
-        regionIndexMap_.emplace(regionIndex, region);
-
-        ASAN_UNPOISON_MEMORY_REGION(reinterpret_cast<void *>(region->packedData_.begin_), liveObjectSize);
-        if (memcpy_s(ToVoidPtr(region->packedData_.begin_),
-                     liveObjectSize,
-                     ToVoidPtr(objectBeginAddr),
-                     liveObjectSize) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-            UNREACHABLE();
-        }
-
-        // Other information like aliveObject size, highWaterMark etc. in the region object to restore.
-        region->aliveObject_ = liveObjectSize;
-        region->highWaterMark_ = region->packedData_.begin_ + liveObjectSize;
-        region->SetGCFlag(RegionGCFlags::NEED_RELOCATE);
-
-        if (space->GetSpaceType() != MemSpaceType::SNAPSHOT_SPACE) {
-            auto sparseSpace = reinterpret_cast<SparseSpace *>(space);
-            sparseSpace->FreeLiveRange(region, region->GetHighWaterMark(), region->GetEnd(), true);
-            sparseSpace->IncreaseLiveObjectSize(liveObjectSize);
-            sparseSpace->IncreaseAllocatedSize(liveObjectSize);
-            sparseSpace->AddRegion(region);
-        } else {
-            auto snapshotSpace = reinterpret_cast<SnapshotSpace *>(space);
-            snapshotSpace->IncreaseLiveObjectSize(liveObjectSize);
-            snapshotSpace->AddRegion(region);
-        }
-    }
-}
-
-void SnapshotProcessor::DeserializeHugeSpaceObject(uintptr_t beginAddr, HugeObjectSpace* space, size_t hugeSpaceObjSize)
-{
-    uintptr_t currentAddr = beginAddr;
-    uintptr_t endAddr = beginAddr + hugeSpaceObjSize;
-    while (currentAddr < endAddr) {
-        auto info = ToNativePtr<SnapshotRegionHeadInfo>(currentAddr);
-        // Retrieve the data beginning address based on the serialized data format.
-        uintptr_t copyFrom = ToUintPtr(info) + SnapshotRegionHeadInfo::RegionHeadInfoSize();
-        size_t objSize = info->aliveObjectSize_;
-        size_t alignedRegionObjSize = AlignUp(sizeof(Region), static_cast<size_t>(MemAlignment::MEM_ALIGN_REGION));
-        size_t hugeRegionHeadSize = AlignUp(alignedRegionObjSize + GCBitset::BYTE_PER_WORD,
-                                            static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
-
-        ASSERT(objSize > MAX_REGULAR_HEAP_OBJECT_SIZE);
-        size_t alignedHugeRegionSize = AlignUp(objSize + hugeRegionHeadSize, PANDA_POOL_ALIGNMENT_IN_BYTES);
-        Region *region = vm_->GetHeapRegionAllocator()->AllocateAlignedRegion(
-            space, alignedHugeRegionSize, vm_->GetAssociatedJSThread(), const_cast<Heap *>(vm_->GetHeap()));
-        size_t regionIndex = info->regionIndex_;
-        regionIndexMap_.emplace(regionIndex, region);
-
-        ASAN_UNPOISON_MEMORY_REGION(reinterpret_cast<void *>(region->packedData_.begin_), objSize);
-        if (memcpy_s(ToVoidPtr(region->packedData_.begin_),
-                     objSize,
-                     ToVoidPtr(copyFrom),
-                     objSize) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-            UNREACHABLE();
-        }
-
-        // Other information like aliveObject size, highWaterMark etc. in the region object to restore.
-        region->aliveObject_ = objSize;
-        region->highWaterMark_ = region->packedData_.begin_ + objSize;
-        region->SetGCFlag(RegionGCFlags::NEED_RELOCATE);
-        space->AddRegion(region);
-
-        currentAddr += SnapshotRegionHeadInfo::RegionHeadInfoSize();
-        currentAddr += objSize;
-    }
-}
-
-void SnapshotProcessor::DeserializeString(uintptr_t stringBegin, uintptr_t stringEnd)
-{
-    EcmaStringTable *stringTable = vm_->GetEcmaStringTable();
-    JSThread *thread = vm_->GetJSThread();
-    ASSERT(deserializeStringVector_.empty());
-    auto hugeSpace = sHeap_->GetHugeObjectSpace();
-    auto globalConst = const_cast<GlobalEnvConstants *>(thread->GlobalConstants());
-    auto lineStringClass = globalConst->GetLineStringClass();
-    auto constantStringClass = globalConst->GetConstantStringClass();
-    while (stringBegin < stringEnd) {
-        // str is from snapshot file, which is in native heap.
-        EcmaString *str = reinterpret_cast<EcmaString *>(stringBegin);
-        int index = JSTaggedValue(*(reinterpret_cast<JSTaggedType *>(str))).GetInt();
-        if (index == 1) {
-            str->SetClassWithoutBarrier(reinterpret_cast<JSHClass *>(constantStringClass.GetTaggedObject()));
-            std::shared_ptr<JSPandaFile> jsPandaFile = JSPandaFileManager::GetInstance()->FindMergedJSPandaFile();
-            if (jsPandaFile != nullptr) {
-                auto constantStr = ConstantString::Cast(str);
-                uint32_t id = constantStr->GetEntityIdU32();
-                auto stringData = jsPandaFile->GetStringData(EntityId(id)).data;
-                constantStr->SetConstantData(const_cast<uint8_t *>(stringData));
-                constantStr->SetRelocatedData(thread, JSTaggedValue::Undefined(), BarrierMode::SKIP_BARRIER);
-            } else {
-                LOG_ECMA_MEM(FATAL) << "JSPandaFile is nullptr";
-            }
-        } else {
-            ASSERT(index == 0);
-            str->SetClassWithoutBarrier(reinterpret_cast<JSHClass *>(lineStringClass.GetTaggedObject()));
-        }
-        size_t strSize = EcmaStringAccessor(str).ObjectSize();
-        strSize = AlignUp(strSize, static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
-        {
-            auto hashcode = EcmaStringAccessor(str).GetHashcode();
-            RuntimeLockHolder locker(thread,
-                stringTable->stringTable_[EcmaStringTable::GetTableId(hashcode)].mutex_);
-            auto strFromTable = stringTable->GetStringWithHashThreadUnsafe(str, hashcode);
-            if (strFromTable) {
-                deserializeStringVector_.emplace_back(thread, strFromTable);
-            } else {
-                uintptr_t newObj = 0;
-                if (UNLIKELY(strSize > MAX_REGULAR_HEAP_OBJECT_SIZE)) {
-                    newObj = hugeSpace->Allocate(thread, strSize);
-                } else {
-                    newObj = sHeap_->GetOldSpace()->TryAllocateAndExpand(thread, strSize, true);
-                }
-                if (newObj == 0) {
-                    LOG_ECMA_MEM(FATAL) << "Snapshot Allocate OldSharedSpace OOM";
-                    UNREACHABLE();
-                }
-                if (memcpy_s(ToVoidPtr(newObj), strSize, str, strSize) != EOK) {
-                    LOG_FULL(FATAL) << "memcpy_s failed";
-                    UNREACHABLE();
-                }
-                str = reinterpret_cast<EcmaString *>(newObj);
-                stringTable->InsertStringToTableWithHashThreadUnsafe(str, hashcode);
-                deserializeStringVector_.emplace_back(thread, str);
-            }
-        }
-        stringBegin += strSize;
-    }
-}
-
-void SnapshotProcessor::DeserializePandaMethod(uintptr_t begin, uintptr_t end, MethodLiteral *methods,
-                                               size_t &methodNums, size_t &others)
-{
-    for (size_t i = 0; i < others; i++) {
-        pandaMethod_.emplace_back(begin);
-        auto method = reinterpret_cast<Method *>(begin);
-        if (memcpy_s(methods + (--methodNums), Method::Size(), method, Method::Size()) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-            UNREACHABLE();
-        }
-        begin += Method::Size();
-        if (begin >= end) {
-            others = others - i - 1;
-        }
-    }
-}
-
-void SnapshotProcessor::HandleRootObject(SnapshotType type, uintptr_t rootObjectAddr,
-                                         size_t objType, size_t &constSpecialIndex)
-{
-    switch (type) {
-        case SnapshotType::VM_ROOT: {
-            if (JSType(objType) == JSType::GLOBAL_ENV) {
-                vm_->GetJSThread()->GetCurrentEcmaContext()->SetGlobalEnv(
-                    reinterpret_cast<GlobalEnv *>(rootObjectAddr));
-            } else if (JSType(objType) == JSType::MICRO_JOB_QUEUE) {
-                vm_->GetJSThread()->GetCurrentEcmaContext()->SetMicroJobQueue(
-                    reinterpret_cast<job::MicroJobQueue *>(rootObjectAddr));
-            }
-            break;
-        }
-        case SnapshotType::BUILTINS: {
-            JSTaggedValue result(static_cast<JSTaggedType>(rootObjectAddr));
-            auto constants = const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
-            size_t constCount = constants->GetConstantCount();
-            while (constants->IsSpecialOrUndefined(constSpecialIndex)) {
-                constSpecialIndex++; // Skip special or undefined value
-            }
-            if (constSpecialIndex < constCount) {
-                constants->SetConstant(ConstantIndex(constSpecialIndex), result);
-            } else {
-                vm_->GetJSThread()->GetCurrentEcmaContext()->SetGlobalEnv(
-                    reinterpret_cast<GlobalEnv *>(rootObjectAddr));
-            }
-            constSpecialIndex++;
-            break;
-        }
-        case SnapshotType::AI: {
-            JSTaggedValue item = JSTaggedValue(static_cast<JSTaggedType>(rootObjectAddr));
-            if (!isRootObjRelocate_ && item.IsTaggedArray()) {
-                root_ = item;
-                isRootObjRelocate_ = true;
-            }
-            break;
-        }
-        default:
-            break;
-    }
-}
-
-void SnapshotProcessor::AddRootObjectToAOTFileManager(SnapshotType type, const CString &fileName)
-{
-    if (type == SnapshotType::AI) {
-        ASSERT(!root_.IsHole());
-        AOTFileManager *aotFileManager = vm_->GetAOTFileManager();
-        aotFileManager->ParseDeserializedData(fileName, root_);
-    }
-}
-
-void SnapshotProcessor::SerializeObject(TaggedObject *objectHeader, CQueue<TaggedObject *> *queue,
-                                        std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    auto hclass = objectHeader->GetClass();
-    JSType objectType = hclass->GetObjectType();
-    uintptr_t snapshotObj = 0;
-    if (UNLIKELY(data->find(ToUintPtr(objectHeader)) == data->end())) {
-        LOG_FULL(FATAL) << "Data map can not find object";
-        UNREACHABLE();
-    } else {
-        snapshotObj = data->find(ToUintPtr(objectHeader))->second.first;
-    }
-
-    // header
-    EncodeBit encodeBit = SerializeObjectHeader(objectHeader, static_cast<size_t>(objectType), queue, data);
-    SetObjectEncodeField(snapshotObj, 0, encodeBit.GetValue());
-
-    auto visitor = [this, snapshotObj, queue, data](TaggedObject *root, ObjectSlot start, ObjectSlot end,
-                                                    VisitObjectArea area) {
-        int index = 0;
-        for (ObjectSlot slot = start; slot < end; slot++) {
-            if (area == VisitObjectArea::NATIVE_POINTER) {
-                auto nativePointer = *reinterpret_cast<void **>(slot.SlotAddress());
-                SetObjectEncodeField(snapshotObj, slot.SlotAddress() - ToUintPtr(root),
-                                     NativePointerToEncodeBit(nativePointer).GetValue());
-            } else {
-                if (VisitObjectBodyWithRep(root, slot, snapshotObj, index, area)) {
-                    continue;
-                }
-                auto fieldAddr = reinterpret_cast<JSTaggedType *>(slot.SlotAddress());
-                SetObjectEncodeField(snapshotObj, slot.SlotAddress() - ToUintPtr(root),
-                                     SerializeTaggedField(fieldAddr, queue, data));
-            }
-        }
-    };
-
-    ObjectXRay::VisitObjectBody<VisitType::SNAPSHOT_VISIT>(objectHeader, objectHeader->GetClass(), visitor);
-}
-
-bool SnapshotProcessor::VisitObjectBodyWithRep(TaggedObject *root, ObjectSlot slot, uintptr_t obj, int index,
-    VisitObjectArea area)
-{
-    if (area != VisitObjectArea::IN_OBJECT) {
-        return false;
-    }
-    auto hclass = root->GetClass();
-    ASSERT(!hclass->IsAllTaggedProp());
-    auto layout = LayoutInfo::Cast(hclass->GetLayout().GetTaggedObject());
-    auto attr = layout->GetAttr(index++);
-    if (attr.GetRepresentation() == Representation::DOUBLE) {
-        auto fieldAddr = reinterpret_cast<double *>(slot.SlotAddress());
-        SetObjectEncodeField(obj, slot.SlotAddress() - ToUintPtr(root),
-                             JSTaggedValue(*fieldAddr).GetRawData());
-        return true;
-    } else if (attr.GetRepresentation() == Representation::INT) {
-        auto fieldAddr = reinterpret_cast<JSTaggedType *>(slot.SlotAddress());
-        SetObjectEncodeField(obj, slot.SlotAddress() - ToUintPtr(root),
-                             JSTaggedValue(static_cast<int32_t>(*fieldAddr)).GetRawData());
-        return true;
-    }
-    return false;
-}
-
-void SnapshotProcessor::Relocate(SnapshotType type, const JSPandaFile *jsPandaFile, uint64_t rootObjSize)
-{
-    size_t methodNums = 0;
-    MethodLiteral *methods = nullptr;
-    if (jsPandaFile) {
-        methodNums = jsPandaFile->GetNumMethods();
-        methods = jsPandaFile->GetMethodLiterals();
-    }
-
-    auto heap = vm_->GetHeap();
-    auto oldSpace = heap->GetOldSpace();
-    auto nonMovableSpace = heap->GetNonMovableSpace();
-    auto machineCodeSpace = heap->GetMachineCodeSpace();
-    auto snapshotSpace = heap->GetSnapshotSpace();
-    auto hugeObjectSpace = heap->GetHugeObjectSpace();
-
-    RelocateSpaceObject(jsPandaFile, oldSpace, type, methods, methodNums, rootObjSize);
-    RelocateSpaceObject(jsPandaFile, nonMovableSpace, type, methods, methodNums, rootObjSize);
-    RelocateSpaceObject(jsPandaFile, machineCodeSpace, type, methods, methodNums, rootObjSize);
-    RelocateSpaceObject(jsPandaFile, snapshotSpace, type, methods, methodNums, rootObjSize);
-    RelocateSpaceObject(jsPandaFile, hugeObjectSpace, type, methods, methodNums, rootObjSize);
-}
-
-void SnapshotProcessor::RelocateSpaceObject(const JSPandaFile *jsPandaFile, Space* space, SnapshotType type,
-                                            MethodLiteral* methods, size_t methodNums, size_t rootObjSize)
-{
-    size_t others = 0;
-    size_t objIndex = 0;
-    size_t constSpecialIndex = 0;
-    EcmaStringTable *stringTable = vm_->GetEcmaStringTable();
-    space->EnumerateRegions([jsPandaFile, stringTable, &others, &objIndex, &rootObjSize, &constSpecialIndex,
-                            &type, this, methods, &methodNums](Region *current) {
-        if (!current->NeedRelocate()) {
-            return;
-        }
-        current->ClearGCFlag(RegionGCFlags::NEED_RELOCATE);
-        size_t allocated = current->GetAllocatedBytes();
-        uintptr_t begin = current->GetBegin();
-        uintptr_t end = begin + allocated;
-        while (begin < end) {
-            if (others != 0) {
-                DeserializePandaMethod(begin, end, methods, methodNums, others);
-                break;
-            }
-            EncodeBit encodeBit(*reinterpret_cast<uint64_t *>(begin));
-            auto objType = encodeBit.GetObjectType();
-            if (objType == Constants::MASK_METHOD_SPACE_BEGIN) {
-                begin += sizeof(uint64_t);
-                others = encodeBit.GetNativePointerOrObjectIndex();
-                DeserializePandaMethod(begin, end, methods, methodNums, others);
-                break;
-            }
-            TaggedObject *objectHeader = reinterpret_cast<TaggedObject *>(begin);
-            DeserializeClassWord(objectHeader);
-            DeserializeField(objectHeader);
-            if (builtinsDeserialize_ &&
-                (JSType(objType) >= JSType::STRING_FIRST && JSType(objType) <= JSType::STRING_LAST)) {
-                auto str = reinterpret_cast<EcmaString *>(begin);
-                EcmaStringAccessor(str).ClearInternString();
-                stringTable->InsertStringIfNotExistThreadUnsafe(str);
-                if (JSType(objType) == JSType::CONSTANT_STRING) {
-                    auto constantStr = ConstantString::Cast(str);
-                    uint32_t id = constantStr->GetEntityIdU32();
-                    auto stringData = jsPandaFile->GetStringData(EntityId(id)).data;
-                    constantStr->SetConstantData(const_cast<uint8_t *>(stringData));
-                }
-            }
-            if (objIndex < rootObjSize) {
-                HandleRootObject(type, begin, objType, constSpecialIndex);
-            }
-            begin = begin + AlignUp(objectHeader->GetClass()->SizeFromJSHClass(objectHeader),
-                                    static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
-            objIndex++;
-        }
-    });
-}
-
-EncodeBit SnapshotProcessor::SerializeObjectHeader(TaggedObject *objectHeader, size_t objectType,
-                                                   CQueue<TaggedObject *> *queue,
-                                                   std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    auto hclass = objectHeader->GetClass();
-    ASSERT(hclass != nullptr);
-    EncodeBit encodeBit(0);
-    if (data->find(ToUintPtr(hclass)) == data->end()) {
-        encodeBit = EncodeTaggedObject(hclass, queue, data);
-    } else {
-        ObjectEncode objectEncodePair = data->find(ToUintPtr(hclass))->second;
-        encodeBit = objectEncodePair.second;
-    }
-    encodeBit.SetObjectType(objectType);
-    return encodeBit;
-}
-
-uint64_t SnapshotProcessor::SerializeTaggedField(JSTaggedType *tagged, CQueue<TaggedObject *> *queue,
-                                                 std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    JSTaggedValue taggedValue(*tagged);
-    if (taggedValue.IsWeak()) {
-        taggedValue.RemoveWeakTag();
-        if (taggedValue.IsJSHClass()) {
-            EncodeBit encodeBit = GetObjectEncode(taggedValue, queue, data);
-            encodeBit.SetTSWeakObject();
-            return encodeBit.GetValue();
-        }
-        EncodeBit special(JSTaggedValue::Undefined().GetRawData());
-        special.SetObjectSpecial();
-        return special.GetValue();
-    }
-
-    if (taggedValue.IsSpecial()) {
-        EncodeBit special(taggedValue.GetRawData());
-        special.SetObjectSpecial();
-        return special.GetValue();  // special encode bit
-    }
-
-    if (!taggedValue.IsHeapObject()) {
-        return taggedValue.GetRawData();  // not object
-    }
-
-    EncodeBit encodeBit = GetObjectEncode(taggedValue, queue, data);
-
-    if (taggedValue.IsString()) {
-        encodeBit.SetReferenceToString(true);
-    }
-    return encodeBit.GetValue();  // object
-}
-
-void SnapshotProcessor::DeserializeTaggedField(uint64_t *value, TaggedObject *root)
-{
-    EncodeBit encodeBit(*value);
-    if (!builtinsDeserialize_ && encodeBit.IsReference() && encodeBit.IsGlobalConstOrBuiltins()) {
-        size_t index = encodeBit.GetNativePointerOrObjectIndex();
-        auto object = vm_->GetSnapshotEnv()->RelocateRootObjectAddr(index);
-        *value = object;
-        WriteBarrier<WriteBarrierType::DESERIALIZE>(vm_->GetJSThread(), reinterpret_cast<void *>(value), 0, object);
-        return;
-    }
-
-    if (!encodeBit.IsReference()) {
-        return;
-    }
-
-    if (encodeBit.IsReference() && !encodeBit.IsSpecial()) {
-        Region *rootRegion = Region::ObjectAddressToRange(ToUintPtr(root));
-        uintptr_t taggedObjectAddr = TaggedObjectEncodeBitToAddr(encodeBit);
-        Region *valueRegion = Region::ObjectAddressToRange(taggedObjectAddr);
-        if (rootRegion->InGeneralOldSpace() && valueRegion->InGeneralNewSpace()) {
-            // Should align with '8' in 64 and 32 bit platform
-            ASSERT((ToUintPtr(value) % static_cast<uint8_t>(MemAlignment::MEM_ALIGN_OBJECT)) == 0);
-            rootRegion->InsertOldToNewRSet((uintptr_t)value);
-        }
-        if (valueRegion->InSharedSweepableSpace()) {
-            if (!rootRegion->InSharedHeap()) {
-                rootRegion->InsertLocalToShareRSet((uintptr_t)value);
-            }
-            // In deserializing can not use barriers, only mark the shared value to prevent markingbit being lost
-            if (vm_->GetJSThread()->IsSharedConcurrentMarkingOrFinished()) {
-                ASSERT(DaemonThread::GetInstance()->IsConcurrentMarkingOrFinished());
-                valueRegion->AtomicMark(reinterpret_cast<void*>(taggedObjectAddr));
-            }
-        }
-        *value = taggedObjectAddr;
-        return;
-    }
-
-    if (encodeBit.IsSpecial()) {
-        encodeBit.ClearObjectSpecialFlag();
-        *value = encodeBit.GetValue();
-    }
-}
-
-void SnapshotProcessor::DeserializeClassWord(TaggedObject *object)
-{
-    EncodeBit encodeBit(*reinterpret_cast<uint64_t *>(object));
-    if (!builtinsDeserialize_ && encodeBit.IsGlobalConstOrBuiltins()) {
-        size_t hclassIndex = encodeBit.GetNativePointerOrObjectIndex();
-        auto globalConst = const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
-        JSTaggedValue hclassValue = globalConst->GetGlobalConstantObject(hclassIndex);
-        ASSERT(hclassValue.IsJSHClass());
-        object->SynchronizedSetClass(vm_->GetJSThread(), JSHClass::Cast(hclassValue.GetTaggedObject()));
-        return;
-    }
-    uintptr_t hclassAddr = TaggedObjectEncodeBitToAddr(encodeBit);
-    object->SynchronizedSetClass(vm_->GetJSThread(), reinterpret_cast<JSHClass *>(hclassAddr));
-}
-
-void SnapshotProcessor::DeserializeField(TaggedObject *objectHeader)
-{
-    auto visitor = [this]([[maybe_unused]] TaggedObject *root, ObjectSlot start, ObjectSlot end, VisitObjectArea area) {
-        for (ObjectSlot slot = start; slot < end; slot++) {
-            auto encodeBitAddr = reinterpret_cast<uint64_t *>(slot.SlotAddress());
-            if (area == VisitObjectArea::NATIVE_POINTER) {
-                DeserializeNativePointer(encodeBitAddr);
-            } else {
-                DeserializeTaggedField(encodeBitAddr, root);
-            }
-        }
-    };
-
-    ObjectXRay::VisitObjectBody<VisitType::SNAPSHOT_VISIT>(objectHeader, objectHeader->GetClass(), visitor);
-}
-
-EncodeBit SnapshotProcessor::NativePointerToEncodeBit(void *nativePointer)
-{
-    EncodeBit native(0);
-    if (nativePointer != nullptr) {  // nativePointer
-        size_t index = Constants::MAX_C_POINTER_INDEX;
-
-        if (programSerialize_) {
-            pandaMethod_.emplace_back(ToUintPtr(nativePointer));
-            ASSERT(pandaMethod_.size() + GetNativeTableSize() <= Constants::MAX_UINT_16);
-            ASSERT(pandaMethod_.size() + GetNativeTableSize() > 0);
-            // NOLINTNEXTLINE(bugprone-narrowing-conversions, cppcoreguidelines-narrowing-conversions)
-            index = pandaMethod_.size() + GetNativeTableSize() - 1;
-        } else {
-            index = SearchNativeMethodIndex(nativePointer);
-        }
-
-        LOG_ECMA_IF(index > Constants::MAX_C_POINTER_INDEX, FATAL) << "MAX_C_POINTER_INDEX: " << index;
-        native.SetNativePointerOrObjectIndex(index);
-    }
-    return native;
-}
-
-size_t SnapshotProcessor::SearchNativeMethodIndex(void *nativePointer)
-{
-    for (size_t i = 0; i < GetNativeTableSize(); i++) {
-        if (nativePointer == reinterpret_cast<void *>(g_nativeTable[i])) {
-            return i;
-        }
-    }
-
-    // not found
-    LOG_FULL(FATAL) << "native method did not register in g_table, please register it first";
-    UNREACHABLE();
-}
-
-uintptr_t SnapshotProcessor::TaggedObjectEncodeBitToAddr(EncodeBit taggedBit)
-{
-    ASSERT(taggedBit.IsReference());
-    if (!builtinsDeserialize_ && taggedBit.IsReferenceToString()) {
-        size_t stringIndex = taggedBit.GetNativePointerOrObjectIndex();
-        return reinterpret_cast<uintptr_t>(*deserializeStringVector_.at(stringIndex));
-    }
-    size_t regionIndex = taggedBit.GetRegionIndex();
-    if (UNLIKELY(regionIndexMap_.find(regionIndex) == regionIndexMap_.end())) {
-        LOG_FULL(FATAL) << "Snapshot deserialize can not find region by index";
-    }
-    Region *region = regionIndexMap_.find(regionIndex)->second;
-    size_t objectOffset = taggedBit.GetObjectOffsetInRegion();
-
-    uintptr_t addr = ToUintPtr(region) + objectOffset;
-    if (taggedBit.IsTSWeakObject()) {
-        JSTaggedValue object(static_cast<JSTaggedType>(addr));
-        object.CreateWeakRef();
-        addr = object.GetRawData();
-    }
-    return addr;
-}
-
-void SnapshotProcessor::DeserializeNativePointer(uint64_t *value)
-{
-    EncodeBit native(*value);
-    size_t index = native.GetNativePointerOrObjectIndex();
-    uintptr_t addr = 0U;
-    size_t nativeTableSize = GetNativeTableSize();
-    if (index < nativeTableSize) {
-        addr = g_nativeTable[index];
-    } else {
-        addr = pandaMethod_.at(index - nativeTableSize);
-    }
-    *value = addr;
-}
-
-void SnapshotProcessor::SerializePandaFileMethod()
-{
-    EncodeBit encodeBit(pandaMethod_.size());
-    encodeBit.SetObjectType(Constants::MASK_METHOD_SPACE_BEGIN);
-
-    ObjectFactory *factory = vm_->GetFactory();
-    // panda method space begin
-    uintptr_t snapshotObj = factory->NewSpaceBySnapshotAllocator(sizeof(uint64_t));
-    if (snapshotObj == 0) {
-        LOG_ECMA(ERROR) << "SnapshotAllocator OOM";
-        return;
-    }
-    SetObjectEncodeField(snapshotObj, 0, encodeBit.GetValue());  // methods
-
-    // panda methods
-    for (auto &it : pandaMethod_) {
-        // write method
-        size_t methodObjSize = Method::Size();
-        uintptr_t methodObj = factory->NewSpaceBySnapshotAllocator(methodObjSize);
-        if (methodObj == 0) {
-            LOG_ECMA(ERROR) << "SnapshotAllocator OOM";
-            return;
-        }
-        if (memcpy_s(ToVoidPtr(methodObj), methodObjSize, ToVoidPtr(it), Method::Size()) != EOK) {
-            LOG_FULL(FATAL) << "memcpy_s failed";
-            UNREACHABLE();
-        }
-    }
-}
-
-uintptr_t SnapshotProcessor::GetNewObj(size_t objectSize, TaggedObject *objectHeader)
-{
-    if (builtinsSerialize_) {
-        return AllocateObjectToLocalSpace(snapshotLocalSpace_, objectSize);
-    }
-    auto region = Region::ObjectAddressToRange(objectHeader);
-    if (region->InYoungOrOldSpace() || region->InSharedOldSpace()) {
-        return AllocateObjectToLocalSpace(oldLocalSpace_, objectSize);
-    }
-    if (region->InMachineCodeSpace()) {
-        return AllocateObjectToLocalSpace(machineCodeLocalSpace_, objectSize);
-    }
-    if (region->InNonMovableSpace() || region->InReadOnlySpace() ||
-        region->InSharedNonMovableSpace() || region->InSharedReadOnlySpace()) {
-        return AllocateObjectToLocalSpace(nonMovableLocalSpace_, objectSize);
-    }
-    if (region->InHugeObjectSpace() || region->InSharedHugeObjectSpace()) {
-        return AllocateObjectToLocalSpace(hugeObjectLocalSpace_, objectSize);
-    }
-    return AllocateObjectToLocalSpace(snapshotLocalSpace_, objectSize);
-}
-
-EncodeBit SnapshotProcessor::EncodeTaggedObject(TaggedObject *objectHeader, CQueue<TaggedObject *> *queue,
-                                                std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    if (!builtinsSerialize_) {
-        // String duplicate
-        if (objectHeader->GetClass()->IsString()) {
-            ASSERT(stringVector_.size() < Constants::MAX_OBJECT_INDEX);
-            EncodeBit encodeBit(stringVector_.size());
-            if (EcmaStringAccessor(objectHeader).IsTreeString()) {
-                data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
-                objectHeader = EcmaStringAccessor::FlattenNoGC(vm_, EcmaString::Cast(objectHeader));
-            }
-            stringVector_.emplace_back(ToUintPtr(objectHeader));
-            data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
-            return encodeBit;
-        }
-
-        // builtins object reuse
-        size_t index = vm_->GetSnapshotEnv()->FindEnvObjectIndex(ToUintPtr(objectHeader));
-        if (index != SnapshotEnv::MAX_UINT_32) {
-            EncodeBit encodeBit(index);
-            encodeBit.SetGlobalConstOrBuiltins();
-            data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
-            return encodeBit;
-        }
-    }
-    auto oldObjHeader = objectHeader;
-    if (objectHeader->GetClass()->IsString()) {
-        if (EcmaStringAccessor(objectHeader).IsTreeString()) {
-            objectHeader = EcmaStringAccessor::FlattenNoGC(vm_, EcmaString::Cast(objectHeader));
-        }
-    }
-    queue->emplace(objectHeader);
-    size_t objectSize = objectHeader->GetClass()->SizeFromJSHClass(objectHeader);
-    if (objectSize == 0) {
-        LOG_ECMA_MEM(FATAL) << "It is a zero object. Not Support.";
-    }
-    uintptr_t newObj = GetNewObj(objectSize, objectHeader);
-    if (newObj == 0) {
-        LOG_ECMA_MEM(FATAL) << "Snapshot Allocate OOM";
-    }
-    if (memcpy_s(ToVoidPtr(newObj), objectSize, objectHeader, objectSize) != EOK) {
-        LOG_FULL(FATAL) << "memcpy_s failed";
-        UNREACHABLE();
-    }
-    auto currentRegion = Region::ObjectAddressToRange(newObj);
-    // region snapshotData_ low 32 bits is used to record region index for snapshot
-    uint64_t snapshotData = currentRegion->GetSnapshotData();
-    size_t regionIndex = SnapshotHelper::GetHugeObjectRegionIndex(snapshotData);
-    size_t objOffset = newObj - ToUintPtr(currentRegion);
-    EncodeBit encodeBit(static_cast<uint64_t>(regionIndex));
-    encodeBit.SetObjectOffsetInRegion(objOffset);
-    if (oldObjHeader->GetClass()->IsString()) {
-        if (EcmaStringAccessor(oldObjHeader).IsTreeString()) {
-            data->emplace(ToUintPtr(oldObjHeader), std::make_pair(0U, encodeBit));
-        }
-    }
-    data->emplace(ToUintPtr(objectHeader), std::make_pair(newObj, encodeBit));
-    return encodeBit;
-}
-
-EncodeBit SnapshotProcessor::GetObjectEncode(JSTaggedValue object, CQueue<TaggedObject *> *queue,
-                                             std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    JSTaggedType addr = object.GetRawData();
-    EncodeBit encodeBit(0);
-
-    if (data->find(addr) == data->end()) {
-        encodeBit = EncodeTaggedObject(object.GetTaggedObject(), queue, data);
-    } else {
-        ObjectEncode objectEncodePair = data->find(object.GetRawData())->second;
-        encodeBit = objectEncodePair.second;
-    }
-    return encodeBit;
-}
-
-void SnapshotProcessor::EncodeTaggedObjectRange(ObjectSlot start, ObjectSlot end, CQueue<TaggedObject *> *queue,
-                                                std::unordered_map<uint64_t, ObjectEncode> *data)
-{
-    while (start < end) {
-        JSTaggedValue object(start.GetTaggedType());
-        start++;
-        if (object.IsHeapObject()) {
-            EncodeBit encodeBit(0);
-            if (data->find(object.GetRawData()) == data->end()) {
-                encodeBit = EncodeTaggedObject(object.GetTaggedObject(), queue, data);
-            }
-        }
-    }
-}
-
-size_t SnapshotProcessor::GetNativeTableSize() const
-{
-    return sizeof(g_nativeTable) / sizeof(g_nativeTable[0]);
-}
-
-SnapshotRegionHeadInfo SnapshotProcessor::GenerateRegionHeadInfo(Region *region)
-{
-    // Record region head information for deserialize
+void SnapshotProcessor::WriteHugeObjectToFile(HugeObjectSpace *space,
+                                              std::fstream &writer) {
+  space->EnumerateRegions([&writer](Region *region) {
     SnapshotRegionHeadInfo info;
-    info.regionIndex_ = region->GetSnapshotData();
-    if (region->InSnapshotSpace()) {
-        info.aliveObjectSize_ = region->highWaterMark_ - region->packedData_.begin_;
-    } else {
-        info.aliveObjectSize_ = region->AliveObject();
-    }
-    return info;
+    info.regionIndex_ =
+        SnapshotHelper::GetHugeObjectRegionIndex(region->GetSnapshotData());
+    size_t objSize =
+        SnapshotHelper::GetHugeObjectSize(region->GetSnapshotData());
+    info.aliveObjectSize_ = objSize;
+    // Firstly, serialize the region head information into the file;
+    writer.write(reinterpret_cast<char *>(&info),
+                 SnapshotRegionHeadInfo::RegionHeadInfoSize());
+    // Secondly, write the valid region memory (exclude region head and GC bit
+    // set).
+    writer.write(reinterpret_cast<char *>(region->packedData_.begin_), objSize);
+    writer.flush();
+  });
 }
 
-void SnapshotProcessor::ResetRegionUnusedRange(Region *region)
-{
-    // memset unused memory to 0
-    if (region->AliveObject() < region->end_ - region->packedData_.begin_) {
-        uintptr_t unusedAddrBegin = region->packedData_.begin_ + region->AliveObject();
-        size_t unusedSize = region->end_ - region->packedData_.begin_ - region->AliveObject();
-        if (memset_s(reinterpret_cast<void *>(unusedAddrBegin), unusedSize, 0, unusedSize)) {
-            LOG_FULL(FATAL) << "memset_s failed";
-            UNREACHABLE();
-        }
-    }
+std::vector<uint32_t> SnapshotProcessor::StatisticsObjectSize() {
+  std::vector<uint32_t> objSizeVector;
+  objSizeVector.emplace_back(StatisticsSpaceObjectSize(oldLocalSpace_));
+  objSizeVector.emplace_back(StatisticsSpaceObjectSize(nonMovableLocalSpace_));
+  objSizeVector.emplace_back(StatisticsSpaceObjectSize(machineCodeLocalSpace_));
+  objSizeVector.emplace_back(StatisticsSpaceObjectSize(snapshotLocalSpace_));
+  objSizeVector.emplace_back(StatisticsHugeObjectSize(hugeObjectLocalSpace_));
+  return objSizeVector;
 }
-}  // namespace panda::ecmascript
+
+uint32_t SnapshotProcessor::StatisticsSpaceObjectSize(Space *space) {
+  size_t regionCount = space->GetRegionCount();
+  size_t objSize = 0U;
+  if (regionCount > 0) {
+    auto lastRegion = space->GetCurrentRegion();
+    size_t lastRegionSize =
+        lastRegion->highWaterMark_ - lastRegion->packedData_.begin_;
+    objSize =
+        (regionCount - 1) * (SnapshotRegionHeadInfo::RegionHeadInfoSize() +
+                             Region::GetRegionAvailableSize()) +
+        SnapshotRegionHeadInfo::RegionHeadInfoSize() + lastRegionSize;
+  }
+  ASSERT(objSize <= Constants::MAX_UINT_32);
+  return static_cast<uint32_t>(objSize);
+}
+
+uint32_t SnapshotProcessor::StatisticsHugeObjectSize(HugeObjectSpace *space) {
+  size_t objSize = 0U;
+  space->EnumerateRegions([&objSize](Region *region) {
+    objSize += SnapshotRegionHeadInfo::RegionHeadInfoSize();
+    uint64_t snapshotData = region->GetSnapshotData();
+    // huge object size is storaged in region param snapshotData_ high 32 bits
+    objSize += SnapshotHelper::GetHugeObjectSize(snapshotData);
+  });
+  return static_cast<uint32_t>(objSize);
+}
+
+void SnapshotProcessor::ProcessObjectQueue(
+    CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  while (!queue->empty()) {
+    auto taggedObject = queue->front();
+    if (taggedObject == nullptr) {
+      break;
+    }
+    queue->pop();
+    SerializeObject(taggedObject, queue, data);
+  }
+
+  StopAllocate();
+}
+
+uintptr_t SnapshotProcessor::AllocateObjectToLocalSpace(Space *space,
+                                                        size_t objectSize) {
+  uintptr_t newObj = 0;
+  if (space->GetSpaceType() == MemSpaceType::HUGE_OBJECT_SPACE) {
+    newObj = reinterpret_cast<HugeObjectSpace *>(space)->Allocate(
+        objectSize, vm_->GetAssociatedJSThread());
+  } else if (space->GetSpaceType() == MemSpaceType::SNAPSHOT_SPACE) {
+    newObj = reinterpret_cast<SnapshotSpace *>(space)->Allocate(objectSize);
+  } else {
+    newObj = reinterpret_cast<LocalSpace *>(space)->Allocate(objectSize);
+  }
+  auto current = space->GetCurrentRegion();
+  if (newObj == current->GetBegin()) {
+    // region param snapshotData_ low 32 bits is reused to record regionIndex
+    uint64_t snapshotData = regionIndex_;
+    if (current->InHugeObjectSpace()) {
+      // region param snapshotData_ high 32 bits is reused to record huge object
+      // size
+      snapshotData += SnapshotHelper::EncodeHugeObjectSize(objectSize);
+    }
+    current->SetSnapshotData(snapshotData);
+    regionIndex_++;
+  }
+  return newObj;
+}
+
+void SnapshotProcessor::SetObjectEncodeField(uintptr_t obj, size_t offset,
+                                             uint64_t value) {
+  *reinterpret_cast<uint64_t *>(obj + offset) = value;
+}
+
+void SnapshotProcessor::DeserializeObjectExcludeString(
+    uintptr_t oldSpaceBegin, size_t oldSpaceObjSize, size_t nonMovableObjSize,
+    size_t machineCodeObjSize, size_t snapshotObjSize,
+    size_t hugeSpaceObjSize) {
+  uintptr_t nonMovableBegin = oldSpaceBegin + oldSpaceObjSize;
+  uintptr_t machineCodeBegin = nonMovableBegin + nonMovableObjSize;
+  uintptr_t snapshotBegin = machineCodeBegin + machineCodeObjSize;
+  uintptr_t hugeObjBegin = snapshotBegin + snapshotObjSize;
+  auto heap = vm_->GetHeap();
+  auto oldSpace = heap->GetOldSpace();
+  auto nonMovableSpace = heap->GetNonMovableSpace();
+  auto machineCodeSpace = heap->GetMachineCodeSpace();
+  auto snapshotSpace = heap->GetSnapshotSpace();
+  auto hugeObjectSpace = heap->GetHugeObjectSpace();
+
+  DeserializeSpaceObject(oldSpaceBegin, oldSpace, oldSpaceObjSize);
+  DeserializeSpaceObject(nonMovableBegin, nonMovableSpace, nonMovableObjSize);
+  DeserializeSpaceObject(machineCodeBegin, machineCodeSpace,
+                         machineCodeObjSize);
+  DeserializeSpaceObject(snapshotBegin, snapshotSpace, snapshotObjSize);
+  DeserializeHugeSpaceObject(hugeObjBegin, hugeObjectSpace, hugeSpaceObjSize);
+  snapshotSpace->ResetAllocator();
+}
+
+void SnapshotProcessor::DeserializeSpaceObject(uintptr_t beginAddr,
+                                               Space *space,
+                                               size_t spaceObjSize) {
+  size_t numberOfRegions = 0U;
+  if (spaceObjSize != 0) {
+    numberOfRegions =
+        (spaceObjSize - 1) / (Region::GetRegionAvailableSize() +
+                              SnapshotRegionHeadInfo::RegionHeadInfoSize()) +
+        1;
+  }
+  for (size_t i = 0; i < numberOfRegions; i++) {
+    Region *region = vm_->GetHeapRegionAllocator()->AllocateAlignedRegion(
+        space, DEFAULT_REGION_SIZE, vm_->GetAssociatedJSThread(),
+        const_cast<Heap *>(vm_->GetHeap()));
+    auto info = ToNativePtr<SnapshotRegionHeadInfo>(
+        beginAddr + i * (Region::GetRegionAvailableSize() +
+                         SnapshotRegionHeadInfo::RegionHeadInfoSize()));
+    uintptr_t objectBeginAddr =
+        ToUintPtr(info) + SnapshotRegionHeadInfo::RegionHeadInfoSize();
+    size_t regionIndex = info->regionIndex_;
+    size_t liveObjectSize = info->aliveObjectSize_;
+    regionIndexMap_.emplace(regionIndex, region);
+
+    ASAN_UNPOISON_MEMORY_REGION(
+        reinterpret_cast<void *>(region->packedData_.begin_), liveObjectSize);
+    if (memcpy_s(ToVoidPtr(region->packedData_.begin_), liveObjectSize,
+                 ToVoidPtr(objectBeginAddr), liveObjectSize) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
+      UNREACHABLE();
+    }
+
+    // Other information like aliveObject size, highWaterMark etc. in the region
+    // object to restore.
+    region->aliveObject_ = liveObjectSize;
+    region->highWaterMark_ = region->packedData_.begin_ + liveObjectSize;
+    region->SetGCFlag(RegionGCFlags::NEED_RELOCATE);
+
+    if (space->GetSpaceType() != MemSpaceType::SNAPSHOT_SPACE) {
+      auto sparseSpace = reinterpret_cast<SparseSpace *>(space);
+      sparseSpace->FreeLiveRange(region, region->GetHighWaterMark(),
+                                 region->GetEnd(), true);
+      sparseSpace->IncreaseLiveObjectSize(liveObjectSize);
+      sparseSpace->IncreaseAllocatedSize(liveObjectSize);
+      sparseSpace->AddRegion(region);
+    } else {
+      auto snapshotSpace = reinterpret_cast<SnapshotSpace *>(space);
+      snapshotSpace->IncreaseLiveObjectSize(liveObjectSize);
+      snapshotSpace->AddRegion(region);
+    }
+  }
+}
+
+void SnapshotProcessor::DeserializeHugeSpaceObject(uintptr_t beginAddr,
+                                                   HugeObjectSpace *space,
+                                                   size_t hugeSpaceObjSize) {
+  uintptr_t currentAddr = beginAddr;
+  uintptr_t endAddr = beginAddr + hugeSpaceObjSize;
+  while (currentAddr < endAddr) {
+    auto info = ToNativePtr<SnapshotRegionHeadInfo>(currentAddr);
+    // Retrieve the data beginning address based on the serialized data format.
+    uintptr_t copyFrom =
+        ToUintPtr(info) + SnapshotRegionHeadInfo::RegionHeadInfoSize();
+    size_t objSize = info->aliveObjectSize_;
+    size_t alignedRegionObjSize = AlignUp(
+        sizeof(Region), static_cast<size_t>(MemAlignment::MEM_ALIGN_REGION));
+    size_t hugeRegionHeadSize =
+        AlignUp(alignedRegionObjSize + GCBitset::BYTE_PER_WORD,
+                static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
+
+    ASSERT(objSize > MAX_REGULAR_HEAP_OBJECT_SIZE);
+    size_t alignedHugeRegionSize =
+        AlignUp(objSize + hugeRegionHeadSize, PANDA_POOL_ALIGNMENT_IN_BYTES);
+    Region *region = vm_->GetHeapRegionAllocator()->AllocateAlignedRegion(
+        space, alignedHugeRegionSize, vm_->GetAssociatedJSThread(),
+        const_cast<Heap *>(vm_->GetHeap()));
+    size_t regionIndex = info->regionIndex_;
+    regionIndexMap_.emplace(regionIndex, region);
+
+    ASAN_UNPOISON_MEMORY_REGION(
+        reinterpret_cast<void *>(region->packedData_.begin_), objSize);
+    if (memcpy_s(ToVoidPtr(region->packedData_.begin_), objSize,
+                 ToVoidPtr(copyFrom), objSize) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
+      UNREACHABLE();
+    }
+
+    // Other information like aliveObject size, highWaterMark etc. in the region
+    // object to restore.
+    region->aliveObject_ = objSize;
+    region->highWaterMark_ = region->packedData_.begin_ + objSize;
+    region->SetGCFlag(RegionGCFlags::NEED_RELOCATE);
+    space->AddRegion(region);
+
+    currentAddr += SnapshotRegionHeadInfo::RegionHeadInfoSize();
+    currentAddr += objSize;
+  }
+}
+
+void SnapshotProcessor::DeserializeString(uintptr_t stringBegin,
+                                          uintptr_t stringEnd) {
+  EcmaStringTable *stringTable = vm_->GetEcmaStringTable();
+  JSThread *thread = vm_->GetJSThread();
+  ASSERT(deserializeStringVector_.empty());
+  auto hugeSpace = sHeap_->GetHugeObjectSpace();
+  auto globalConst =
+      const_cast<GlobalEnvConstants *>(thread->GlobalConstants());
+  auto lineStringClass = globalConst->GetLineStringClass();
+  auto constantStringClass = globalConst->GetConstantStringClass();
+  while (stringBegin < stringEnd) {
+    // str is from snapshot file, which is in native heap.
+    EcmaString *str = reinterpret_cast<EcmaString *>(stringBegin);
+    int index =
+        JSTaggedValue(*(reinterpret_cast<JSTaggedType *>(str))).GetInt();
+    if (index == 1) {
+      str->SetClassWithoutBarrier(
+          reinterpret_cast<JSHClass *>(constantStringClass.GetTaggedObject()));
+      std::shared_ptr<JSPandaFile> jsPandaFile =
+          JSPandaFileManager::GetInstance()->FindMergedJSPandaFile();
+      if (jsPandaFile != nullptr) {
+        auto constantStr = ConstantString::Cast(str);
+        uint32_t id = constantStr->GetEntityIdU32();
+        auto stringData = jsPandaFile->GetStringData(EntityId(id)).data;
+        constantStr->SetConstantData(const_cast<uint8_t *>(stringData));
+        constantStr->SetRelocatedData(thread, JSTaggedValue::Undefined(),
+                                      BarrierMode::SKIP_BARRIER);
+      } else {
+        LOG_ECMA_MEM(FATAL) << "JSPandaFile is nullptr";
+      }
+    } else {
+      ASSERT(index == 0);
+      str->SetClassWithoutBarrier(
+          reinterpret_cast<JSHClass *>(lineStringClass.GetTaggedObject()));
+    }
+    size_t strSize = EcmaStringAccessor(str).ObjectSize();
+    strSize =
+        AlignUp(strSize, static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
+    {
+      auto hashcode = EcmaStringAccessor(str).GetHashcode();
+      RuntimeLockHolder locker(
+          thread,
+          stringTable->stringTable_[EcmaStringTable::GetTableId(hashcode)]
+              .mutex_);
+      auto strFromTable =
+          stringTable->GetStringWithHashThreadUnsafe(str, hashcode);
+      if (strFromTable) {
+        deserializeStringVector_.emplace_back(thread, strFromTable);
+      } else {
+        uintptr_t newObj = 0;
+        if (UNLIKELY(strSize > MAX_REGULAR_HEAP_OBJECT_SIZE)) {
+          newObj = hugeSpace->Allocate(thread, strSize);
+        } else {
+          newObj = sHeap_->GetOldSpace()->TryAllocateAndExpand(thread, strSize,
+                                                               true);
+        }
+        if (newObj == 0) {
+          LOG_ECMA_MEM(FATAL) << "Snapshot Allocate OldSharedSpace OOM";
+          UNREACHABLE();
+        }
+        if (memcpy_s(ToVoidPtr(newObj), strSize, str, strSize) != EOK) {
+          LOG_FULL(FATAL) << "memcpy_s failed";
+          UNREACHABLE();
+        }
+        str = reinterpret_cast<EcmaString *>(newObj);
+        stringTable->InsertStringToTableWithHashThreadUnsafe(str, hashcode);
+        deserializeStringVector_.emplace_back(thread, str);
+      }
+    }
+    stringBegin += strSize;
+  }
+}
+
+void SnapshotProcessor::DeserializePandaMethod(uintptr_t begin, uintptr_t end,
+                                               MethodLiteral *methods,
+                                               size_t &methodNums,
+                                               size_t &others) {
+  for (size_t i = 0; i < others; i++) {
+    pandaMethod_.emplace_back(begin);
+    auto method = reinterpret_cast<Method *>(begin);
+    if (memcpy_s(methods + (--methodNums), Method::Size(), method,
+                 Method::Size()) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
+      UNREACHABLE();
+    }
+    begin += Method::Size();
+    if (begin >= end) {
+      others = others - i - 1;
+    }
+  }
+}
+
+void SnapshotProcessor::HandleRootObject(SnapshotType type,
+                                         uintptr_t rootObjectAddr,
+                                         size_t objType,
+                                         size_t &constSpecialIndex) {
+  switch (type) {
+  case SnapshotType::VM_ROOT: {
+    if (JSType(objType) == JSType::GLOBAL_ENV) {
+      vm_->GetJSThread()->GetCurrentEcmaContext()->SetGlobalEnv(
+          reinterpret_cast<GlobalEnv *>(rootObjectAddr));
+    } else if (JSType(objType) == JSType::MICRO_JOB_QUEUE) {
+      vm_->GetJSThread()->GetCurrentEcmaContext()->SetMicroJobQueue(
+          reinterpret_cast<job::MicroJobQueue *>(rootObjectAddr));
+    }
+    break;
+  }
+  case SnapshotType::BUILTINS: {
+    JSTaggedValue result(static_cast<JSTaggedType>(rootObjectAddr));
+    auto constants =
+        const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
+    size_t constCount = constants->GetConstantCount();
+    while (constants->IsSpecialOrUndefined(constSpecialIndex)) {
+      constSpecialIndex++; // Skip special or undefined value
+    }
+    if (constSpecialIndex < constCount) {
+      constants->SetConstant(ConstantIndex(constSpecialIndex), result);
+    } else {
+      vm_->GetJSThread()->GetCurrentEcmaContext()->SetGlobalEnv(
+          reinterpret_cast<GlobalEnv *>(rootObjectAddr));
+    }
+    constSpecialIndex++;
+    break;
+  }
+  case SnapshotType::AI: {
+    JSTaggedValue item =
+        JSTaggedValue(static_cast<JSTaggedType>(rootObjectAddr));
+    if (!isRootObjRelocate_ && item.IsTaggedArray()) {
+      root_ = item;
+      isRootObjRelocate_ = true;
+    }
+    break;
+  }
+  default:
+    break;
+  }
+}
+
+void SnapshotProcessor::AddRootObjectToAOTFileManager(SnapshotType type,
+                                                      const CString &fileName) {
+  if (type == SnapshotType::AI) {
+    ASSERT(!root_.IsHole());
+    AOTFileManager *aotFileManager = vm_->GetAOTFileManager();
+    aotFileManager->ParseDeserializedData(fileName, root_);
+  }
+}
+
+void SnapshotProcessor::SerializeObject(
+    TaggedObject *objectHeader, CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  auto hclass = objectHeader->GetClass();
+  JSType objectType = hclass->GetObjectType();
+  uintptr_t snapshotObj = 0;
+  if (UNLIKELY(data->find(ToUintPtr(objectHeader)) == data->end())) {
+    LOG_FULL(FATAL) << "Data map can not find object";
+    UNREACHABLE();
+  } else {
+    snapshotObj = data->find(ToUintPtr(objectHeader))->second.first;
+  }
+
+  // header
+  EncodeBit encodeBit = SerializeObjectHeader(
+      objectHeader, static_cast<size_t>(objectType), queue, data);
+  SetObjectEncodeField(snapshotObj, 0, encodeBit.GetValue());
+
+  auto visitor = [this, snapshotObj, queue,
+                  data](TaggedObject *root, ObjectSlot start, ObjectSlot end,
+                        VisitObjectArea area) {
+    int index = 0;
+    for (ObjectSlot slot = start; slot < end; slot++) {
+      if (area == VisitObjectArea::NATIVE_POINTER) {
+        auto nativePointer = *reinterpret_cast<void **>(slot.SlotAddress());
+        SetObjectEncodeField(
+            snapshotObj, slot.SlotAddress() - ToUintPtr(root),
+            NativePointerToEncodeBit(nativePointer).GetValue());
+      } else {
+        if (VisitObjectBodyWithRep(root, slot, snapshotObj, index, area)) {
+          continue;
+        }
+        auto fieldAddr = reinterpret_cast<JSTaggedType *>(slot.SlotAddress());
+        SetObjectEncodeField(snapshotObj, slot.SlotAddress() - ToUintPtr(root),
+                             SerializeTaggedField(fieldAddr, queue, data));
+      }
+    }
+  };
+
+  ObjectXRay::VisitObjectBody<VisitType::SNAPSHOT_VISIT>(
+      objectHeader, objectHeader->GetClass(), visitor);
+}
+
+bool SnapshotProcessor::VisitObjectBodyWithRep(TaggedObject *root,
+                                               ObjectSlot slot, uintptr_t obj,
+                                               int index,
+                                               VisitObjectArea area) {
+  if (area != VisitObjectArea::IN_OBJECT) {
+    return false;
+  }
+  auto hclass = root->GetClass();
+  ASSERT(!hclass->IsAllTaggedProp());
+  auto layout = LayoutInfo::Cast(hclass->GetLayout().GetTaggedObject());
+  auto attr = layout->GetAttr(index++);
+  if (attr.GetRepresentation() == Representation::DOUBLE) {
+    auto fieldAddr = reinterpret_cast<double *>(slot.SlotAddress());
+    SetObjectEncodeField(obj, slot.SlotAddress() - ToUintPtr(root),
+                         JSTaggedValue(*fieldAddr).GetRawData());
+    return true;
+  } else if (attr.GetRepresentation() == Representation::INT) {
+    auto fieldAddr = reinterpret_cast<JSTaggedType *>(slot.SlotAddress());
+    SetObjectEncodeField(
+        obj, slot.SlotAddress() - ToUintPtr(root),
+        JSTaggedValue(static_cast<int32_t>(*fieldAddr)).GetRawData());
+    return true;
+  }
+  return false;
+}
+
+void SnapshotProcessor::Relocate(SnapshotType type,
+                                 const JSPandaFile *jsPandaFile,
+                                 uint64_t rootObjSize) {
+  size_t methodNums = 0;
+  MethodLiteral *methods = nullptr;
+  if (jsPandaFile) {
+    methodNums = jsPandaFile->GetNumMethods();
+    methods = jsPandaFile->GetMethodLiterals();
+  }
+
+  auto heap = vm_->GetHeap();
+  auto oldSpace = heap->GetOldSpace();
+  auto nonMovableSpace = heap->GetNonMovableSpace();
+  auto machineCodeSpace = heap->GetMachineCodeSpace();
+  auto snapshotSpace = heap->GetSnapshotSpace();
+  auto hugeObjectSpace = heap->GetHugeObjectSpace();
+
+  RelocateSpaceObject(jsPandaFile, oldSpace, type, methods, methodNums,
+                      rootObjSize);
+  RelocateSpaceObject(jsPandaFile, nonMovableSpace, type, methods, methodNums,
+                      rootObjSize);
+  RelocateSpaceObject(jsPandaFile, machineCodeSpace, type, methods, methodNums,
+                      rootObjSize);
+  RelocateSpaceObject(jsPandaFile, snapshotSpace, type, methods, methodNums,
+                      rootObjSize);
+  RelocateSpaceObject(jsPandaFile, hugeObjectSpace, type, methods, methodNums,
+                      rootObjSize);
+}
+
+void SnapshotProcessor::RelocateSpaceObject(const JSPandaFile *jsPandaFile,
+                                            Space *space, SnapshotType type,
+                                            MethodLiteral *methods,
+                                            size_t methodNums,
+                                            size_t rootObjSize) {
+  size_t others = 0;
+  size_t objIndex = 0;
+  size_t constSpecialIndex = 0;
+  EcmaStringTable *stringTable = vm_->GetEcmaStringTable();
+  space->EnumerateRegions([jsPandaFile, stringTable, &others, &objIndex,
+                           &rootObjSize, &constSpecialIndex, &type, this,
+                           methods, &methodNums](Region *current) {
+    if (!current->NeedRelocate()) {
+      return;
+    }
+    current->ClearGCFlag(RegionGCFlags::NEED_RELOCATE);
+    size_t allocated = current->GetAllocatedBytes();
+    uintptr_t begin = current->GetBegin();
+    uintptr_t end = begin + allocated;
+    while (begin < end) {
+      if (others != 0) {
+        DeserializePandaMethod(begin, end, methods, methodNums, others);
+        break;
+      }
+      EncodeBit encodeBit(*reinterpret_cast<uint64_t *>(begin));
+      auto objType = encodeBit.GetObjectType();
+      if (objType == Constants::MASK_METHOD_SPACE_BEGIN) {
+        begin += sizeof(uint64_t);
+        others = encodeBit.GetNativePointerOrObjectIndex();
+        DeserializePandaMethod(begin, end, methods, methodNums, others);
+        break;
+      }
+      TaggedObject *objectHeader = reinterpret_cast<TaggedObject *>(begin);
+      DeserializeClassWord(objectHeader);
+      DeserializeField(objectHeader);
+      if (builtinsDeserialize_ && (JSType(objType) >= JSType::STRING_FIRST &&
+                                   JSType(objType) <= JSType::STRING_LAST)) {
+        auto str = reinterpret_cast<EcmaString *>(begin);
+        EcmaStringAccessor(str).ClearInternString();
+        stringTable->InsertStringIfNotExistThreadUnsafe(str);
+        if (JSType(objType) == JSType::CONSTANT_STRING) {
+          auto constantStr = ConstantString::Cast(str);
+          uint32_t id = constantStr->GetEntityIdU32();
+          auto stringData = jsPandaFile->GetStringData(EntityId(id)).data;
+          constantStr->SetConstantData(const_cast<uint8_t *>(stringData));
+        }
+      }
+      if (objIndex < rootObjSize) {
+        HandleRootObject(type, begin, objType, constSpecialIndex);
+      }
+      begin = begin +
+              AlignUp(objectHeader->GetClass()->SizeFromJSHClass(objectHeader),
+                      static_cast<size_t>(MemAlignment::MEM_ALIGN_OBJECT));
+      objIndex++;
+    }
+  });
+}
+
+EncodeBit SnapshotProcessor::SerializeObjectHeader(
+    TaggedObject *objectHeader, size_t objectType,
+    CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  auto hclass = objectHeader->GetClass();
+  ASSERT(hclass != nullptr);
+  EncodeBit encodeBit(0);
+  if (data->find(ToUintPtr(hclass)) == data->end()) {
+    encodeBit = EncodeTaggedObject(hclass, queue, data);
+  } else {
+    ObjectEncode objectEncodePair = data->find(ToUintPtr(hclass))->second;
+    encodeBit = objectEncodePair.second;
+  }
+  encodeBit.SetObjectType(objectType);
+  return encodeBit;
+}
+
+uint64_t SnapshotProcessor::SerializeTaggedField(
+    JSTaggedType *tagged, CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  JSTaggedValue taggedValue(*tagged);
+  if (taggedValue.IsWeak()) {
+    taggedValue.RemoveWeakTag();
+    if (taggedValue.IsJSHClass()) {
+      EncodeBit encodeBit = GetObjectEncode(taggedValue, queue, data);
+      encodeBit.SetTSWeakObject();
+      return encodeBit.GetValue();
+    }
+    EncodeBit special(JSTaggedValue::Undefined().GetRawData());
+    special.SetObjectSpecial();
+    return special.GetValue();
+  }
+
+  if (taggedValue.IsSpecial()) {
+    EncodeBit special(taggedValue.GetRawData());
+    special.SetObjectSpecial();
+    return special.GetValue(); // special encode bit
+  }
+
+  if (!taggedValue.IsHeapObject()) {
+    return taggedValue.GetRawData(); // not object
+  }
+
+  EncodeBit encodeBit = GetObjectEncode(taggedValue, queue, data);
+
+  if (taggedValue.IsString()) {
+    encodeBit.SetReferenceToString(true);
+  }
+  return encodeBit.GetValue(); // object
+}
+
+void SnapshotProcessor::DeserializeTaggedField(uint64_t *value,
+                                               TaggedObject *root) {
+  EncodeBit encodeBit(*value);
+  if (!builtinsDeserialize_ && encodeBit.IsReference() &&
+      encodeBit.IsGlobalConstOrBuiltins()) {
+    size_t index = encodeBit.GetNativePointerOrObjectIndex();
+    auto object = vm_->GetSnapshotEnv()->RelocateRootObjectAddr(index);
+    *value = object;
+    WriteBarrier<WriteBarrierType::DESERIALIZE>(
+        vm_->GetJSThread(), reinterpret_cast<void *>(value), 0, object);
+    return;
+  }
+
+  if (!encodeBit.IsReference()) {
+    return;
+  }
+
+  if (encodeBit.IsReference() && !encodeBit.IsSpecial()) {
+    Region *rootRegion = Region::ObjectAddressToRange(ToUintPtr(root));
+    uintptr_t taggedObjectAddr = TaggedObjectEncodeBitToAddr(encodeBit);
+    Region *valueRegion = Region::ObjectAddressToRange(taggedObjectAddr);
+    if (rootRegion->InGeneralOldSpace() && valueRegion->InGeneralNewSpace()) {
+      // Should align with '8' in 64 and 32 bit platform
+      ASSERT((ToUintPtr(value) %
+              static_cast<uint8_t>(MemAlignment::MEM_ALIGN_OBJECT)) == 0);
+      rootRegion->InsertOldToNewRSet((uintptr_t)value);
+    }
+    if (valueRegion->InSharedSweepableSpace()) {
+      if (!rootRegion->InSharedHeap()) {
+        rootRegion->InsertLocalToShareRSet((uintptr_t)value);
+      }
+      // In deserializing can not use barriers, only mark the shared value to
+      // prevent markingbit being lost
+      if (vm_->GetJSThread()->IsSharedConcurrentMarkingOrFinished()) {
+        ASSERT(DaemonThread::GetInstance()->IsConcurrentMarkingOrFinished());
+        valueRegion->AtomicMark(reinterpret_cast<void *>(taggedObjectAddr));
+      }
+    }
+    *value = taggedObjectAddr;
+    return;
+  }
+
+  if (encodeBit.IsSpecial()) {
+    encodeBit.ClearObjectSpecialFlag();
+    *value = encodeBit.GetValue();
+  }
+}
+
+void SnapshotProcessor::DeserializeClassWord(TaggedObject *object) {
+  EncodeBit encodeBit(*reinterpret_cast<uint64_t *>(object));
+  if (!builtinsDeserialize_ && encodeBit.IsGlobalConstOrBuiltins()) {
+    size_t hclassIndex = encodeBit.GetNativePointerOrObjectIndex();
+    auto globalConst =
+        const_cast<GlobalEnvConstants *>(vm_->GetJSThread()->GlobalConstants());
+    JSTaggedValue hclassValue =
+        globalConst->GetGlobalConstantObject(hclassIndex);
+    ASSERT(hclassValue.IsJSHClass());
+    object->SynchronizedSetClass(vm_->GetJSThread(),
+                                 JSHClass::Cast(hclassValue.GetTaggedObject()));
+    return;
+  }
+  uintptr_t hclassAddr = TaggedObjectEncodeBitToAddr(encodeBit);
+  object->SynchronizedSetClass(vm_->GetJSThread(),
+                               reinterpret_cast<JSHClass *>(hclassAddr));
+}
+
+void SnapshotProcessor::DeserializeField(TaggedObject *objectHeader) {
+  auto visitor = [this]([[maybe_unused]] TaggedObject *root, ObjectSlot start,
+                        ObjectSlot end, VisitObjectArea area) {
+    for (ObjectSlot slot = start; slot < end; slot++) {
+      auto encodeBitAddr = reinterpret_cast<uint64_t *>(slot.SlotAddress());
+      if (area == VisitObjectArea::NATIVE_POINTER) {
+        DeserializeNativePointer(encodeBitAddr);
+      } else {
+        DeserializeTaggedField(encodeBitAddr, root);
+      }
+    }
+  };
+
+  ObjectXRay::VisitObjectBody<VisitType::SNAPSHOT_VISIT>(
+      objectHeader, objectHeader->GetClass(), visitor);
+}
+
+EncodeBit SnapshotProcessor::NativePointerToEncodeBit(void *nativePointer) {
+  EncodeBit native(0);
+  if (nativePointer != nullptr) { // nativePointer
+    size_t index = Constants::MAX_C_POINTER_INDEX;
+
+    if (programSerialize_) {
+      pandaMethod_.emplace_back(ToUintPtr(nativePointer));
+      ASSERT(pandaMethod_.size() + GetNativeTableSize() <=
+             Constants::MAX_UINT_16);
+      ASSERT(pandaMethod_.size() + GetNativeTableSize() > 0);
+      // NOLINTNEXTLINE(bugprone-narrowing-conversions,
+      // cppcoreguidelines-narrowing-conversions)
+      index = pandaMethod_.size() + GetNativeTableSize() - 1;
+    } else {
+      index = SearchNativeMethodIndex(nativePointer);
+    }
+
+    LOG_ECMA_IF(index > Constants::MAX_C_POINTER_INDEX, FATAL)
+        << "MAX_C_POINTER_INDEX: " << index;
+    native.SetNativePointerOrObjectIndex(index);
+  }
+  return native;
+}
+
+size_t SnapshotProcessor::SearchNativeMethodIndex(void *nativePointer) {
+  for (size_t i = 0; i < GetNativeTableSize(); i++) {
+    if (nativePointer == reinterpret_cast<void *>(g_nativeTable[i])) {
+      return i;
+    }
+  }
+
+  // not found
+  LOG_FULL(FATAL)
+      << "native method did not register in g_table, please register it first";
+  UNREACHABLE();
+}
+
+uintptr_t SnapshotProcessor::TaggedObjectEncodeBitToAddr(EncodeBit taggedBit) {
+  ASSERT(taggedBit.IsReference());
+  if (!builtinsDeserialize_ && taggedBit.IsReferenceToString()) {
+    size_t stringIndex = taggedBit.GetNativePointerOrObjectIndex();
+    return reinterpret_cast<uintptr_t>(
+        *deserializeStringVector_.at(stringIndex));
+  }
+  size_t regionIndex = taggedBit.GetRegionIndex();
+  if (UNLIKELY(regionIndexMap_.find(regionIndex) == regionIndexMap_.end())) {
+    LOG_FULL(FATAL) << "Snapshot deserialize can not find region by index";
+  }
+  Region *region = regionIndexMap_.find(regionIndex)->second;
+  size_t objectOffset = taggedBit.GetObjectOffsetInRegion();
+
+  uintptr_t addr = ToUintPtr(region) + objectOffset;
+  if (taggedBit.IsTSWeakObject()) {
+    JSTaggedValue object(static_cast<JSTaggedType>(addr));
+    object.CreateWeakRef();
+    addr = object.GetRawData();
+  }
+  return addr;
+}
+
+void SnapshotProcessor::DeserializeNativePointer(uint64_t *value) {
+  EncodeBit native(*value);
+  size_t index = native.GetNativePointerOrObjectIndex();
+  uintptr_t addr = 0U;
+  size_t nativeTableSize = GetNativeTableSize();
+  if (index < nativeTableSize) {
+    addr = g_nativeTable[index];
+  } else {
+    addr = pandaMethod_.at(index - nativeTableSize);
+  }
+  *value = addr;
+}
+
+void SnapshotProcessor::SerializePandaFileMethod() {
+  EncodeBit encodeBit(pandaMethod_.size());
+  encodeBit.SetObjectType(Constants::MASK_METHOD_SPACE_BEGIN);
+
+  ObjectFactory *factory = vm_->GetFactory();
+  // panda method space begin
+  uintptr_t snapshotObj =
+      factory->NewSpaceBySnapshotAllocator(sizeof(uint64_t));
+  if (snapshotObj == 0) {
+    LOG_ECMA(ERROR) << "SnapshotAllocator OOM";
+    return;
+  }
+  SetObjectEncodeField(snapshotObj, 0, encodeBit.GetValue()); // methods
+
+  // panda methods
+  for (auto &it : pandaMethod_) {
+    // write method
+    size_t methodObjSize = Method::Size();
+    uintptr_t methodObj = factory->NewSpaceBySnapshotAllocator(methodObjSize);
+    if (methodObj == 0) {
+      LOG_ECMA(ERROR) << "SnapshotAllocator OOM";
+      return;
+    }
+    if (memcpy_s(ToVoidPtr(methodObj), methodObjSize, ToVoidPtr(it),
+                 Method::Size()) != EOK) {
+      LOG_FULL(FATAL) << "memcpy_s failed";
+      UNREACHABLE();
+    }
+  }
+}
+
+uintptr_t SnapshotProcessor::GetNewObj(size_t objectSize,
+                                       TaggedObject *objectHeader) {
+  if (builtinsSerialize_) {
+    return AllocateObjectToLocalSpace(snapshotLocalSpace_, objectSize);
+  }
+  auto region = Region::ObjectAddressToRange(objectHeader);
+  if (region->InYoungOrOldSpace() || region->InSharedOldSpace()) {
+    return AllocateObjectToLocalSpace(oldLocalSpace_, objectSize);
+  }
+  if (region->InMachineCodeSpace()) {
+    return AllocateObjectToLocalSpace(machineCodeLocalSpace_, objectSize);
+  }
+  if (region->InNonMovableSpace() || region->InReadOnlySpace() ||
+      region->InSharedNonMovableSpace() || region->InSharedReadOnlySpace()) {
+    return AllocateObjectToLocalSpace(nonMovableLocalSpace_, objectSize);
+  }
+  if (region->InHugeObjectSpace() || region->InSharedHugeObjectSpace()) {
+    return AllocateObjectToLocalSpace(hugeObjectLocalSpace_, objectSize);
+  }
+  return AllocateObjectToLocalSpace(snapshotLocalSpace_, objectSize);
+}
+
+EncodeBit SnapshotProcessor::EncodeTaggedObject(
+    TaggedObject *objectHeader, CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  if (!builtinsSerialize_) {
+    // String duplicate
+    if (objectHeader->GetClass()->IsString()) {
+      ASSERT(stringVector_.size() < Constants::MAX_OBJECT_INDEX);
+      EncodeBit encodeBit(stringVector_.size());
+      if (EcmaStringAccessor(objectHeader).IsTreeString()) {
+        data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
+        objectHeader = EcmaStringAccessor::FlattenNoGC(
+            vm_, EcmaString::Cast(objectHeader));
+      }
+      stringVector_.emplace_back(ToUintPtr(objectHeader));
+      data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
+      return encodeBit;
+    }
+
+    // builtins object reuse
+    size_t index =
+        vm_->GetSnapshotEnv()->FindEnvObjectIndex(ToUintPtr(objectHeader));
+    if (index != SnapshotEnv::MAX_UINT_32) {
+      EncodeBit encodeBit(index);
+      encodeBit.SetGlobalConstOrBuiltins();
+      data->emplace(ToUintPtr(objectHeader), std::make_pair(0U, encodeBit));
+      return encodeBit;
+    }
+  }
+  auto oldObjHeader = objectHeader;
+  if (objectHeader->GetClass()->IsString()) {
+    if (EcmaStringAccessor(objectHeader).IsTreeString()) {
+      objectHeader =
+          EcmaStringAccessor::FlattenNoGC(vm_, EcmaString::Cast(objectHeader));
+    }
+  }
+  queue->emplace(objectHeader);
+  size_t objectSize = objectHeader->GetClass()->SizeFromJSHClass(objectHeader);
+  if (objectSize == 0) {
+    LOG_ECMA_MEM(FATAL) << "It is a zero object. Not Support.";
+  }
+  uintptr_t newObj = GetNewObj(objectSize, objectHeader);
+  if (newObj == 0) {
+    LOG_ECMA_MEM(FATAL) << "Snapshot Allocate OOM";
+  }
+  if (memcpy_s(ToVoidPtr(newObj), objectSize, objectHeader, objectSize) !=
+      EOK) {
+    LOG_FULL(FATAL) << "memcpy_s failed";
+    UNREACHABLE();
+  }
+  auto currentRegion = Region::ObjectAddressToRange(newObj);
+  // region snapshotData_ low 32 bits is used to record region index for
+  // snapshot
+  uint64_t snapshotData = currentRegion->GetSnapshotData();
+  size_t regionIndex = SnapshotHelper::GetHugeObjectRegionIndex(snapshotData);
+  size_t objOffset = newObj - ToUintPtr(currentRegion);
+  EncodeBit encodeBit(static_cast<uint64_t>(regionIndex));
+  encodeBit.SetObjectOffsetInRegion(objOffset);
+  if (oldObjHeader->GetClass()->IsString()) {
+    if (EcmaStringAccessor(oldObjHeader).IsTreeString()) {
+      data->emplace(ToUintPtr(oldObjHeader), std::make_pair(0U, encodeBit));
+    }
+  }
+  data->emplace(ToUintPtr(objectHeader), std::make_pair(newObj, encodeBit));
+  return encodeBit;
+}
+
+EncodeBit SnapshotProcessor::GetObjectEncode(
+    JSTaggedValue object, CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  JSTaggedType addr = object.GetRawData();
+  EncodeBit encodeBit(0);
+
+  if (data->find(addr) == data->end()) {
+    encodeBit = EncodeTaggedObject(object.GetTaggedObject(), queue, data);
+  } else {
+    ObjectEncode objectEncodePair = data->find(object.GetRawData())->second;
+    encodeBit = objectEncodePair.second;
+  }
+  return encodeBit;
+}
+
+void SnapshotProcessor::EncodeTaggedObjectRange(
+    ObjectSlot start, ObjectSlot end, CQueue<TaggedObject *> *queue,
+    std::unordered_map<uint64_t, ObjectEncode> *data) {
+  while (start < end) {
+    JSTaggedValue object(start.GetTaggedType());
+    start++;
+    if (object.IsHeapObject()) {
+      EncodeBit encodeBit(0);
+      if (data->find(object.GetRawData()) == data->end()) {
+        encodeBit = EncodeTaggedObject(object.GetTaggedObject(), queue, data);
+      }
+    }
+  }
+}
+
+size_t SnapshotProcessor::GetNativeTableSize() const {
+  return sizeof(g_nativeTable) / sizeof(g_nativeTable[0]);
+}
+
+SnapshotRegionHeadInfo
+SnapshotProcessor::GenerateRegionHeadInfo(Region *region) {
+  // Record region head information for deserialize
+  SnapshotRegionHeadInfo info;
+  info.regionIndex_ = region->GetSnapshotData();
+  if (region->InSnapshotSpace()) {
+    info.aliveObjectSize_ = region->highWaterMark_ - region->packedData_.begin_;
+  } else {
+    info.aliveObjectSize_ = region->AliveObject();
+  }
+  return info;
+}
+
+void SnapshotProcessor::ResetRegionUnusedRange(Region *region) {
+  // memset unused memory to 0
+  if (region->AliveObject() < region->end_ - region->packedData_.begin_) {
+    uintptr_t unusedAddrBegin =
+        region->packedData_.begin_ + region->AliveObject();
+    size_t unusedSize =
+        region->end_ - region->packedData_.begin_ - region->AliveObject();
+    if (memset_s(reinterpret_cast<void *>(unusedAddrBegin), unusedSize, 0,
+                 unusedSize)) {
+      LOG_FULL(FATAL) << "memset_s failed";
+      UNREACHABLE();
+    }
+  }
+}
+} // namespace panda::ecmascript

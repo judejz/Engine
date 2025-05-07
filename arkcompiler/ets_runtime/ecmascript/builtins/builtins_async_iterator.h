@@ -22,15 +22,15 @@
 namespace panda::ecmascript::builtins {
 class BuiltinsAsyncIterator : public base::BuiltinsBase {
 public:
-    static JSTaggedValue AsyncIteratorConstructor(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue AsyncIteratorConstructor(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Throw(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue Return(EcmaRuntimeCallInfo *argv);
 
-    static JSTaggedValue GetAsyncIteratorObj(EcmaRuntimeCallInfo *argv);
+  static JSTaggedValue GetAsyncIteratorObj(EcmaRuntimeCallInfo *argv);
 };
-}  // namespace panda::ecmascript::builtins
-#endif  // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_ITERATOR_H
+} // namespace panda::ecmascript::builtins
+#endif // ECMASCRIPT_BUILTINS_BUILTINS_ASYNC_ITERATOR_H

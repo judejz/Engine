@@ -94,12 +94,10 @@ public:
     Expected<size_t, Error> GetFileSize() const
     {
 #if PANDA_TARGET_MACOS || PANDA_TARGET_IOS
-        struct stat st {
-        };
+        struct stat st {};
         int r = fstat(fd_, &st);
 #else
-        struct stat64 st {
-        };
+        struct stat64 st {};
         int r = fstat64(fd_, &st);
 #endif
         if (r == 0) {

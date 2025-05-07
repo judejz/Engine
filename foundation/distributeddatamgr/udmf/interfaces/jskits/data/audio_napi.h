@@ -28,16 +28,18 @@ class UnifiedRecord;
 class Audio;
 class AudioNapi {
 public:
-    static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
-    std::shared_ptr<Audio> value_;
+  static napi_value Constructor(napi_env env);
+  static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in,
+                          napi_value &out);
+  std::shared_ptr<Audio> value_;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static AudioNapi *GetAudio(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
-    static napi_value GetAudioUri(napi_env env, napi_callback_info info);
-    static napi_value SetAudioUri(napi_env env, napi_callback_info info);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static AudioNapi *GetAudio(napi_env env, napi_callback_info info,
+                             std::shared_ptr<ContextBase> ctxt);
+  static napi_value GetAudioUri(napi_env env, napi_callback_info info);
+  static napi_value SetAudioUri(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

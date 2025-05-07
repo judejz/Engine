@@ -38,161 +38,160 @@ using namespace std;
 namespace {
 class ResourceManagerPerformanceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 
-    ResourceManagerPerformanceTest() : rm(nullptr)
-    {}
+  ResourceManagerPerformanceTest() : rm(nullptr) {}
 
-    ~ResourceManagerPerformanceTest()
-    {}
+  ~ResourceManagerPerformanceTest() {}
 
 public:
-    ResourceManager *rm;
+  ResourceManager *rm;
 
-    int GetResId(std::string name, ResType resType) const;
+  int GetResId(std::string name, ResType resType) const;
 };
 
-int ResourceManagerPerformanceTest::GetResId(std::string name, ResType resType) const
-{
-    auto idv = ((ResourceManagerImpl *)rm)->hapManager_->GetResourceListByName(name.c_str(), resType);
-    if (idv.size() == 0) {
-        return -1;
-    }
+int ResourceManagerPerformanceTest::GetResId(std::string name,
+                                             ResType resType) const {
+  auto idv = ((ResourceManagerImpl *)rm)
+                 ->hapManager_->GetResourceListByName(name.c_str(), resType);
+  if (idv.size() == 0) {
+    return -1;
+  }
 
-    if (idv[0]->GetLimitPathsConst().size() > 0) {
-        return idv[0]->GetLimitPathsConst()[0]->GetIdItem()->id_;
-    }
-    return OBJ_NOT_FOUND;
+  if (idv[0]->GetLimitPathsConst().size() > 0) {
+    return idv[0]->GetLimitPathsConst()[0]->GetIdItem()->id_;
+  }
+  return OBJ_NOT_FOUND;
 }
 
-void ResourceManagerPerformanceTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
+void ResourceManagerPerformanceTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
 }
 
-void ResourceManagerPerformanceTest::TearDownTestCase(void)
-{
-    // step 2: input testsuit teardown step
+void ResourceManagerPerformanceTest::TearDownTestCase(void) {
+  // step 2: input testsuit teardown step
 }
 
-void ResourceManagerPerformanceTest::SetUp(void)
-{
-    // PerformanceTest need higher log level
-    g_logLevel = LOG_INFO;
-    this->rm = CreateResourceManager();
-    if (rm == nullptr) {
-        return;
-    }
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        return;
-    }
-    rc->SetLocaleInfo("zh", nullptr, nullptr);
-    rm->UpdateResConfig(*rc);
-    delete rc;
-    bool ret = rm->AddResource(FormatFullPath(g_resFilePath).c_str());
-    if (!ret) {
-        RESMGR_HILOGE(RESMGR_TAG, "AddResource failed. test would fail.");
-    }
+void ResourceManagerPerformanceTest::SetUp(void) {
+  // PerformanceTest need higher log level
+  g_logLevel = LOG_INFO;
+  this->rm = CreateResourceManager();
+  if (rm == nullptr) {
+    return;
+  }
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    return;
+  }
+  rc->SetLocaleInfo("zh", nullptr, nullptr);
+  rm->UpdateResConfig(*rc);
+  delete rc;
+  bool ret = rm->AddResource(FormatFullPath(g_resFilePath).c_str());
+  if (!ret) {
+    RESMGR_HILOGE(RESMGR_TAG, "AddResource failed. test would fail.");
+  }
 }
 
-void ResourceManagerPerformanceTest::TearDown(void)
-{
-    if (this->rm != nullptr) {
-        delete this->rm;
-        this->rm = nullptr;
-    }
+void ResourceManagerPerformanceTest::TearDown(void) {
+  if (this->rm != nullptr) {
+    delete this->rm;
+    this->rm = nullptr;
+  }
 }
 
-int ParseIndexCost(const std::string &pstr, char *buf, const size_t& bufLen)
-{
-    long long total = 0;
-    auto defaultResConfig = InitDefaultResConfig();
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        auto resDesc = std::make_shared<ResDesc>();
-        if (resDesc == nullptr) {
-            RESMGR_HILOGE(RESMGR_TAG, "new ResDesc failed when LoadFromIndex");
-            free(buf);
-            return -1;
-        }
-        int32_t out = HapParser::ParseResHex((char *)buf, bufLen, *resDesc, nullptr);
-        if (out != OK) {
-            free(buf);
-            RESMGR_HILOGE(RESMGR_TAG, "ParseResHex failed! retcode:%d", out);
-            return -1;
-        }
-
-        auto pResource = new(std::nothrow) HapResource(pstr, 0, resDesc);
-        if (pResource == nullptr) {
-            RESMGR_HILOGE(RESMGR_TAG, "new HapResource failed when LoadFromIndex");
-            free(buf);
-            return -1;
-        }
-        if (!pResource->Init(defaultResConfig)) {
-            free(buf);
-            return -1;
-        }
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+int ParseIndexCost(const std::string &pstr, char *buf, const size_t &bufLen) {
+  long long total = 0;
+  auto defaultResConfig = InitDefaultResConfig();
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    auto resDesc = std::make_shared<ResDesc>();
+    if (resDesc == nullptr) {
+      RESMGR_HILOGE(RESMGR_TAG, "new ResDesc failed when LoadFromIndex");
+      free(buf);
+      return -1;
     }
-    double average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "parse index avg cost 001: %f us", average);
-    EXPECT_LT(average, 2000); // 2000 means the cost of time
-    return OK;
+    int32_t out =
+        HapParser::ParseResHex((char *)buf, bufLen, *resDesc, nullptr);
+    if (out != OK) {
+      free(buf);
+      RESMGR_HILOGE(RESMGR_TAG, "ParseResHex failed! retcode:%d", out);
+      return -1;
+    }
+
+    auto pResource = new (std::nothrow) HapResource(pstr, 0, resDesc);
+    if (pResource == nullptr) {
+      RESMGR_HILOGE(RESMGR_TAG, "new HapResource failed when LoadFromIndex");
+      free(buf);
+      return -1;
+    }
+    if (!pResource->Init(defaultResConfig)) {
+      free(buf);
+      return -1;
+    }
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  double average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "parse index avg cost 001: %f us", average);
+  EXPECT_LT(average, 2000); // 2000 means the cost of time
+  return OK;
 }
 
-// test HapResource::LoadFromIndex(), spilt to two parts: 1. read from file, 2. parse buf to HapResource
-int TestLoadFromIndex(const char *filePath)
-{
-    long long total = 0;
-    double average = 0;
-    std::string pstr = FormatFullPath(filePath);
+// test HapResource::LoadFromIndex(), spilt to two parts: 1. read from file, 2.
+// parse buf to HapResource
+int TestLoadFromIndex(const char *filePath) {
+  long long total = 0;
+  double average = 0;
+  std::string pstr = FormatFullPath(filePath);
 
-    auto start = std::chrono::high_resolution_clock::now();
-    std::ifstream inFile(pstr.c_str(), std::ios::binary | std::ios::in);
-    if (!inFile.good()) {
-        return -1;
-    }
-    inFile.seekg(0, std::ios::end);
-    size_t bufLen = inFile.tellg();
-    if (bufLen <= 0) {
-        RESMGR_HILOGE(RESMGR_TAG, "file size is zero");
-        inFile.close();
-        return -1;
-    }
-    void *buf = malloc(bufLen);
-    if (buf == nullptr) {
-        RESMGR_HILOGE(RESMGR_TAG, "Error allocating memory");
-        inFile.close();
-        return -1;
-    }
-    inFile.seekg(0, std::ios::beg);
-    inFile.read((char *)buf, bufLen);
+  auto start = std::chrono::high_resolution_clock::now();
+  std::ifstream inFile(pstr.c_str(), std::ios::binary | std::ios::in);
+  if (!inFile.good()) {
+    return -1;
+  }
+  inFile.seekg(0, std::ios::end);
+  size_t bufLen = inFile.tellg();
+  if (bufLen <= 0) {
+    RESMGR_HILOGE(RESMGR_TAG, "file size is zero");
     inFile.close();
+    return -1;
+  }
+  void *buf = malloc(bufLen);
+  if (buf == nullptr) {
+    RESMGR_HILOGE(RESMGR_TAG, "Error allocating memory");
+    inFile.close();
+    return -1;
+  }
+  inFile.seekg(0, std::ios::beg);
+  inFile.read((char *)buf, bufLen);
+  inFile.close();
 
-    auto end = std::chrono::high_resolution_clock::now();
-    auto readFilecost = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
+  auto end = std::chrono::high_resolution_clock::now();
+  auto readFilecost =
+      std::chrono::duration_cast<std::chrono::microseconds>(end - start)
+          .count();
 
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "read index file cost 001: %lld us", readFilecost);
-    g_logLevel = LOG_INFO;
-    if (ParseIndexCost(pstr, (char *)buf, bufLen) == -1) {
-        return -1;
-    }
-    free(buf);
-    average = total / 1000.0; // 1000.0 means Divide by the total number to obtain the average value
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "parse index avg cost 001: %f us", average);
-    EXPECT_LT(average, 2000); // 2000 means the cost of time
-    return OK;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "read index file cost 001: %lld us", readFilecost);
+  g_logLevel = LOG_INFO;
+  if (ParseIndexCost(pstr, (char *)buf, bufLen) == -1) {
+    return -1;
+  }
+  free(buf);
+  average = total / 1000.0; // 1000.0 means Divide by the total number to obtain
+                            // the average value
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "parse index avg cost 001: %f us", average);
+  EXPECT_LT(average, 2000); // 2000 means the cost of time
+  return OK;
 }
 
 /*
@@ -200,10 +199,10 @@ int TestLoadFromIndex(const char *filePath)
  * @tc.desc: Test AddResource
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest001, TestSize.Level1)
-{
-    int ret = TestLoadFromIndex(g_resFilePath);
-    EXPECT_EQ(OK, ret);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest001,
+         TestSize.Level1) {
+  int ret = TestLoadFromIndex(g_resFilePath);
+  EXPECT_EQ(OK, ret);
 };
 
 /*
@@ -211,35 +210,36 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest001, 
  * @tc.desc: Test UpdateResConfig
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest002, TestSize.Level1)
-{
-    long long total = 0;
-    double average = 0;
-    auto tmpRm = CreateResourceManager();
-    if (tmpRm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    ResConfig *rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        delete tmpRm;
-        return;
-    }
-    rc->SetLocaleInfo("en", nullptr, "US");
-    rc->SetDeviceType(DeviceType::DEVICE_CAR);
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        tmpRm->UpdateResConfig(*rc);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest002,
+         TestSize.Level1) {
+  long long total = 0;
+  double average = 0;
+  auto tmpRm = CreateResourceManager();
+  if (tmpRm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  ResConfig *rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
     delete tmpRm;
-    delete rc;
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 002: %f us", average);
-    EXPECT_LT(average, 2000);
+    return;
+  }
+  rc->SetLocaleInfo("en", nullptr, "US");
+  rc->SetDeviceType(DeviceType::DEVICE_CAR);
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    tmpRm->UpdateResConfig(*rc);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  delete tmpRm;
+  delete rc;
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 002: %f us", average);
+  EXPECT_LT(average, 2000);
 };
 
 /*
@@ -247,33 +247,34 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest002, 
  * @tc.desc: Test GetResConfig
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest003, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    ResConfig *rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetLocaleInfo("en", nullptr, "US");
-    rc->SetDeviceType(DeviceType::DEVICE_CAR);
-    ResConfigImpl rci;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetResConfig(rci);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    delete rc;
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 003: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest003,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  ResConfig *rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetLocaleInfo("en", nullptr, "US");
+  rc->SetDeviceType(DeviceType::DEVICE_CAR);
+  ResConfigImpl rci;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetResConfig(rci);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  delete rc;
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 003: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -281,36 +282,37 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest003, 
  * @tc.desc: Test GetStringByID
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest004, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"app_name", "title"};
-    vector<uint32_t> ids;
-    int count = 2;
-    for (int i = 0; i < count; ++i) {
-        int id = GetResId(name[i], ResType::STRING);
-        ASSERT_TRUE(id > 0);
-        ids.push_back(static_cast<uint32_t>(id));
-    }
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest004,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"app_name", "title"};
+  vector<uint32_t> ids;
+  int count = 2;
+  for (int i = 0; i < count; ++i) {
+    int id = GetResId(name[i], ResType::STRING);
+    ASSERT_TRUE(id > 0);
+    ids.push_back(static_cast<uint32_t>(id));
+  }
 
-    std::string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetStringById(ids[i], outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
+  std::string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetStringById(ids[i], outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 004: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 004: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -318,29 +320,30 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest004, 
  * @tc.desc: Test GetStringByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest005, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest005,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"app_name", "title"};
+  int count = 2;
+  std::string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetStringByName(name[i].c_str(), outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"app_name", "title"};
-    int count = 2;
-    std::string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetStringByName(name[i].c_str(), outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 005: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 005: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -348,29 +351,30 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest005, 
  * @tc.desc: Test GetStringByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest006, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest006,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"string_ref", "string_ref2"};
+  int count = 2;
+  std::string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetStringByName(name[i].c_str(), outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"string_ref", "string_ref2"};
-    int count = 2;
-    std::string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetStringByName(name[i].c_str(), outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 006: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 006: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -378,36 +382,37 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest006, 
  * @tc.desc: Test GetStringFormatById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest007, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"app_name", "title"};
-    vector<uint32_t> ids;
-    int count = 2;
-    for (int i = 0; i < count; ++i) {
-        int id = GetResId(name[i], ResType::STRING);
-        ASSERT_TRUE(id > 0);
-        ids.push_back(static_cast<uint32_t>(id));
-    }
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest007,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"app_name", "title"};
+  vector<uint32_t> ids;
+  int count = 2;
+  for (int i = 0; i < count; ++i) {
+    int id = GetResId(name[i], ResType::STRING);
+    ASSERT_TRUE(id > 0);
+    ids.push_back(static_cast<uint32_t>(id));
+  }
 
-    std::string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetStringFormatById(outValue, ids[i], 12);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
+  std::string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetStringFormatById(outValue, ids[i], 12);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 007: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 007: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -415,29 +420,30 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest007, 
  * @tc.desc: Test GetStringFormatByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest008, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest008,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"app_name", "title"};
+  int count = 2;
+  std::string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetStringFormatByName(outValue, name[i].c_str(), 123);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"app_name", "title"};
-    int count = 2;
-    std::string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetStringFormatByName(outValue, name[i].c_str(), 123);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 008: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 008: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -445,28 +451,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest008, 
  * @tc.desc: Test GetStringArrayById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest009, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("size", ResType::STRINGARRAY);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest009,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("size", ResType::STRINGARRAY);
+  ASSERT_TRUE(id > 0);
 
-    std::vector<std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetStringArrayById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 009: %f us", average);
-    EXPECT_LT(average, 100);
+  std::vector<std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetStringArrayById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 009: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -474,25 +481,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest009, 
  * @tc.desc: Test GetStringArrayByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest010, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    std::vector<std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetStringArrayByName("size", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 010: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest010,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  std::vector<std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetStringArrayByName("size", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 010: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -500,35 +508,36 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest010, 
  * @tc.desc: Test GetPatternById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest011, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"base", "child"};
-    vector<uint32_t> ids;
-    int count = 2;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest011,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"base", "child"};
+  vector<uint32_t> ids;
+  int count = 2;
+  for (int i = 0; i < count; ++i) {
+    int id = GetResId(name[i], ResType::PATTERN);
+    ASSERT_TRUE(id > 0);
+    ids.push_back(static_cast<uint32_t>(id));
+  }
+  std::map<std::string, std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
     for (int i = 0; i < count; ++i) {
-        int id = GetResId(name[i], ResType::PATTERN);
-        ASSERT_TRUE(id > 0);
-        ids.push_back(static_cast<uint32_t>(id));
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPatternById(ids[i], outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    std::map<std::string, std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPatternById(ids[i], outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 011: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 011: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -536,29 +545,30 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest011, 
  * @tc.desc: Test GetPatternByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest012, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest012,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string name[] = {"base", "child"};
+  int count = 2;
+  std::map<std::string, std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPatternByName(name[i].c_str(), outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    string name[] = {"base", "child"};
-    int count = 2;
-    std::map<std::string, std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPatternByName(name[i].c_str(), outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 012: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 012: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -566,32 +576,33 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest012, 
  * @tc.desc: Test GetPluralStringById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest013, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int quantity[] = {1, 100};
-    int count = 2;
-    int id = GetResId("eat_apple", ResType::PLURALS);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest013,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int quantity[] = {1, 100};
+  int count = 2;
+  int id = GetResId("eat_apple", ResType::PLURALS);
+  ASSERT_TRUE(id > 0);
 
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPluralStringById(id, quantity[i], outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPluralStringById(id, quantity[i], outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 013: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 013: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -599,29 +610,30 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest013, 
  * @tc.desc: Test GetPluralStringByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest014, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest014,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int quantity[] = {1, 100};
+  int count = 2;
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPluralStringByName("eat_apple", quantity[i], outValue);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    int quantity[] = {1, 100};
-    int count = 2;
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPluralStringByName("eat_apple", quantity[i], outValue);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 014: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 014: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -629,32 +641,33 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest014, 
  * @tc.desc: Test GetPluralStringByIdFormat
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest015, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int quantity[] = {1, 100};
-    int count = 2;
-    int id = GetResId("eat_apple", ResType::PLURALS);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest015,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int quantity[] = {1, 100};
+  int count = 2;
+  int id = GetResId("eat_apple", ResType::PLURALS);
+  ASSERT_TRUE(id > 0);
 
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPluralStringByIdFormat(outValue, id, quantity[i], quantity[i]);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPluralStringByIdFormat(outValue, id, quantity[i], quantity[i]);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 015: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 015: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -662,29 +675,31 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest015, 
  * @tc.desc: Test GetPluralStringByNameFormat
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest016, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest016,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int quantity[] = {1, 100};
+  int count = 2;
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    for (int i = 0; i < count; ++i) {
+      auto t1 = std::chrono::high_resolution_clock::now();
+      rm->GetPluralStringByNameFormat(outValue, "eat_apple", quantity[i],
+                                      quantity[i]);
+      auto t2 = std::chrono::high_resolution_clock::now();
+      total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1)
+                   .count();
     }
-    unsigned long long total = 0;
-    double average = 0;
-    int quantity[] = {1, 100};
-    int count = 2;
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        for (int i = 0; i < count; ++i) {
-            auto t1 = std::chrono::high_resolution_clock::now();
-            rm->GetPluralStringByNameFormat(outValue, "eat_apple", quantity[i], quantity[i]);
-            auto t2 = std::chrono::high_resolution_clock::now();
-            total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-        }
-    }
-    average = total / (1000.0 * count);
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 016: %f us", average);
-    EXPECT_LT(average, 100);
+  }
+  average = total / (1000.0 * count);
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 016: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -692,28 +707,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest016, 
  * @tc.desc: Test GetThemeById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest017, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("app_theme", ResType::THEME);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest017,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("app_theme", ResType::THEME);
+  ASSERT_TRUE(id > 0);
 
-    std::map<std::string, std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetThemeById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 017: %f us", average);
-    EXPECT_LT(average, 100);
+  std::map<std::string, std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetThemeById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 017: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -721,25 +737,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest017, 
  * @tc.desc: Test GetThemeByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest018, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    std::map<std::string, std::string> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetThemeByName("app_theme", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 018: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest018,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  std::map<std::string, std::string> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetThemeByName("app_theme", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 018: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -747,28 +764,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest018, 
  * @tc.desc: Test GetBooleanById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest019, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("boolean_1", ResType::BOOLEAN);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest019,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("boolean_1", ResType::BOOLEAN);
+  ASSERT_TRUE(id > 0);
 
-    bool outValue = true;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetBooleanById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 019: %f us", average);
-    EXPECT_LT(average, 100);
+  bool outValue = true;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetBooleanById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 019: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -776,25 +794,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest019, 
  * @tc.desc: Test GetBooleanByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest020, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    bool outValue = true;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetBooleanByName("boolean_1", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 020: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest020,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  bool outValue = true;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetBooleanByName("boolean_1", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 020: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -802,28 +821,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest020, 
  * @tc.desc: Test GetIntegerById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest021, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("integer_1", ResType::INTEGER);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest021,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("integer_1", ResType::INTEGER);
+  ASSERT_TRUE(id > 0);
 
-    int outValue = 0;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetIntegerById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 021: %f us", average);
-    EXPECT_LT(average, 100);
+  int outValue = 0;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetIntegerById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 021: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -831,25 +851,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest021, 
  * @tc.desc: Test GetIntegerByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest022, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int outValue = 0;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetIntegerByName("integer_ref", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 022: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest022,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int outValue = 0;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetIntegerByName("integer_ref", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 022: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -857,28 +878,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest022, 
  * @tc.desc: Test GetFloatById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest023, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("width_appBar_backButton_touchTarget", ResType::FLOAT);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest023,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("width_appBar_backButton_touchTarget", ResType::FLOAT);
+  ASSERT_TRUE(id > 0);
 
-    float outValue = 0.0;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetFloatById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 023: %f us", average);
-    EXPECT_LT(average, 220);
+  float outValue = 0.0;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetFloatById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 023: %f us", average);
+  EXPECT_LT(average, 220);
 };
 
 /*
@@ -886,25 +908,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest023, 
  * @tc.desc: Test GetFloatByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest024, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    float outValue = 0;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetFloatByName("width_appBar_backButton_touchTarget", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 024: %f us", average);
-    EXPECT_LT(average, 160);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest024,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  float outValue = 0;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetFloatByName("width_appBar_backButton_touchTarget", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 024: %f us", average);
+  EXPECT_LT(average, 160);
 };
 
 /*
@@ -912,28 +935,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest024, 
  * @tc.desc: Test GetIntArrayById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest025, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("intarray_1", ResType::INTARRAY);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest025,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("intarray_1", ResType::INTARRAY);
+  ASSERT_TRUE(id > 0);
 
-    std::vector<int> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetIntArrayById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 025: %f us", average);
-    EXPECT_LT(average, 100);
+  std::vector<int> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetIntArrayById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 025: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -941,25 +965,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest025, 
  * @tc.desc: Test GetIntArrayByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest026, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    std::vector<int> outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetIntArrayByName("intarray_1", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 026: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest026,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  std::vector<int> outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetIntArrayByName("intarray_1", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 026: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -967,28 +992,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest026, 
  * @tc.desc: Test GetColorById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest027, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("divider_color", ResType::COLOR);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest027,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("divider_color", ResType::COLOR);
+  ASSERT_TRUE(id > 0);
 
-    uint32_t outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetColorById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 027: %f us", average);
-    EXPECT_LT(average, 100);
+  uint32_t outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetColorById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 027: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -996,25 +1022,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest027, 
  * @tc.desc: Test GetColorByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest028, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    uint32_t outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetColorByName("divider_color", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 028: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest028,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  uint32_t outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetColorByName("divider_color", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 028: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -1022,28 +1049,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest028, 
  * @tc.desc: Test GetProfileById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest029, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("test_profile", ResType::PROF);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest029,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("test_profile", ResType::PROF);
+  ASSERT_TRUE(id > 0);
 
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetProfileById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 029: %f us", average);
-    EXPECT_LT(average, 100);
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetProfileById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 029: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -1051,25 +1079,26 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest029, 
  * @tc.desc: Test GetProfileByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest030, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetProfileByName("test_common", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 030: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest030,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetProfileByName("test_common", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 030: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -1077,28 +1106,29 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest030, 
  * @tc.desc: Test GetMediaById
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest031, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    int id = GetResId("icon", ResType::MEDIA);
-    ASSERT_TRUE(id > 0);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest031,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  int id = GetResId("icon", ResType::MEDIA);
+  ASSERT_TRUE(id > 0);
 
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetMediaById(id, outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 031: %f us", average);
-    EXPECT_LT(average, 100);
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetMediaById(id, outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 031: %f us", average);
+  EXPECT_LT(average, 100);
 };
 
 /*
@@ -1106,24 +1136,25 @@ HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest031, 
  * @tc.desc: Test GetMediaByName
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest032, TestSize.Level1)
-{
-    if (rm == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    unsigned long long total = 0;
-    double average = 0;
-    string outValue;
-    for (int k = 0; k < 1000; ++k) {
-        auto t1 = std::chrono::high_resolution_clock::now();
-        rm->GetMediaByName("icon", outValue);
-        auto t2 = std::chrono::high_resolution_clock::now();
-        total += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
-    }
-    average = total / 1000.0;
-    g_logLevel = LOG_DEBUG;
-    RESMGR_HILOGD(RESMGR_TAG, "avg cost 032: %f us", average);
-    EXPECT_LT(average, 100);
+HWTEST_F(ResourceManagerPerformanceTest, ResourceManagerPerformanceFuncTest032,
+         TestSize.Level1) {
+  if (rm == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  unsigned long long total = 0;
+  double average = 0;
+  string outValue;
+  for (int k = 0; k < 1000; ++k) {
+    auto t1 = std::chrono::high_resolution_clock::now();
+    rm->GetMediaByName("icon", outValue);
+    auto t2 = std::chrono::high_resolution_clock::now();
+    total +=
+        std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
+  }
+  average = total / 1000.0;
+  g_logLevel = LOG_DEBUG;
+  RESMGR_HILOGD(RESMGR_TAG, "avg cost 032: %f us", average);
+  EXPECT_LT(average, 100);
 };
-}
+} // namespace

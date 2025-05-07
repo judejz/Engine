@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "socket_error.h"
 #include <gtest/gtest.h>
 #include <regex>
-#include "socket_error.h"
 
 namespace OHOS {
 namespace NetStack {
@@ -27,26 +27,24 @@ const int32_t ERROR_NOT_EXIT = 2303800;
 
 class SocketErrorTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
-HWTEST_F(SocketErrorTest, SocketError, TestSize.Level2)
-{
-    std::string errorMsg = MakeErrorMessage(TLS_ERR_SYS_EINTR);
-    EXPECT_STREQ(errorMsg.data(), "Interrupted system call");
+HWTEST_F(SocketErrorTest, SocketError, TestSize.Level2) {
+  std::string errorMsg = MakeErrorMessage(TLS_ERR_SYS_EINTR);
+  EXPECT_STREQ(errorMsg.data(), "Interrupted system call");
 }
 
-HWTEST_F(SocketErrorTest, SocketError2, TestSize.Level2)
-{
-    std::string errorMsg = MakeErrorMessage(ERROR_NOT_EXIT);
-    std::regex value("^error:000002BC:lib.{5,12}reason.{5}");
-    EXPECT_TRUE(std::regex_match(errorMsg, value) == true);
+HWTEST_F(SocketErrorTest, SocketError2, TestSize.Level2) {
+  std::string errorMsg = MakeErrorMessage(ERROR_NOT_EXIT);
+  std::regex value("^error:000002BC:lib.{5,12}reason.{5}");
+  EXPECT_TRUE(std::regex_match(errorMsg, value) == true);
 }
 } // namespace TlsSocket
 } // namespace NetStack

@@ -23,9 +23,9 @@
 #include <memory>
 #include <mutex>
 #include <set>
+#include <shared_mutex>
 #include <string>
 #include <vector>
-#include <shared_mutex>
 
 #include "preferences.h"
 #include "preferences_observer.h"
@@ -38,88 +38,96 @@ namespace NativePreferences {
 class ExecutorPool;
 class DataPreferencesObserverStub;
 /**
- * The function class of the preference. Various operations on preferences instances are provided in this class.
+ * The function class of the preference. Various operations on preferences
+ * instances are provided in this class.
  */
 class PreferencesBase : public Preferences {
 public:
-    PreferencesBase(const Options &options);
-    ~PreferencesBase();
+  PreferencesBase(const Options &options);
+  ~PreferencesBase();
 
-    PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) override;
+  PreferencesValue Get(const std::string &key,
+                       const PreferencesValue &defValue) override;
 
-    int Put(const std::string &key, const PreferencesValue &value) override;
+  int Put(const std::string &key, const PreferencesValue &value) override;
 
-    int GetInt(const std::string &key, const int &defValue) override;
+  int GetInt(const std::string &key, const int &defValue) override;
 
-    std::string GetString(const std::string &key, const std::string &defValue) override;
+  std::string GetString(const std::string &key,
+                        const std::string &defValue) override;
 
-    bool GetBool(const std::string &key, const bool &defValue) override;
+  bool GetBool(const std::string &key, const bool &defValue) override;
 
-    float GetFloat(const std::string &key, const float &defValue) override;
+  float GetFloat(const std::string &key, const float &defValue) override;
 
-    double GetDouble(const std::string &key, const double &defValue) override;
+  double GetDouble(const std::string &key, const double &defValue) override;
 
-    int64_t GetLong(const std::string &key, const int64_t &defValue) override;
+  int64_t GetLong(const std::string &key, const int64_t &defValue) override;
 
-    std::map<std::string, PreferencesValue> GetAll() override;
+  std::map<std::string, PreferencesValue> GetAll() override;
 
-    bool HasKey(const std::string &key) override;
+  bool HasKey(const std::string &key) override;
 
-    int PutInt(const std::string &key, int value) override;
+  int PutInt(const std::string &key, int value) override;
 
-    int PutString(const std::string &key, const std::string &value) override;
+  int PutString(const std::string &key, const std::string &value) override;
 
-    int PutBool(const std::string &key, bool value) override;
+  int PutBool(const std::string &key, bool value) override;
 
-    int PutLong(const std::string &key, int64_t value) override;
+  int PutLong(const std::string &key, int64_t value) override;
 
-    int PutFloat(const std::string &key, float value) override;
+  int PutFloat(const std::string &key, float value) override;
 
-    int PutDouble(const std::string &key, double value) override;
+  int PutDouble(const std::string &key, double value) override;
 
-    int Delete(const std::string &key) override;
+  int Delete(const std::string &key) override;
 
-    int Clear() override;
+  int Clear() override;
 
-    void Flush() override;
+  void Flush() override;
 
-    int FlushSync() override;
+  int FlushSync() override;
 
-    int RegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        RegisterMode mode = RegisterMode::LOCAL_CHANGE) override;
+  int RegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
+                       RegisterMode mode = RegisterMode::LOCAL_CHANGE) override;
 
-    int UnRegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        RegisterMode mode = RegisterMode::LOCAL_CHANGE) override;
+  int UnRegisterObserver(
+      std::shared_ptr<PreferencesObserver> preferencesObserver,
+      RegisterMode mode = RegisterMode::LOCAL_CHANGE) override;
 
-    int RegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        const std::vector<std::string> &keys = {}) override;
+  int RegisterDataObserver(
+      std::shared_ptr<PreferencesObserver> preferencesObserver,
+      const std::vector<std::string> &keys = {}) override;
 
-    int UnRegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        const std::vector<std::string> &keys = {}) override;
+  int UnRegisterDataObserver(
+      std::shared_ptr<PreferencesObserver> preferencesObserver,
+      const std::vector<std::string> &keys = {}) override;
 
-    std::string GetGroupId() const override;
+  std::string GetGroupId() const override;
 
-    int CloseDb() override;
+  int CloseDb() override;
+
 protected:
-    Uri MakeUri(const std::string &key = "");
-    struct WeakPtrCompare {
-        bool operator()(const std::weak_ptr<PreferencesObserver> &a, const std::weak_ptr<PreferencesObserver> &b) const
-        {
-            return a.owner_before(b);
-        }
-    };
-    using DataObserverMap = std::map<std::weak_ptr<PreferencesObserver>, std::set<std::string>, WeakPtrCompare>;
-    std::mutex mutex_;
-    std::shared_mutex obseverMetux_;
-    std::condition_variable cond_;
+  Uri MakeUri(const std::string &key = "");
+  struct WeakPtrCompare {
+    bool operator()(const std::weak_ptr<PreferencesObserver> &a,
+                    const std::weak_ptr<PreferencesObserver> &b) const {
+      return a.owner_before(b);
+    }
+  };
+  using DataObserverMap = std::map<std::weak_ptr<PreferencesObserver>,
+                                   std::set<std::string>, WeakPtrCompare>;
+  std::mutex mutex_;
+  std::shared_mutex obseverMetux_;
+  std::condition_variable cond_;
 
-    std::vector<std::weak_ptr<PreferencesObserver>> localObservers_;
-    std::vector<sptr<DataPreferencesObserverStub>> multiProcessObservers_;
-    DataObserverMap dataObserversMap_;
+  std::vector<std::weak_ptr<PreferencesObserver>> localObservers_;
+  std::vector<sptr<DataPreferencesObserverStub>> multiProcessObservers_;
+  DataObserverMap dataObserversMap_;
 
-    const Options options_;
+  const Options options_;
 
-    static ExecutorPool executorPool_;
+  static ExecutorPool executorPool_;
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

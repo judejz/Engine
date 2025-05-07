@@ -13,18 +13,18 @@
  * limitations under the License.
  */
 
-#include <cstring>
 #include <cstdint>
-#include <securec.h>
+#include <cstring>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include <securec.h>
 
 #define private public
-#include "pixel_map.h"
 #include "directory_ex.h"
 #include "image_source.h"
 #include "image_utils.h"
 #include "ohos_image_decoder_adapter_impl.h"
+#include "pixel_map.h"
 #undef private
 
 using namespace testing;
@@ -37,7 +37,7 @@ namespace {
 
 static const std::string IMAGE_FILE_PATH = "/data/local/tmp/image/test.heic";
 
-bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t bufferSize)
+bool ReadFileToBuffer(const std::string& filePath, uint8_t* buffer, size_t bufferSize)
 {
     std::string realPath;
     if (!OHOS::PathToRealPath(filePath, realPath)) {
@@ -48,7 +48,7 @@ bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t buffe
         return false;
     }
 
-    FILE *fp = fopen(realPath.c_str(), "rb");
+    FILE* fp = fopen(realPath.c_str(), "rb");
     if (fp == nullptr) {
         return false;
     }
@@ -77,7 +77,7 @@ bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t buffe
     return true;
 }
 
-bool TestInitImage(OhosImageDecoderAdapterImpl &imageDecoderAdapterImpl, uint8_t *buffer)
+bool TestInitImage(OhosImageDecoderAdapterImpl& imageDecoderAdapterImpl, uint8_t* buffer)
 {
     size_t bufferSize = 0;
     bool boolRes = Media::ImageUtils::GetFileSize(IMAGE_FILE_PATH, bufferSize);
@@ -85,7 +85,7 @@ bool TestInitImage(OhosImageDecoderAdapterImpl &imageDecoderAdapterImpl, uint8_t
         return false;
     }
 
-    buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    buffer = static_cast<uint8_t*>(malloc(bufferSize));
     if (buffer == nullptr) {
         return false;
     }
@@ -104,7 +104,7 @@ bool TestInitImage(OhosImageDecoderAdapterImpl &imageDecoderAdapterImpl, uint8_t
     return true;
 }
 
-bool TestDecodeImage(OhosImageDecoderAdapterImpl &imageDecoderAdapterImpl, uint8_t *buffer)
+bool TestDecodeImage(OhosImageDecoderAdapterImpl& imageDecoderAdapterImpl, uint8_t* buffer)
 {
     size_t bufferSize = 0;
     bool boolRes = Media::ImageUtils::GetFileSize(IMAGE_FILE_PATH, bufferSize);
@@ -112,7 +112,7 @@ bool TestDecodeImage(OhosImageDecoderAdapterImpl &imageDecoderAdapterImpl, uint8
         return false;
     }
 
-    buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    buffer = static_cast<uint8_t*>(malloc(bufferSize));
     if (buffer == nullptr) {
         return false;
     }
@@ -140,17 +140,13 @@ public:
     void TearDown();
 };
 
-void OhosImageAdapterTest::SetUpTestCase(void)
-{}
+void OhosImageAdapterTest::SetUpTestCase(void) {}
 
-void OhosImageAdapterTest::TearDownTestCase(void)
-{}
+void OhosImageAdapterTest::TearDownTestCase(void) {}
 
-void OhosImageAdapterTest::SetUp(void)
-{}
+void OhosImageAdapterTest::SetUp(void) {}
 
-void OhosImageAdapterTest::TearDown(void)
-{}
+void OhosImageAdapterTest::TearDown(void) {}
 
 /**
  * @tc.name: OhosImageAdapterTest_ParseImageInfo_001
@@ -160,7 +156,7 @@ void OhosImageAdapterTest::TearDown(void)
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_ParseImageInfo_001, TestSize.Level1)
 {
-    uint8_t data[32] = {0};
+    uint8_t data[32] = { 0 };
     uint32_t size = sizeof(data);
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
@@ -177,7 +173,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_ParseImageInfo_001, TestSize
     bool boolRes = Media::ImageUtils::GetFileSize(IMAGE_FILE_PATH, bufferSize);
     EXPECT_TRUE(boolRes);
 
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     EXPECT_NE(buffer, nullptr);
 
     boolRes = ReadFileToBuffer(IMAGE_FILE_PATH, buffer, bufferSize);
@@ -197,7 +193,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_ParseImageInfo_001, TestSize
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetEncodedFormat_002, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     bool ret = TestInitImage(imageDecoderAdapterImpl, buffer);
@@ -216,7 +212,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetEncodedFormat_002, TestSi
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetImageWidth_003, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     bool ret = TestInitImage(imageDecoderAdapterImpl, buffer);
@@ -235,7 +231,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetImageWidth_003, TestSize.
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetImageHeight_004, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     bool ret = TestInitImage(imageDecoderAdapterImpl, buffer);
@@ -262,7 +258,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_DecodeToPixelMap_005, TestSi
 
     bool boolRes = Media::ImageUtils::GetFileSize(IMAGE_FILE_PATH, bufferSize);
 
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
 
     boolRes = ReadFileToBuffer(IMAGE_FILE_PATH, buffer, bufferSize);
     EXPECT_TRUE(boolRes);
@@ -283,7 +279,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_DecodeToPixelMap_005, TestSi
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetFd_006, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     int32_t fd = imageDecoderAdapterImpl.GetFd();
@@ -313,7 +309,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetFd_006, TestSize.Level1)
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetStride_007, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     int32_t stride = imageDecoderAdapterImpl.GetStride();
@@ -343,7 +339,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetStride_007, TestSize.Leve
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetOffset_008, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     int32_t offset = imageDecoderAdapterImpl.GetOffset();
@@ -373,7 +369,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetOffset_008, TestSize.Leve
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetSize_009, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     uint64_t size = imageDecoderAdapterImpl.GetSize();
@@ -403,7 +399,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetSize_009, TestSize.Level1
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetNativeWindowBuffer_010, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     void* windowBuffer = imageDecoderAdapterImpl.GetNativeWindowBuffer();
@@ -425,7 +421,6 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetNativeWindowBuffer_010, T
     imageDecoderAdapterImpl.ReleasePixelMap();
 }
 
-
 /**
  * @tc.name: OhosImageAdapterTest_GetPlanesCount_011
  * @tc.desc: GetPlanesCount.
@@ -434,7 +429,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetNativeWindowBuffer_010, T
  */
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetPlanesCount_011, TestSize.Level1)
 {
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
 
     int32_t planesCount = imageDecoderAdapterImpl.GetPlanesCount();
@@ -465,7 +460,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_GetPlanesCount_011, TestSize
 HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_Decode_012, TestSize.Level1)
 {
     OhosImageDecoderAdapterImpl imageDecoderAdapterImpl;
-    uint8_t data[32] = {0};
+    uint8_t data[32] = { 0 };
     uint32_t size = sizeof(data);
     bool ret = imageDecoderAdapterImpl.Decode(data, size, AllocatorType::kDmaAlloc, false);
     EXPECT_FALSE(ret);
@@ -478,7 +473,7 @@ HWTEST_F(OhosImageAdapterTest, OhosImageAdapterTest_Decode_012, TestSize.Level1)
 
     size_t bufferSize = 0;
     bool boolRes = Media::ImageUtils::GetFileSize(IMAGE_FILE_PATH, bufferSize);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     boolRes = ReadFileToBuffer(IMAGE_FILE_PATH, buffer, bufferSize);
     EXPECT_TRUE(boolRes);
 

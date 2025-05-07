@@ -19,41 +19,39 @@
 namespace maplebe {
 using namespace maple;
 
-void AArch64YieldPointInsertion::Run()
-{
-    InsertYieldPoint();
-}
+void AArch64YieldPointInsertion::Run() { InsertYieldPoint(); }
 
-void AArch64YieldPointInsertion::InsertYieldPoint()
-{
-    AArch64CGFunc *aarchCGFunc = static_cast<AArch64CGFunc *>(cgFunc);
+void AArch64YieldPointInsertion::InsertYieldPoint() {
+  AArch64CGFunc *aarchCGFunc = static_cast<AArch64CGFunc *>(cgFunc);
 
-    /*
-     * do not insert yieldpoint in function that not saved X30 into stack,
-     * because X30 will be changed after yieldpoint is taken.
-     */
-    if (!aarchCGFunc->GetHasProEpilogue()) {
-        DEBUG_ASSERT(aarchCGFunc->GetYieldPointInsn() != nullptr, "the entry yield point has been inserted");
-        aarchCGFunc->GetYieldPointInsn()->GetBB()->RemoveInsn(*aarchCGFunc->GetYieldPointInsn());
-        return;
+  /*
+   * do not insert yieldpoint in function that not saved X30 into stack,
+   * because X30 will be changed after yieldpoint is taken.
+   */
+  if (!aarchCGFunc->GetHasProEpilogue()) {
+    DEBUG_ASSERT(aarchCGFunc->GetYieldPointInsn() != nullptr,
+                 "the entry yield point has been inserted");
+    aarchCGFunc->GetYieldPointInsn()->GetBB()->RemoveInsn(
+        *aarchCGFunc->GetYieldPointInsn());
+    return;
+  }
+  /* skip if no GetFirstbb(). */
+  if (aarchCGFunc->GetFirstBB() == nullptr) {
+    return;
+  }
+  /*
+   * The yield point in the entry of the GetFunction() is inserted just after
+   * the initialization of localrefvars in HandleRCCall. for BBs after firstbb.
+   */
+  for (BB *bb = aarchCGFunc->GetFirstBB()->GetNext(); bb != nullptr;
+       bb = bb->GetNext()) {
+    // insert a yieldpoint at loop header bb
+    auto *loop = loopInfo.GetBBLoopParent(bb->GetId());
+    if (loop != nullptr && loop->GetHeader().GetId() == bb->GetId()) {
+      aarchCGFunc->GetDummyBB()->ClearInsns();
+      aarchCGFunc->GenerateYieldpoint(*aarchCGFunc->GetDummyBB());
+      bb->InsertAtBeginning(*aarchCGFunc->GetDummyBB());
     }
-    /* skip if no GetFirstbb(). */
-    if (aarchCGFunc->GetFirstBB() == nullptr) {
-        return;
-    }
-    /*
-     * The yield point in the entry of the GetFunction() is inserted just after the initialization
-     * of localrefvars in HandleRCCall.
-     * for BBs after firstbb.
-     */
-    for (BB *bb = aarchCGFunc->GetFirstBB()->GetNext(); bb != nullptr; bb = bb->GetNext()) {
-        // insert a yieldpoint at loop header bb
-        auto *loop = loopInfo.GetBBLoopParent(bb->GetId());
-        if (loop != nullptr && loop->GetHeader().GetId() == bb->GetId()) {
-            aarchCGFunc->GetDummyBB()->ClearInsns();
-            aarchCGFunc->GenerateYieldpoint(*aarchCGFunc->GetDummyBB());
-            bb->InsertAtBeginning(*aarchCGFunc->GetDummyBB());
-        }
-    }
+  }
 }
 } /* namespace maplebe */

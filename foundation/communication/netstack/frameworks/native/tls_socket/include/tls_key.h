@@ -35,42 +35,47 @@ namespace NetStack {
 namespace TlsSocket {
 class TLSKey {
 public:
-    TLSKey() = default;
-    ~TLSKey() = default;
+  TLSKey() = default;
+  ~TLSKey() = default;
 
-    TLSKey(const SecureData &data, const SecureData &passPhrase);
-    TLSKey(const SecureData &data, KeyAlgorithm algorithm, const SecureData &passPhrase);
-    TLSKey(const std::string &fileName, KeyAlgorithm algorithm, const SecureData &passPhrase,
-           EncodingFormat format = PEM, KeyType type = PRIVATE_KEY);
+  TLSKey(const SecureData &data, const SecureData &passPhrase);
+  TLSKey(const SecureData &data, KeyAlgorithm algorithm,
+         const SecureData &passPhrase);
+  TLSKey(const std::string &fileName, KeyAlgorithm algorithm,
+         const SecureData &passPhrase, EncodingFormat format = PEM,
+         KeyType type = PRIVATE_KEY);
 
-    TLSKey(const TLSKey &other);
-    TLSKey &operator=(const TLSKey &other);
+  TLSKey(const TLSKey &other);
+  TLSKey &operator=(const TLSKey &other);
 
-    [[nodiscard]] KeyAlgorithm Algorithm() const;
-    [[nodiscard]] Handle handle() const;
-    const SecureData &GetKeyPass() const;
-    const SecureData &GetKeyData() const;
-
-private:
-    void DecodeData(const SecureData &data, const SecureData &passPhrase);
-    void DecodeData(const SecureData &data, KeyAlgorithm algorithm, const SecureData &passPhrase);
-    void DecodeDer(KeyType type, KeyAlgorithm algorithm, const std::string &fileName, const SecureData &passPhrase);
-    void DecodePem(KeyType type, KeyAlgorithm algorithm, const std::string &fileName, const SecureData &passPhrase);
-    void Clear(bool deep);
-    void SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO *bio);
+  [[nodiscard]] KeyAlgorithm Algorithm() const;
+  [[nodiscard]] Handle handle() const;
+  const SecureData &GetKeyPass() const;
+  const SecureData &GetKeyData() const;
 
 private:
-    EVP_PKEY *opaque_ = nullptr;
-    RSA *rsa_ = nullptr;
-    DSA *dsa_ = nullptr;
-    DH *dh_ = nullptr;
-    EC_KEY *ec_ = nullptr;
-    EVP_PKEY *genericKey_ = nullptr;
-    SecureData keyPass_;
-    SecureData keyData_;
-    bool keyIsNull_ = true;
-    KeyType keyType_ = PUBLIC_KEY;
-    KeyAlgorithm keyAlgorithm_ = OPAQUE;
+  void DecodeData(const SecureData &data, const SecureData &passPhrase);
+  void DecodeData(const SecureData &data, KeyAlgorithm algorithm,
+                  const SecureData &passPhrase);
+  void DecodeDer(KeyType type, KeyAlgorithm algorithm,
+                 const std::string &fileName, const SecureData &passPhrase);
+  void DecodePem(KeyType type, KeyAlgorithm algorithm,
+                 const std::string &fileName, const SecureData &passPhrase);
+  void Clear(bool deep);
+  void SwitchAlgorithm(KeyType type, KeyAlgorithm algorithm, BIO *bio);
+
+private:
+  EVP_PKEY *opaque_ = nullptr;
+  RSA *rsa_ = nullptr;
+  DSA *dsa_ = nullptr;
+  DH *dh_ = nullptr;
+  EC_KEY *ec_ = nullptr;
+  EVP_PKEY *genericKey_ = nullptr;
+  SecureData keyPass_;
+  SecureData keyData_;
+  bool keyIsNull_ = true;
+  KeyType keyType_ = PUBLIC_KEY;
+  KeyAlgorithm keyAlgorithm_ = OPAQUE;
 };
 } // namespace TlsSocket
 } // namespace NetStack

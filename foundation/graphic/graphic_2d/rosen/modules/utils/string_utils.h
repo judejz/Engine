@@ -16,28 +16,26 @@
 #ifndef STRING_UTILS_H
 #define STRING_UTILS_H
 
+#include <hilog/log.h>
 #include <iostream>
 
-#include <hilog/log.h>
-
 #include "securec.h"
-
 
 namespace OHOS {
 namespace Rosen {
 static constexpr HiviewDFX::HiLogLabel TAG = { LOG_CORE, 0, "StringUtils" };
 constexpr int STRING_BUFFER_SIZE = 4096;
-template <typename...Args>
-void AppendFormat(std::string& out, const char* fmt, Args&& ... args)
+template<typename... Args>
+void AppendFormat(std::string& out, const char* fmt, Args&&... args)
 {
-    char buf[STRING_BUFFER_SIZE] = {0};
-    int len = ::snprintf_s(buf, sizeof(buf), sizeof(buf)-1, fmt, args...);
+    char buf[STRING_BUFFER_SIZE] = { 0 };
+    int len = ::snprintf_s(buf, sizeof(buf), sizeof(buf) - 1, fmt, args...);
     if (len <= 0) {
         HiviewDFX::HiLog::Error(TAG, "failed to execute snprintf.");
         return;
     }
     out += buf;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

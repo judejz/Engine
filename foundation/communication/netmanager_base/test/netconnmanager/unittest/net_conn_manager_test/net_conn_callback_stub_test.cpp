@@ -86,8 +86,8 @@ HWTEST_F(TestNetConnCallbackStub, OnNetAvailableTest001, TestSize.Level1)
     data.WriteInterfaceToken(NetConnCallbackStub::GetDescriptor());
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE), data,
+                                             reply, option);
     EXPECT_EQ(ret, NETMANAGER_ERR_READ_DATA_FAIL);
 }
 
@@ -103,8 +103,8 @@ HWTEST_F(TestNetConnCallbackStub, OnNetAvailableTest002, TestSize.Level1)
     data.WriteInt32(TEST_NETID);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE), data,
+                                             reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -145,7 +145,7 @@ HWTEST_F(TestNetConnCallbackStub, OnNetConnectionPropertiesChangeTest001, TestSi
     data.WriteInterfaceToken(NetConnCallbackStub::GetDescriptor());
     MessageParcel reply;
     MessageOption option;
-    int32_t ret =instance_->OnRemoteRequest(
+    int32_t ret = instance_->OnRemoteRequest(
         static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CONNECTION_PROPERTIES_CHANGE), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_ERR_READ_DATA_FAIL);
 
@@ -156,8 +156,8 @@ HWTEST_F(TestNetConnCallbackStub, OnNetConnectionPropertiesChangeTest001, TestSi
     linkInfo.ifaceName_ = "ifacename";
     linkInfo.domain_ = "0.0.0.0";
     linkInfo.Marshalling(dataSuccess);
-    ret = instance_->OnRemoteRequest(
-        static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CONNECTION_PROPERTIES_CHANGE), dataSuccess, reply, option);
+    ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CONNECTION_PROPERTIES_CHANGE),
+                                     dataSuccess, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -173,8 +173,8 @@ HWTEST_F(TestNetConnCallbackStub, OnNetLostTest001, TestSize.Level1)
     data.WriteInt32(TEST_NETID);
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_LOST),
-                                             data, reply, option);
+    int32_t ret =
+        instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_LOST), data, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -189,8 +189,8 @@ HWTEST_F(TestNetConnCallbackStub, OnNetUnavailableTest001, TestSize.Level1)
     data.WriteInterfaceToken(NetConnCallbackStub::GetDescriptor());
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_UNAVAILABLE),
-                                             data, reply, option);
+    int32_t ret = instance_->OnRemoteRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_UNAVAILABLE), data,
+                                             reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

@@ -30,6 +30,7 @@ public:
     static bool ValidateRecordNames(const std::vector<std::string> &record_names);
     static bool ValidateLiteralArrayKeys(const std::vector<std::string> &literal_array_keys);
     static bool ValidateLiteralsSizes(const std::set<size_t> &literals_sizes);
+
 private:
     template <typename T>
     static bool ValidateStrings(const T &strings, const T &expected_strings);

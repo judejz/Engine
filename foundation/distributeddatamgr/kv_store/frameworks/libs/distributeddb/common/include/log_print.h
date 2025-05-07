@@ -26,32 +26,45 @@ const std::string LOG_TAG_KV = "DistributedDB";
 
 class Logger {
 public:
-    enum class Level {
-        LEVEL_DEBUG,
-        LEVEL_INFO,
-        LEVEL_WARN,
-        LEVEL_ERROR,
-        LEVEL_FATAL
-    };
+  enum class Level {
+    LEVEL_DEBUG,
+    LEVEL_INFO,
+    LEVEL_WARN,
+    LEVEL_ERROR,
+    LEVEL_FATAL
+  };
 
-    virtual ~Logger() {};
-    static Logger *GetInstance();
-    static void RegisterLogger(Logger *logger);
-    static void Log(Level level, const std::string &tag, const char *func, int line, const char *format, ...);
+  virtual ~Logger(){};
+  static Logger *GetInstance();
+  static void RegisterLogger(Logger *logger);
+  static void Log(Level level, const std::string &tag, const char *func,
+                  int line, const char *format, ...);
 
 private:
-    virtual void Print(Level level, const std::string &tag, const std::string &msg) = 0;
-    static void PreparePrivateLog(const char *format, std::string &outStrFormat);
-    static Logger *logHandler;
-    static const std::string PRIVATE_TAG;
+  virtual void Print(Level level, const std::string &tag,
+                     const std::string &msg) = 0;
+  static void PreparePrivateLog(const char *format, std::string &outStrFormat);
+  static Logger *logHandler;
+  static const std::string PRIVATE_TAG;
 };
 
-#define NO_LOG(...) // No log in normal and release. Used for convenience when deep debugging
-#define LOGD(...) Logger::Log(Logger::Level::LEVEL_DEBUG, LOG_TAG_KV, __FUNCTION__, __LINE__, __VA_ARGS__)
-#define LOGI(...) Logger::Log(Logger::Level::LEVEL_INFO, LOG_TAG_KV, __FUNCTION__, __LINE__, __VA_ARGS__)
-#define LOGW(...) Logger::Log(Logger::Level::LEVEL_WARN, LOG_TAG_KV, __FUNCTION__, __LINE__, __VA_ARGS__)
-#define LOGE(...) Logger::Log(Logger::Level::LEVEL_ERROR, LOG_TAG_KV, __FUNCTION__, __LINE__, __VA_ARGS__)
-#define LOGF(...) Logger::Log(Logger::Level::LEVEL_FATAL, LOG_TAG_KV, __FUNCTION__, __LINE__, __VA_ARGS__)
+#define NO_LOG(...) // No log in normal and release. Used for convenience when
+                    // deep debugging
+#define LOGD(...)                                                              \
+  Logger::Log(Logger::Level::LEVEL_DEBUG, LOG_TAG_KV, __FUNCTION__, __LINE__,  \
+              __VA_ARGS__)
+#define LOGI(...)                                                              \
+  Logger::Log(Logger::Level::LEVEL_INFO, LOG_TAG_KV, __FUNCTION__, __LINE__,   \
+              __VA_ARGS__)
+#define LOGW(...)                                                              \
+  Logger::Log(Logger::Level::LEVEL_WARN, LOG_TAG_KV, __FUNCTION__, __LINE__,   \
+              __VA_ARGS__)
+#define LOGE(...)                                                              \
+  Logger::Log(Logger::Level::LEVEL_ERROR, LOG_TAG_KV, __FUNCTION__, __LINE__,  \
+              __VA_ARGS__)
+#define LOGF(...)                                                              \
+  Logger::Log(Logger::Level::LEVEL_FATAL, LOG_TAG_KV, __FUNCTION__, __LINE__,  \
+              __VA_ARGS__)
 } // namespace DistributedDB
 
 #endif // DISTRIBUTEDDB_LOG_PRINT_H

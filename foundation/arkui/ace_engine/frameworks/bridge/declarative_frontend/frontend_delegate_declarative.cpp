@@ -19,6 +19,9 @@
 #include <regex>
 #include <string>
 
+#include "engine/jsi/jsi_types.h"
+#include "jsview/js_view_abstract.h"
+
 #include "base/i18n/localization.h"
 #include "base/log/ace_trace.h"
 #include "base/log/event_report.h"
@@ -48,10 +51,8 @@
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #include "core/components_ng/render/adapter/component_snapshot.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "engine/jsi/jsi_types.h"
 #include "frameworks/bridge/declarative_frontend/ng/page_router_manager_factory.h"
 #include "frameworks/core/common/ace_engine.h"
-#include "jsview/js_view_abstract.h"
 
 namespace OHOS::Ace::Framework {
 namespace {
@@ -631,8 +632,7 @@ void FrontendDelegateDeclarative::CallPopPage()
 void FrontendDelegateDeclarative::ResetStagingPage()
 {
     if (resetStagingPage_) {
-        taskExecutor_->PostTask(
-            [resetStagingPage = resetStagingPage_] { resetStagingPage(); },
+        taskExecutor_->PostTask([resetStagingPage = resetStagingPage_] { resetStagingPage(); },
             TaskExecutor::TaskType::JS, "ArkUIResetStagingPage");
     } else {
         LOGE("resetStagingPage_ is null");
@@ -662,8 +662,7 @@ void FrontendDelegateDeclarative::OnWindowDisplayModeChanged(bool isShownInMulti
 
 void FrontendDelegateDeclarative::OnSaveAbilityState(std::string& data)
 {
-    taskExecutor_->PostSyncTask(
-        [onSaveAbilityState = onSaveAbilityState_, &data] { onSaveAbilityState(data); },
+    taskExecutor_->PostSyncTask([onSaveAbilityState = onSaveAbilityState_, &data] { onSaveAbilityState(data); },
         TaskExecutor::TaskType::JS, "ArkUISaveAbilityState");
 }
 
@@ -675,8 +674,8 @@ void FrontendDelegateDeclarative::OnRestoreAbilityState(const std::string& data)
 
 void FrontendDelegateDeclarative::OnNewWant(const std::string& data)
 {
-    taskExecutor_->PostTask([onNewWant = onNewWant_, data] { onNewWant(data); },
-        TaskExecutor::TaskType::JS, "ArkUINewWant");
+    taskExecutor_->PostTask(
+        [onNewWant = onNewWant_, data] { onNewWant(data); }, TaskExecutor::TaskType::JS, "ArkUINewWant");
 }
 
 void FrontendDelegateDeclarative::FireAsyncEvent(
@@ -1051,8 +1050,8 @@ void FrontendDelegateDeclarative::GetState(int32_t& index, std::string& name, st
     }
 }
 
-void FrontendDelegateDeclarative::GetRouterStateByIndex(int32_t& index, std::string& name,
-    std::string& path, std::string& params)
+void FrontendDelegateDeclarative::GetRouterStateByIndex(
+    int32_t& index, std::string& name, std::string& path, std::string& params)
 {
     if (Container::IsCurrentUseNewPipeline()) {
         CHECK_NULL_VOID(pageRouterManager_);
@@ -1766,7 +1765,7 @@ void FrontendDelegateDeclarative::RemoveCustomDialog()
     NG::ViewAbstract::DismissDialog();
 }
 
-DialogProperties FrontendDelegateDeclarative::ParsePropertiesFromAttr(const PromptDialogAttr &dialogAttr)
+DialogProperties FrontendDelegateDeclarative::ParsePropertiesFromAttr(const PromptDialogAttr& dialogAttr)
 {
     DialogProperties dialogProperties = { .autoCancel = dialogAttr.autoCancel,
         .customStyle = dialogAttr.customStyle,
@@ -1814,8 +1813,8 @@ DialogProperties FrontendDelegateDeclarative::ParsePropertiesFromAttr(const Prom
     return dialogProperties;
 }
 
-void FrontendDelegateDeclarative::OpenCustomDialog(const PromptDialogAttr &dialogAttr,
-    std::function<void(int32_t)> &&callback)
+void FrontendDelegateDeclarative::OpenCustomDialog(
+    const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     DialogProperties dialogProperties = ParsePropertiesFromAttr(dialogAttr);
     if (Container::IsCurrentUseNewPipeline()) {
@@ -1852,8 +1851,8 @@ void FrontendDelegateDeclarative::CloseCustomDialog(const int32_t dialogId)
     return;
 }
 
-void FrontendDelegateDeclarative::CloseCustomDialog(const WeakPtr<NG::UINode>& node,
-    std::function<void(int32_t)> &&callback)
+void FrontendDelegateDeclarative::CloseCustomDialog(
+    const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
     auto nodePtr = node.Upgrade();
     CHECK_NULL_VOID(nodePtr);
@@ -1871,12 +1870,10 @@ void FrontendDelegateDeclarative::CloseCustomDialog(const WeakPtr<NG::UINode>& n
 }
 
 void FrontendDelegateDeclarative::UpdateCustomDialog(
-    const WeakPtr<NG::UINode>& node, const PromptDialogAttr &dialogAttr, std::function<void(int32_t)> &&callback)
+    const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     DialogProperties dialogProperties = {
-        .autoCancel = dialogAttr.autoCancel,
-        .maskColor = dialogAttr.maskColor,
-        .isSysBlurStyle = false
+        .autoCancel = dialogAttr.autoCancel, .maskColor = dialogAttr.maskColor, .isSysBlurStyle = false
     };
     if (dialogAttr.alignment.has_value()) {
         dialogProperties.alignment = dialogAttr.alignment.value();
@@ -1945,8 +1942,7 @@ void FrontendDelegateDeclarative::ShowActionMenuInnerNG(DialogProperties& dialog
     TAG_LOGI(AceLogTag::ACE_OVERLAY, "show action menu with new pipeline");
     dialogProperties.onSuccess = std::move(callback);
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
+        taskExecutor->PostTask([callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
             TaskExecutor::TaskType::JS, "ArkUIOverlayShowActionMenuCancel");
     };
     auto context = DynamicCast<NG::PipelineContext>(pipelineContextHolder_.Get());
@@ -2506,8 +2502,8 @@ void FrontendDelegateDeclarative::SetCurrentPage(int32_t pageId)
     if (page != nullptr) {
         jsAccessibilityManager_->SetVersion(AccessibilityVersion::JS_DECLARATIVE_VERSION);
         jsAccessibilityManager_->SetRunningPage(page);
-        taskExecutor_->PostTask([updatePage = updatePage_, page] { updatePage(page); },
-            TaskExecutor::TaskType::JS, "ArkUISetCurrentPage");
+        taskExecutor_->PostTask(
+            [updatePage = updatePage_, page] { updatePage(page); }, TaskExecutor::TaskType::JS, "ArkUISetCurrentPage");
     } else {
         LOGE("FrontendDelegateDeclarative SetCurrentPage page is null.");
     }
@@ -3319,12 +3315,11 @@ std::pair<int32_t, std::shared_ptr<Media::PixelMap>> FrontendDelegateDeclarative
 #ifdef ENABLE_ROSEN_BACKEND
     return NG::ComponentSnapshot::GetSync(componentId, options);
 #endif
-    return {ERROR_CODE_INTERNAL_ERROR, nullptr};
+    return { ERROR_CODE_INTERNAL_ERROR, nullptr };
 }
 
-void FrontendDelegateDeclarative::CreateSnapshot(
-    std::function<void()>&& customBuilder, NG::ComponentSnapshot::JsCallback&& callback, bool enableInspector,
-    const NG::SnapshotParam& param)
+void FrontendDelegateDeclarative::CreateSnapshot(std::function<void()>&& customBuilder,
+    NG::ComponentSnapshot::JsCallback&& callback, bool enableInspector, const NG::SnapshotParam& param)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     ViewStackModel::GetInstance()->NewScope();

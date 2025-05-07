@@ -24,26 +24,25 @@
 #include <unordered_map>
 
 struct NativeWindowMagic : public OHOS::RefBase {
-    NativeWindowMagic(NativeObjectMagic m) : magic(m) {}
-    virtual ~NativeWindowMagic() {}
-    NativeObjectMagic magic;
+  NativeWindowMagic(NativeObjectMagic m) : magic(m) {}
+  virtual ~NativeWindowMagic() {}
+  NativeObjectMagic magic;
 };
 
 struct NativeWindow : public NativeWindowMagic {
-    NativeWindow();
-    ~NativeWindow();
-    OHOS::sptr<OHOS::Surface> surface;
-    int64_t uiTimestamp = 0;
-    uint32_t lastBufferSeqNum = 0;
-    std::unordered_map<uint32_t, NativeWindowBuffer*> bufferCache_;
+  NativeWindow();
+  ~NativeWindow();
+  OHOS::sptr<OHOS::Surface> surface;
+  int64_t uiTimestamp = 0;
+  uint32_t lastBufferSeqNum = 0;
+  std::unordered_map<uint32_t, NativeWindowBuffer *> bufferCache_;
 };
 
 struct NativeWindowBuffer : public NativeWindowMagic {
-    NativeWindowBuffer();
-    ~NativeWindowBuffer();
-    OHOS::sptr<OHOS::SurfaceBuffer> sfbuffer;
-    int64_t uiTimestamp = 0;
+  NativeWindowBuffer();
+  ~NativeWindowBuffer();
+  OHOS::sptr<OHOS::SurfaceBuffer> sfbuffer;
+  int64_t uiTimestamp = 0;
 };
-
 
 #endif

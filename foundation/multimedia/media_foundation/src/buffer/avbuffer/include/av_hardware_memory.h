@@ -16,30 +16,30 @@
 #ifndef AV_HARDWARE_MEMORY_H
 #define AV_HARDWARE_MEMORY_H
 
-#include <mutex>
 #include "buffer/avallocator.h"
 #include "buffer/avbuffer.h"
+#include <mutex>
 
 namespace OHOS {
 namespace Media {
 class AVHardwareMemory : public AVMemory {
 public:
-    AVHardwareMemory();
-    ~AVHardwareMemory() override;
-    MemoryType GetMemoryType() override;
-    int32_t GetFileDescriptor() override;
-    MemoryFlag GetMemoryFlag() override;
+  AVHardwareMemory();
+  ~AVHardwareMemory() override;
+  MemoryType GetMemoryType() override;
+  int32_t GetFileDescriptor() override;
+  MemoryFlag GetMemoryFlag() override;
 
 private:
-    Status Init() override;
-    Status Init(MessageParcel &parcel) override;
-    bool WriteToMessageParcel(MessageParcel &parcel) override;
-    bool ReadFromMessageParcel(MessageParcel &parcel) override;
-    Status MapMemoryAddr();
-    std::mutex mutex_;
-    int32_t fd_ = -1;
-    bool isStartSync_;
-    MemoryFlag memFlag_;
+  Status Init() override;
+  Status Init(MessageParcel &parcel) override;
+  bool WriteToMessageParcel(MessageParcel &parcel) override;
+  bool ReadFromMessageParcel(MessageParcel &parcel) override;
+  Status MapMemoryAddr();
+  std::mutex mutex_;
+  int32_t fd_ = -1;
+  bool isStartSync_;
+  MemoryFlag memFlag_;
 };
 } // namespace Media
 } // namespace OHOS

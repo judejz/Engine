@@ -14,6 +14,7 @@
  */
 
 #include <gtest/gtest.h>
+
 #include "power_mgr_client_adapter_impl.h"
 
 using namespace testing;
@@ -31,17 +32,13 @@ public:
     void TearDown();
 };
 
-void PowerMgrClientAdapterImplTest::SetUpTestCase(void)
-{}
+void PowerMgrClientAdapterImplTest::SetUpTestCase(void) {}
 
-void PowerMgrClientAdapterImplTest::TearDownTestCase(void)
-{}
+void PowerMgrClientAdapterImplTest::TearDownTestCase(void) {}
 
-void PowerMgrClientAdapterImplTest::SetUp(void)
-{}
+void PowerMgrClientAdapterImplTest::SetUp(void) {}
 
-void PowerMgrClientAdapterImplTest::TearDown(void)
-{}
+void PowerMgrClientAdapterImplTest::TearDown(void) {}
 
 /**
  * @tc.name: PowerMgrClientAdapterImplTest_001.
@@ -53,16 +50,16 @@ HWTEST_F(PowerMgrClientAdapterImplTest, PowerMgrClientAdapterImplTest_001, TestS
 {
     std::unique_ptr<PowerMgrClientAdapterImpl> powerMgrImpl = std::make_unique<PowerMgrClientAdapterImpl>();
     EXPECT_NE(powerMgrImpl, nullptr);
-    std::shared_ptr<RunningLockAdapter> runLockAdapter = powerMgrImpl->CreateRunningLock("screen",
-        RunningLockAdapterType::SCREEN);
+    std::shared_ptr<RunningLockAdapter> runLockAdapter =
+        powerMgrImpl->CreateRunningLock("screen", RunningLockAdapterType::SCREEN);
     EXPECT_NE(runLockAdapter, nullptr);
     EXPECT_FALSE(runLockAdapter->IsUsed());
     EXPECT_NE(runLockAdapter->Lock(1), -1);
     EXPECT_NE(runLockAdapter->UnLock(), -1);
     runLockAdapter = powerMgrImpl->CreateRunningLock("backgroud", RunningLockAdapterType::BACKGROUND);
     EXPECT_NE(runLockAdapter, nullptr);
-    runLockAdapter = powerMgrImpl->CreateRunningLock("proximity_screen_control",
-        RunningLockAdapterType::PROXIMITY_SCREEN_CONTROL);
+    runLockAdapter =
+        powerMgrImpl->CreateRunningLock("proximity_screen_control", RunningLockAdapterType::PROXIMITY_SCREEN_CONTROL);
     EXPECT_NE(runLockAdapter, nullptr);
     runLockAdapter = powerMgrImpl->CreateRunningLock("butt", RunningLockAdapterType::BUTT);
     EXPECT_NE(runLockAdapter, nullptr);
@@ -82,4 +79,4 @@ HWTEST_F(PowerMgrClientAdapterImplTest, PowerMgrClientAdapterImplTest_002, TestS
     EXPECT_EQ(runLockAdapter->Lock(1), -1);
     EXPECT_EQ(runLockAdapter->UnLock(), -1);
 }
-}
+} // namespace OHOS::NWeb

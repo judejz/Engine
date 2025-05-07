@@ -14,6 +14,7 @@
  */
 
 #include "output.h"
+
 #include <GLES3/gl32.h>
 #include <cmath>
 #include <memory>
@@ -94,9 +95,7 @@ void Output::WriteToBuffer(ProcessData& data)
 {
     uint32_t bufferSize = static_cast<uint32_t>(data.textureWidth * data.textureHeight * COLOR_CHANNEL);
     auto colorBuf = new uint8_t[bufferSize];
-    std::shared_ptr<uint8_t> colorBuffer(colorBuf, [] (uint8_t *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<uint8_t> colorBuffer(colorBuf, [](uint8_t* ptr) { delete[] ptr; });
     colorBuffer_ = std::move(colorBuffer);
     glBindFramebuffer(GL_FRAMEBUFFER, data.frameBufferID);
     glBindTexture(GL_TEXTURE_2D, data.dstTextureID);
@@ -160,5 +159,5 @@ std::string Output::GetFragmentShader()
         }
     )SHADER";
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

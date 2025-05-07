@@ -19,14 +19,14 @@
 namespace panda {
 namespace ecmascript {
 namespace Constants {
-constexpr const char* ABS_CODE_PATH = "/data/app/el1/bundle/public";
-constexpr const char* LOCAL_CODE_PATH = "/data/storage/el1/bundle";
-constexpr const char* LOCAL_BUNDLES = "/data/bundles";
-constexpr const char* FILE_SEPARATOR = "/";
-constexpr const char* FILE_DOT = "\\.";
+constexpr const char *ABS_CODE_PATH = "/data/app/el1/bundle/public";
+constexpr const char *LOCAL_CODE_PATH = "/data/storage/el1/bundle";
+constexpr const char *LOCAL_BUNDLES = "/data/bundles";
+constexpr const char *FILE_SEPARATOR = "/";
+constexpr const char *FILE_DOT = "\\.";
 
-constexpr const char* COMPRESS_PROPERTY = "compress";
-}  // namespace Constants
-}  // namespace AbilityBase
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_CONSTANTS_H
+constexpr const char *COMPRESS_PROPERTY = "compress";
+} // namespace Constants
+} // namespace ecmascript
+} // namespace panda
+#endif // OHOS_ABILITY_BASE_CONSTANTS_H

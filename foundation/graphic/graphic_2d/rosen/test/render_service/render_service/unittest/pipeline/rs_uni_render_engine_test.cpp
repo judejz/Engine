@@ -14,11 +14,12 @@
  */
 
 #include "gtest/gtest.h"
+#include "recording/recording_canvas.h"
+#include "rs_test_util.h"
+
 #include "pipeline/rs_divided_render_util.h"
 #include "pipeline/rs_uni_render_engine.h"
 #include "platform/common/rs_system_properties.h"
-#include "recording/recording_canvas.h"
-#include "rs_test_util.h"
 #include "screen_manager/rs_screen_manager.h"
 
 using namespace testing;
@@ -171,4 +172,4 @@ HWTEST(RSUniRenderEngineTest, DrawHdiLayerWithParams001, TestSize.Level1)
     param.useCPU = true;
     uniRenderEngine->DrawHdiLayerWithParams(*canvas, layer, param);
 }
-}
+} // namespace OHOS::Rosen

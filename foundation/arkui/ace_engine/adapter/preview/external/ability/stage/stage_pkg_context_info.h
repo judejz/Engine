@@ -16,26 +16,28 @@
 #ifndef FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_STAGE_PKG_CONTEXT_INFO_H
 #define FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_STAGE_PKG_CONTEXT_INFO_H
 
-#include <string>
 #include <map>
+#include <string>
 #include <vector>
 
 #include "base/json/json_util.h"
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
-    class StagePkgContextInfo : public AceType {
-        DECLARE_ACE_TYPE(StagePkgContextInfo, AceType);
+class StagePkgContextInfo : public AceType {
+    DECLARE_ACE_TYPE(StagePkgContextInfo, AceType);
+
 public:
     StagePkgContextInfo() = default;
     ~StagePkgContextInfo() = default;
     void SetPkgContextInfoAndAliasMap(const std::map<std::string, std::string>& map);
-    void AliasMap(std::unique_ptr<JsonValue>& item,
-        std::vector<std::vector<std::string>>& pkgContextInfoList, const std::string& moduleName);
+    void AliasMap(std::unique_ptr<JsonValue>& item, std::vector<std::vector<std::string>>& pkgContextInfoList,
+        const std::string& moduleName);
     void SetPkgNameList(const std::map<std::string, std::string>& map);
     const std::map<std::string, std::string>& GetPkgNameMap() const;
     const std::map<std::string, std::string>& GetPkgAliasMap() const;
     const std::map<std::string, std::vector<std::vector<std::string>>>& GetPkgContextInfoMap();
+
 private:
     std::map<std::string, std::string> pkgNameMap_;
     std::map<std::string, std::string> pkgAliasMap_;

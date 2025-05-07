@@ -24,27 +24,28 @@
 namespace OHOS {
 namespace AudioStandard {
 /**
- * @brief Represents Timestamp information, including the frame position information and high-resolution time source.
+ * @brief Represents Timestamp information, including the frame position
+ * information and high-resolution time source.
  */
 class Timestamp {
 public:
-    Timestamp() : framePosition(0)
-    {
-        time.tv_sec = 0;
-        time.tv_nsec = 0;
-    }
-    virtual ~Timestamp() = default;
-    uint32_t framePosition;
-    struct timespec time;
+  Timestamp() : framePosition(0) {
+    time.tv_sec = 0;
+    time.tv_nsec = 0;
+  }
+  virtual ~Timestamp() = default;
+  uint32_t framePosition;
+  struct timespec time;
 
-    /**
-     * @brief Enumerates the time base of this <b>Timestamp</b>. Different timing methods are supported.
-     *
-     */
-    enum Timestampbase {
-        /** Monotonically increasing time, excluding the system sleep time */
-        MONOTONIC = 0
-    };
+  /**
+   * @brief Enumerates the time base of this <b>Timestamp</b>. Different timing
+   * methods are supported.
+   *
+   */
+  enum Timestampbase {
+    /** Monotonically increasing time, excluding the system sleep time */
+    MONOTONIC = 0
+  };
 };
 } // namespace AudioStandard
 } // namespace OHOS

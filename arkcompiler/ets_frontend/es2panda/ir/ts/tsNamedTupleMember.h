@@ -20,58 +20,43 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class TSNamedTupleMember : public Expression {
 public:
-    explicit TSNamedTupleMember(Expression *label, Expression *elementType, bool optional, bool rest)
-        : Expression(AstNodeType::TS_NAMED_TUPLE_MEMBER),
-          label_(label),
-          elementType_(elementType),
-          optional_(optional),
-          rest_(rest)
-    {
-    }
+  explicit TSNamedTupleMember(Expression *label, Expression *elementType,
+                              bool optional, bool rest)
+      : Expression(AstNodeType::TS_NAMED_TUPLE_MEMBER), label_(label),
+        elementType_(elementType), optional_(optional), rest_(rest) {}
 
-    const Expression *Label() const
-    {
-        return label_;
-    }
+  const Expression *Label() const { return label_; }
 
-    const Expression *ElementType() const
-    {
-        return elementType_;
-    }
+  const Expression *ElementType() const { return elementType_; }
 
-    bool IsOptional() const
-    {
-        return optional_;
-    }
+  bool IsOptional() const { return optional_; }
 
-    bool IsRest() const
-    {
-        return rest_;
-    }
+  bool IsRest() const { return rest_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile([[maybe_unused]] compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *label_;
-    Expression *elementType_;
-    bool optional_;
-    bool rest_;
+  Expression *label_;
+  Expression *elementType_;
+  bool optional_;
+  bool rest_;
 };
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

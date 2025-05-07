@@ -70,7 +70,6 @@ void RichEditorChangeCallbackTestNg::TearDownTestSuite()
     TestNG::TearDownTestSuite();
 }
 
-
 void RichEditorChangeCallbackTestNg::ResetContentChangeCallbackState()
 {
     g_isOnWillChangeCalled = false;
@@ -641,7 +640,7 @@ HWTEST_F(RichEditorChangeCallbackTestNg, ChangeTextCallbackTest010, TestSize.Lev
     InitContentChangeCallback(richEditorModel);
 
     richEditorPattern->AddTextSpan(TEXT_SPAN_OPTIONS_1); // content = hello1
-    richEditorPattern->textSelector_.Update(1, 5); // select h[ello]1
+    richEditorPattern->textSelector_.Update(1, 5);       // select h[ello]1
     richEditorPattern->InsertValue(INIT_VALUE_1);
 
     // check onWill rangeBefore
@@ -984,28 +983,28 @@ HWTEST_F(RichEditorChangeCallbackTestNg, HandleOnEditChanged003, TestSize.Level1
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     GestureEvent info;
     richEditorPattern->HandleDoubleClickOrLongPress(info);
     EXPECT_FALSE(richEditorController->IsEditing());
- 
+
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. Long press to trigger the callback function and keep preview state
      */
- 
+
     richEditorPattern->HandleDoubleClickOrLongPress(info);
     EXPECT_FALSE(richEditorController->IsEditing());
 }

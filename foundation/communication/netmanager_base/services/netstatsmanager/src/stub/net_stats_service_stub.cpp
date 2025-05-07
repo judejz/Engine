@@ -62,8 +62,7 @@ NetStatsServiceStub::NetStatsServiceStub()
         &NetStatsServiceStub::OnGetTrafficStatsByNetwork;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_TRAFFIC_STATS_BY_UID_NETWORK)] =
         &NetStatsServiceStub::OnGetTrafficStatsByUidNetwork;
-    memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_SET_APP_STATS)] =
-        &NetStatsServiceStub::OnSetAppStats;
+    memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_SET_APP_STATS)] = &NetStatsServiceStub::OnSetAppStats;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES)] =
         &NetStatsServiceStub::OnGetCookieRxBytes;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES)] =

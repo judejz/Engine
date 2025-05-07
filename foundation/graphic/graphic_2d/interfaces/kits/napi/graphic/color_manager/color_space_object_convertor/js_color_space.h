@@ -51,7 +51,7 @@ private:
 
     std::shared_ptr<ColorSpace> colorSpaceToken_;
 };
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS
 
 #endif // OHOS_JS_COLOR_SPACE_H

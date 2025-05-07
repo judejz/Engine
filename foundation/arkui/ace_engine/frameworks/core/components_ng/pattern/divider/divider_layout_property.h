@@ -60,7 +60,8 @@ public:
                     Dimension(1, Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN) ? DimensionUnit::PX
                                                                                                  : DimensionUnit::VP))
                 .ToString()
-                .c_str(), filter);
+                .c_str(),
+            filter);
     }
 
     void FromJson(const std::unique_ptr<JsonValue>& json) override

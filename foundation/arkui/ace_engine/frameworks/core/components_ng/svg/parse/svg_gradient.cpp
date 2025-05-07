@@ -21,8 +21,8 @@
 namespace OHOS::Ace::NG {
 namespace {
 const char DOM_SVG_SRC_GRADIENT_TRANSFORM[] = "gradientTransform";
-const char DOM_SVG_SRC_SPREAD_METHOD[] = "spreadMethod"; 
-}
+const char DOM_SVG_SRC_SPREAD_METHOD[] = "spreadMethod";
+} // namespace
 
 SvgGradient::SvgGradient(GradientType gradientType)
 {
@@ -59,14 +59,16 @@ void SvgGradient::SetAttr(const std::string& name, const std::string& value)
             [](const std::string& val, SvgGradientAttribute& attr) {
                 attr.gradient.GetRadialGradient().fRadialCenterY = SvgAttributesParser::ParseDimension(val);
             } },
-        { DOM_SVG_SRC_GRADIENT_TRANSFORM, SetGradientTransform }, { DOM_SVG_GRADIENT_TRANSFORM, SetGradientTransform },
+        { DOM_SVG_SRC_GRADIENT_TRANSFORM, SetGradientTransform },
+        { DOM_SVG_GRADIENT_TRANSFORM, SetGradientTransform },
         { DOM_SVG_R,
             [](const std::string& val, SvgGradientAttribute& attr) {
                 auto r = SvgAttributesParser::ParseDimension(val);
                 attr.gradient.GetRadialGradient().radialHorizontalSize = r;
                 attr.gradient.GetRadialGradient().radialVerticalSize = r;
             } },
-        { DOM_SVG_SRC_SPREAD_METHOD, SetSpreadMethod }, { DOM_SVG_SPREAD_METHOD, SetSpreadMethod },
+        { DOM_SVG_SRC_SPREAD_METHOD, SetSpreadMethod },
+        { DOM_SVG_SPREAD_METHOD, SetSpreadMethod },
         { DOM_SVG_X1,
             [](const std::string& val, SvgGradientAttribute& attr) {
                 attr.gradient.GetLinearGradient().x1 = SvgAttributesParser::ParseDimension(val);

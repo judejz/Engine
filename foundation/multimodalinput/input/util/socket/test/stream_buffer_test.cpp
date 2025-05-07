@@ -25,26 +25,16 @@ using namespace testing::ext;
 
 class StreamBufferTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 class StreamBufferUnitTest : public StreamBuffer {
 public:
-    const char *ReadBufUnitTest() const
-    {
-        return ReadBuf();
-    }
-    const char *WriteBufUnitTest() const
-    {
-        return WriteBuf();
-    }
-    bool CloneUnitTest(const StreamBuffer& buf)
-    {
-        return Clone(buf);
-    }
+  const char *ReadBufUnitTest() const { return ReadBuf(); }
+  const char *WriteBufUnitTest() const { return WriteBuf(); }
+  bool CloneUnitTest(const StreamBuffer &buf) { return Clone(buf); }
 };
-
 
 /**
  * @tc.name:read_Type1_001
@@ -52,15 +42,14 @@ public:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, read_Type1_001, TestSize.Level1)
-{
-    char buf[] = "";
-    size_t size = 4;
+HWTEST_F(StreamBufferTest, read_Type1_001, TestSize.Level1) {
+  char buf[] = "";
+  size_t size = 4;
 
-    StreamBuffer bufObj;
-    StreamBuffer bufObjTmp(bufObj);
-    bool retResult = bufObj.Read(buf, size);
-    EXPECT_FALSE(retResult);
+  StreamBuffer bufObj;
+  StreamBuffer bufObjTmp(bufObj);
+  bool retResult = bufObj.Read(buf, size);
+  EXPECT_FALSE(retResult);
 }
 
 /**
@@ -69,15 +58,14 @@ HWTEST_F(StreamBufferTest, read_Type1_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, read_Type1_002, TestSize.Level1)
-{
-    char buf[] = "1234";
-    size_t size = 4;
+HWTEST_F(StreamBufferTest, read_Type1_002, TestSize.Level1) {
+  char buf[] = "1234";
+  size_t size = 4;
 
-    StreamBuffer bufObj;
-    StreamBuffer bufObjTmp(bufObj);
-    bool retResult = bufObj.Read(buf, size);
-    EXPECT_FALSE(retResult);
+  StreamBuffer bufObj;
+  StreamBuffer bufObjTmp(bufObj);
+  bool retResult = bufObj.Read(buf, size);
+  EXPECT_FALSE(retResult);
 }
 
 /**
@@ -86,14 +74,13 @@ HWTEST_F(StreamBufferTest, read_Type1_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest,  read_Type2_001, TestSize.Level1)
-{
-    std::string buf = "";
+HWTEST_F(StreamBufferTest, read_Type2_001, TestSize.Level1) {
+  std::string buf = "";
 
-    StreamBuffer bufObj;
-    StreamBuffer bufObjTmp(bufObj);
-    bool retResult = bufObj.Read(buf);
-    ASSERT_FALSE(retResult);
+  StreamBuffer bufObj;
+  StreamBuffer bufObjTmp(bufObj);
+  bool retResult = bufObj.Read(buf);
+  ASSERT_FALSE(retResult);
 }
 
 /**
@@ -102,14 +89,13 @@ HWTEST_F(StreamBufferTest,  read_Type2_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, read_Type2_002, TestSize.Level1)
-{
-    std::string buf = "Stream Data";
+HWTEST_F(StreamBufferTest, read_Type2_002, TestSize.Level1) {
+  std::string buf = "Stream Data";
 
-    StreamBuffer bufObj;
-    StreamBuffer bufObjTmp(bufObj);
-    bool retResult = bufObj.Read(buf);
-    ASSERT_FALSE(retResult);
+  StreamBuffer bufObj;
+  StreamBuffer bufObjTmp(bufObj);
+  bool retResult = bufObj.Read(buf);
+  ASSERT_FALSE(retResult);
 }
 
 /**
@@ -118,14 +104,13 @@ HWTEST_F(StreamBufferTest, read_Type2_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest,  read_Type3_001, TestSize.Level1)
-{
-    StreamBuffer buf;
+HWTEST_F(StreamBufferTest, read_Type3_001, TestSize.Level1) {
+  StreamBuffer buf;
 
-    StreamBuffer bufObj;
-    StreamBuffer bufObjTmp(bufObj);
-    bool retResult = bufObj.Read(buf);
-    ASSERT_FALSE(retResult);
+  StreamBuffer bufObj;
+  StreamBuffer bufObjTmp(bufObj);
+  bool retResult = bufObj.Read(buf);
+  ASSERT_FALSE(retResult);
 }
 
 /**
@@ -134,13 +119,12 @@ HWTEST_F(StreamBufferTest,  read_Type3_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, write_Type1_001, TestSize.Level1)
-{
-    std::string buf;
+HWTEST_F(StreamBufferTest, write_Type1_001, TestSize.Level1) {
+  std::string buf;
 
-    StreamBuffer streamBuffer;
-    bool retResult = streamBuffer.Write(buf);
-    ASSERT_TRUE(retResult);
+  StreamBuffer streamBuffer;
+  bool retResult = streamBuffer.Write(buf);
+  ASSERT_TRUE(retResult);
 }
 
 /**
@@ -149,13 +133,12 @@ HWTEST_F(StreamBufferTest, write_Type1_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, write_Type1_002, TestSize.Level1)
-{
-    std::string buf = "stream data";
+HWTEST_F(StreamBufferTest, write_Type1_002, TestSize.Level1) {
+  std::string buf = "stream data";
 
-    StreamBuffer streamBuffer;
-    bool retResult = streamBuffer.Write(buf);
-    ASSERT_TRUE(retResult);
+  StreamBuffer streamBuffer;
+  bool retResult = streamBuffer.Write(buf);
+  ASSERT_TRUE(retResult);
 }
 
 /**
@@ -164,12 +147,11 @@ HWTEST_F(StreamBufferTest, write_Type1_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, write_Type2_001, TestSize.Level1)
-{
-    StreamBuffer buf;
-    StreamBuffer streamBuffer;
-    bool retResult = streamBuffer.Write(buf);
-    ASSERT_FALSE(retResult);
+HWTEST_F(StreamBufferTest, write_Type2_001, TestSize.Level1) {
+  StreamBuffer buf;
+  StreamBuffer streamBuffer;
+  bool retResult = streamBuffer.Write(buf);
+  ASSERT_FALSE(retResult);
 }
 
 /**
@@ -178,14 +160,13 @@ HWTEST_F(StreamBufferTest, write_Type2_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, write_Type3_001, TestSize.Level1)
-{
-    char buf[100];
-    size_t size = 0;
+HWTEST_F(StreamBufferTest, write_Type3_001, TestSize.Level1) {
+  char buf[100];
+  size_t size = 0;
 
-    StreamBuffer streamBuffer;
-    bool retResult = streamBuffer.Write(buf, size);
-    EXPECT_FALSE(retResult);
+  StreamBuffer streamBuffer;
+  bool retResult = streamBuffer.Write(buf, size);
+  EXPECT_FALSE(retResult);
 }
 
 /**
@@ -194,14 +175,13 @@ HWTEST_F(StreamBufferTest, write_Type3_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, write_Type3_002, TestSize.Level1)
-{
-    char buf[100] = "stream data type3 001";
-    size_t size = 10;
+HWTEST_F(StreamBufferTest, write_Type3_002, TestSize.Level1) {
+  char buf[100] = "stream data type3 001";
+  size_t size = 10;
 
-    StreamBuffer streamBuffer;
-    bool retResult = streamBuffer.Write(buf, size);
-    EXPECT_TRUE(retResult);
+  StreamBuffer streamBuffer;
+  bool retResult = streamBuffer.Write(buf, size);
+  EXPECT_TRUE(retResult);
 }
 
 /**
@@ -210,11 +190,10 @@ HWTEST_F(StreamBufferTest, write_Type3_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, Data, TestSize.Level1)
-{
-    StreamBuffer bufObj;
-    const char *retResult = bufObj.Data();
-    EXPECT_TRUE(retResult);
+HWTEST_F(StreamBufferTest, Data, TestSize.Level1) {
+  StreamBuffer bufObj;
+  const char *retResult = bufObj.Data();
+  EXPECT_TRUE(retResult);
 }
 
 /**
@@ -223,10 +202,9 @@ HWTEST_F(StreamBufferTest, Data, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, Size_001, TestSize.Level1)
-{
-    StreamBuffer streamBuffer;
-    ASSERT_FALSE(streamBuffer.Size() != 0);
+HWTEST_F(StreamBufferTest, Size_001, TestSize.Level1) {
+  StreamBuffer streamBuffer;
+  ASSERT_FALSE(streamBuffer.Size() != 0);
 }
 
 /**
@@ -235,14 +213,13 @@ HWTEST_F(StreamBufferTest, Size_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, operatorLeft, TestSize.Level1)
-{
-    int32_t val = 111;
-    StreamBuffer buf;
-    StreamBuffer streamBufferSrc;
-    bool retResult = streamBufferSrc.Write(buf);
-    ASSERT_FALSE(retResult);
-    streamBufferSrc << val;
+HWTEST_F(StreamBufferTest, operatorLeft, TestSize.Level1) {
+  int32_t val = 111;
+  StreamBuffer buf;
+  StreamBuffer streamBufferSrc;
+  bool retResult = streamBufferSrc.Write(buf);
+  ASSERT_FALSE(retResult);
+  streamBufferSrc << val;
 }
 
 /**
@@ -251,15 +228,14 @@ HWTEST_F(StreamBufferTest, operatorLeft, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, operatorRight, TestSize.Level1)
-{
-    int32_t val = 111;
-    StreamBuffer buf;
-    StreamBuffer streamBufferSrc;
-    bool retResult = streamBufferSrc.Write(buf);
-    ASSERT_FALSE(retResult);
-    streamBufferSrc << val;
-    streamBufferSrc >> val;
+HWTEST_F(StreamBufferTest, operatorRight, TestSize.Level1) {
+  int32_t val = 111;
+  StreamBuffer buf;
+  StreamBuffer streamBufferSrc;
+  bool retResult = streamBufferSrc.Write(buf);
+  ASSERT_FALSE(retResult);
+  streamBufferSrc << val;
+  streamBufferSrc >> val;
 }
 
 /**
@@ -268,11 +244,10 @@ HWTEST_F(StreamBufferTest, operatorRight, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, ReadBuf, TestSize.Level1)
-{
-    StreamBufferUnitTest bufObj;
-    const char *retResult = bufObj.ReadBufUnitTest();
-    EXPECT_NE(retResult, nullptr);
+HWTEST_F(StreamBufferTest, ReadBuf, TestSize.Level1) {
+  StreamBufferUnitTest bufObj;
+  const char *retResult = bufObj.ReadBufUnitTest();
+  EXPECT_NE(retResult, nullptr);
 }
 
 /**
@@ -281,11 +256,10 @@ HWTEST_F(StreamBufferTest, ReadBuf, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, WriteBuf, TestSize.Level1)
-{
-    StreamBufferUnitTest bufObj;
-    const char *retResult = bufObj.WriteBufUnitTest();
-    EXPECT_NE(retResult, nullptr);
+HWTEST_F(StreamBufferTest, WriteBuf, TestSize.Level1) {
+  StreamBufferUnitTest bufObj;
+  const char *retResult = bufObj.WriteBufUnitTest();
+  EXPECT_NE(retResult, nullptr);
 }
 
 /**
@@ -294,13 +268,12 @@ HWTEST_F(StreamBufferTest, WriteBuf, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest, Clone, TestSize.Level1)
-{
-    const StreamBuffer buf;
+HWTEST_F(StreamBufferTest, Clone, TestSize.Level1) {
+  const StreamBuffer buf;
 
-    StreamBufferUnitTest bufObj;
-    bool retResult = bufObj.CloneUnitTest(buf);
-    EXPECT_FALSE(retResult);
+  StreamBufferUnitTest bufObj;
+  bool retResult = bufObj.CloneUnitTest(buf);
+  EXPECT_FALSE(retResult);
 }
 } // namespace MMI
 } // namespace OHOS

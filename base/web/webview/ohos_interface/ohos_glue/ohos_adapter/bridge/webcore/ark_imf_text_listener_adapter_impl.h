@@ -60,8 +60,8 @@ public:
 
     void SetNeedUnderLine(bool isNeedUnderline) override;
 
-    void AutoFillWithIMFEvent(bool isUsername, bool isOtherAccount, bool isNewPassword,
-        const ArkWebString& content) override;
+    void AutoFillWithIMFEvent(
+        bool isUsername, bool isOtherAccount, bool isNewPassword, const ArkWebString& content) override;
 
 private:
     std::shared_ptr<OHOS::NWeb::IMFTextListenerAdapter> real_;

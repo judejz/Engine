@@ -34,13 +34,13 @@ public:
     void DrawUIFirstCacheWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params) override {}
 
 private:
-    void DrawWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params,
-        PreProcessFunc preProcess = nullptr, PostProcessFunc postProcess = nullptr);
+    void DrawWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params, PreProcessFunc preProcess = nullptr,
+        PostProcessFunc postProcess = nullptr);
 
-    static void RSSurfaceNodeCommonPreProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-        BufferDrawParam& params);
-    static void RSSurfaceNodeCommonPostProcess(RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas,
-        BufferDrawParam& params);
+    static void RSSurfaceNodeCommonPreProcess(
+        RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas, BufferDrawParam& params);
+    static void RSSurfaceNodeCommonPostProcess(
+        RSSurfaceRenderNode& node, RSPaintFilterCanvas& canvas, BufferDrawParam& params);
 
     // These 2 functions can only be called in DrawLayers().
     void ClipHoleForLayer(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node);

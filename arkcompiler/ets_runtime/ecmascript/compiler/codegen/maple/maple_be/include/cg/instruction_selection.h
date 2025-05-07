@@ -22,14 +22,14 @@ namespace maplebe {
 
 class InsnSel {
 public:
-    explicit InsnSel(CGFunc &tempCGFunc) : cgFunc(&tempCGFunc) {}
+  explicit InsnSel(CGFunc &tempCGFunc) : cgFunc(&tempCGFunc) {}
 
-    virtual ~InsnSel() = default;
+  virtual ~InsnSel() = default;
 
-    virtual bool InsnSel() = 0;
+  virtual bool InsnSel() = 0;
 
 protected:
-    CGFunc *cgFunc;
+  CGFunc *cgFunc;
 };
 
 MAPLE_FUNC_PHASE_DECLARE_BEGIN(CgIsel, maplebe::CGFunc)

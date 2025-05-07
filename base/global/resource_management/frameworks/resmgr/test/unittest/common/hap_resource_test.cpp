@@ -32,65 +32,60 @@ using namespace testing::ext;
 namespace {
 class HapResourceTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 };
 
-void HapResourceTest::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void HapResourceTest::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void HapResourceTest::TearDownTestCase(void)
-{
-    // step 2: input testsuit teardown step
+void HapResourceTest::TearDownTestCase(void) {
+  // step 2: input testsuit teardown step
 }
 
-void HapResourceTest::SetUp()
-{
-    // step 3: input testcase setup step
+void HapResourceTest::SetUp() {
+  // step 3: input testcase setup step
 }
 
-void HapResourceTest::TearDown()
-{
-    // step 4: input testcase teardown step
+void HapResourceTest::TearDown() {
+  // step 4: input testcase teardown step
 }
 
-//void TestGetIdValuesByName(const HapResource *pResource)
-void TestGetIdValuesByName(const std::shared_ptr<HapResource> pResource)
-{
-    std::string name = std::string("app_name");
-    auto start = CurrentTimeUsec();
-    auto idValues = pResource->GetIdValuesByName(name, ResType::STRING);
-    auto cost = CurrentTimeUsec() - start;
-    // 3 compare with the size of LimitPaths
-    EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
-    RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by name cost: %ld us.", cost);
-    PrintIdValues(idValues);
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[0];
-        EXPECT_TRUE(limitPath->GetFolder() == "default");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[1];
-        EXPECT_TRUE(limitPath->GetFolder() == "en_US");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[2];
-        EXPECT_TRUE(limitPath->GetFolder() == "zh_CN");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "应用名称");
-    }
+// void TestGetIdValuesByName(const HapResource *pResource)
+void TestGetIdValuesByName(const std::shared_ptr<HapResource> pResource) {
+  std::string name = std::string("app_name");
+  auto start = CurrentTimeUsec();
+  auto idValues = pResource->GetIdValuesByName(name, ResType::STRING);
+  auto cost = CurrentTimeUsec() - start;
+  // 3 compare with the size of LimitPaths
+  EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
+  RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by name cost: %ld us.", cost);
+  PrintIdValues(idValues);
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[0];
+    EXPECT_TRUE(limitPath->GetFolder() == "default");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[1];
+    EXPECT_TRUE(limitPath->GetFolder() == "en_US");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[2];
+    EXPECT_TRUE(limitPath->GetFolder() == "zh_CN");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "应用名称");
+  }
 }
 
 /*
@@ -99,70 +94,72 @@ void TestGetIdValuesByName(const std::shared_ptr<HapResource> pResource)
  * @tc.desc: Test Load & GetIdValues & GetIdValuesByName function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapResourceTest, HapResourceFuncTest001, TestSize.Level0)
-{
-    auto start = CurrentTimeUsec();
-    std::shared_ptr<ResConfigImpl> rc = nullptr;
-    auto pResource = HapResource::LoadFromIndex(FormatFullPath(g_resFilePath).c_str(), rc);
-    auto cost = CurrentTimeUsec() - start;
-    RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
+HWTEST_F(HapResourceTest, HapResourceFuncTest001, TestSize.Level0) {
+  auto start = CurrentTimeUsec();
+  std::shared_ptr<ResConfigImpl> rc = nullptr;
+  auto pResource =
+      HapResource::LoadFromIndex(FormatFullPath(g_resFilePath).c_str(), rc);
+  auto cost = CurrentTimeUsec() - start;
+  RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
 
-    if (pResource == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
+  if (pResource == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
 
-    int id = pResource->GetIdByName("app_name", ResType::STRING);
-    start = CurrentTimeUsec();
-    auto idValues = pResource->GetIdValues(id);
-    cost = CurrentTimeUsec() - start;
-    EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
-    RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by id cost: %ld us.", cost);
-    PrintIdValues(idValues);
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[0];
-        EXPECT_TRUE(limitPath->GetFolder() == "default");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[1];
-        EXPECT_TRUE(limitPath->GetFolder() == "en_US");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[2];
-        EXPECT_TRUE(limitPath->GetFolder() == "zh_CN");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "应用名称");
-    }
-    TestGetIdValuesByName(pResource);
+  int id = pResource->GetIdByName("app_name", ResType::STRING);
+  start = CurrentTimeUsec();
+  auto idValues = pResource->GetIdValues(id);
+  cost = CurrentTimeUsec() - start;
+  EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
+  RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by id cost: %ld us.", cost);
+  PrintIdValues(idValues);
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[0];
+    EXPECT_TRUE(limitPath->GetFolder() == "default");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[1];
+    EXPECT_TRUE(limitPath->GetFolder() == "en_US");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[2];
+    EXPECT_TRUE(limitPath->GetFolder() == "zh_CN");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "应用名称");
+  }
+  TestGetIdValuesByName(pResource);
 }
 
-//void GetIdValuesByNameFuncTest002(const HapResource *pResource, int id)
-void GetIdValuesByNameFuncTest002(const std::shared_ptr<HapResource> pResource, int id)
-{
-    std::string name = std::string("app_name");
-    auto start = CurrentTimeUsec();
-    auto idValues = pResource->GetIdValuesByName(name, ResType::STRING);
-    auto cost = CurrentTimeUsec() - start;
-    EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size()); // 3 means the number of candidates
-    RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by name cost: %ld us.", cost);
-    PrintIdValues(idValues);
+// void GetIdValuesByNameFuncTest002(const HapResource *pResource, int id)
+void GetIdValuesByNameFuncTest002(const std::shared_ptr<HapResource> pResource,
+                                  int id) {
+  std::string name = std::string("app_name");
+  auto start = CurrentTimeUsec();
+  auto idValues = pResource->GetIdValuesByName(name, ResType::STRING);
+  auto cost = CurrentTimeUsec() - start;
+  EXPECT_EQ(static_cast<size_t>(3),
+            idValues->GetLimitPathsConst()
+                .size()); // 3 means the number of candidates
+  RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by name cost: %ld us.", cost);
+  PrintIdValues(idValues);
 
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[0];
-        EXPECT_TRUE(limitPath->GetFolder() == "default");
-        EXPECT_TRUE(limitPath->GetIdItem()->id_ == static_cast<uint32_t>(id));
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[1];
-        EXPECT_TRUE(limitPath->GetFolder() == "en_US");
-        EXPECT_TRUE(limitPath->GetIdItem()->id_ == static_cast<uint32_t>(id));
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
-    }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[0];
+    EXPECT_TRUE(limitPath->GetFolder() == "default");
+    EXPECT_TRUE(limitPath->GetIdItem()->id_ == static_cast<uint32_t>(id));
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[1];
+    EXPECT_TRUE(limitPath->GetFolder() == "en_US");
+    EXPECT_TRUE(limitPath->GetIdItem()->id_ == static_cast<uint32_t>(id));
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
+  }
 }
 
 /*
@@ -171,45 +168,44 @@ void GetIdValuesByNameFuncTest002(const std::shared_ptr<HapResource> pResource, 
  * @tc.desc: Test Load & GetIdValues & GetIdValuesByName function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapResourceTest, HapResourceFuncTest002, TestSize.Level1)
-{
-    auto rc = std::make_shared<ResConfigImpl>();
-    rc->SetLocaleInfo("en", nullptr, "US");
-    std::string resPath = FormatFullPath(g_resFilePath);
-    const char *path = resPath.c_str();
+HWTEST_F(HapResourceTest, HapResourceFuncTest002, TestSize.Level1) {
+  auto rc = std::make_shared<ResConfigImpl>();
+  rc->SetLocaleInfo("en", nullptr, "US");
+  std::string resPath = FormatFullPath(g_resFilePath);
+  const char *path = resPath.c_str();
 
-    auto start = CurrentTimeUsec();
-    auto pResource = HapResource::LoadFromIndex(path, rc);
-    auto cost = CurrentTimeUsec() - start;
-    RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
+  auto start = CurrentTimeUsec();
+  auto pResource = HapResource::LoadFromIndex(path, rc);
+  auto cost = CurrentTimeUsec() - start;
+  RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
 
-    if (pResource == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
+  if (pResource == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
 
-    int id = pResource->GetIdByName("app_name", ResType::STRING);
-    start = CurrentTimeUsec();
-    auto idValues = pResource->GetIdValues(id);
-    cost = CurrentTimeUsec() - start;
-    EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
-    RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by id cost: %ld us.", cost);
-    PrintIdValues(idValues);
+  int id = pResource->GetIdByName("app_name", ResType::STRING);
+  start = CurrentTimeUsec();
+  auto idValues = pResource->GetIdValues(id);
+  cost = CurrentTimeUsec() - start;
+  EXPECT_EQ(static_cast<size_t>(3), idValues->GetLimitPathsConst().size());
+  RESMGR_HILOGD(RESMGR_TAG, "GetIdValues by id cost: %ld us.", cost);
+  PrintIdValues(idValues);
 
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[0];
-        EXPECT_TRUE(limitPath->GetFolder() == "default");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
-    }
-    {
-        auto limitPath = idValues->GetLimitPathsConst()[1];
-        EXPECT_TRUE(limitPath->GetFolder() == "en_US");
-        EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
-        EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
-    }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[0];
+    EXPECT_TRUE(limitPath->GetFolder() == "default");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "About");
+  }
+  {
+    auto limitPath = idValues->GetLimitPathsConst()[1];
+    EXPECT_TRUE(limitPath->GetFolder() == "en_US");
+    EXPECT_TRUE(limitPath->GetIdItem()->name_ == "app_name");
+    EXPECT_TRUE(limitPath->GetIdItem()->value_ == "App Name");
+  }
 
-    GetIdValuesByNameFuncTest002(pResource, id);
+  GetIdValuesByNameFuncTest002(pResource, id);
 }
 
 /*
@@ -218,69 +214,76 @@ HWTEST_F(HapResourceTest, HapResourceFuncTest002, TestSize.Level1)
  * @tc.desc: Test GetIdValuesByName function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapResourceTest, HapResourceFuncTest003, TestSize.Level1)
-{
-    auto start = CurrentTimeUsec();
-    std::shared_ptr<ResConfigImpl> rc = nullptr;
-    auto pResource = HapResource::LoadFromIndex(FormatFullPath(g_resFilePath).c_str(), rc);
-    auto cost = CurrentTimeUsec() - start;
-    RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
+HWTEST_F(HapResourceTest, HapResourceFuncTest003, TestSize.Level1) {
+  auto start = CurrentTimeUsec();
+  std::shared_ptr<ResConfigImpl> rc = nullptr;
+  auto pResource =
+      HapResource::LoadFromIndex(FormatFullPath(g_resFilePath).c_str(), rc);
+  auto cost = CurrentTimeUsec() - start;
+  RESMGR_HILOGD(RESMGR_TAG, "load cost: %ld us.", cost);
 
-    if (pResource == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
+  if (pResource == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
 
-    auto idv = pResource->GetIdValuesByName(std::string("integer_ref"), ResType::INTEGER);
-    PrintIdValues(idv);
+  auto idv = pResource->GetIdValuesByName(std::string("integer_ref"),
+                                          ResType::INTEGER);
+  PrintIdValues(idv);
 
-    idv = pResource->GetIdValuesByName(std::string("string_ref"), ResType::STRING);
-    PrintIdValues(idv);
+  idv =
+      pResource->GetIdValuesByName(std::string("string_ref"), ResType::STRING);
+  PrintIdValues(idv);
 
-    // ref propagation
-    idv = pResource->GetIdValuesByName(std::string("string_ref2"), ResType::STRING);
-    PrintIdValues(idv);
+  // ref propagation
+  idv =
+      pResource->GetIdValuesByName(std::string("string_ref2"), ResType::STRING);
+  PrintIdValues(idv);
 
-    idv = pResource->GetIdValuesByName(std::string("boolean_ref"), ResType::BOOLEAN);
-    PrintIdValues(idv);
+  idv = pResource->GetIdValuesByName(std::string("boolean_ref"),
+                                     ResType::BOOLEAN);
+  PrintIdValues(idv);
 
-    idv = pResource->GetIdValuesByName(std::string("color_ref"), ResType::COLOR);
-    PrintIdValues(idv);
+  idv = pResource->GetIdValuesByName(std::string("color_ref"), ResType::COLOR);
+  PrintIdValues(idv);
 
-    idv = pResource->GetIdValuesByName(std::string("float_ref"), ResType::FLOAT);
-    PrintIdValues(idv);
+  idv = pResource->GetIdValuesByName(std::string("float_ref"), ResType::FLOAT);
+  PrintIdValues(idv);
 
-    // ref in array ,
-    idv = pResource->GetIdValuesByName(std::string("intarray_1"), ResType::INTARRAY);
-    PrintIdValues(idv);
+  // ref in array ,
+  idv = pResource->GetIdValuesByName(std::string("intarray_1"),
+                                     ResType::INTARRAY);
+  PrintIdValues(idv);
 
-    // "parent":   was ref too
-    idv = pResource->GetIdValuesByName(std::string("child"), ResType::PATTERN);
-    PrintIdValues(idv);
+  // "parent":   was ref too
+  idv = pResource->GetIdValuesByName(std::string("child"), ResType::PATTERN);
+  PrintIdValues(idv);
 }
 
-ResDesc *LoadFromHap(const char *hapPath, const std::shared_ptr<ResConfigImpl> defaultConfig)
-{
-    std::unique_ptr<uint8_t[]> buf;
-    size_t bufLen;
-    int32_t out = HapParser::ReadIndexFromFile(hapPath, buf, bufLen);
-    if (out != OK) {
-        RESMGR_HILOGE(RESMGR_TAG, "ReadIndexFromFile failed! retcode:%d", out);
-        return nullptr;
-    }
-    RESMGR_HILOGD(RESMGR_TAG, "extract success, bufLen:%zu", bufLen);
+ResDesc *LoadFromHap(const char *hapPath,
+                     const std::shared_ptr<ResConfigImpl> defaultConfig) {
+  std::unique_ptr<uint8_t[]> buf;
+  size_t bufLen;
+  int32_t out = HapParser::ReadIndexFromFile(hapPath, buf, bufLen);
+  if (out != OK) {
+    RESMGR_HILOGE(RESMGR_TAG, "ReadIndexFromFile failed! retcode:%d", out);
+    return nullptr;
+  }
+  RESMGR_HILOGD(RESMGR_TAG, "extract success, bufLen:%zu", bufLen);
 
-    ResDesc *resDesc = new ResDesc();
-    out = HapParser::ParseResHex(reinterpret_cast<char *>(buf.get()), bufLen, *resDesc, defaultConfig);
-    if (out != OK) {
-        delete (resDesc);
-        RESMGR_HILOGE(RESMGR_TAG, "ParseResHex failed! retcode:%d", out);
-        return nullptr;
-    } else {
-        RESMGR_HILOGD(RESMGR_TAG, "ParseResHex success:\n%s", resDesc->ToString().c_str());
-    }
-    // construct hapresource
-    return resDesc;
+  ResDesc *resDesc = new ResDesc();
+  out = HapParser::ParseResHex(reinterpret_cast<char *>(buf.get()), bufLen,
+                               *resDesc, defaultConfig);
+  if (out != OK) {
+    delete (resDesc);
+    RESMGR_HILOGE(RESMGR_TAG, "ParseResHex failed! retcode:%d", out);
+    return nullptr;
+  } else {
+    RESMGR_HILOGD(RESMGR_TAG, "ParseResHex success:\n%s",
+                  resDesc->ToString().c_str());
+  }
+  // construct hapresource
+  return resDesc;
 }
 
 /*
@@ -288,18 +291,19 @@ ResDesc *LoadFromHap(const char *hapPath, const std::shared_ptr<ResConfigImpl> d
  * @tc.desc: Test HapParser::ReadIndexFromFile function, file case.
  * @tc.type: FUNC
  */
-HWTEST_F(HapResourceTest, HapResourceFuncTest004, TestSize.Level1)
-{
-    // 1. normal case
-    ResDesc *resDesc = LoadFromHap(FormatFullPath("all.hap").c_str(), nullptr);
-    ASSERT_TRUE(resDesc != nullptr);
+HWTEST_F(HapResourceTest, HapResourceFuncTest004, TestSize.Level1) {
+  // 1. normal case
+  ResDesc *resDesc = LoadFromHap(FormatFullPath("all.hap").c_str(), nullptr);
+  ASSERT_TRUE(resDesc != nullptr);
 
-    // 2. hap file exists, config.json does not exist
-    resDesc = LoadFromHap(FormatFullPath("err-config.json-1.hap").c_str(), nullptr);
-    ASSERT_TRUE(resDesc == nullptr);
+  // 2. hap file exists, config.json does not exist
+  resDesc =
+      LoadFromHap(FormatFullPath("err-config.json-1.hap").c_str(), nullptr);
+  ASSERT_TRUE(resDesc == nullptr);
 
-    // 3. hap file exists, config.json error: missing "moduleName"
-    resDesc = LoadFromHap(FormatFullPath("err-config.json-2.hap").c_str(), nullptr);
-    ASSERT_TRUE(resDesc == nullptr);
+  // 3. hap file exists, config.json error: missing "moduleName"
+  resDesc =
+      LoadFromHap(FormatFullPath("err-config.json-2.hap").c_str(), nullptr);
+  ASSERT_TRUE(resDesc == nullptr);
 }
-}
+} // namespace

@@ -48,7 +48,6 @@ public:
 
 private:
     bool passMinSize_ = true;
-
 };
 
 } // namespace OHOS::Ace

@@ -19,34 +19,31 @@
 
 namespace panda::es2panda::ir {
 
-void TSInterfaceBody::Iterate(const NodeTraverser &cb) const
-{
-    for (auto *it : body_) {
-        cb(it);
-    }
+void TSInterfaceBody::Iterate(const NodeTraverser &cb) const {
+  for (auto *it : body_) {
+    cb(it);
+  }
 }
 
-void TSInterfaceBody::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "TSInterfaceBody"}, {"body", body_}});
+void TSInterfaceBody::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "TSInterfaceBody"}, {"body", body_}});
 }
 
 void TSInterfaceBody::Compile([[maybe_unused]] compiler::PandaGen *pg) const {}
 
-checker::Type *TSInterfaceBody::Check(checker::Checker *checker) const
-{
-    for (auto *it : body_) {
-        it->Check(checker);
-    }
+checker::Type *TSInterfaceBody::Check(checker::Checker *checker) const {
+  for (auto *it : body_) {
+    it->Check(checker);
+  }
 
-    return nullptr;
+  return nullptr;
 }
 
-void TSInterfaceBody::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    for (auto iter = body_.begin(); iter != body_.end(); iter++) {
-        *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
-    }
+void TSInterfaceBody::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  for (auto iter = body_.begin(); iter != body_.end(); iter++) {
+    *iter = std::get<ir::AstNode *>(cb(*iter))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

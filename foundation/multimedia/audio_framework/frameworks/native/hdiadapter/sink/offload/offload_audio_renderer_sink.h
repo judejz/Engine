@@ -26,10 +26,10 @@ namespace OHOS {
 namespace AudioStandard {
 class OffloadRendererSink : public IOffloadAudioRendererSink {
 public:
-    static OffloadRendererSink *GetInstance(void);
+  static OffloadRendererSink *GetInstance(void);
 
-    OffloadRendererSink() = default;
-    ~OffloadRendererSink() = default;
+  OffloadRendererSink() = default;
+  ~OffloadRendererSink() = default;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -16,12 +16,12 @@
 #ifndef ECMASCRIPT_PLATFORM_DIRECTORY_H
 #define ECMASCRIPT_PLATFORM_DIRECTORY_H
 
-#include <string>
 #include "ecmascript/common.h"
+#include <string>
 
 namespace panda::ecmascript {
 bool PUBLIC_API ForceCreateDirectory(const std::string &path);
 bool PUBLIC_API SetDirModeAsDefault(const std::string &path);
 bool PUBLIC_API SetFileModeAsDefault(const std::string &filename);
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PLATFORM_DIRECTORY_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PLATFORM_DIRECTORY_H

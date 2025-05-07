@@ -19,17 +19,15 @@ namespace OHOS {
 namespace Rosen {
 class RSAccessibilityIOS : public RSAccessibility {
 public:
-    void ListenHighContrastChange(OnHighContrastChange callback) override;
+  void ListenHighContrastChange(OnHighContrastChange callback) override;
 };
 
-RSAccessibility &RSAccessibility::GetInstance()
-{
-    static RSAccessibilityIOS instance;
-    return instance;
+RSAccessibility &RSAccessibility::GetInstance() {
+  static RSAccessibilityIOS instance;
+  return instance;
 }
 
-void RSAccessibilityIOS::ListenHighContrastChange(OnHighContrastChange callback)
-{
-}
+void RSAccessibilityIOS::ListenHighContrastChange(
+    OnHighContrastChange callback) {}
 } // namespace Rosen
 } // namespace OHOS

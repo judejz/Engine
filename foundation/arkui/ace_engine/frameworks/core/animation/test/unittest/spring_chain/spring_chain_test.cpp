@@ -14,10 +14,12 @@
  */
 
 #include "gtest/gtest.h"
+#include "test/mock/base/mock_task_executor.h"
 
 #include "adapter/aosp/entrance/java/jni/jni_environment.h"
 #include "base/json/json_util.h"
 #include "base/log/log.h"
+#include "base/test/mock/mock_asset_manager.h"
 #include "core/animation/card_transition_controller.h"
 #include "core/animation/simple_spring_adapter.h"
 #include "core/animation/simple_spring_chain.h"
@@ -25,10 +27,8 @@
 #include "core/animation/spring_motion.h"
 #include "core/animation/test/mock/mock_animation_util.h"
 #include "core/animation/test/mock/mock_spring_chain.h"
-#include "core/components/test/json/json_frontend.h"
-#include "base/test/mock/mock_asset_manager.h"
-#include "test/mock/base/mock_task_executor.h"
 #include "core/common/test/mock/mock_resource_register.h"
+#include "core/components/test/json/json_frontend.h"
 #include "core/pipeline/pipeline_context.h"
 
 using namespace testing;

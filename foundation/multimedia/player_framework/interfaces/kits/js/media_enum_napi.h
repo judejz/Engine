@@ -23,13 +23,13 @@ namespace OHOS {
 namespace Media {
 class MediaEnumNapi {
 public:
-    MediaEnumNapi() = default;
-    ~MediaEnumNapi() = default;
-    static napi_value Init(napi_env env, napi_value exports);
+  MediaEnumNapi() = default;
+  ~MediaEnumNapi() = default;
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value JsEnumIntInit(napi_env env, napi_value exports);
-    static napi_value JsEnumStringInit(napi_env env, napi_value exports);
+  static napi_value JsEnumIntInit(napi_env env, napi_value exports);
+  static napi_value JsEnumStringInit(napi_env env, napi_value exports);
 };
 } // namespace Media
 } // namespace OHOS

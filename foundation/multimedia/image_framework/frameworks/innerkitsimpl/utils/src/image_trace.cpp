@@ -20,38 +20,35 @@ namespace OHOS {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 128;
 
-ImageTrace::ImageTrace(const std::string &title) : title_(title)
-{
+ImageTrace::ImageTrace(const std::string &title) : title_(title) {
 #if !defined(_WIN32) && !defined(_APPLE)
-    StartTrace(HITRACE_TAG_ZIMAGE, title);
+  StartTrace(HITRACE_TAG_ZIMAGE, title);
 #endif
 }
 
-ImageTrace::~ImageTrace()
-{
+ImageTrace::~ImageTrace() {
 #if !defined(_WIN32) && !defined(_APPLE)
-    FinishTrace(HITRACE_TAG_ZIMAGE);
+  FinishTrace(HITRACE_TAG_ZIMAGE);
 #endif
 }
 
-ImageTrace::ImageTrace(const char *fmt, ...)
-{
+ImageTrace::ImageTrace(const char *fmt, ...) {
 #if !defined(_WIN32) && !defined(_APPLE)
-    if (fmt == nullptr) {
-        title_ = "ImageTraceFmt Param invalid";
+  if (fmt == nullptr) {
+    title_ = "ImageTraceFmt Param invalid";
+  } else {
+    char buf[FORMAT_BUF_SIZE] = {0};
+    va_list args;
+    va_start(args, fmt);
+    int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
+    va_end(args);
+    if (ret != -1) {
+      title_ = buf;
     } else {
-        char buf[FORMAT_BUF_SIZE] = { 0 };
-        va_list args;
-        va_start(args, fmt);
-        int32_t ret = vsprintf_s(buf, FORMAT_BUF_SIZE, fmt, args);
-        va_end(args);
-        if (ret != -1) {
-            title_ = buf;
-        } else {
-            title_ = "ImageTraceFmt Format Error";
-        }
+      title_ = "ImageTraceFmt Format Error";
     }
-    StartTrace(HITRACE_TAG_ZIMAGE, title_);
+  }
+  StartTrace(HITRACE_TAG_ZIMAGE, title_);
 #endif
 }
 } // namespace Media

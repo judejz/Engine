@@ -26,11 +26,11 @@ public:
     ~TextAreaLayoutAlgorithm() override = default;
 
     void Measure(LayoutWrapper* layoutWrapper) override;
-    void ConstraintHeight(LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize,
-        float contentHeight);
+    void ConstraintHeight(LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize, float contentHeight);
     std::optional<SizeF> MeasureContent(
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
     void Layout(LayoutWrapper* layoutWrapper) override;
+
 protected:
     bool CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;

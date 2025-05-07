@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "rs_test_util.h"
+
 #include "pipeline/rs_render_node_gc.h"
 
 namespace OHOS::Rosen {
@@ -63,4 +64,4 @@ void RSTestUtil::InitRenderNodeGC()
     renderNodeGC.nodeBucket_ = std::queue<std::vector<RSRenderNode*>>();
     renderNodeGC.drawableBucket_ = std::queue<std::vector<DrawableV2::RSRenderNodeDrawableAdapter*>>();
 }
-}
+} // namespace OHOS::Rosen

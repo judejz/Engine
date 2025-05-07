@@ -17,9 +17,9 @@
 #define FRAMEWORKS_KITS_JS_COMMON_INCLUDE_IMAGE_NAPI_KITS_H
 
 #include "common_utils.h"
-#include "native_image.h"
-#include "image_napi.h"
 #include "image_mdk.h"
+#include "image_napi.h"
+#include "native_image.h"
 
 namespace OHOS {
 namespace Media {
@@ -28,23 +28,24 @@ extern "C" {
 #endif
 
 struct ImageNapiArgs {
-    int32_t inNum0;
-    struct OhosImageRect* outRect;
-    struct OhosImageSize* outSize;
-    int32_t* outNum0;
-    napi_value* outVal;
-    struct OhosImageComponent* outComponent;
+  int32_t inNum0;
+  struct OhosImageRect *outRect;
+  struct OhosImageSize *outSize;
+  int32_t *outNum0;
+  napi_value *outVal;
+  struct OhosImageComponent *outComponent;
 };
 
 enum {
-    CTX_FUNC_IMAGE_CLIP_RECT,
-    CTX_FUNC_IMAGE_SIZE,
-    CTX_FUNC_IMAGE_FORMAT,
-    CTX_FUNC_IMAGE_GET_COMPONENT
+  CTX_FUNC_IMAGE_CLIP_RECT,
+  CTX_FUNC_IMAGE_SIZE,
+  CTX_FUNC_IMAGE_FORMAT,
+  CTX_FUNC_IMAGE_GET_COMPONENT
 };
 
-ImageNapi* ImageNapi_Unwrap(napi_env env, napi_value value);
-int32_t ImageNapiNativeCtxCall(int32_t mode, ImageNapi* native, struct ImageNapiArgs* args);
+ImageNapi *ImageNapi_Unwrap(napi_env env, napi_value value);
+int32_t ImageNapiNativeCtxCall(int32_t mode, ImageNapi *native,
+                               struct ImageNapiArgs *args);
 #ifdef __cplusplus
 };
 #endif

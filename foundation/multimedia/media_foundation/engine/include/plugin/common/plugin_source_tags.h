@@ -28,12 +28,12 @@ namespace Plugin {
  * @version 1.0
  */
 enum struct SrcInputType : uint32_t {
-    UNKNOWN,         ///< Unknown audio input type
-    AUD_MIC,         ///< Audio source input type of Microphone PCM data
-    AUD_ES,          ///< Audio source input type of Raw encoded data
-    VID_SURFACE_YUV, ///< Video source input type of YUV video data
-    VID_SURFACE_RGB, ///< Video source input type of RGB video data
-    VID_SURFACE_ES,  ///< Video source input type of Raw encoded data
+  UNKNOWN,         ///< Unknown audio input type
+  AUD_MIC,         ///< Audio source input type of Microphone PCM data
+  AUD_ES,          ///< Audio source input type of Raw encoded data
+  VID_SURFACE_YUV, ///< Video source input type of YUV video data
+  VID_SURFACE_RGB, ///< Video source input type of RGB video data
+  VID_SURFACE_ES,  ///< Video source input type of Raw encoded data
 };
 } // namespace Plugin
 } // namespace Media

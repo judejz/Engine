@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "rosen_render_list_item_group.h"
 
 namespace OHOS::Ace::V2 {

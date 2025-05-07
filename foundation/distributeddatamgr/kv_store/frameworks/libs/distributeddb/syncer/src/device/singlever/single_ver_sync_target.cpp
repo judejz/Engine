@@ -18,65 +18,45 @@
 #include <string>
 
 #include "db_errno.h"
-#include "sync_operation.h"
 #include "log_print.h"
+#include "sync_operation.h"
 
 namespace DistributedDB {
-SingleVerSyncTarget::SingleVerSyncTarget()
-    : endWaterMark_(0)
-{
+SingleVerSyncTarget::SingleVerSyncTarget() : endWaterMark_(0) {}
+
+SingleVerSyncTarget::~SingleVerSyncTarget() {}
+
+void SingleVerSyncTarget::SetSyncOperation(SyncOperation *operation) {
+  SyncTarget::SetSyncOperation(operation);
+  if ((operation != nullptr) && !operation->IsKilled()) {
+    operation->GetQuery(query_);
+    isQuerySync_ = operation->IsQuerySync();
+  }
 }
 
-SingleVerSyncTarget::~SingleVerSyncTarget()
-{
+void SingleVerSyncTarget::SetEndWaterMark(WaterMark waterMark) {
+  endWaterMark_ = waterMark;
 }
 
-void SingleVerSyncTarget::SetSyncOperation(SyncOperation *operation)
-{
-    SyncTarget::SetSyncOperation(operation);
-    if ((operation != nullptr) && !operation->IsKilled()) {
-        operation->GetQuery(query_);
-        isQuerySync_ = operation->IsQuerySync();
-    }
+WaterMark SingleVerSyncTarget::GetEndWaterMark() const { return endWaterMark_; }
+
+void SingleVerSyncTarget::SetResponseSessionId(uint32_t responseSessionId) {
+  responseSessionId_ = responseSessionId;
 }
 
-void SingleVerSyncTarget::SetEndWaterMark(WaterMark waterMark)
-{
-    endWaterMark_ = waterMark;
+uint32_t SingleVerSyncTarget::GetResponseSessionId() const {
+  return responseSessionId_;
 }
 
-WaterMark SingleVerSyncTarget::GetEndWaterMark() const
-{
-    return endWaterMark_;
+void SingleVerSyncTarget::SetQuery(const QuerySyncObject &query) {
+  query_ = query;
 }
 
-void SingleVerSyncTarget::SetResponseSessionId(uint32_t responseSessionId)
-{
-    responseSessionId_ = responseSessionId;
+QuerySyncObject SingleVerSyncTarget::GetQuery() const { return query_; }
+
+void SingleVerSyncTarget::SetQuerySync(bool isQuerySync) {
+  isQuerySync_ = isQuerySync;
 }
 
-uint32_t SingleVerSyncTarget::GetResponseSessionId() const
-{
-    return responseSessionId_;
-}
-
-void SingleVerSyncTarget::SetQuery(const QuerySyncObject &query)
-{
-    query_ = query;
-}
-
-QuerySyncObject SingleVerSyncTarget::GetQuery() const
-{
-    return query_;
-}
-
-void SingleVerSyncTarget::SetQuerySync(bool isQuerySync)
-{
-    isQuerySync_ = isQuerySync;
-}
-
-bool SingleVerSyncTarget::IsQuerySync() const
-{
-    return isQuerySync_;
-}
+bool SingleVerSyncTarget::IsQuerySync() const { return isQuerySync_; }
 } // namespace DistributedDB

@@ -23,35 +23,38 @@
 #include "multi_ver_natural_store.h"
 
 namespace DistributedDB {
-class MultiVerNaturalStoreCommitNotifyData final : public KvDBCommitNotifyFilterAbleData {
+class MultiVerNaturalStoreCommitNotifyData final
+    : public KvDBCommitNotifyFilterAbleData {
 public:
-    MultiVerNaturalStoreCommitNotifyData(MultiVerNaturalStore *db, const CommitID &startCommitID,
-        const CommitID &endCommitID, Version curVersion);
-    ~MultiVerNaturalStoreCommitNotifyData();
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreCommitNotifyData);
+  MultiVerNaturalStoreCommitNotifyData(MultiVerNaturalStore *db,
+                                       const CommitID &startCommitID,
+                                       const CommitID &endCommitID,
+                                       Version curVersion);
+  ~MultiVerNaturalStoreCommitNotifyData();
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreCommitNotifyData);
 
-    const std::list<Entry> GetInsertedEntries(int &errCode) const override;
+  const std::list<Entry> GetInsertedEntries(int &errCode) const override;
 
-    const std::list<Entry> GetUpdatedEntries(int &errCode) const override;
+  const std::list<Entry> GetUpdatedEntries(int &errCode) const override;
 
-    const std::list<Entry> GetDeletedEntries(int &errCode) const override;
+  const std::list<Entry> GetDeletedEntries(int &errCode) const override;
 
-    bool IsCleared() const override;
+  bool IsCleared() const override;
 
-    bool IsChangedDataEmpty() const override;
+  bool IsChangedDataEmpty() const override;
 
 private:
-    int FillInnerData() const;
+  int FillInnerData() const;
 
-    DECLARE_OBJECT_TAG(MultiVerNaturalStoreCommitNotifyData);
+  DECLARE_OBJECT_TAG(MultiVerNaturalStoreCommitNotifyData);
 
-    mutable MultiVerNaturalStore *db_;
-    CommitID startCommitID_;
-    CommitID endCommitID_;
-    mutable MultiVerDiffData diffData_;
-    mutable bool isFilled_;
-    mutable std::mutex fillMutex_;
-    Version version_;
+  mutable MultiVerNaturalStore *db_;
+  CommitID startCommitID_;
+  CommitID endCommitID_;
+  mutable MultiVerDiffData diffData_;
+  mutable bool isFilled_;
+  mutable std::mutex fillMutex_;
+  Version version_;
 };
 } // namespace DistributedDB
 

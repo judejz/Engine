@@ -124,8 +124,8 @@ void PaintWrapper::FlushRender()
         auto height = layoutSize.Height();
         if (!contentModifier) {
             if (contentDraw) {
-                extensionHandler_->SetInnerDrawImpl([contentDraw = std::move(contentDraw)](
-                                                        DrawingContext& context) { contentDraw(context.canvas); });
+                extensionHandler_->SetInnerDrawImpl(
+                    [contentDraw = std::move(contentDraw)](DrawingContext& context) { contentDraw(context.canvas); });
             }
             renderContext->FlushContentDrawFunction(
                 [extensionHandler = RawPtr(extensionHandler_), width, height](RSCanvas& canvas) {
@@ -148,8 +148,7 @@ void PaintWrapper::FlushRender()
         if (!overlayModifier) {
             if (overlayDraw) {
                 extensionHandler_->SetInnerOverlayDrawImpl(
-                    [overlayDraw = std::move(overlayDraw)](
-                        DrawingContext& context) { overlayDraw(context.canvas); });
+                    [overlayDraw = std::move(overlayDraw)](DrawingContext& context) { overlayDraw(context.canvas); });
             }
             renderContext->FlushOverlayDrawFunction(
                 [extensionHandler = RawPtr(extensionHandler_), width, height](RSCanvas& canvas) {

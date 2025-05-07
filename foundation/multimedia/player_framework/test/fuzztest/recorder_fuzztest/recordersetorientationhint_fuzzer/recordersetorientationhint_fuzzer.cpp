@@ -14,12 +14,12 @@
  */
 
 #include "recordersetorientationhint_fuzzer.h"
-#include <iostream>
 #include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
 #include "directory_ex.h"
+#include "media_errors.h"
 #include "recorder.h"
+#include "string_ex.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -29,65 +29,61 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetOrientationHintFuzzer::RecorderSetOrientationHintFuzzer()
-{
+RecorderSetOrientationHintFuzzer::RecorderSetOrientationHintFuzzer() {}
+
+RecorderSetOrientationHintFuzzer::~RecorderSetOrientationHintFuzzer() {}
+
+bool RecorderSetOrientationHintFuzzer::FuzzRecorderSetOrientationHint(
+    uint8_t *data, size_t size) {
+  constexpr uint32_t recorderTime = 5;
+  RETURN_IF(TestRecorder::CreateRecorder(), false);
+
+  static VideoRecorderConfig_ g_videoRecorderConfig;
+  g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
+  g_videoRecorderConfig.videoFormat = MPEG4;
+  g_videoRecorderConfig.outputFd =
+      open("/data/test/media/recorder_SetOrientationHint.mp4", O_RDWR);
+
+  if (g_videoRecorderConfig.outputFd >= 0) {
+    TestRecorder::SetVideoSource(g_videoRecorderConfig);
+    TestRecorder::SetOutputFormat(g_videoRecorderConfig);
+    TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
+    recorder->SetLocation(0.0, 0);
+
+    int32_t rotationValue = *reinterpret_cast<int32_t *>(data);
+
+    recorder->SetOrientationHint(rotationValue);
+    TestRecorder::Prepare(g_videoRecorderConfig);
+    RETURN_IF(TestRecorder::RequesetBuffer(PURE_VIDEO, g_videoRecorderConfig),
+              false);
+    TestRecorder::Start(g_videoRecorderConfig);
+    sleep(recorderTime);
+    TestRecorder::Stop(false, g_videoRecorderConfig);
+    StopBuffer(PURE_VIDEO);
+    TestRecorder::Reset(g_videoRecorderConfig);
+    TestRecorder::Release(g_videoRecorderConfig);
+  }
+  close(g_videoRecorderConfig.outputFd);
+  return true;
 }
+} // namespace Media
 
-RecorderSetOrientationHintFuzzer::~RecorderSetOrientationHintFuzzer()
-{
-}
-
-bool RecorderSetOrientationHintFuzzer::FuzzRecorderSetOrientationHint(uint8_t *data, size_t size)
-{
-    constexpr uint32_t recorderTime = 5;
-    RETURN_IF(TestRecorder::CreateRecorder(), false);
-
-    static VideoRecorderConfig_ g_videoRecorderConfig;
-    g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
-    g_videoRecorderConfig.videoFormat = MPEG4;
-    g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetOrientationHint.mp4", O_RDWR);
-    
-    if (g_videoRecorderConfig.outputFd >= 0) {
-        TestRecorder::SetVideoSource(g_videoRecorderConfig);
-        TestRecorder::SetOutputFormat(g_videoRecorderConfig);
-        TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
-        recorder->SetLocation(0.0, 0);
-        
-        int32_t rotationValue = *reinterpret_cast<int32_t *>(data);
-
-        recorder->SetOrientationHint(rotationValue);
-        TestRecorder::Prepare(g_videoRecorderConfig);
-        RETURN_IF(TestRecorder::RequesetBuffer(PURE_VIDEO, g_videoRecorderConfig), false);
-        TestRecorder::Start(g_videoRecorderConfig);
-        sleep(recorderTime);
-        TestRecorder::Stop(false, g_videoRecorderConfig);
-        StopBuffer(PURE_VIDEO);
-        TestRecorder::Reset(g_videoRecorderConfig);
-        TestRecorder::Release(g_videoRecorderConfig);
-    }
-    close(g_videoRecorderConfig.outputFd);
+bool FuzzTestRecorderSetOrientationHint(uint8_t *data, size_t size) {
+  if (data == nullptr) {
     return true;
-}
-}
+  }
 
-bool FuzzTestRecorderSetOrientationHint(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
-
-    if (size < sizeof(int32_t)) {
-        return true;
-    }
-    RecorderSetOrientationHintFuzzer testRecorder;
-    return testRecorder.FuzzRecorderSetOrientationHint(data, size);
+  if (size < sizeof(int32_t)) {
+    return true;
+  }
+  RecorderSetOrientationHintFuzzer testRecorder;
+  return testRecorder.FuzzRecorderSetOrientationHint(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestRecorderSetOrientationHint(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestRecorderSetOrientationHint(data, size);
+  return 0;
 }

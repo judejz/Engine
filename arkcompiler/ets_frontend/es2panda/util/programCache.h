@@ -21,22 +21,20 @@
 
 namespace panda::es2panda::util {
 struct ProgramCache {
-    uint32_t hashCode { 0 };
-    panda::pandasm::Program program;
-    bool needUpdateCache {false};
+  uint32_t hashCode{0};
+  panda::pandasm::Program program;
+  bool needUpdateCache{false};
 
-    explicit ProgramCache(panda::pandasm::Program program) : program(std::move(program))
-    {
-    }
+  explicit ProgramCache(panda::pandasm::Program program)
+      : program(std::move(program)) {}
 
-    ProgramCache(uint32_t hashCode, panda::pandasm::Program program) : hashCode(hashCode), program(std::move(program))
-    {
-    }
+  ProgramCache(uint32_t hashCode, panda::pandasm::Program program)
+      : hashCode(hashCode), program(std::move(program)) {}
 
-    ProgramCache(uint32_t hashCode, panda::pandasm::Program program, bool needUpdateCache)
-        : hashCode(hashCode), program(std::move(program)), needUpdateCache(needUpdateCache)
-    {
-    }
+  ProgramCache(uint32_t hashCode, panda::pandasm::Program program,
+               bool needUpdateCache)
+      : hashCode(hashCode), program(std::move(program)),
+        needUpdateCache(needUpdateCache) {}
 };
-} //panda::es2panda::util
+} // namespace panda::es2panda::util
 #endif

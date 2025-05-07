@@ -16,9 +16,8 @@
 #ifndef WINDOW_ANIMATION_RS_WINDOW_ANIMATION_FINISHED_CALLBACK_PROXY_H
 #define WINDOW_ANIMATION_RS_WINDOW_ANIMATION_FINISHED_CALLBACK_PROXY_H
 
-#include <string>
-
 #include <iremote_proxy.h>
+#include <string>
 
 #include "rs_iwindow_animation_finished_callback.h"
 
@@ -27,7 +26,7 @@ namespace Rosen {
 class RSWindowAnimationFinishedCallbackProxy : public IRemoteProxy<RSIWindowAnimationFinishedCallback> {
 public:
     explicit RSWindowAnimationFinishedCallbackProxy(const sptr<IRemoteObject>& impl);
-    virtual ~RSWindowAnimationFinishedCallbackProxy() =default;
+    virtual ~RSWindowAnimationFinishedCallbackProxy() = default;
 
     void OnAnimationFinished() override;
 

@@ -16,17 +16,18 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_STAGE_UI_CONTENT_IMPL_H
 #define FOUNDATION_ACE_ADAPTER_IOS_STAGE_UI_CONTENT_IMPL_H
 
-#include "adapter/ios/entrance/virtual_rs_window.h"
-#include "adapter/ios/stage/uicontent/ace_container_sg.h"
-#include "base/utils/macros.h"
-#include "core/accessibility/accessibility_node.h"
-#include "core/event/key_event.h"
 #include "foundation/appframework/arkui/uicontent/component_info.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "native_engine/native_engine.h"
 #include "native_engine/native_value.h"
 #include "refbase.h"
+
+#include "adapter/ios/entrance/virtual_rs_window.h"
+#include "adapter/ios/stage/uicontent/ace_container_sg.h"
+#include "base/utils/macros.h"
+#include "core/accessibility/accessibility_node.h"
+#include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 
 namespace OHOS {
@@ -62,7 +63,10 @@ public:
         const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback) override;
     bool ProcessPointerEventTargetHitTest(
         const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& target) override;
-    bool ProcessMouseEvent(const std::vector<uint8_t>& data) override { return true; };
+    bool ProcessMouseEvent(const std::vector<uint8_t>& data) override
+    {
+        return true;
+    };
     bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
         int64_t timeStampStart = 0, int32_t metaKey = 0, int32_t sourceDevice = 0, int32_t deviceId = 0,
         std::string msg = "") override;
@@ -91,8 +95,7 @@ public:
     bool ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents) override;
 
 private:
-    void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
+    void InitializeInner(OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
     void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage);
     void InitializeSafeArea(const RefPtr<Platform::AceContainerSG>& container);
     NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
@@ -110,7 +113,7 @@ private:
     std::string startUrl_;
     std::string lastConfig_;
     int32_t instanceId_ = -1;
-    OHOS::Rosen::IOccupiedAreaChangeListener *occupiedAreaChangeListener_ = nullptr;
+    OHOS::Rosen::IOccupiedAreaChangeListener* occupiedAreaChangeListener_ = nullptr;
     OHOS::sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ = nullptr;
     OHOS::Rosen::ITouchOutsideListener* touchOutsideListener_ = nullptr;
 };

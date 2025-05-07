@@ -26,40 +26,44 @@ namespace panda::ecmascript {
  * */
 class JSAPITreeMap : public JSObject {
 public:
-    static JSAPITreeMap *Cast(TaggedObject *object)
-    {
-        return static_cast<JSAPITreeMap *>(object);
-    }
+  static JSAPITreeMap *Cast(TaggedObject *object) {
+    return static_cast<JSAPITreeMap *>(object);
+  }
 
-    static void Set(JSThread *thread, const JSHandle<JSAPITreeMap> &map, const JSHandle<JSTaggedValue> &key,
-                    const JSHandle<JSTaggedValue> &value);
+  static void Set(JSThread *thread, const JSHandle<JSAPITreeMap> &map,
+                  const JSHandle<JSTaggedValue> &key,
+                  const JSHandle<JSTaggedValue> &value);
 
-    static void Clear(const JSThread *thread, const JSHandle<JSAPITreeMap> &map);
+  static void Clear(const JSThread *thread, const JSHandle<JSAPITreeMap> &map);
 
-    static JSTaggedValue Get(JSThread *thread, const JSHandle<JSAPITreeMap> &map, const JSHandle<JSTaggedValue> &key);
+  static JSTaggedValue Get(JSThread *thread, const JSHandle<JSAPITreeMap> &map,
+                           const JSHandle<JSTaggedValue> &key);
 
-    static JSTaggedValue Delete(JSThread *thread, const JSHandle<JSAPITreeMap> &map,
-                                const JSHandle<JSTaggedValue> &key);
+  static JSTaggedValue Delete(JSThread *thread,
+                              const JSHandle<JSAPITreeMap> &map,
+                              const JSHandle<JSTaggedValue> &key);
 
-    static bool HasKey(JSThread *thread, const JSHandle<JSAPITreeMap> &map, const JSHandle<JSTaggedValue> &key);
-    bool HasValue(JSThread *thread, const JSHandle<JSTaggedValue> &value) const;
+  static bool HasKey(JSThread *thread, const JSHandle<JSAPITreeMap> &map,
+                     const JSHandle<JSTaggedValue> &key);
+  bool HasValue(JSThread *thread, const JSHandle<JSTaggedValue> &value) const;
 
-    static bool Replace(JSThread *thread, const JSHandle<JSAPITreeMap> &map, const JSHandle<JSTaggedValue> &key,
-                        const JSHandle<JSTaggedValue> &value);
+  static bool Replace(JSThread *thread, const JSHandle<JSAPITreeMap> &map,
+                      const JSHandle<JSTaggedValue> &key,
+                      const JSHandle<JSTaggedValue> &value);
 
-    int GetSize() const;
+  int GetSize() const;
 
-    JSTaggedValue GetKey(int entry) const;
+  JSTaggedValue GetKey(int entry) const;
 
-    JSTaggedValue GetValue(int entry) const;
+  JSTaggedValue GetValue(int entry) const;
 
-    static constexpr size_t TREE_MAP_OFFSET = JSObject::SIZE;
-    ACCESSORS(TreeMap, TREE_MAP_OFFSET, SIZE)
+  static constexpr size_t TREE_MAP_OFFSET = JSObject::SIZE;
+  ACCESSORS(TreeMap, TREE_MAP_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TREE_MAP_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, TREE_MAP_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JS_API_JS_API_TREE_MAP_H
+#endif // ECMASCRIPT_JS_API_JS_API_TREE_MAP_H

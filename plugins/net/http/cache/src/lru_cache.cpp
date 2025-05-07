@@ -29,7 +29,7 @@ namespace OHOS::NetStack::Http {
 static size_t GetMapValueSize(const std::unordered_map<std::string, std::string>& m)
 {
     size_t size = 0;
-    for (const auto &p : m) {
+    for (const auto& p : m) {
         if (p.second.size() > MAX_SIZE) {
             return INVALID_SIZE;
         }
@@ -46,8 +46,7 @@ static size_t GetMapValueSize(const std::unordered_map<std::string, std::string>
 
 LRUCache::Node::Node(std::string key, std::unordered_map<std::string, std::string> value)
     : key(std::move(key)), value(std::move(value))
-{
-}
+{}
 
 LRUCache::LRUCache() : capacity_(MAX_SIZE), size_(0) {}
 
@@ -133,7 +132,7 @@ void LRUCache::MergeOtherCache(const LRUCache& other)
         reverseList = other.nodeList_;
     }
     reverseList.reverse();
-    for (const auto &node : reverseList) {
+    for (const auto& node : reverseList) {
         Put(node.key, node.value);
     }
 }
@@ -146,9 +145,9 @@ cJSON* LRUCache::WriteCacheToJsonValue()
     {
         // set mutex in min scope
         std::lock_guard<std::mutex> guard(mutex_);
-        for (const auto &node : nodeList_) {
-            cJSON *nodeKey = cJSON_CreateObject();
-            for (const auto &p : node.value) {
+        for (const auto& node : nodeList_) {
+            cJSON* nodeKey = cJSON_CreateObject();
+            for (const auto& p : node.value) {
                 cJSON_AddItemToObject(nodeKey, p.first.c_str(), cJSON_CreateString(p.second.c_str()));
             }
             cJSON_AddItemToObject(nodeKey, LRU_INDEX, cJSON_CreateString(std::to_string(index).c_str()));
@@ -164,7 +163,7 @@ void LRUCache::ReadCacheFromJsonValue(const cJSON* root)
 {
     std::vector<Node> nodeVec;
     for (uint32_t i = 0; i < cJSON_GetArraySize(root); i++) {
-        cJSON *keyItem = cJSON_GetArrayItem(root, i);
+        cJSON* keyItem = cJSON_GetArrayItem(root, i);
         if (keyItem == nullptr || !cJSON_IsObject(keyItem)) {
             continue;
         }
@@ -172,7 +171,7 @@ void LRUCache::ReadCacheFromJsonValue(const cJSON* root)
         NETSTACK_LOGD("key: %{public}s", key.c_str());
         std::unordered_map<std::string, std::string> m;
         for (uint32_t j = 0; j < cJSON_GetArraySize(keyItem); j++) {
-            cJSON *valueItem = cJSON_GetArrayItem(keyItem, j);
+            cJSON* valueItem = cJSON_GetArrayItem(keyItem, j);
             if (valueItem == nullptr) {
                 NETSTACK_LOGD("valueItem is null");
                 continue;
@@ -186,11 +185,11 @@ void LRUCache::ReadCacheFromJsonValue(const cJSON* root)
             nodeVec.emplace_back(key, m);
         }
     }
-    std::sort(nodeVec.begin(), nodeVec.end(), [](Node &a, Node &b) {
+    std::sort(nodeVec.begin(), nodeVec.end(), [](Node& a, Node& b) {
         return std::strtol(a.value[LRU_INDEX].c_str(), nullptr, DECIMAL_BASE) >
                std::strtol(b.value[LRU_INDEX].c_str(), nullptr, DECIMAL_BASE);
     });
-    for (auto &node : nodeVec) {
+    for (auto& node : nodeVec) {
         node.value.erase(LRU_INDEX);
         if (!node.value.empty()) {
             Put(node.key, node.value);

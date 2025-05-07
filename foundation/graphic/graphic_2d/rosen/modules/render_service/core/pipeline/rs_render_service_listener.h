@@ -16,10 +16,11 @@
 #define RENDER_SERVICE_PIPELINE_RS_RENDER_SERVICE_LISTENER_H
 
 #include <ibuffer_consumer_listener.h>
-#include "pipeline/rs_surface_render_node.h"
-#include "platform/common/rs_log.h"
 
 #include "rs_render_service.h"
+
+#include "pipeline/rs_surface_render_node.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -32,6 +33,7 @@ public:
     void OnCleanCache() override;
     void OnGoBackground() override;
     void OnTransformChange() override;
+
 private:
     std::weak_ptr<RSSurfaceRenderNode> surfaceRenderNode_;
 };

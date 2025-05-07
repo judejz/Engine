@@ -25,12 +25,13 @@ namespace AudioStandard {
 
 class OHAudioManager {
 public:
-    ~OHAudioManager() {};
+  ~OHAudioManager(){};
 
-    static OHAudioManager *GetInstance();
-    AudioScene GetAudioScene();
+  static OHAudioManager *GetInstance();
+  AudioScene GetAudioScene();
+
 private:
-    OHAudioManager() {};
+  OHAudioManager(){};
 };
 
 } // namespace AudioStandard

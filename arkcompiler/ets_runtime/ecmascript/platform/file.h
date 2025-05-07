@@ -17,12 +17,12 @@
 #define ECMASCRIPT_PLATFORM_FILE_H
 
 #ifdef PANDA_TARGET_WINDOWS
-#include <windef.h>
 #include <winbase.h>
+#include <windef.h>
 #include <winnt.h>
 #else
-#include <fcntl.h>
 #include <dlfcn.h>
+#include <fcntl.h>
 #endif
 
 #include <string>
@@ -65,16 +65,21 @@ using fd_t = int;
 
 std::string PUBLIC_API GetFileDelimiter();
 std::string PUBLIC_API GetPathSeparator();
-bool PUBLIC_API RealPath(const std::string &path, std::string &realPath, bool readOnly = true);
-bool PUBLIC_API RealPathByChar(const char *path, char *realPath, int rowLength, bool readOnly);
+bool PUBLIC_API RealPath(const std::string &path, std::string &realPath,
+                         bool readOnly = true);
+bool PUBLIC_API RealPathByChar(const char *path, char *realPath, int rowLength,
+                               bool readOnly);
 void DPrintf(fd_t fd, const std::string &buffer);
 void Close(fd_t fd);
 void FSync(fd_t fd);
-MemMap PUBLIC_API FileMap(const char *fileName, int flag, int prot, int64_t offset = 0);
-MemMap PUBLIC_API FileMapForAlignAddress(const char *fileName, int flag, int prot,
-                                         int64_t offset, uint32_t offStart);
+MemMap PUBLIC_API FileMap(const char *fileName, int flag, int prot,
+                          int64_t offset = 0);
+MemMap PUBLIC_API FileMapForAlignAddress(const char *fileName, int flag,
+                                         int prot, int64_t offset,
+                                         uint32_t offStart);
 int PUBLIC_API FileUnMap(MemMap addr);
-CString ResolveFilenameFromNative(JSThread *thread, const CString &dirname, CString request);
+CString ResolveFilenameFromNative(JSThread *thread, const CString &dirname,
+                                  CString request);
 bool PUBLIC_API FileExist(const char *filename);
 int PUBLIC_API Unlink(const char *filename);
 bool TryToRemoveSO(JSThread *thread, JSHandle<SourceTextModule> module);
@@ -82,5 +87,5 @@ void *LoadLib(const std::string &libname);
 void *FindSymbol(void *handle, const char *symbol);
 int CloseLib(void *handle);
 char *LoadLibError();
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_PLATFORM_FILE_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_PLATFORM_FILE_H

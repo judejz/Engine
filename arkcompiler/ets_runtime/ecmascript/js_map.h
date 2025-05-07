@@ -22,31 +22,33 @@
 namespace panda::ecmascript {
 class JSMap : public JSObject {
 public:
-    CAST_CHECK(JSMap, IsJSMap);
+  CAST_CHECK(JSMap, IsJSMap);
 
-    static bool Delete(const JSThread *thread, const JSHandle<JSMap> &map, const JSHandle<JSTaggedValue> &key);
+  static bool Delete(const JSThread *thread, const JSHandle<JSMap> &map,
+                     const JSHandle<JSTaggedValue> &key);
 
-    static void Set(JSThread *thread, const JSHandle<JSMap> &map, const JSHandle<JSTaggedValue> &key,
-                    const JSHandle<JSTaggedValue> &value);
-    static void Clear(const JSThread *thread, const JSHandle<JSMap> &map);
+  static void Set(JSThread *thread, const JSHandle<JSMap> &map,
+                  const JSHandle<JSTaggedValue> &key,
+                  const JSHandle<JSTaggedValue> &value);
+  static void Clear(const JSThread *thread, const JSHandle<JSMap> &map);
 
-    bool Has(JSThread *thread, JSTaggedValue key) const;
+  bool Has(JSThread *thread, JSTaggedValue key) const;
 
-    JSTaggedValue Get(JSThread *thread, JSTaggedValue key) const;
+  JSTaggedValue Get(JSThread *thread, JSTaggedValue key) const;
 
-    uint32_t GetSize() const;
+  uint32_t GetSize() const;
 
-    JSTaggedValue GetKey(uint32_t entry) const;
+  JSTaggedValue GetKey(uint32_t entry) const;
 
-    JSTaggedValue GetValue(uint32_t entry) const;
+  JSTaggedValue GetValue(uint32_t entry) const;
 
-    static constexpr size_t LINKED_MAP_OFFSET = JSObject::SIZE;
-    ACCESSORS(LinkedMap, LINKED_MAP_OFFSET, SIZE)
+  static constexpr size_t LINKED_MAP_OFFSET = JSObject::SIZE;
+  ACCESSORS(LinkedMap, LINKED_MAP_OFFSET, SIZE)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_MAP_OFFSET, SIZE)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LINKED_MAP_OFFSET, SIZE)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_JSMAP_H
+#endif // ECMASCRIPT_JSMAP_H

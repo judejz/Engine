@@ -40,7 +40,7 @@ public:
         return paragraphBuilderTxt_;
     }
     TypographyCreateTxt(const TypographyCreateTxt&) = delete;
-    TypographyCreateTxt& operator = (const TypographyCreateTxt&) = delete;
+    TypographyCreateTxt& operator=(const TypographyCreateTxt&) = delete;
     std::shared_ptr<txt::ParagraphBuilderTxt> paragraphBuilderTxt_;
 };
 } // namespace rosen

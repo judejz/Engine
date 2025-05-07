@@ -34,49 +34,45 @@ namespace panda {
 namespace ecmascript {
 class STWYoungGC : public GarbageCollector {
 public:
-    STWYoungGC(Heap *heap, bool parallelGC);
-    ~STWYoungGC() override = default;
-    NO_COPY_SEMANTIC(STWYoungGC);
-    NO_MOVE_SEMANTIC(STWYoungGC);
+  STWYoungGC(Heap *heap, bool parallelGC);
+  ~STWYoungGC() override = default;
+  NO_COPY_SEMANTIC(STWYoungGC);
+  NO_MOVE_SEMANTIC(STWYoungGC);
 
-    void ConfigParallelGC(bool parallelGC)
-    {
-        parallelGC_ = parallelGC;
-    }
-    virtual void RunPhases() override;
+  void ConfigParallelGC(bool parallelGC) { parallelGC_ = parallelGC; }
+  virtual void RunPhases() override;
 
 protected:
-    virtual void Initialize() override;
-    virtual void Mark() override;
-    virtual void Sweep() override;
-    virtual void Finish() override;
+  virtual void Initialize() override;
+  virtual void Mark() override;
+  virtual void Sweep() override;
+  virtual void Finish() override;
 
 private:
-    inline void UpdatePromotedSlot(TaggedObject *object, ObjectSlot slot)
-    {
+  inline void UpdatePromotedSlot(TaggedObject *object, ObjectSlot slot) {
 #ifndef NDEBUG
-        JSTaggedValue value(slot.GetTaggedType());
-        ASSERT(value.IsHeapObject());
+    JSTaggedValue value(slot.GetTaggedType());
+    ASSERT(value.IsHeapObject());
 #endif
-        Region *objectRegion = Region::ObjectAddressToRange(object);
-        ASSERT(objectRegion->InGeneralOldSpace());
-        objectRegion->InsertOldToNewRSet(slot.SlotAddress());
-    }
+    Region *objectRegion = Region::ObjectAddressToRange(object);
+    ASSERT(objectRegion->InGeneralOldSpace());
+    objectRegion->InsertOldToNewRSet(slot.SlotAddress());
+  }
 
-    Heap *heap_;
-    size_t promotedSize_ {0};
-    size_t semiCopiedSize_ {0};
-    size_t commitSize_ {0};
+  Heap *heap_;
+  size_t promotedSize_{0};
+  size_t semiCopiedSize_{0};
+  size_t commitSize_{0};
 
-    // obtain from heap
-    bool parallelGC_ {false};
-    WorkManager *workManager_ {nullptr};
+  // obtain from heap
+  bool parallelGC_{false};
+  WorkManager *workManager_{nullptr};
 
-    friend class TlabAllocator;
-    friend class WorkManager;
-    friend class Heap;
+  friend class TlabAllocator;
+  friend class WorkManager;
+  friend class Heap;
 };
-}  // namespace ecmascript
-}  // namespace panda
+} // namespace ecmascript
+} // namespace panda
 
-#endif  // ECMASCRIPT_MEM_STW_YOUNG_GC_H
+#endif // ECMASCRIPT_MEM_STW_YOUNG_GC_H

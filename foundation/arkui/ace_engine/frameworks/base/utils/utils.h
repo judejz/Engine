@@ -23,39 +23,39 @@
 #include "base/log/log.h"
 
 #define CHECK_NULL_VOID(ptr) \
-    do {                           \
-        if (!(ptr)) {              \
-            return;                \
-        }                          \
-    } while (0)                    \
+    do {                     \
+        if (!(ptr)) {        \
+            return;          \
+        }                    \
+    } while (0)
 
 #define CHECK_NULL_RETURN(ptr, ret) \
-    do {                                  \
-        if (!(ptr)) {                     \
-            return ret;                   \
-        }                                 \
-    } while (0)                           \
+    do {                            \
+        if (!(ptr)) {               \
+            return ret;             \
+        }                           \
+    } while (0)
 
 #define CHECK_ERROR_CODE_RETURN(code) \
-    do {                                  \
-        if ((code) > 0) {                     \
-            return code;                   \
-        }                                 \
-    } while (0)                           \
+    do {                              \
+        if ((code) > 0) {             \
+            return code;              \
+        }                             \
+    } while (0)
 
 #define CHECK_EQUAL_VOID(var, value) \
     do {                             \
         if ((var) == (value)) {      \
             return;                  \
         }                            \
-    } while (0)                      \
+    } while (0)
 
 #define CHECK_EQUAL_RETURN(var, value, ret) \
     do {                                    \
         if ((var) == (value)) {             \
             return ret;                     \
         }                                   \
-    } while (0)                             \
+    } while (0)
 
 #define PRIMITIVE_CAT(x, y) x##y
 #define CAT(x, y) PRIMITIVE_CAT(x, y)

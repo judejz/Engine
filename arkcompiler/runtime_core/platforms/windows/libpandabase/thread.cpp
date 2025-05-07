@@ -38,7 +38,7 @@ int SetPriority(DWORD thread_id, int prio)
 {
     // The priority can be set within range [-2, 2]
     ASSERT(prio >= -2);  // -2: the lowest priority
-    ASSERT(prio <= 2);  // 2: the highest priority
+    ASSERT(prio <= 2);   // 2: the highest priority
     HANDLE thread = OpenThread(THREAD_SET_INFORMATION, false, thread_id);
     if (thread == NULL) {
         LOG(FATAL, COMMON) << "OpenThread failed, error code " << GetLastError();

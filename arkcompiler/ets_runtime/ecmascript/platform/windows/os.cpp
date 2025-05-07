@@ -22,50 +22,43 @@
 #include "ecmascript/log_wrapper.h"
 
 namespace panda::ecmascript {
-size_t MallocUsableSize(void *ptr)
-{
-    return _msize(ptr);
+size_t MallocUsableSize(void *ptr) { return _msize(ptr); }
+
+uint32_t NumberOfCpuCore() {
+  SYSTEM_INFO info;
+  GetSystemInfo(&info);
+  return info.dwNumberOfProcessors;
 }
 
-uint32_t NumberOfCpuCore()
-{
-    SYSTEM_INFO info;
-    GetSystemInfo(&info);
-    return info.dwNumberOfProcessors;
+size_t PhysicalSize() {
+  MEMORYSTATUSEX status;
+  status.dwLength = sizeof(MEMORYSTATUSEX);
+  GlobalMemoryStatusEx(&status);
+  DWORDLONG physSize = status.ullTotalPhys;
+  return physSize;
 }
 
-size_t PhysicalSize()
-{
-    MEMORYSTATUSEX status;
-    status.dwLength = sizeof(MEMORYSTATUSEX);
-    GlobalMemoryStatusEx(&status);
-    DWORDLONG physSize = status.ullTotalPhys;
-    return physSize;
+int PrctlSetVMA([[maybe_unused]] const void *ptr,
+                [[maybe_unused]] const size_t size,
+                [[maybe_unused]] const char *tag) {
+  return -1;
 }
 
-int PrctlSetVMA([[maybe_unused]] const void *ptr, [[maybe_unused]] const size_t size, [[maybe_unused]] const char *tag)
-{
-    return -1;
+long PtracePeektext([[maybe_unused]] int pid, [[maybe_unused]] uintptr_t addr) {
+  return static_cast<long>(-1);
 }
 
-long PtracePeektext([[maybe_unused]] int pid, [[maybe_unused]] uintptr_t addr)
-{
-    return static_cast<long>(-1);
+void BindSmallCpuCore() {
+  LOG_ECMA(INFO) << "Bind Small Core in windows not support";
 }
 
-void BindSmallCpuCore()
-{
-    LOG_ECMA(INFO) << "Bind Small Core in windows not support";
+void *PageMapExecFortSpace(void *addr, [[maybe_unused]] size_t size,
+                           [[maybe_unused]] int prot) {
+  // basically no op
+  return addr;
 }
 
-void *PageMapExecFortSpace(void *addr, [[maybe_unused]] size_t size, [[maybe_unused]] int prot)
-{
-    // basically no op
-    return addr;
+void SetSecurityLabel([[maybe_unused]] const std::string &path) {
+  LOG_ECMA(INFO) << "Set Security Label in windows not support";
 }
-
-void SetSecurityLabel([[maybe_unused]] const std::string& path)
-{
-    LOG_ECMA(INFO) << "Set Security Label in windows not support";
-}
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

@@ -21,53 +21,51 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-Local<JSValueRef> FuncRefConCallbackForTest(JsiRuntimeCallInfo *info)
-{
-    EscapeLocalScope scope(info->GetVM());
-    return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
+Local<JSValueRef> FuncRefConCallbackForTest(JsiRuntimeCallInfo *info) {
+  EscapeLocalScope scope(info->GetVM());
+  return scope.Escape(ArrayRef::New(info->GetVM(), info->GetArgsNumber()));
 }
 
-void FunctionRefSetNameFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    FunctionCallback nativeFunc = FuncRefConCallbackForTest;
-    NativePointerCallback deleter = nullptr;
-    Local<FunctionRef> func = FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
-    Local<StringRef> name = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
-    func->SetName(vm, name);
-    JSNApi::DestroyJSVM(vm);
+void FunctionRefSetNameFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  FunctionCallback nativeFunc = FuncRefConCallbackForTest;
+  NativePointerCallback deleter = nullptr;
+  Local<FunctionRef> func =
+      FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
+  Local<StringRef> name = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  func->SetName(vm, name);
+  JSNApi::DestroyJSVM(vm);
 }
 
-void FunctionRefGetNameFuzzTest(const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    if (data == nullptr || size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    FunctionCallback nativeFunc = FuncRefConCallbackForTest;
-    NativePointerCallback deleter = nullptr;
-    Local<FunctionRef> func = FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
-    Local<StringRef> name = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
-    func->SetName(vm, name);
-    func->GetName(vm);
-    JSNApi::DestroyJSVM(vm);
+void FunctionRefGetNameFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  if (data == nullptr || size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  FunctionCallback nativeFunc = FuncRefConCallbackForTest;
+  NativePointerCallback deleter = nullptr;
+  Local<FunctionRef> func =
+      FunctionRef::New(vm, nativeFunc, deleter, (void *)(data + size));
+  Local<StringRef> name = StringRef::NewFromUtf8(vm, (char *)data, (int)size);
+  func->SetName(vm, name);
+  func->GetName(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::FunctionRefSetNameFuzzTest(data, size);
-    OHOS::FunctionRefGetNameFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::FunctionRefSetNameFuzzTest(data, size);
+  OHOS::FunctionRefGetNameFuzzTest(data, size);
+  return 0;
 }

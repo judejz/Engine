@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+#include <refbase.h>
 #include <string>
 #include <vector>
 
@@ -34,11 +35,8 @@
 #include "core/common/platform_bridge.h"
 #include "frameworks/bridge/js_frontend/engine/common/js_engine.h"
 
-
-#include <refbase.h>
-
 namespace OHOS::Rosen {
-    class Window;
+class Window;
 }
 
 namespace OHOS::Ace::Platform {
@@ -224,8 +222,8 @@ public:
         pageProfile_ = pageProfile;
     }
 
-    void InitializeAppConfig(const std::string& assetPath, const std::string& bundleName,
-        const std::string& moduleName, const std::string& compileMode);
+    void InitializeAppConfig(const std::string& assetPath, const std::string& bundleName, const std::string& moduleName,
+        const std::string& compileMode);
 
     void SetCardFrontend(WeakPtr<Frontend> frontend, int64_t cardId) override
     {

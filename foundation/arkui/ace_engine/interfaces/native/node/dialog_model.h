@@ -18,6 +18,7 @@
 
 #include "native_dialog.h"
 #include "native_type.h"
+
 #include "frameworks/core/interfaces/arkoala/arkoala_api.h"
 
 #ifdef __cplusplus
@@ -49,8 +50,8 @@ int32_t SetModalMode(ArkUI_NativeDialogHandle handle, bool isModal);
 int32_t SetAutoCancel(ArkUI_NativeDialogHandle handle, bool autoCancel);
 int32_t SetMask(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI_Rect* rect);
 int32_t SetBackgroundColor(ArkUI_NativeDialogHandle handle, uint32_t backgroundColor);
-int32_t SetCornerRadius(ArkUI_NativeDialogHandle handle, float topLeft, float topRight,
-    float bottomLeft, float bottomRight);
+int32_t SetCornerRadius(
+    ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight);
 int32_t SetGridColumnCount(ArkUI_NativeDialogHandle handle, int32_t gridCount);
 int32_t EnableCustomStyle(ArkUI_NativeDialogHandle handle, bool enableCustomStyle);
 int32_t EnableCustomAnimation(ArkUI_NativeDialogHandle handle, bool enableCustomAnimation);
@@ -59,6 +60,6 @@ int32_t Show(ArkUI_NativeDialogHandle handle, bool showInSubWindow);
 int32_t Close(ArkUI_NativeDialogHandle handle);
 int32_t RegisterOnWillDismissWithUserData(
     ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event));
-} // namespace OHOS::Ace::NG::DialogModel
+} // namespace OHOS::Ace::DialogModel
 
 #endif // ARKUI_NATIVE_NODE_DIALOG_MODEL_H

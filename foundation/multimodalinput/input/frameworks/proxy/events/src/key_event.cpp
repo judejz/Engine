@@ -24,7 +24,7 @@ using namespace OHOS::HiviewDFX;
 namespace OHOS {
 namespace MMI {
 namespace {
-const std::map <int32_t, std::string> KEYCODE_TO_STRING = {
+const std::map<int32_t, std::string> KEYCODE_TO_STRING = {
     {KeyEvent::KEYCODE_FN, "KEYCODE_FN"},
     {KeyEvent::KEYCODE_UNKNOWN, "KEYCODE_UNKNOWN"},
     {KeyEvent::KEYCODE_HOME, "KEYCODE_HOME"},
@@ -335,8 +335,10 @@ const std::map <int32_t, std::string> KEYCODE_TO_STRING = {
     {KeyEvent::KEYCODE_BRIGHTNESS_MAX, "KEYCODE_BRIGHTNESS_MAX"},
     {KeyEvent::KEYCODE_KBDINPUTASSIST_PREV, "KEYCODE_KBDINPUTASSIST_PREV"},
     {KeyEvent::KEYCODE_KBDINPUTASSIST_NEXT, "KEYCODE_KBDINPUTASSIST_NEXT"},
-    {KeyEvent::KEYCODE_KBDINPUTASSIST_PREVGROUP, "KEYCODE_KBDINPUTASSIST_PREVGROUP"},
-    {KeyEvent::KEYCODE_KBDINPUTASSIST_NEXTGROUP, "KEYCODE_KBDINPUTASSIST_NEXTGROUP"},
+    {KeyEvent::KEYCODE_KBDINPUTASSIST_PREVGROUP,
+     "KEYCODE_KBDINPUTASSIST_PREVGROUP"},
+    {KeyEvent::KEYCODE_KBDINPUTASSIST_NEXTGROUP,
+     "KEYCODE_KBDINPUTASSIST_NEXTGROUP"},
     {KeyEvent::KEYCODE_KBDINPUTASSIST_ACCEPT, "KEYCODE_KBDINPUTASSIST_ACCEPT"},
     {KeyEvent::KEYCODE_KBDINPUTASSIST_CANCEL, "KEYCODE_KBDINPUTASSIST_CANCEL"},
     {KeyEvent::KEYCODE_FRONT, "KEYCODE_FRONT"},
@@ -349,7 +351,8 @@ const std::map <int32_t, std::string> KEYCODE_TO_STRING = {
     {KeyEvent::KEYCODE_PROG2, "KEYCODE_PROG2"},
     {KeyEvent::KEYCODE_MSDOS, "KEYCODE_MSDOS"},
     {KeyEvent::KEYCODE_SCREENLOCK, "KEYCODE_SCREENLOCK"},
-    {KeyEvent::KEYCODE_DIRECTION_ROTATE_DISPLAY, "KEYCODE_DIRECTION_ROTATE_DISPLAY"},
+    {KeyEvent::KEYCODE_DIRECTION_ROTATE_DISPLAY,
+     "KEYCODE_DIRECTION_ROTATE_DISPLAY"},
     {KeyEvent::KEYCODE_CYCLEWINDOWS, "KEYCODE_CYCLEWINDOWS"},
     {KeyEvent::KEYCODE_COMPUTER, "KEYCODE_COMPUTER"},
     {KeyEvent::KEYCODE_EJECTCLOSECD, "KEYCODE_EJECTCLOSECD"},
@@ -414,7 +417,8 @@ const std::map <int32_t, std::string> KEYCODE_TO_STRING = {
     {KeyEvent::KEYCODE_RIGHT_KNOB, "KEYCODE_RIGHT_KNOB"},
     {KeyEvent::KEYCODE_VOICE_SOURCE_SWITCH, "KEYCODE_VOICE_SOURCE_SWITCH"},
     {KeyEvent::KEYCODE_LAUNCHER_MENU, "KEYCODE_LAUNCHER_MENU"},
-    {KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, "KEYCODE_CALL_NOTIFICATION_CENTER"},
+    {KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER,
+     "KEYCODE_CALL_NOTIFICATION_CENTER"},
     {KeyEvent::KEYCODE_CALL_CONTROL_CENTER, "KEYCODE_CALL_CONTROL_CENTER"},
 };
 } // namespace
@@ -856,480 +860,397 @@ const int32_t KeyEvent::INTENTION_CAMERA = 300;
 const int32_t maxKeysSize = 1000;
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-constexpr size_t MAX_N_ENHANCE_DATA_SIZE { 64 };
+constexpr size_t MAX_N_ENHANCE_DATA_SIZE{64};
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
 KeyEvent::KeyItem::KeyItem() {}
 
 KeyEvent::KeyItem::~KeyItem() {}
 
-int32_t KeyEvent::KeyItem::GetKeyCode() const
-{
-    return keyCode_;
+int32_t KeyEvent::KeyItem::GetKeyCode() const { return keyCode_; }
+
+void KeyEvent::KeyItem::SetKeyCode(int32_t keyCode) { keyCode_ = keyCode; }
+
+int64_t KeyEvent::KeyItem::GetDownTime() const { return downTime_; }
+
+void KeyEvent::KeyItem::SetDownTime(int64_t downTime) { downTime_ = downTime; }
+
+int32_t KeyEvent::KeyItem::GetDeviceId() const { return deviceId_; }
+
+void KeyEvent::KeyItem::SetDeviceId(int32_t deviceId) { deviceId_ = deviceId; }
+
+bool KeyEvent::KeyItem::IsPressed() const { return pressed_; }
+
+void KeyEvent::KeyItem::SetPressed(bool pressed) { pressed_ = pressed; }
+
+void KeyEvent::KeyItem::SetUnicode(uint32_t unicode) { unicode_ = unicode; }
+
+uint32_t KeyEvent::KeyItem::GetUnicode() const { return unicode_; }
+
+bool KeyEvent::KeyItem::WriteToParcel(Parcel &out) const {
+  WRITEBOOL(out, pressed_);
+  WRITEINT64(out, downTime_);
+  WRITEINT32(out, deviceId_);
+  WRITEINT32(out, keyCode_);
+
+  return true;
 }
 
-void KeyEvent::KeyItem::SetKeyCode(int32_t keyCode)
-{
-    keyCode_ = keyCode;
+bool KeyEvent::KeyItem::ReadFromParcel(Parcel &in) {
+  READBOOL(in, pressed_);
+  READINT64(in, downTime_);
+  READINT32(in, deviceId_);
+  READINT32(in, keyCode_);
+
+  return true;
 }
 
-int64_t KeyEvent::KeyItem::GetDownTime() const
-{
-    return downTime_;
-}
-
-void KeyEvent::KeyItem::SetDownTime(int64_t downTime)
-{
-    downTime_ = downTime;
-}
-
-int32_t KeyEvent::KeyItem::GetDeviceId() const
-{
-    return deviceId_;
-}
-
-void KeyEvent::KeyItem::SetDeviceId(int32_t deviceId)
-{
-    deviceId_ = deviceId;
-}
-
-bool KeyEvent::KeyItem::IsPressed() const
-{
-    return pressed_;
-}
-
-void KeyEvent::KeyItem::SetPressed(bool pressed)
-{
-    pressed_ = pressed;
-}
-
-void KeyEvent::KeyItem::SetUnicode(uint32_t unicode)
-{
-    unicode_ = unicode;
-}
-
-uint32_t KeyEvent::KeyItem::GetUnicode() const
-{
-    return unicode_;
-}
-
-bool KeyEvent::KeyItem::WriteToParcel(Parcel &out) const
-{
-    WRITEBOOL(out, pressed_);
-    WRITEINT64(out, downTime_);
-    WRITEINT32(out, deviceId_);
-    WRITEINT32(out, keyCode_);
-
-    return true;
-}
-
-bool KeyEvent::KeyItem::ReadFromParcel(Parcel &in)
-{
-    READBOOL(in, pressed_);
-    READINT64(in, downTime_);
-    READINT32(in, deviceId_);
-    READINT32(in, keyCode_);
-
-    return true;
-}
-
-std::shared_ptr<KeyEvent> KeyEvent::from(std::shared_ptr<InputEvent> inputEvent)
-{
-    return nullptr;
+std::shared_ptr<KeyEvent>
+KeyEvent::from(std::shared_ptr<InputEvent> inputEvent) {
+  return nullptr;
 }
 
 KeyEvent::KeyEvent(int32_t eventType) : InputEvent(eventType) {}
 
-KeyEvent::KeyEvent(const KeyEvent& other)
-    : InputEvent(other),
-      keyCode_(other.keyCode_),
-      keys_(other.keys_),
-      keyAction_(other.keyAction_),
-      keyIntention_(other.keyIntention_),
-      numLock_(other.numLock_),
-      capsLock_(other.capsLock_),
-      scrollLock_(other.scrollLock_),
-      repeat_(other.repeat_) {}
+KeyEvent::KeyEvent(const KeyEvent &other)
+    : InputEvent(other), keyCode_(other.keyCode_), keys_(other.keys_),
+      keyAction_(other.keyAction_), keyIntention_(other.keyIntention_),
+      numLock_(other.numLock_), capsLock_(other.capsLock_),
+      scrollLock_(other.scrollLock_), repeat_(other.repeat_) {}
 
 KeyEvent::~KeyEvent() {}
 
-std::shared_ptr<KeyEvent> KeyEvent::Create()
-{
-    auto event = std::shared_ptr<KeyEvent>(new (std::nothrow) KeyEvent(InputEvent::EVENT_TYPE_KEY));
-    CHKPP(event);
-    return event;
+std::shared_ptr<KeyEvent> KeyEvent::Create() {
+  auto event = std::shared_ptr<KeyEvent>(
+      new (std::nothrow) KeyEvent(InputEvent::EVENT_TYPE_KEY));
+  CHKPP(event);
+  return event;
 }
 
-int32_t KeyEvent::GetKeyCode() const
-{
-    return keyCode_;
+int32_t KeyEvent::GetKeyCode() const { return keyCode_; }
+
+void KeyEvent::SetKeyCode(int32_t keyCode) { keyCode_ = keyCode; }
+
+int32_t KeyEvent::GetKeyAction() const { return keyAction_; }
+
+void KeyEvent::SetKeyAction(int32_t keyAction) { keyAction_ = keyAction; }
+
+void KeyEvent::AddKeyItem(const KeyItem &keyItem) { keys_.push_back(keyItem); }
+
+std::vector<KeyEvent::KeyItem> KeyEvent::GetKeyItems() const { return keys_; }
+
+std::vector<int32_t> KeyEvent::GetPressedKeys() const {
+  std::vector<int32_t> result;
+  for (const auto &item : keys_) {
+    if (item.IsPressed()) {
+      result.push_back(item.GetKeyCode());
+    }
+  }
+  return result;
 }
 
-void KeyEvent::SetKeyCode(int32_t keyCode)
-{
-    keyCode_ = keyCode;
-}
-
-int32_t KeyEvent::GetKeyAction() const
-{
-    return keyAction_;
-}
-
-void KeyEvent::SetKeyAction(int32_t keyAction)
-{
-    keyAction_ = keyAction;
-}
-
-void KeyEvent::AddKeyItem(const KeyItem& keyItem)
-{
+void KeyEvent::AddPressedKeyItems(const KeyItem &keyItem) {
+  std::vector<int32_t> pressedkeys = GetPressedKeys();
+  std::vector<int32_t>::iterator result =
+      std::find(pressedkeys.begin(), pressedkeys.end(), keyItem.GetKeyCode());
+  if (result == pressedkeys.end()) {
     keys_.push_back(keyItem);
+  }
 }
 
-std::vector<KeyEvent::KeyItem> KeyEvent::GetKeyItems() const
-{
-    return keys_;
-}
-
-std::vector<int32_t> KeyEvent::GetPressedKeys() const
-{
-    std::vector<int32_t> result;
-    for (const auto &item : keys_) {
-        if (item.IsPressed()) {
-            result.push_back(item.GetKeyCode());
-        }
+void KeyEvent::RemoveReleasedKeyItems(const KeyItem &keyItem) {
+  if (keyItem.IsPressed()) {
+    return;
+  }
+  int32_t keyCode = keyItem.GetKeyCode();
+  for (auto it = keys_.begin(); it != keys_.end(); ++it) {
+    if (it->GetKeyCode() == keyCode) {
+      keys_.erase(it);
+      return;
     }
-    return result;
+  }
 }
 
-void KeyEvent::AddPressedKeyItems(const KeyItem& keyItem)
-{
-    std::vector<int32_t> pressedkeys = GetPressedKeys();
-    std::vector<int32_t>::iterator result = std::find(pressedkeys.begin(),
-        pressedkeys.end(), keyItem.GetKeyCode());
-    if (result == pressedkeys.end()) {
-        keys_.push_back(keyItem);
-    }
+std::optional<KeyEvent::KeyItem> KeyEvent::GetKeyItem() const {
+  return GetKeyItem(keyCode_);
 }
 
-void KeyEvent::RemoveReleasedKeyItems(const KeyItem& keyItem)
-{
-    if (keyItem.IsPressed()) {
-        return;
+std::optional<KeyEvent::KeyItem> KeyEvent::GetKeyItem(int32_t keyCode) const {
+  for (const auto &item : keys_) {
+    if (item.GetKeyCode() == keyCode) {
+      return std::make_optional(item);
     }
-    int32_t keyCode = keyItem.GetKeyCode();
-    for (auto it = keys_.begin(); it != keys_.end(); ++it) {
-        if (it->GetKeyCode() == keyCode) {
-            keys_.erase(it);
-            return;
-        }
-    }
+  }
+  return std::nullopt;
 }
 
-std::optional<KeyEvent::KeyItem> KeyEvent::GetKeyItem() const
-{
-    return GetKeyItem(keyCode_);
+const char *KeyEvent::ActionToString(int32_t action) {
+  switch (action) {
+  case KEY_ACTION_UNKNOWN: {
+    return "KEY_ACTION_UNKNOWN";
+  }
+  case KEY_ACTION_CANCEL: {
+    return "KEY_ACTION_CANCEL";
+  }
+  case KEY_ACTION_DOWN: {
+    return "KEY_ACTION_DOWN";
+  }
+  case KEY_ACTION_UP: {
+    return "KEY_ACTION_UP";
+  }
+  default: {
+    return "KEY_ACTION_INVALID";
+  }
+  }
 }
 
-std::optional<KeyEvent::KeyItem> KeyEvent::GetKeyItem(int32_t keyCode) const
-{
-    for (const auto &item : keys_) {
-        if (item.GetKeyCode() == keyCode) {
-            return std::make_optional(item);
-        }
-    }
-    return std::nullopt;
+const char *KeyEvent::KeyCodeToString(int32_t keyCode) {
+  CALL_DEBUG_ENTER;
+  auto iter = KEYCODE_TO_STRING.find(keyCode);
+  if (iter == KEYCODE_TO_STRING.end()) {
+    MMI_HILOGD("Failed to find the keycode");
+    return "KEYCODE_INVALID";
+  }
+  return iter->second.c_str();
 }
 
-const char* KeyEvent::ActionToString(int32_t action)
-{
-    switch (action) {
-        case KEY_ACTION_UNKNOWN: {
-            return "KEY_ACTION_UNKNOWN";
-        }
-        case KEY_ACTION_CANCEL: {
-            return "KEY_ACTION_CANCEL";
-        }
-        case KEY_ACTION_DOWN: {
-            return "KEY_ACTION_DOWN";
-        }
-        case KEY_ACTION_UP: {
-            return "KEY_ACTION_UP";
-        }
-        default: {
-            return "KEY_ACTION_INVALID";
-        }
-    }
+std::shared_ptr<KeyEvent> KeyEvent::Clone(std::shared_ptr<KeyEvent> keyEvent) {
+  if (!keyEvent) {
+    return nullptr;
+  }
+  auto event =
+      std::shared_ptr<KeyEvent>(new (std::nothrow) KeyEvent(*keyEvent.get()));
+  CHKPP(event);
+  return event;
 }
 
-const char* KeyEvent::KeyCodeToString(int32_t keyCode)
-{
-    CALL_DEBUG_ENTER;
-    auto iter = KEYCODE_TO_STRING.find(keyCode);
-    if (iter == KEYCODE_TO_STRING.end()) {
-        MMI_HILOGD("Failed to find the keycode");
-        return "KEYCODE_INVALID";
-    }
-    return iter->second.c_str();
-}
+bool KeyEvent::IsValidKeyItem() const {
+  CALL_DEBUG_ENTER;
+  int32_t sameKeyCodeNum = 0;
+  int32_t keyCode = GetKeyCode();
+  int32_t action = GetKeyAction();
 
-std::shared_ptr<KeyEvent> KeyEvent::Clone(std::shared_ptr<KeyEvent> keyEvent)
-{
-    if (!keyEvent) {
-        return nullptr;
-    }
-    auto event = std::shared_ptr<KeyEvent>(new (std::nothrow) KeyEvent(*keyEvent.get()));
-    CHKPP(event);
-    return event;
-}
-
-bool KeyEvent::IsValidKeyItem() const
-{
-    CALL_DEBUG_ENTER;
-    int32_t sameKeyCodeNum = 0;
-    int32_t keyCode = GetKeyCode();
-    int32_t action = GetKeyAction();
-
-    for (auto it = keys_.begin(); it != keys_.end(); ++it) {
-        if (it->GetKeyCode() == keyCode) {
-            if (++sameKeyCodeNum > 1) {
-                MMI_HILOGE("Keyitems keyCode is not unique with keyEvent keyCode");
-                return false;
-            }
-        }
-        if (it->GetKeyCode() <= KEYCODE_UNKNOWN) {
-            MMI_HILOGE("The keyCode is invalid");
-            return false;
-        }
-        if (it->GetDownTime() <= 0) {
-            MMI_HILOGE("The downtime is invalid");
-            return false;
-        }
-        if (action != KEY_ACTION_UP && it->IsPressed() == false) {
-            MMI_HILOGE("The isPressed is invalid");
-            return false;
-        }
-        if (action == KEY_ACTION_UP && it->IsPressed() == false) {
-            if (it->GetKeyCode() != keyCode) {
-                MMI_HILOGE("The keyCode is invalid when isPressed is false");
-                return false;
-            }
-        }
-
-        auto item = it;
-        for (++item; item != keys_.end(); item++) {
-            if (it->GetKeyCode() == item->GetKeyCode()) {
-                MMI_HILOGE("Keyitems keyCode exist same items");
-                return false;
-            }
-        }
-    }
-
-    if (sameKeyCodeNum == 0) {
-        MMI_HILOGE("Keyitems keyCode is not exist equal item with keyEvent keyCode");
+  for (auto it = keys_.begin(); it != keys_.end(); ++it) {
+    if (it->GetKeyCode() == keyCode) {
+      if (++sameKeyCodeNum > 1) {
+        MMI_HILOGE("Keyitems keyCode is not unique with keyEvent keyCode");
         return false;
+      }
     }
-    return true;
+    if (it->GetKeyCode() <= KEYCODE_UNKNOWN) {
+      MMI_HILOGE("The keyCode is invalid");
+      return false;
+    }
+    if (it->GetDownTime() <= 0) {
+      MMI_HILOGE("The downtime is invalid");
+      return false;
+    }
+    if (action != KEY_ACTION_UP && it->IsPressed() == false) {
+      MMI_HILOGE("The isPressed is invalid");
+      return false;
+    }
+    if (action == KEY_ACTION_UP && it->IsPressed() == false) {
+      if (it->GetKeyCode() != keyCode) {
+        MMI_HILOGE("The keyCode is invalid when isPressed is false");
+        return false;
+      }
+    }
+
+    auto item = it;
+    for (++item; item != keys_.end(); item++) {
+      if (it->GetKeyCode() == item->GetKeyCode()) {
+        MMI_HILOGE("Keyitems keyCode exist same items");
+        return false;
+      }
+    }
+  }
+
+  if (sameKeyCodeNum == 0) {
+    MMI_HILOGE(
+        "Keyitems keyCode is not exist equal item with keyEvent keyCode");
+    return false;
+  }
+  return true;
 }
 
-bool KeyEvent::IsValid() const
-{
-    CALL_DEBUG_ENTER;
-    int32_t keyCode = GetKeyCode();
-    if (keyCode <= KEYCODE_UNKNOWN) {
-        MMI_HILOGE("KeyCode_ is invalid");
-        return false;
-    }
+bool KeyEvent::IsValid() const {
+  CALL_DEBUG_ENTER;
+  int32_t keyCode = GetKeyCode();
+  if (keyCode <= KEYCODE_UNKNOWN) {
+    MMI_HILOGE("KeyCode_ is invalid");
+    return false;
+  }
 
-    if (GetActionTime() <= 0) {
-        MMI_HILOGE("Actiontime is invalid");
-        return false;
-    }
+  if (GetActionTime() <= 0) {
+    MMI_HILOGE("Actiontime is invalid");
+    return false;
+  }
 
-    int32_t action = GetKeyAction();
-    if (action != KEY_ACTION_CANCEL && action != KEY_ACTION_UP &&
-        action != KEY_ACTION_DOWN) {
-        MMI_HILOGE("Action is invalid");
-        return false;
-    }
+  int32_t action = GetKeyAction();
+  if (action != KEY_ACTION_CANCEL && action != KEY_ACTION_UP &&
+      action != KEY_ACTION_DOWN) {
+    MMI_HILOGE("Action is invalid");
+    return false;
+  }
 
-    if (!IsValidKeyItem()) {
-        MMI_HILOGE("IsValidKeyItem is invalid");
-        return false;
-    }
-    return true;
+  if (!IsValidKeyItem()) {
+    MMI_HILOGE("IsValidKeyItem is invalid");
+    return false;
+  }
+  return true;
 }
 
-bool KeyEvent::WriteToParcel(Parcel &out) const
-{
-    if (!InputEvent::WriteToParcel(out)) {
-        return false;
+bool KeyEvent::WriteToParcel(Parcel &out) const {
+  if (!InputEvent::WriteToParcel(out)) {
+    return false;
+  }
+  WRITEINT32(out, keyCode_);
+  if (keys_.size() > INT_MAX) {
+    return false;
+  }
+  WRITEINT32(out, static_cast<int32_t>(keys_.size()));
+  for (const auto &item : keys_) {
+    if (!item.WriteToParcel(out)) {
+      return false;
     }
-    WRITEINT32(out, keyCode_);
-    if (keys_.size() > INT_MAX) {
-        return false;
-    }
-    WRITEINT32(out, static_cast<int32_t>(keys_.size()));
-    for (const auto &item : keys_) {
-        if (!item.WriteToParcel(out)) {
-            return false;
-        }
-    }
-    WRITEINT32(out, keyAction_);
-    WRITEINT32(out, keyIntention_);
-    WRITEBOOL(out, numLock_);
-    WRITEBOOL(out, capsLock_);
-    WRITEBOOL(out, scrollLock_);
-    WRITEBOOL(out, repeat_);
+  }
+  WRITEINT32(out, keyAction_);
+  WRITEINT32(out, keyIntention_);
+  WRITEBOOL(out, numLock_);
+  WRITEBOOL(out, capsLock_);
+  WRITEBOOL(out, scrollLock_);
+  WRITEBOOL(out, repeat_);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    WRITEINT32(out, static_cast<int32_t>(enhanceData_.size()));
-    for (uint32_t i = 0; i < enhanceData_.size(); i++) {
-        WRITEUINT32(out, enhanceData_[i]);
-    }
+  WRITEINT32(out, static_cast<int32_t>(enhanceData_.size()));
+  for (uint32_t i = 0; i < enhanceData_.size(); i++) {
+    WRITEUINT32(out, enhanceData_[i]);
+  }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    return true;
+  return true;
 }
 
-bool KeyEvent::ReadFromParcel(Parcel &in)
-{
-    if (!InputEvent::ReadFromParcel(in)) {
-        return false;
+bool KeyEvent::ReadFromParcel(Parcel &in) {
+  if (!InputEvent::ReadFromParcel(in)) {
+    return false;
+  }
+  READINT32(in, keyCode_);
+  const int32_t keysSize = in.ReadInt32();
+  if (keysSize < 0 || keysSize > maxKeysSize) {
+    return false;
+  }
+  for (int32_t i = 0; i < keysSize; i++) {
+    KeyItem val = {};
+    if (!val.ReadFromParcel(in)) {
+      return false;
     }
-    READINT32(in, keyCode_);
-    const int32_t keysSize = in.ReadInt32();
-    if (keysSize < 0 || keysSize > maxKeysSize) {
-        return false;
-    }
-    for (int32_t i = 0; i < keysSize; i++) {
-        KeyItem val = {};
-        if (!val.ReadFromParcel(in)) {
-            return false;
-        }
-        keys_.push_back(val);
-    }
-    READINT32(in, keyAction_);
-    READINT32(in, keyIntention_);
-    READBOOL(in, numLock_);
-    READBOOL(in, capsLock_);
-    READBOOL(in, scrollLock_);
-    READBOOL(in, repeat_);
+    keys_.push_back(val);
+  }
+  READINT32(in, keyAction_);
+  READINT32(in, keyIntention_);
+  READBOOL(in, numLock_);
+  READBOOL(in, capsLock_);
+  READBOOL(in, scrollLock_);
+  READBOOL(in, repeat_);
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    if (!ReadEnhanceDataFromParcel(in)) {
-        return false;
-    }
+  if (!ReadEnhanceDataFromParcel(in)) {
+    return false;
+  }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-    return true;
+  return true;
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-bool KeyEvent::ReadEnhanceDataFromParcel(Parcel &in)
-{
-    int32_t size = 0;
-    READINT32(in, size);
-    if (size > static_cast<int32_t>(MAX_N_ENHANCE_DATA_SIZE) || size < 0) {
-        MMI_HILOGE("key event enhanceData_ size is invalid");
-        return false;
-    }
+bool KeyEvent::ReadEnhanceDataFromParcel(Parcel &in) {
+  int32_t size = 0;
+  READINT32(in, size);
+  if (size > static_cast<int32_t>(MAX_N_ENHANCE_DATA_SIZE) || size < 0) {
+    MMI_HILOGE("key event enhanceData_ size is invalid");
+    return false;
+  }
 
-    for (int32_t i = 0; i < size; i++) {
-        uint32_t val;
-        READUINT32(in, val);
-        enhanceData_.emplace_back(val);
-    }
-    return true;
+  for (int32_t i = 0; i < size; i++) {
+    uint32_t val;
+    READUINT32(in, val);
+    enhanceData_.emplace_back(val);
+  }
+  return true;
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
-int32_t KeyEvent::TransitionFunctionKey(int32_t keyCode)
-{
-    switch (keyCode) {
-        case KEYCODE_NUM_LOCK: {
-            return NUM_LOCK_FUNCTION_KEY;
-        }
-        case KEYCODE_CAPS_LOCK: {
-            return CAPS_LOCK_FUNCTION_KEY;
-        }
-        case KEYCODE_SCROLL_LOCK: {
-            return SCROLL_LOCK_FUNCTION_KEY;
-        }
-        default: {
-            MMI_HILOGW("Unknown key code");
-            return UNKNOWN_FUNCTION_KEY;
-        }
-    }
+int32_t KeyEvent::TransitionFunctionKey(int32_t keyCode) {
+  switch (keyCode) {
+  case KEYCODE_NUM_LOCK: {
+    return NUM_LOCK_FUNCTION_KEY;
+  }
+  case KEYCODE_CAPS_LOCK: {
+    return CAPS_LOCK_FUNCTION_KEY;
+  }
+  case KEYCODE_SCROLL_LOCK: {
+    return SCROLL_LOCK_FUNCTION_KEY;
+  }
+  default: {
+    MMI_HILOGW("Unknown key code");
+    return UNKNOWN_FUNCTION_KEY;
+  }
+  }
 }
 
-bool KeyEvent::GetFunctionKey(int32_t funcKey) const
-{
-    switch (funcKey) {
-        case NUM_LOCK_FUNCTION_KEY: {
-            return numLock_;
-        }
-        case CAPS_LOCK_FUNCTION_KEY: {
-            return capsLock_;
-        }
-        case SCROLL_LOCK_FUNCTION_KEY: {
-            return scrollLock_;
-        }
-        default: {
-            MMI_HILOGW("Unknown function key");
-            return false;
-        }
-    }
+bool KeyEvent::GetFunctionKey(int32_t funcKey) const {
+  switch (funcKey) {
+  case NUM_LOCK_FUNCTION_KEY: {
+    return numLock_;
+  }
+  case CAPS_LOCK_FUNCTION_KEY: {
+    return capsLock_;
+  }
+  case SCROLL_LOCK_FUNCTION_KEY: {
+    return scrollLock_;
+  }
+  default: {
+    MMI_HILOGW("Unknown function key");
+    return false;
+  }
+  }
 }
 
-int32_t KeyEvent::SetFunctionKey(int32_t funcKey, int32_t value)
-{
-    bool state = static_cast<bool>(value);
-    switch (funcKey) {
-        case NUM_LOCK_FUNCTION_KEY: {
-            numLock_ = state;
-            return funcKey;
-        }
-        case CAPS_LOCK_FUNCTION_KEY: {
-            capsLock_ = state;
-            return funcKey;
-        }
-        case SCROLL_LOCK_FUNCTION_KEY: {
-            scrollLock_ = state;
-            return funcKey;
-        }
-        default: {
-            MMI_HILOGW("Unknown function key");
-            return UNKNOWN_FUNCTION_KEY;
-        }
-    }
+int32_t KeyEvent::SetFunctionKey(int32_t funcKey, int32_t value) {
+  bool state = static_cast<bool>(value);
+  switch (funcKey) {
+  case NUM_LOCK_FUNCTION_KEY: {
+    numLock_ = state;
+    return funcKey;
+  }
+  case CAPS_LOCK_FUNCTION_KEY: {
+    capsLock_ = state;
+    return funcKey;
+  }
+  case SCROLL_LOCK_FUNCTION_KEY: {
+    scrollLock_ = state;
+    return funcKey;
+  }
+  default: {
+    MMI_HILOGW("Unknown function key");
+    return UNKNOWN_FUNCTION_KEY;
+  }
+  }
 }
 
-int32_t KeyEvent::GetKeyIntention() const
-{
-    return keyIntention_;
+int32_t KeyEvent::GetKeyIntention() const { return keyIntention_; }
+
+void KeyEvent::SetKeyIntention(int32_t keyIntention) {
+  keyIntention_ = keyIntention;
 }
 
-void KeyEvent::SetKeyIntention(int32_t keyIntention)
-{
-    keyIntention_ = keyIntention;
-}
+bool KeyEvent::IsRepeat() const { return repeat_; }
 
-bool KeyEvent::IsRepeat() const
-{
-    return repeat_;
-}
-
-void KeyEvent::SetRepeat(bool repeat)
-{
-    repeat_ = repeat;
-}
+void KeyEvent::SetRepeat(bool repeat) { repeat_ = repeat; }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-void KeyEvent::SetEnhanceData(const std::vector<uint8_t> enhanceData)
-{
-    enhanceData_ = enhanceData;
+void KeyEvent::SetEnhanceData(const std::vector<uint8_t> enhanceData) {
+  enhanceData_ = enhanceData;
 }
 
-std::vector<uint8_t> KeyEvent::GetEnhanceData() const
-{
-    return enhanceData_;
-}
+std::vector<uint8_t> KeyEvent::GetEnhanceData() const { return enhanceData_; }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 } // namespace MMI
 } // namespace OHOS

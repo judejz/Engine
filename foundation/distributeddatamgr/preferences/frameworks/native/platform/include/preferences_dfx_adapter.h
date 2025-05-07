@@ -28,19 +28,19 @@ static constexpr const char *EVENT_NAME_DB_CORRUPTED = "DATABASE_CORRUPTED";
 static constexpr const char *DISTRIBUTED_DATAMGR = "DISTDATAMGR";
 
 struct ReportParam {
-    std::string bundleName; // bundleName
-    std::string dbType;     // NORMAL_DB or ENHANCE_DB
-    std::string storeName; // filename
-    uint32_t errCode = E_OK;
-    int32_t errnoCode = 0; // errno
-    // additional info, "operation: reason", such as "read failed"
-    std::string appendix; // additional info
+  std::string bundleName; // bundleName
+  std::string dbType;     // NORMAL_DB or ENHANCE_DB
+  std::string storeName;  // filename
+  uint32_t errCode = E_OK;
+  int32_t errnoCode = 0; // errno
+  // additional info, "operation: reason", such as "read failed"
+  std::string appendix; // additional info
 };
 
 class PreferencesDfxManager {
 public:
-    static void ReportDbFault(const ReportParam &reportParam);
-    static std::string GetModuleName();
+  static void ReportDbFault(const ReportParam &reportParam);
+  static std::string GetModuleName();
 };
 } // namespace NativePreferences
 } // namespace OHOS

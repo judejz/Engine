@@ -24,45 +24,40 @@ static constexpr uint32_t DATA_ALL_HAP_LIMIT_KEYS = 1503;
 static constexpr uint32_t SYSTEM_RES_LIMIT_KEYS = 1503;
 class ResourceManagerTestHap : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp();
+  void SetUp();
 
-    void TearDown();
+  void TearDown();
 
-    ResourceManagerTestHap() : rm(nullptr)
-    {}
+  ResourceManagerTestHap() : rm(nullptr) {}
 
-    ~ResourceManagerTestHap()
-    {}
+  ~ResourceManagerTestHap() {}
+
 public:
-    ResourceManager *rm;
-    ResourceManagerTestCommon *rmc;
+  ResourceManager *rm;
+  ResourceManagerTestCommon *rmc;
 };
 
-void ResourceManagerTestHap::SetUpTestCase(void)
-{
-    // step 1: input testsuit setup step
-    g_logLevel = LOG_DEBUG;
+void ResourceManagerTestHap::SetUpTestCase(void) {
+  // step 1: input testsuit setup step
+  g_logLevel = LOG_DEBUG;
 }
 
-void ResourceManagerTestHap::TearDownTestCase(void)
-{
-    // step 2: input testsuit teardown step
+void ResourceManagerTestHap::TearDownTestCase(void) {
+  // step 2: input testsuit teardown step
 }
 
-void ResourceManagerTestHap::SetUp(void)
-{
-    this->rm = CreateResourceManager();
-    this->rmc = new ResourceManagerTestCommon(rm);
+void ResourceManagerTestHap::SetUp(void) {
+  this->rm = CreateResourceManager();
+  this->rmc = new ResourceManagerTestCommon(rm);
 }
 
-void ResourceManagerTestHap::TearDown(void)
-{
-    delete this->rm;
-    delete this->rmc;
+void ResourceManagerTestHap::TearDown(void) {
+  delete this->rm;
+  delete this->rmc;
 }
 
 /*
@@ -71,12 +66,12 @@ void ResourceManagerTestHap::TearDown(void)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerAddResourceFromHapTest001, TestSize.Level1)
-{
-    // error cases
-    // file not exist
-    bool ret = rm->AddResource("/data/test/do_not_exist.hap");
-    ASSERT_TRUE(!ret);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerAddResourceFromHapTest001,
+         TestSize.Level1) {
+  // error cases
+  // file not exist
+  bool ret = rm->AddResource("/data/test/do_not_exist.hap");
+  ASSERT_TRUE(!ret);
 }
 
 /*
@@ -85,12 +80,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerAddResourceFromHapTest001, TestS
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest002, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest002,
+         TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    rmc->TestStringById("app_name", "App Name");
-    rmc->TestStringById("copyright_text", "XXXXXX All rights reserved. ©2011-2019");
+  rmc->TestStringById("app_name", "App Name");
+  rmc->TestStringById("copyright_text",
+                      "XXXXXX All rights reserved. ©2011-2019");
 }
 
 /*
@@ -99,12 +95,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest002, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest003, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest003,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
 
-    rmc->TestStringById("app_name", "应用名称");
-    rmc->TestStringById("copyright_text", "版权所有 ©2011-2019 XXXX有限公司保留一切权利");
+  rmc->TestStringById("app_name", "应用名称");
+  rmc->TestStringById("copyright_text",
+                      "版权所有 ©2011-2019 XXXX有限公司保留一切权利");
 }
 
 /*
@@ -113,12 +110,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByIdFromHapTest003, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest004, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest004,
+         TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, nullptr);
 
-    rmc->TestStringByName("app_name", "App Name");
-    rmc->TestStringByName("copyright_text", "XXXXXX All rights reserved. ©2011-2019");
+  rmc->TestStringByName("app_name", "App Name");
+  rmc->TestStringByName("copyright_text",
+                        "XXXXXX All rights reserved. ©2011-2019");
 }
 
 /*
@@ -127,12 +125,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest004, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest005, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest005,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
 
-    rmc->TestStringByName("app_name", "应用名称");
-    rmc->TestStringByName("copyright_text", "版权所有 ©2011-2019 XXXX有限公司保留一切权利");
+  rmc->TestStringByName("app_name", "应用名称");
+  rmc->TestStringByName("copyright_text",
+                        "版权所有 ©2011-2019 XXXX有限公司保留一切权利");
 }
 
 /*
@@ -141,13 +140,12 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringByNameFromHapTest005, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringFormatByIdFromHapTest006, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetStringFormatByIdFromHapTest006, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
 
-    rmc->TestGetStringFormatById("app_name", "应用名称");
+  rmc->TestGetStringFormatById("app_name", "应用名称");
 }
-
 
 /*
  * @tc.name: ResourceManagerGetStringFormatByNameFromHapTest007
@@ -155,11 +153,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringFormatByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringFormatByNameFromHapTest007, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetStringFormatByNameFromHapTest007, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
 
-    rmc->TestGetStringFormatByName("app_name", "应用名称");
+  rmc->TestGetStringFormatByName("app_name", "应用名称");
 }
 
 /*
@@ -168,11 +166,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringFormatByNameFromHapTest
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringArrayByIdFromHapTest008, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetStringArrayByIdFromHapTest008, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
 
-    rmc->TestGetStringArrayById("size");
+  rmc->TestGetStringArrayById("size");
 }
 
 /*
@@ -181,11 +179,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringArrayByIdFromHapTest008
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringArrayByNameFromHapTest009, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
- 
-    rmc->TestGetStringArrayByName("size");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetStringArrayByNameFromHapTest009, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
+
+  rmc->TestGetStringArrayByName("size");
 }
 
 /*
@@ -194,10 +192,10 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetStringArrayByNameFromHapTest0
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByIdFromHapTest0010, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
-    rmc->TestGetPatternById("base");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByIdFromHapTest0010,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
+  rmc->TestGetPatternById("base");
 }
 
 /*
@@ -206,10 +204,10 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByIdFromHapTest0010, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByNameFromHapTest0011, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, nullptr);
-    rmc->TestGetPatternByName("base");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByNameFromHapTest0011,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, nullptr);
+  rmc->TestGetPatternByName("base");
 }
 
 /*
@@ -218,14 +216,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPatternByNameFromHapTest0011,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest0012, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByIdFromHapTest0012, TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    int quantity = 1;
-    rmc->TestPluralStringById(quantity, "%d apple", false);
-    quantity = 101;
-    rmc->TestPluralStringById(quantity, "%d apples", false);
+  int quantity = 1;
+  rmc->TestPluralStringById(quantity, "%d apple", false);
+  quantity = 101;
+  rmc->TestPluralStringById(quantity, "%d apples", false);
 }
 
 /*
@@ -234,14 +232,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest0013, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByIdFromHapTest0013, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    int quantity = 1;
-    rmc->TestPluralStringById(quantity, "%d apples", false);
-    quantity = 101;
-    rmc->TestPluralStringById(quantity, "%d apples", false);
+  int quantity = 1;
+  rmc->TestPluralStringById(quantity, "%d apples", false);
+  quantity = 101;
+  rmc->TestPluralStringById(quantity, "%d apples", false);
 }
 
 /*
@@ -250,18 +248,18 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest0014, TestSize.Level1)
-{
-    rmc->AddHapResource("ar", nullptr, "SA");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByIdFromHapTest0014, TestSize.Level1) {
+  rmc->AddHapResource("ar", nullptr, "SA");
 
-    int quantity = 0;
-    rmc->TestPluralStringById(quantity, "zero-0");
-    quantity = 1;
-    rmc->TestPluralStringById(quantity, "one-1");
-    quantity = 5;
-    rmc->TestPluralStringById(quantity, "few-%d");
-    quantity = 500;
-    rmc->TestPluralStringById(quantity, "other-%d");
+  int quantity = 0;
+  rmc->TestPluralStringById(quantity, "zero-0");
+  quantity = 1;
+  rmc->TestPluralStringById(quantity, "one-1");
+  quantity = 5;
+  rmc->TestPluralStringById(quantity, "few-%d");
+  quantity = 500;
+  rmc->TestPluralStringById(quantity, "other-%d");
 }
 
 /*
@@ -270,14 +268,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest0015, TestSize.Level1)
-{
-    rmc->AddHapResource("pl", nullptr, "PL");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByIdFromHapTest0015, TestSize.Level1) {
+  rmc->AddHapResource("pl", nullptr, "PL");
 
-    int quantity = 1;
-    rmc->TestPluralStringById(quantity, "1 jabłko");
-    quantity = 2;
-    rmc->TestPluralStringById(quantity, "%d jabłka");
+  int quantity = 1;
+  rmc->TestPluralStringById(quantity, "1 jabłko");
+  quantity = 2;
+  rmc->TestPluralStringById(quantity, "%d jabłka");
 }
 
 /*
@@ -286,14 +284,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByNameFromHapTest0016, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByNameFromHapTest0016, TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    int quantity = 1;
-    rmc->TestPluralStringByName(quantity, "%d apple", false);
-    quantity = 101;
-    rmc->TestPluralStringByName(quantity, "%d apples", false);
+  int quantity = 1;
+  rmc->TestPluralStringByName(quantity, "%d apple", false);
+  quantity = 101;
+  rmc->TestPluralStringByName(quantity, "%d apples", false);
 }
 
 /*
@@ -302,14 +300,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByNameFromHapTest
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFormatFromHapTest0017, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByIdFormatFromHapTest0017,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    int quantity = 1;
-    rmc->TestPluralStringById(quantity, "1 apples", true);
-    quantity = 101;
-    rmc->TestPluralStringById(quantity, "101 apples", true);
+  int quantity = 1;
+  rmc->TestPluralStringById(quantity, "1 apples", true);
+  quantity = 101;
+  rmc->TestPluralStringById(quantity, "101 apples", true);
 }
 
 /*
@@ -318,14 +317,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByIdFormatFromHap
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByNameFormatFromHapTest0018, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetPluralStringByNameFormatFromHapTest0018,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    int quantity = 1;
-    rmc->TestPluralStringByName(quantity, "1 apples", true);
-    quantity = 101;
-    rmc->TestPluralStringByName(quantity, "101 apples", true);
+  int quantity = 1;
+  rmc->TestPluralStringByName(quantity, "1 apples", true);
+  quantity = 101;
+  rmc->TestPluralStringByName(quantity, "101 apples", true);
 }
 
 /*
@@ -334,11 +334,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetPluralStringByNameFormatFromH
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByIdFromHapTest0019, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByIdFromHapTest0019,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetThemeById("app_theme");
+  rmc->TestGetThemeById("app_theme");
 }
 
 /*
@@ -347,11 +347,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByIdFromHapTest0019, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByNameFromHapTest0020, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByNameFromHapTest0020,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetThemeByName("app_theme", "test_theme");
+  rmc->TestGetThemeByName("app_theme", "test_theme");
 }
 
 /*
@@ -360,11 +360,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetThemeByNameFromHapTest0020, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByIdFromHapTest0021, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByIdFromHapTest0021,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetBooleanById("boolean_1", "boolean_ref");
+  rmc->TestGetBooleanById("boolean_1", "boolean_ref");
 }
 
 /*
@@ -373,11 +373,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByIdFromHapTest0021, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByNameFromHapTest0022, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByNameFromHapTest0022,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetBooleanByName("boolean_1", "boolean_ref");
+  rmc->TestGetBooleanByName("boolean_1", "boolean_ref");
 }
 
 /*
@@ -386,11 +386,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetBooleanByNameFromHapTest0022,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByIdFromHapTest0023, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByIdFromHapTest0023,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetIntegerById("integer_1", "integer_ref");
+  rmc->TestGetIntegerById("integer_1", "integer_ref");
 }
 
 /*
@@ -399,11 +399,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByIdFromHapTest0023, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByNameFromHapTest0024, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByNameFromHapTest0024,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetIntegerByName("integer_1", "integer_ref");
+  rmc->TestGetIntegerByName("integer_1", "integer_ref");
 }
 
 /*
@@ -412,11 +412,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntegerByNameFromHapTest0024,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByIdFromHapTest0025, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByIdFromHapTest0025,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetFloatById("width_appBar_backButton_touchTarget", "float_ref");
+  rmc->TestGetFloatById("width_appBar_backButton_touchTarget", "float_ref");
 }
 
 /*
@@ -425,11 +425,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByIdFromHapTest0025, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByNameFromHapTest0026, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByNameFromHapTest0026,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetFloatByName("width_appBar_backButton_touchTarget", "float_ref");
+  rmc->TestGetFloatByName("width_appBar_backButton_touchTarget", "float_ref");
 }
 
 /*
@@ -438,11 +438,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetFloatByNameFromHapTest0026, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntArrayByIdFromHapTest0027, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntArrayByIdFromHapTest0027,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetIntArrayById("intarray_1");
+  rmc->TestGetIntArrayById("intarray_1");
 }
 
 /*
@@ -451,11 +451,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntArrayByIdFromHapTest0027, 
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntArrayByNameFromHapTest0028, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetIntArrayByNameFromHapTest0028, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    rmc->TestGetIntArrayByName("intarray_1");
+  rmc->TestGetIntArrayByName("intarray_1");
 }
 
 /*
@@ -464,13 +464,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetIntArrayByNameFromHapTest0028
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByIdFromHapTest0029, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByIdFromHapTest0029,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetProfileById(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetProfileById(tmp);
+  delete tmp;
 }
 
 /*
@@ -479,13 +480,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByIdFromHapTest0029, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByNameFromHapTest0030, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByNameFromHapTest0030,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetProfileByName(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetProfileByName(tmp);
+  delete tmp;
 }
 
 /*
@@ -494,13 +496,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileByNameFromHapTest0030,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0031, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0031,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetMediaById(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetMediaById(tmp);
+  delete tmp;
 }
 
 /*
@@ -509,13 +512,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0031, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0032, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0032,
+         TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetMediaWithDensityById(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetMediaWithDensityById(tmp);
+  delete tmp;
 }
 
 /*
@@ -524,13 +528,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByIdFromHapTest0032, Tes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0033, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0033,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetMediaByName(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetMediaByName(tmp);
+  delete tmp;
 }
 
 /*
@@ -539,13 +544,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0033, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0034, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0034,
+         TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetMediaWithDensityByName(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetMediaWithDensityByName(tmp);
+  delete tmp;
 }
 
 /*
@@ -554,16 +560,16 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaByNameFromHapTest0034, T
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileDataByIdFromHapTest0035, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetProfileDataByIdFromHapTest0035, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::unique_ptr<uint8_t[]> outValue;
-    int id = rmc->GetResId("test_profile", ResType::PROF);
-    EXPECT_TRUE(id > 0);
-    size_t len;
-    RState state = rm->GetProfileDataById(id, len, outValue);
-    EXPECT_TRUE(state == SUCCESS);
+  std::unique_ptr<uint8_t[]> outValue;
+  int id = rmc->GetResId("test_profile", ResType::PROF);
+  EXPECT_TRUE(id > 0);
+  size_t len;
+  RState state = rm->GetProfileDataById(id, len, outValue);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -572,14 +578,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileDataByIdFromHapTest003
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileDataByNameFromHapTest0036, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetProfileDataByNameFromHapTest0036, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::unique_ptr<uint8_t[]> outValue;
-    size_t len;
-    RState state = rm->GetProfileDataByName("test_profile", len, outValue);
-    EXPECT_TRUE(state == SUCCESS);
+  std::unique_ptr<uint8_t[]> outValue;
+  size_t len;
+  RState state = rm->GetProfileDataByName("test_profile", len, outValue);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -588,16 +594,16 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetProfileDataByNameFromHapTest0
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByNameFromHapTest0037, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaDataByNameFromHapTest0037, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::unique_ptr<uint8_t[]> outValue;
-    RState state;
-    size_t len;
-    state = rm->GetMediaDataByName("icon1", len, outValue);
-    EXPECT_EQ(len, static_cast<size_t>(5997)); // the length of icon1
-    EXPECT_TRUE(state == SUCCESS);
+  std::unique_ptr<uint8_t[]> outValue;
+  RState state;
+  size_t len;
+  state = rm->GetMediaDataByName("icon1", len, outValue);
+  EXPECT_EQ(len, static_cast<size_t>(5997)); // the length of icon1
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -606,18 +612,18 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByNameFromHapTest003
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0038, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0038,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::unique_ptr<uint8_t[]> outValue;
-    RState state;
-    int id = rmc->GetResId("icon1", ResType::MEDIA);
-    EXPECT_TRUE(id > 0);
-    size_t len;
-    state = rm->GetMediaDataById(id, len, outValue);
-    EXPECT_EQ(len, static_cast<size_t>(5997)); // the length of icon1
-    EXPECT_TRUE(state == SUCCESS);
+  std::unique_ptr<uint8_t[]> outValue;
+  RState state;
+  int id = rmc->GetResId("icon1", ResType::MEDIA);
+  EXPECT_TRUE(id > 0);
+  size_t len;
+  state = rm->GetMediaDataById(id, len, outValue);
+  EXPECT_EQ(len, static_cast<size_t>(5997)); // the length of icon1
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -626,14 +632,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0038,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataBase64ByNameFromHapTest0039, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaDataBase64ByNameFromHapTest0039,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::string outValue;
-    RState state;
-    state = rm->GetMediaBase64DataByName("icon1", outValue);
-    EXPECT_TRUE(state == SUCCESS);
+  std::string outValue;
+  RState state;
+  state = rm->GetMediaBase64DataByName("icon1", outValue);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -642,16 +649,17 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataBase64ByNameFromHapT
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataBase64ByIdFromHapTest0040, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaDataBase64ByIdFromHapTest0040,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    std::string outValue;
-    int id = rmc->GetResId("icon1", ResType::MEDIA);
-    EXPECT_TRUE(id > 0);
-    RState state;
-    state = rm->GetMediaBase64DataById(id, outValue);
-    EXPECT_TRUE(state == SUCCESS);
+  std::string outValue;
+  int id = rmc->GetResId("icon1", ResType::MEDIA);
+  EXPECT_TRUE(id > 0);
+  RState state;
+  state = rm->GetMediaBase64DataById(id, outValue);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -660,30 +668,30 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataBase64ByIdFromHapTes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0041, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0041,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetDeviceType(DEVICE_TV);
-    rc->SetColorMode(COLOR_MODE_NOT_SET);
-    rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
-    rm->UpdateResConfig(*rc);
-    delete rc;
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetDeviceType(DEVICE_TV);
+  rc->SetColorMode(COLOR_MODE_NOT_SET);
+  rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
+  rm->UpdateResConfig(*rc);
+  delete rc;
 
-    int density = 120;
-    std::unique_ptr<uint8_t[]> outValue;
-    RState state;
-    int id = rmc->GetResId("icon", ResType::MEDIA);
-    EXPECT_TRUE(id > 0);
-    size_t len;
-    state = rm->GetMediaDataById(id, len, outValue, density);
-    EXPECT_EQ(static_cast<int>(len), 6790); // the length of icon
-    EXPECT_TRUE(state == SUCCESS);
+  int density = 120;
+  std::unique_ptr<uint8_t[]> outValue;
+  RState state;
+  int id = rmc->GetResId("icon", ResType::MEDIA);
+  EXPECT_TRUE(id > 0);
+  size_t len;
+  state = rm->GetMediaDataById(id, len, outValue, density);
+  EXPECT_EQ(static_cast<int>(len), 6790); // the length of icon
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -692,28 +700,28 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByIdFromHapTest0041,
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByNameFromHapTest0042, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaDataByNameFromHapTest0042, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetDeviceType(DEVICE_TV);
-    rc->SetColorMode(COLOR_MODE_NOT_SET);
-    rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
-    rm->UpdateResConfig(*rc);
-    delete rc;
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetDeviceType(DEVICE_TV);
+  rc->SetColorMode(COLOR_MODE_NOT_SET);
+  rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
+  rm->UpdateResConfig(*rc);
+  delete rc;
 
-    int density = 120;
-    std::unique_ptr<uint8_t[]> outValue;
-    RState state;
-    size_t len;
-    state = rm->GetMediaDataByName("icon", len, outValue, density);
-    EXPECT_EQ(static_cast<int>(len), 6790); // the length of icon
-    EXPECT_TRUE(state == SUCCESS);
+  int density = 120;
+  std::unique_ptr<uint8_t[]> outValue;
+  RState state;
+  size_t len;
+  state = rm->GetMediaDataByName("icon", len, outValue, density);
+  EXPECT_EQ(static_cast<int>(len), 6790); // the length of icon
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -722,28 +730,29 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaDataByNameFromHapTest004
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaBase64DataByIdFromHapTest0043, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaBase64DataByIdFromHapTest0043,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetDeviceType(DEVICE_TV);
-    rc->SetColorMode(COLOR_MODE_NOT_SET);
-    rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
-    rm->UpdateResConfig(*rc);
-    delete rc;
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetDeviceType(DEVICE_TV);
+  rc->SetColorMode(COLOR_MODE_NOT_SET);
+  rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
+  rm->UpdateResConfig(*rc);
+  delete rc;
 
-    int density = 120;
-    std::string outValue;
-    RState state;
-    int id = rmc->GetResId("icon", ResType::MEDIA);
-    EXPECT_TRUE(id > 0);
-    state = rm->GetMediaBase64DataById(id, outValue, density);
-    EXPECT_TRUE(state == SUCCESS);
+  int density = 120;
+  std::string outValue;
+  RState state;
+  int id = rmc->GetResId("icon", ResType::MEDIA);
+  EXPECT_TRUE(id > 0);
+  state = rm->GetMediaBase64DataById(id, outValue, density);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -752,26 +761,27 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaBase64DataByIdFromHapTes
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaBase64DataByNameFromHapTest0044, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetMediaBase64DataByNameFromHapTest0044,
+         TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetDeviceType(DEVICE_TV);
-    rc->SetColorMode(COLOR_MODE_NOT_SET);
-    rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
-    rm->UpdateResConfig(*rc);
-    delete rc;
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetDeviceType(DEVICE_TV);
+  rc->SetColorMode(COLOR_MODE_NOT_SET);
+  rc->SetScreenDensity(SCREEN_DENSITY_NOT_SET);
+  rm->UpdateResConfig(*rc);
+  delete rc;
 
-    int density = 120;
-    std::string outValue;
-    RState state;
-    state = rm->GetMediaBase64DataByName("icon", outValue, density);
-    EXPECT_TRUE(state == SUCCESS);
+  int density = 120;
+  std::string outValue;
+  RState state;
+  state = rm->GetMediaBase64DataByName("icon", outValue, density);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -781,22 +791,25 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetMediaBase64DataByNameFromHapT
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0045, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    RState state;
-    size_t len;
-    std::unique_ptr<uint8_t[]> outValue;
-    state = rm->GetRawFileFromHap("test_rawfile.txt", len, outValue);
-    ASSERT_EQ(static_cast<int>(len), 17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
-    EXPECT_TRUE(state == SUCCESS);
+HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0045, TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  RState state;
+  size_t len;
+  std::unique_ptr<uint8_t[]> outValue;
+  state = rm->GetRawFileFromHap("test_rawfile.txt", len, outValue);
+  ASSERT_EQ(
+      static_cast<int>(len),
+      17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
+  EXPECT_TRUE(state == SUCCESS);
 
-    size_t len2;
-    std::unique_ptr<uint8_t[]> outValue2;
-    state = rm->GetRawFileFromHap("rawfile/test_rawfile.txt", len2, outValue2);
-    ASSERT_EQ(static_cast<int>(len2), 17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
-    EXPECT_TRUE(state == SUCCESS);
+  size_t len2;
+  std::unique_ptr<uint8_t[]> outValue2;
+  state = rm->GetRawFileFromHap("rawfile/test_rawfile.txt", len2, outValue2);
+  ASSERT_EQ(
+      static_cast<int>(len2),
+      17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -806,26 +819,28 @@ HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0045, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0046, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    ResourceManager::RawFileDescriptor descriptor;
-    RState state;
-    state = rm->GetRawFileDescriptorFromHap("test_rawfile.txt", descriptor);
-    EXPECT_TRUE(state == SUCCESS);
-    ASSERT_EQ(descriptor.length, 17); // 17 means the length of test_rawfile.txt after compressed
-    state = rm->CloseRawFileDescriptor("test_rawfile.txt");
-    EXPECT_TRUE(state == SUCCESS);
+HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0046, TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  ResourceManager::RawFileDescriptor descriptor;
+  RState state;
+  state = rm->GetRawFileDescriptorFromHap("test_rawfile.txt", descriptor);
+  EXPECT_TRUE(state == SUCCESS);
+  ASSERT_EQ(descriptor.length,
+            17); // 17 means the length of test_rawfile.txt after compressed
+  state = rm->CloseRawFileDescriptor("test_rawfile.txt");
+  EXPECT_TRUE(state == SUCCESS);
 
-    state = rm->GetRawFileDescriptorFromHap("rawfile/test_rawfile.txt", descriptor);
-    EXPECT_TRUE(state == SUCCESS);
-    ASSERT_EQ(descriptor.length, 17); // 17 means the length of test_rawfile.txt after compressed
-    state = rm->CloseRawFileDescriptor("rawfile/test_rawfile.txt");
-    EXPECT_TRUE(state == SUCCESS);
+  state =
+      rm->GetRawFileDescriptorFromHap("rawfile/test_rawfile.txt", descriptor);
+  EXPECT_TRUE(state == SUCCESS);
+  ASSERT_EQ(descriptor.length,
+            17); // 17 means the length of test_rawfile.txt after compressed
+  state = rm->CloseRawFileDescriptor("rawfile/test_rawfile.txt");
+  EXPECT_TRUE(state == SUCCESS);
 
-    state = rm->CloseRawFileDescriptor("noexist.txt");
-    EXPECT_EQ(state, ERROR_CODE_RES_PATH_INVALID);
+  state = rm->CloseRawFileDescriptor("noexist.txt");
+  EXPECT_EQ(state, ERROR_CODE_RES_PATH_INVALID);
 }
 
 /*
@@ -835,14 +850,15 @@ HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0046, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0047, TestSize.Level1)
-{
-    rm->AddResource(FormatFullPath(g_resFilePath).c_str());
-    size_t len;
-    std::unique_ptr<uint8_t[]> outValue;
-    RState state = rm->GetRawFileFromHap("test_rawfile.txt", len, outValue);
-    ASSERT_EQ(static_cast<int>(len), 17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
-    EXPECT_TRUE(state == SUCCESS);
+HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0047, TestSize.Level1) {
+  rm->AddResource(FormatFullPath(g_resFilePath).c_str());
+  size_t len;
+  std::unique_ptr<uint8_t[]> outValue;
+  RState state = rm->GetRawFileFromHap("test_rawfile.txt", len, outValue);
+  ASSERT_EQ(
+      static_cast<int>(len),
+      17); // 17 means the length of "for raw file test" in "test_rawfile.txt"
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -852,15 +868,14 @@ HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0047, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0048, TestSize.Level1)
-{
-    rm->AddResource(FormatFullPath(g_resFilePath).c_str());
-    std::unique_ptr<uint8_t[]> outValue;
-    ResourceManager::RawFileDescriptor descriptor;
-    RState state;
-    state = rm->GetRawFileDescriptorFromHap("test_rawfile.txt", descriptor);
-    ASSERT_EQ(descriptor.length, 17);
-    EXPECT_TRUE(state == SUCCESS);
+HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0048, TestSize.Level1) {
+  rm->AddResource(FormatFullPath(g_resFilePath).c_str());
+  std::unique_ptr<uint8_t[]> outValue;
+  ResourceManager::RawFileDescriptor descriptor;
+  RState state;
+  state = rm->GetRawFileDescriptorFromHap("test_rawfile.txt", descriptor);
+  ASSERT_EQ(descriptor.length, 17);
+  EXPECT_TRUE(state == SUCCESS);
 }
 
 /*
@@ -869,21 +884,23 @@ HWTEST_F(ResourceManagerTestHap, RawFileTestFromHap0048, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest001, TestSize.Level1)
-{
-    std::vector<std::string> overlayPaths;
-    overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    bool ret = ((ResourceManagerImpl *)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest001,
+         TestSize.Level1) {
+  std::vector<std::string> overlayPaths;
+  overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  bool ret =
+      ((ResourceManagerImpl *)rm)
+          ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
 
-    auto rc = CreateResConfig();
-    if (rc == nullptr) {
-        EXPECT_TRUE(false);
-        return;
-    }
-    rc->SetLocaleInfo("en", nullptr, "US");
-    rm->UpdateResConfig(*rc);
-    delete rc;
+  auto rc = CreateResConfig();
+  if (rc == nullptr) {
+    EXPECT_TRUE(false);
+    return;
+  }
+  rc->SetLocaleInfo("en", nullptr, "US");
+  rm->UpdateResConfig(*rc);
+  delete rc;
 }
 
 /*
@@ -891,28 +908,34 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest001, TestSize.Level1)
  * @tc.desc: Test overlay function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest002, TestSize.Level1)
-{
-    rmc->AddResource("en", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest002,
+         TestSize.Level1) {
+  rmc->AddResource("en", nullptr, nullptr);
 
-    std::vector<std::string> overlayPaths;
-    overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    bool ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    // repeat add the same overlayPaths
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_app_name", "SystemOverlay");
+  std::vector<std::string> overlayPaths;
+  overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  bool ret =
+      ((ResourceManagerImpl *)rm)
+          ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  ret = ((ResourceManagerImpl *)rm)
+            ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  // repeat add the same overlayPaths
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_app_name", "SystemOverlay");
 
-    std::vector<std::string> removePaths;
-    removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    ret = ((ResourceManagerImpl*)rm)->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_app_name", "System");
+  std::vector<std::string> removePaths;
+  removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  ret =
+      ((ResourceManagerImpl *)rm)
+          ->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_app_name", "System");
 
-    ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_app_name", "SystemOverlay");
+  ret = ((ResourceManagerImpl *)rm)
+            ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_app_name", "SystemOverlay");
 }
 
 /*
@@ -920,23 +943,27 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest002, TestSize.Level1)
  * @tc.desc: Test overlay function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest003, TestSize.Level1)
-{
-    rmc->AddResource("en", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest003,
+         TestSize.Level1) {
+  rmc->AddResource("en", nullptr, nullptr);
 
-    std::vector<std::string> overlayPaths;
-    overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    bool ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_app_name", "SystemOverlay");
+  std::vector<std::string> overlayPaths;
+  overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  bool ret =
+      ((ResourceManagerImpl *)rm)
+          ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_app_name", "SystemOverlay");
 
-    std::vector<std::string> removePaths;
-    removePaths.push_back("notexist.index");
-    removePaths.push_back("notexist2.index");
-    removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    ret = ((ResourceManagerImpl*)rm)->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_app_name", "System");
+  std::vector<std::string> removePaths;
+  removePaths.push_back("notexist.index");
+  removePaths.push_back("notexist2.index");
+  removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  ret =
+      ((ResourceManagerImpl *)rm)
+          ->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_app_name", "System");
 }
 
 /*
@@ -944,26 +971,31 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest003, TestSize.Level1)
  * @tc.desc: Test overlay function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest004, TestSize.Level1)
-{
-    rmc->AddResource("zh", nullptr, nullptr);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest004,
+         TestSize.Level1) {
+  rmc->AddResource("zh", nullptr, nullptr);
 
-    std::vector<std::string> overlayPaths;
-    overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    bool ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
+  std::vector<std::string> overlayPaths;
+  overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  bool ret =
+      ((ResourceManagerImpl *)rm)
+          ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
 
-    std::vector<std::string> removePaths;
-    removePaths.push_back("notexist.index");
-    removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    ret = ((ResourceManagerImpl*)rm)->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_lab_answer_call", "接听电话");
+  std::vector<std::string> removePaths;
+  removePaths.push_back("notexist.index");
+  removePaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  ret =
+      ((ResourceManagerImpl *)rm)
+          ->RemoveResource(FormatFullPath(g_resFilePath).c_str(), removePaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_lab_answer_call", "接听电话");
 
-    ret = ((ResourceManagerImpl*)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
+  ret = ((ResourceManagerImpl *)rm)
+            ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
 }
 
 /*
@@ -972,12 +1004,11 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest004, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerUtilsTest001, TestSize.Level1)
-{
-    std::string path = "";
-    std::string tail = ".hap";
-    bool ret = Utils::endWithTail(path, tail);
-    ASSERT_FALSE(ret);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerUtilsTest001, TestSize.Level1) {
+  std::string path = "";
+  std::string tail = ".hap";
+  bool ret = Utils::endWithTail(path, tail);
+  ASSERT_FALSE(ret);
 }
 
 /*
@@ -986,13 +1017,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerUtilsTest001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require: issueI73ZQ8
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest001, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_resFilePath).c_str());
-    ASSERT_TRUE(ret);
-    // all/assets/entry/resources.index contains limit keys for LANGUAGE/REGION/
-    // SCREEN_DENSITY/DEVICETYPE/COLORMODE/MCC/MNC/INPUTDEVICE
-    rmc->TestGetResourceLimitKeys(DATA_ALL_HAP_LIMIT_KEYS);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest001,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_resFilePath).c_str());
+  ASSERT_TRUE(ret);
+  // all/assets/entry/resources.index contains limit keys for LANGUAGE/REGION/
+  // SCREEN_DENSITY/DEVICETYPE/COLORMODE/MCC/MNC/INPUTDEVICE
+  rmc->TestGetResourceLimitKeys(DATA_ALL_HAP_LIMIT_KEYS);
 }
 
 /*
@@ -1001,13 +1032,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest001, Tes
  * @tc.type: FUNC
  * @tc.require: issueI73ZQ8
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest002, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    ASSERT_TRUE(ret);
-    // all.hap contains limit keys for LANGUAGE/REGION/
-    // SCREEN_DENSITY/DEVICETYPE/COLORMODE/MCC/MNC/INPUTDEVICE
-    rmc->TestGetResourceLimitKeys(DATA_ALL_HAP_LIMIT_KEYS);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest002,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  ASSERT_TRUE(ret);
+  // all.hap contains limit keys for LANGUAGE/REGION/
+  // SCREEN_DENSITY/DEVICETYPE/COLORMODE/MCC/MNC/INPUTDEVICE
+  rmc->TestGetResourceLimitKeys(DATA_ALL_HAP_LIMIT_KEYS);
 }
 
 /*
@@ -1016,15 +1047,17 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest002, Tes
  * @tc.type: FUNC
  * @tc.require: issueI73ZQ8
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest003, TestSize.Level1)
-{
-    std::vector<std::string> overlayPaths;
-    overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
-    bool ret = ((ResourceManagerImpl *)rm)->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
-    ASSERT_TRUE(ret);
-    // all/assets/entry/resources.index and overlay/assets/entry/resources.index contains
-    // LANGUAGE/REGION/DIRECTION/COLORMODE
-    rmc->TestGetResourceLimitKeys(SYSTEM_RES_LIMIT_KEYS);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest003,
+         TestSize.Level1) {
+  std::vector<std::string> overlayPaths;
+  overlayPaths.push_back(FormatFullPath(g_overlayResFilePath).c_str());
+  bool ret =
+      ((ResourceManagerImpl *)rm)
+          ->AddResource(FormatFullPath(g_resFilePath).c_str(), overlayPaths);
+  ASSERT_TRUE(ret);
+  // all/assets/entry/resources.index and overlay/assets/entry/resources.index
+  // contains LANGUAGE/REGION/DIRECTION/COLORMODE
+  rmc->TestGetResourceLimitKeys(SYSTEM_RES_LIMIT_KEYS);
 }
 
 /*
@@ -1032,16 +1065,17 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResourceLimitKeysTest003, Tes
  * @tc.desc: Test overlay function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest005, TestSize.Level1)
-{
-    rmc->AddResource("zh", nullptr, nullptr);
-    // test add invalid overlay path
-    bool ret = ((ResourceManagerImpl*)rm)->AddAppOverlay("noexist.hap");
-    ASSERT_FALSE(ret);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest005,
+         TestSize.Level1) {
+  rmc->AddResource("zh", nullptr, nullptr);
+  // test add invalid overlay path
+  bool ret = ((ResourceManagerImpl *)rm)->AddAppOverlay("noexist.hap");
+  ASSERT_FALSE(ret);
 
-    ret = ((ResourceManagerImpl*)rm)->AddAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
+  ret = ((ResourceManagerImpl *)rm)
+            ->AddAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_lab_answer_call", "overlay接听电话");
 }
 
 /*
@@ -1049,18 +1083,20 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest005, TestSize.Level1)
  * @tc.desc: Test overlay function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest006, TestSize.Level1)
-{
-    rmc->AddResource("zh", nullptr, nullptr);
-    // test remove invalid overlay path
-    bool ret = ((ResourceManagerImpl*)rm)->RemoveAppOverlay("noexist.hap");
-    ASSERT_FALSE(ret);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest006,
+         TestSize.Level1) {
+  rmc->AddResource("zh", nullptr, nullptr);
+  // test remove invalid overlay path
+  bool ret = ((ResourceManagerImpl *)rm)->RemoveAppOverlay("noexist.hap");
+  ASSERT_FALSE(ret);
 
-    ret = ((ResourceManagerImpl*)rm)->AddAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
-    ASSERT_TRUE(ret);
-    ret = ((ResourceManagerImpl*)rm)->RemoveAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
-    ASSERT_TRUE(ret);
-    rmc->TestStringById("ohos_lab_answer_call", "接听电话");
+  ret = ((ResourceManagerImpl *)rm)
+            ->AddAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
+  ASSERT_TRUE(ret);
+  ret = ((ResourceManagerImpl *)rm)
+            ->RemoveAppOverlay(FormatFullPath(g_overlayResFilePath).c_str());
+  ASSERT_TRUE(ret);
+  rmc->TestStringById("ohos_lab_answer_call", "接听电话");
 }
 
 /*
@@ -1068,15 +1104,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerOverlayTest006, TestSize.Level1)
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest001, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "app.string.entry_MainAbility";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == SUCCESS);
-    EXPECT_EQ(id, 16777226);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest001,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "app.string.entry_MainAbility";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == SUCCESS);
+  EXPECT_EQ(id, 16777226);
 }
 
 /*
@@ -1084,15 +1120,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest001, TestSize.Level1
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest002, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "app.media.icon";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == SUCCESS);
-    EXPECT_EQ(id, 16777321);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest002,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "app.media.icon";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == SUCCESS);
+  EXPECT_EQ(id, 16777321);
 }
 
 /*
@@ -1100,15 +1136,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest002, TestSize.Level1
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest003, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "app.color.color_aboutPage_title_primary";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == SUCCESS);
-    EXPECT_EQ(id, 16777273);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest003,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "app.color.color_aboutPage_title_primary";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == SUCCESS);
+  EXPECT_EQ(id, 16777273);
 }
 
 /*
@@ -1116,15 +1152,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest003, TestSize.Level1
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest004, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "app.string.xxx";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == NOT_FOUND);
-    EXPECT_EQ(id, 0);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest004,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "app.string.xxx";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == NOT_FOUND);
+  EXPECT_EQ(id, 0);
 }
 
 /*
@@ -1132,15 +1168,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest004, TestSize.Level1
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest005, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "xxx.string.entry_MainAbility";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == NOT_FOUND);
-    EXPECT_EQ(id, 0);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest005,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "xxx.string.entry_MainAbility";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == NOT_FOUND);
+  EXPECT_EQ(id, 0);
 }
 
 /*
@@ -1148,15 +1184,15 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest005, TestSize.Level1
  * @tc.desc: Test GetResId function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest006, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    const std::string resTypeName = "app.xxx.entry_MainAbility";
-    uint32_t id = 0;
-    RState state = rm->GetResId(resTypeName, id);
-    EXPECT_TRUE(state == NOT_FOUND);
-    EXPECT_EQ(id, 0);
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest006,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  const std::string resTypeName = "app.xxx.entry_MainAbility";
+  uint32_t id = 0;
+  RState state = rm->GetResId(resTypeName, id);
+  EXPECT_TRUE(state == NOT_FOUND);
+  EXPECT_EQ(id, 0);
 }
 
 /*
@@ -1164,13 +1200,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetResIdTest006, TestSize.Level1
  * @tc.desc: Test GetLocales function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest001, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    std::vector<std::string> outValue;
-    rm->GetLocales(outValue);
-    EXPECT_EQ(static_cast<size_t>(4), outValue.size());
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest001,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  std::vector<std::string> outValue;
+  rm->GetLocales(outValue);
+  EXPECT_EQ(static_cast<size_t>(4), outValue.size());
 }
 
 /*
@@ -1178,13 +1214,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest001, TestSize.Leve
  * @tc.desc: Test GetLocales function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest002, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    std::vector<std::string> outValue;
-    rm->GetLocales(outValue, false);
-    EXPECT_EQ(static_cast<size_t>(4), outValue.size());
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest002,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  std::vector<std::string> outValue;
+  rm->GetLocales(outValue, false);
+  EXPECT_EQ(static_cast<size_t>(4), outValue.size());
 }
 
 /*
@@ -1192,13 +1228,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest002, TestSize.Leve
  * @tc.desc: Test GetLocales function
  * @tc.type: FUNC
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest003, TestSize.Level1)
-{
-    bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
-    EXPECT_TRUE(ret);
-    std::vector<std::string> outValue;
-    rm->GetLocales(outValue, true);
-    EXPECT_EQ(static_cast<size_t>(4), outValue.size());
+HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest003,
+         TestSize.Level1) {
+  bool ret = rm->AddResource(FormatFullPath(g_hapPath).c_str());
+  EXPECT_TRUE(ret);
+  std::vector<std::string> outValue;
+  rm->GetLocales(outValue, true);
+  EXPECT_EQ(static_cast<size_t>(4), outValue.size());
 }
 
 /*
@@ -1207,13 +1243,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetLocalesTest003, TestSize.Leve
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByIdFromHapTest001, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetDrawableInfoByIdFromHapTest001, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetDrawableInfoById(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetDrawableInfoById(tmp);
+  delete tmp;
 }
 
 /*
@@ -1222,13 +1259,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByIdFromHapTest002, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetDrawableInfoByIdFromHapTest002, TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetDrawableInfoWithDensityById(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetDrawableInfoWithDensityById(tmp);
+  delete tmp;
 }
 
 /*
@@ -1237,13 +1275,14 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByIdFromHapTest00
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByNameFromHapTest001, TestSize.Level1)
-{
-    rmc->AddHapResource("zh", nullptr, "CN");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetDrawableInfoByNameFromHapTest001, TestSize.Level1) {
+  rmc->AddHapResource("zh", nullptr, "CN");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetDrawableInfoByName(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetDrawableInfoByName(tmp);
+  delete tmp;
 }
 
 /*
@@ -1252,12 +1291,13 @@ HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByNameFromHapTest
  * @tc.type: FUNC
  * @tc.require: issueI5LHLP
  */
-HWTEST_F(ResourceManagerTestHap, ResourceManagerGetDrawableInfoByNameFromHapTest002, TestSize.Level1)
-{
-    rmc->AddHapResource("en", nullptr, "US");
+HWTEST_F(ResourceManagerTestHap,
+         ResourceManagerGetDrawableInfoByNameFromHapTest002, TestSize.Level1) {
+  rmc->AddHapResource("en", nullptr, "US");
 
-    HapResource *tmp = new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
-    rmc->TestGetDrawableInfoWithDensityByName(tmp);
-    delete tmp;
+  HapResource *tmp =
+      new HapResource(FormatFullPath(g_hapPath).c_str(), 0, nullptr);
+  rmc->TestGetDrawableInfoWithDensityByName(tmp);
+  delete tmp;
 }
-}
+} // namespace

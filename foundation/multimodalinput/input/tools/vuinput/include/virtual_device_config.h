@@ -38,11 +38,11 @@
 #include "securec.h"
 
 #ifndef REL_WHEEL_HI_RES
-#define REL_WHEEL_HI_RES    0x0b
+#define REL_WHEEL_HI_RES 0x0b
 #endif
 
 #ifndef REL_HWHEEL_HI_RES
-#define REL_HWHEEL_HI_RES    0x0c
+#define REL_HWHEEL_HI_RES 0x0c
 #endif
 
 namespace OHOS {
@@ -52,16 +52,16 @@ namespace MMI {
 #define PARAMETERS_QUERY_NUMBER 2
 
 struct ResolutionInfo {
-    int16_t axisCode {};
-    int32_t absResolution {};
+  int16_t axisCode{};
+  int32_t absResolution{};
 };
 
 struct AbsInfo {
-    int32_t code {};
-    int32_t minValue {};
-    int32_t maxValue {};
-    int32_t fuzz {};
-    int32_t flat {};
+  int32_t code{};
+  int32_t minValue{};
+  int32_t maxValue{};
+  int32_t fuzz{};
+  int32_t flat{};
 };
 
 const std::string g_folderPath = "/data/symbol/";

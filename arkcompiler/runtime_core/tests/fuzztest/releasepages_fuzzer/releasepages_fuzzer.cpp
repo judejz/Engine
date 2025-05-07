@@ -19,17 +19,17 @@
 #include "libpandabase/os/mem.h"
 
 namespace OHOS {
-    void ReleasePagesFuzzTest([[maybe_unused]] const uint8_t* data, [[maybe_unused]] size_t size)
-    {
-        // page_start and page_end should be multiple of PAGE_SIZE(4KB)
-        uintptr_t page_start = 0x1000UL;
-        uintptr_t page_end = 0x2000UL;
-        panda::os::mem::ReleasePages(page_start, page_end);
-    }
+void ReleasePagesFuzzTest([[maybe_unused]] const uint8_t *data, [[maybe_unused]] size_t size)
+{
+    // page_start and page_end should be multiple of PAGE_SIZE(4KB)
+    uintptr_t page_start = 0x1000UL;
+    uintptr_t page_end = 0x2000UL;
+    panda::os::mem::ReleasePages(page_start, page_end);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::ReleasePagesFuzzTest(data, size);

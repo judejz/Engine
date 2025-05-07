@@ -36,15 +36,15 @@ struct Program;
 struct Function;
 struct Ins;
 struct Record;
-}  // namespace panda::pandasm
+} // namespace panda::pandasm
 
 namespace panda::es2panda::ir {
 class Statement;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::binder {
 class Scope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::compiler {
 class PandaGen;
@@ -58,91 +58,87 @@ using Literal = panda::pandasm::LiteralArray::Literal;
 
 class FunctionEmitter {
 public:
-    explicit FunctionEmitter(ArenaAllocator *allocator, const PandaGen *pg);
-    ~FunctionEmitter() = default;
-    NO_COPY_SEMANTIC(FunctionEmitter);
-    NO_MOVE_SEMANTIC(FunctionEmitter);
+  explicit FunctionEmitter(ArenaAllocator *allocator, const PandaGen *pg);
+  ~FunctionEmitter() = default;
+  NO_COPY_SEMANTIC(FunctionEmitter);
+  NO_MOVE_SEMANTIC(FunctionEmitter);
 
-    panda::pandasm::Function *Function()
-    {
-        return func_;
-    }
+  panda::pandasm::Function *Function() { return func_; }
 
-    auto &LiteralBuffers()
-    {
-        return literalBuffers_;
-    }
+  auto &LiteralBuffers() { return literalBuffers_; }
 
-    void Generate(util::PatchFix *patchFixHelper);
-    const ArenaSet<util::StringView> &Strings() const;
+  void Generate(util::PatchFix *patchFixHelper);
+  const ArenaSet<util::StringView> &Strings() const;
 
 private:
-    uint32_t UpdateForReturnIns(const ir::AstNode *astNode, panda::pandasm::Ins *pandaIns);
-    void GenInstructionDebugInfo(const IRNode *ins, panda::pandasm::Ins *pandaIns);
-    void GenFunctionInstructions();
-    void GenFunctionCatchTables();
-    void GenScopeVariableInfo(const binder::Scope *scope);
-    void GenSourceFileDebugInfo();
-    void GenVariablesDebugInfo();
-    void GenFunctionKind();
-    void GenIcSize();
-    util::StringView SourceCode() const;
-    lexer::LineIndex &GetLineIndex() const;
+  uint32_t UpdateForReturnIns(const ir::AstNode *astNode,
+                              panda::pandasm::Ins *pandaIns);
+  void GenInstructionDebugInfo(const IRNode *ins,
+                               panda::pandasm::Ins *pandaIns);
+  void GenFunctionInstructions();
+  void GenFunctionCatchTables();
+  void GenScopeVariableInfo(const binder::Scope *scope);
+  void GenSourceFileDebugInfo();
+  void GenVariablesDebugInfo();
+  void GenFunctionKind();
+  void GenIcSize();
+  util::StringView SourceCode() const;
+  lexer::LineIndex &GetLineIndex() const;
 
-    void GenLiteralBuffers();
-    void GenBufferLiterals(const LiteralBuffer *buff);
-    void GenConcurrentFunctionModuleRequests();
+  void GenLiteralBuffers();
+  void GenBufferLiterals(const LiteralBuffer *buff);
+  void GenConcurrentFunctionModuleRequests();
 
-    const PandaGen *pg_;
-    panda::pandasm::Function *func_ {};
-    ArenaVector<std::pair<int32_t, std::vector<Literal>>> literalBuffers_;
-    size_t offset_ {0};
+  const PandaGen *pg_;
+  panda::pandasm::Function *func_{};
+  ArenaVector<std::pair<int32_t, std::vector<Literal>>> literalBuffers_;
+  size_t offset_{0};
 };
 
 class Emitter {
 public:
-    explicit Emitter(CompilerContext *context);
-    ~Emitter();
-    NO_COPY_SEMANTIC(Emitter);
-    NO_MOVE_SEMANTIC(Emitter);
+  explicit Emitter(CompilerContext *context);
+  ~Emitter();
+  NO_COPY_SEMANTIC(Emitter);
+  NO_MOVE_SEMANTIC(Emitter);
 
-    void AddFunction(FunctionEmitter *func, CompilerContext *context);
-    void AddSourceTextModuleRecord(ModuleRecordEmitter *module, CompilerContext *context);
-    void AddScopeNamesRecord(CompilerContext *context);
-    static void GenBufferLiterals(ArenaVector<std::pair<int32_t, std::vector<Literal>>> &literalBuffers,
-                                  const LiteralBuffer *buff);
-    static void DumpAsm(const panda::pandasm::Program *prog);
-    panda::pandasm::Program *Finalize(bool dumpDebugInfo, util::PatchFix *patchFixHelper);
-    panda::pandasm::Program *GetProgram() const;
-    void GenJsonContentRecord(const CompilerContext *context);
-    void GenRecordNameInfo() const;
-    std::mutex &GetEmitterLock()
-    {
-        return m_;
-    };
+  void AddFunction(FunctionEmitter *func, CompilerContext *context);
+  void AddSourceTextModuleRecord(ModuleRecordEmitter *module,
+                                 CompilerContext *context);
+  void AddScopeNamesRecord(CompilerContext *context);
+  static void GenBufferLiterals(
+      ArenaVector<std::pair<int32_t, std::vector<Literal>>> &literalBuffers,
+      const LiteralBuffer *buff);
+  static void DumpAsm(const panda::pandasm::Program *prog);
+  panda::pandasm::Program *Finalize(bool dumpDebugInfo,
+                                    util::PatchFix *patchFixHelper);
+  panda::pandasm::Program *GetProgram() const;
+  void GenJsonContentRecord(const CompilerContext *context);
+  void GenRecordNameInfo() const;
+  std::mutex &GetEmitterLock() { return m_; };
 
-    const std::unordered_set<uint32_t> &GetConstantLocalExportSlots()
-    {
-        return constant_local_export_slots_;
-    }
+  const std::unordered_set<uint32_t> &GetConstantLocalExportSlots() {
+    return constant_local_export_slots_;
+  }
 
 private:
-    void SetCommonjsField(bool isCommonjs);
-    void SetPkgNameField(const std::string &pkgName);
-    void GenCommonjsRecord() const;
-    void AddHasTopLevelAwaitRecord(bool hasTLA, const CompilerContext *context);
-    void AddSharedModuleRecord(const CompilerContext *context);
-    void AddModuleRequestPhaseRecord(ModuleRecordEmitter *module, CompilerContext *context);
+  void SetCommonjsField(bool isCommonjs);
+  void SetPkgNameField(const std::string &pkgName);
+  void GenCommonjsRecord() const;
+  void AddHasTopLevelAwaitRecord(bool hasTLA, const CompilerContext *context);
+  void AddSharedModuleRecord(const CompilerContext *context);
+  void AddModuleRequestPhaseRecord(ModuleRecordEmitter *module,
+                                   CompilerContext *context);
 
-    std::mutex m_;
-    panda::pandasm::Program *prog_;
-    panda::pandasm::Record *rec_;
-    // Constant local export module variable slots.
-    // Used by the branch elimination optimization to identify initial constants.
-    // Should be replaced by analyzing the stconstmodulevar instruction in the
-    // bytecode file after it is introduced
-    std::unordered_set<uint32_t> constant_local_export_slots_;
+  std::mutex m_;
+  panda::pandasm::Program *prog_;
+  panda::pandasm::Record *rec_;
+  // Constant local export module variable slots.
+  // Used by the branch elimination optimization to identify initial constants.
+  // Should be replaced by analyzing the stconstmodulevar instruction in the
+  // bytecode file after it is introduced
+  std::unordered_set<uint32_t> constant_local_export_slots_;
 };
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

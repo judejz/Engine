@@ -16,19 +16,21 @@
 #ifndef OHOS_DRM_IKEY_SESSION_SERVICE_CALLBACK_H
 #define OHOS_DRM_IKEY_SESSION_SERVICE_CALLBACK_H
 
-#include <map>
-#include "iremote_broker.h"
 #include "drm_types.h"
+#include "iremote_broker.h"
+#include <map>
 
 namespace OHOS {
 namespace DrmStandard {
 class IMediaKeySessionServiceCallback : public IRemoteBroker {
 public:
-    virtual int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t> &data) = 0;
-    virtual int32_t SendEventKeyChanged(std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
-        bool hasNewGoodLicense) = 0;
+  virtual int32_t SendEvent(DrmEventType event, int32_t extra,
+                            const std::vector<uint8_t> &data) = 0;
+  virtual int32_t SendEventKeyChanged(
+      std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
+      bool hasNewGoodLicense) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IMediaKeySessionServiceCallback");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IMediaKeySessionServiceCallback");
 };
 } // namespace DrmStandard
 } // namespace OHOS

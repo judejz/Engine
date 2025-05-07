@@ -25,7 +25,7 @@ static napi_module _module = {
     .nm_register_func = OHOS::Rosen::JsWindowManagerInit,
 };
 
-extern "C" __attribute__((constructor)) void NAPI_application_windowmanager_AutoRegister(void)
-{
-    napi_module_register(&_module);
+extern "C" __attribute__((constructor)) void
+NAPI_application_windowmanager_AutoRegister(void) {
+  napi_module_register(&_module);
 }

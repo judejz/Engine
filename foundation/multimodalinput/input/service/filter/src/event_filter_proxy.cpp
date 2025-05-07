@@ -26,71 +26,72 @@
 
 namespace OHOS {
 namespace MMI {
-EventFilterProxy::EventFilterProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IEventFilter>(impl)
-{
-    MMI_HILOGI("EventFilterProxy()");
+EventFilterProxy::EventFilterProxy(const sptr<IRemoteObject> &impl)
+    : IRemoteProxy<IEventFilter>(impl) {
+  MMI_HILOGI("EventFilterProxy()");
 }
 
-bool EventFilterProxy::HandleKeyEvent(const std::shared_ptr<KeyEvent> event)
-{
-    CALL_DEBUG_ENTER;
-    CHKPF(event);
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    if (!data.WriteInterfaceToken(EventFilterProxy::GetDescriptor())) {
-        MMI_HILOGE("Failed to write descriptor");
-        return false;
-    }
+bool EventFilterProxy::HandleKeyEvent(const std::shared_ptr<KeyEvent> event) {
+  CALL_DEBUG_ENTER;
+  CHKPF(event);
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  if (!data.WriteInterfaceToken(EventFilterProxy::GetDescriptor())) {
+    MMI_HILOGE("Failed to write descriptor");
+    return false;
+  }
 
-    if (!event->WriteToParcel(data)) {
-        MMI_HILOGE("Failed to write event to req");
-        return false;
-    }
+  if (!event->WriteToParcel(data)) {
+    MMI_HILOGE("Failed to write event to req");
+    return false;
+  }
 
-    sptr<IRemoteObject> remote = Remote();
-    CHKPF(remote);
-    const uint32_t code = static_cast<uint32_t>(MultimodalinputEventInterfaceCode::HANDLE_KEY_EVENT);
-    int32_t ret = remote->SendRequest(code, data, reply, option);
-    if (ret != NO_ERROR) {
-        MMI_HILOGE("Send request failed, ret:%{public}d", ret);
-        return false;
-    }
+  sptr<IRemoteObject> remote = Remote();
+  CHKPF(remote);
+  const uint32_t code = static_cast<uint32_t>(
+      MultimodalinputEventInterfaceCode::HANDLE_KEY_EVENT);
+  int32_t ret = remote->SendRequest(code, data, reply, option);
+  if (ret != NO_ERROR) {
+    MMI_HILOGE("Send request failed, ret:%{public}d", ret);
+    return false;
+  }
 
-    bool result = false;
-    READBOOL(reply, result);
-    return result;
+  bool result = false;
+  READBOOL(reply, result);
+  return result;
 }
 
-bool EventFilterProxy::HandlePointerEvent(const std::shared_ptr<PointerEvent> event)
-{
-    CALL_DEBUG_ENTER;
-    CHKPF(event);
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
-    if (!data.WriteInterfaceToken(EventFilterProxy::GetDescriptor())) {
-        MMI_HILOGE("Failed to write descriptor");
-        return false;
-    }
+bool EventFilterProxy::HandlePointerEvent(
+    const std::shared_ptr<PointerEvent> event) {
+  CALL_DEBUG_ENTER;
+  CHKPF(event);
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
+  if (!data.WriteInterfaceToken(EventFilterProxy::GetDescriptor())) {
+    MMI_HILOGE("Failed to write descriptor");
+    return false;
+  }
 
-    if (!event->WriteToParcel(data)) {
-        MMI_HILOGE("Failed to write event to req");
-        return false;
-    }
+  if (!event->WriteToParcel(data)) {
+    MMI_HILOGE("Failed to write event to req");
+    return false;
+  }
 
-    sptr<IRemoteObject> remote = Remote();
-    CHKPF(remote);
-    const uint32_t code = static_cast<uint32_t>(MultimodalinputEventInterfaceCode::HANDLE_POINTER_EVENT);
-    int32_t ret = remote->SendRequest(code, data, reply, option);
-    if (ret != NO_ERROR) {
-        MMI_HILOGE("Send request failed, ret:%{public}d", ret);
-        return false;
-    }
+  sptr<IRemoteObject> remote = Remote();
+  CHKPF(remote);
+  const uint32_t code = static_cast<uint32_t>(
+      MultimodalinputEventInterfaceCode::HANDLE_POINTER_EVENT);
+  int32_t ret = remote->SendRequest(code, data, reply, option);
+  if (ret != NO_ERROR) {
+    MMI_HILOGE("Send request failed, ret:%{public}d", ret);
+    return false;
+  }
 
-    bool result = false;
-    READBOOL(reply, result);
-    return result;
+  bool result = false;
+  READBOOL(reply, result);
+  return result;
 }
 } // namespace MMI
 } // namespace OHOS

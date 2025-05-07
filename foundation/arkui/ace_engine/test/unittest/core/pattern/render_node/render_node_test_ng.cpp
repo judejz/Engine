@@ -20,14 +20,15 @@
 #define private public
 #define protected public
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
-#include "core/components_ng/pattern/render_node/render_node_pattern.h"
-#include "core/components_ng/pattern/render_node/render_node_paint_property.h"
-#include "core/components_ng/pattern/render_node/render_node_paint_method.h"
-#include "core/components_ng/pattern/render_node/render_node_modifier.h"
-#include "core/components_ng/pattern/render_node/render_node_layout_property.h"
-#include "core/components_ng/pattern/render_node/render_node_layout_algorithm.h"
-#include "core/components_ng/base/frame_node.h"
 #include "test/mock/core/render/mock_render_context.h"
+
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/render_node/render_node_layout_algorithm.h"
+#include "core/components_ng/pattern/render_node/render_node_layout_property.h"
+#include "core/components_ng/pattern/render_node/render_node_modifier.h"
+#include "core/components_ng/pattern/render_node/render_node_paint_method.h"
+#include "core/components_ng/pattern/render_node/render_node_paint_property.h"
+#include "core/components_ng/pattern/render_node/render_node_pattern.h"
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/paint_wrapper.h"
 
@@ -75,7 +76,7 @@ HWTEST_F(RenderNodeTestNg, RenderNodePattern001, TestSize.Level1)
 
     renderNodePattern->Invalidate();
     EXPECT_EQ(renderNodePattern->renderNodeModifier_->renderNodeFlag_->Get(), 1);
-    
+
     renderNodePattern->SetLabel("LabelOne");
 
     const NG::InspectorFilter filter;
@@ -321,4 +322,4 @@ HWTEST_F(RenderNodeTestNg, RenderNodeLayoutAlgorithmTest006, TestSize.Level1)
     renderNodeLayoutAlgorithm->Measure(AceType::RawPtr(layoutWrapper));
     EXPECT_EQ(layoutWrapper->GetGeometryNode()->GetFrameSize().ToString(), "[1.00 x 0.00]");
 }
-}
+} // namespace OHOS::Ace::NG

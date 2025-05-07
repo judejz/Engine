@@ -17,9 +17,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-
 #include "drawing_error_code.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {

@@ -17,18 +17,17 @@
 #include <string>
 #include <unordered_map>
 
-#include "drawing_sample.h"
-
 #include "bitmap_test.h"
 #include "camera_test.h"
+#include "drawing_sample.h"
 #include "filter_test.h"
 #include "image_test.h"
 #include "matrix_test.h"
 #include "path_effect_test.h"
 #include "path_test.h"
+#include "pen_test.h"
 #include "shader_test.h"
 #include "shadow_test.h"
-#include "pen_test.h"
 
 using namespace OHOS;
 using namespace Rosen;

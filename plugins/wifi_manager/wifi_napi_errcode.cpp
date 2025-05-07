@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "wifi_napi_errcode.h"
+
 #include <map>
 
 #include "log.h"
-#include "wifi_napi_errcode.h"
 #include "wifi_errcode.h"
 
 namespace OHOS::Plugin {
@@ -103,7 +104,7 @@ static napi_value NapiGetNull(const napi_env& env)
     return res;
 }
 
-static napi_value GetCallbackErrorValue(napi_env env, const int32_t errCode, const & std::string errMsg)
+static napi_value GetCallbackErrorValue(napi_env env, const int32_t errCode, const& std::string errMsg)
 {
     napi_value businessError = nullptr;
     napi_value eCode = nullptr;

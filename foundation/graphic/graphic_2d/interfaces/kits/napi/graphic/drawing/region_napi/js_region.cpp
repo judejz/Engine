@@ -14,12 +14,14 @@
  */
 
 #include "js_region.h"
+
+#include "js_common.h"
+#include "js_drawing_utils.h"
+#include "native_value.h"
+#include "path_napi/js_path.h"
+
 #include "draw/path.h"
 #include "utils/region.h"
-#include "path_napi/js_path.h"
-#include "js_common.h"
-#include "native_value.h"
-#include "js_drawing_utils.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
@@ -38,7 +40,7 @@ napi_value JsRegion::Init(napi_env env, napi_value exportObj)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("JsRegion::Init Failed to define Region class");
         return nullptr;
@@ -70,8 +72,7 @@ napi_value JsRegion::Constructor(napi_env env, napi_callback_info info)
     }
     auto region = std::make_shared<Region>();
     JsRegion* jsRegion = new JsRegion(region);
-    status = napi_wrap(env, jsThis, jsRegion,
-                       JsRegion::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, jsRegion, JsRegion::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsRegion;
         ROSEN_LOGE("JsRegion::Constructor Failed to wrap native instance");
@@ -103,7 +104,7 @@ napi_value JsRegion::OnIsPointContained(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     int32_t x = 0;
@@ -127,7 +128,7 @@ napi_value JsRegion::OnIsRegionContained(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     JsRegion* other = nullptr;
@@ -153,7 +154,7 @@ napi_value JsRegion::OnOp(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     JsRegion* region = nullptr;
@@ -188,7 +189,7 @@ napi_value JsRegion::OnQuickReject(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     int32_t left = 0;
@@ -217,7 +218,7 @@ napi_value JsRegion::OnSetRect(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_FOUR] = {nullptr};
+    napi_value argv[ARGC_FOUR] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_FOUR);
 
     int32_t left = 0;
@@ -246,7 +247,7 @@ napi_value JsRegion::OnSetPath(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     JsPath* jsPath = nullptr;

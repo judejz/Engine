@@ -16,8 +16,8 @@
 #ifndef ECMASCRIPT_TOOLING_CLIENT_DOMAIN_HEAPPROFILER_CLIENT_H
 #define ECMASCRIPT_TOOLING_CLIENT_DOMAIN_HEAPPROFILER_CLIENT_H
 
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <map>
 
 #include "tooling/base/pt_json.h"
@@ -26,41 +26,42 @@ using PtJson = panda::ecmascript::tooling::PtJson;
 
 namespace OHOS::ArkCompiler::Toolchain {
 enum HeapProfilerEvent {
-    DAFAULT_VALUE = 0,
-    ALLOCATION = 1,
-    ALLOCATION_STOP,
-    HEAPDUMP,
-    ENABLE,
-    DISABLE,
-    SAMPLING,
-    SAMPLING_STOP,
-    COLLECT_GARBAGE
+  DAFAULT_VALUE = 0,
+  ALLOCATION = 1,
+  ALLOCATION_STOP,
+  HEAPDUMP,
+  ENABLE,
+  DISABLE,
+  SAMPLING,
+  SAMPLING_STOP,
+  COLLECT_GARBAGE
 };
 class HeapProfilerClient final {
 public:
-    HeapProfilerClient(uint32_t sessionId) : sessionId_(sessionId) {}
-    ~HeapProfilerClient() = default;
+  HeapProfilerClient(uint32_t sessionId) : sessionId_(sessionId) {}
+  ~HeapProfilerClient() = default;
 
-    bool DispatcherCmd(const std::string &cmd, const std::string &arg);
-    int HeapDumpCommand();
-    int AllocationTrackCommand();
-    int AllocationTrackStopCommand();
-    int Enable();
-    int Disable();
-    int Samping();
-    int SampingStop();
-    int CollectGarbage();
-    void RecvReply(std::unique_ptr<PtJson> json);
-    void SaveHeapSnapshotAndAllocationTrackData(const std::string &chunk);
-    void SaveHeapsamplingData(std::unique_ptr<PtJson> result);
-    bool WriteHeapProfilerForFile(const std::string &fileName, const std::string &data);
+  bool DispatcherCmd(const std::string &cmd, const std::string &arg);
+  int HeapDumpCommand();
+  int AllocationTrackCommand();
+  int AllocationTrackStopCommand();
+  int Enable();
+  int Disable();
+  int Samping();
+  int SampingStop();
+  int CollectGarbage();
+  void RecvReply(std::unique_ptr<PtJson> json);
+  void SaveHeapSnapshotAndAllocationTrackData(const std::string &chunk);
+  void SaveHeapsamplingData(std::unique_ptr<PtJson> result);
+  bool WriteHeapProfilerForFile(const std::string &fileName,
+                                const std::string &data);
 
 private:
-    std::string fileName_;
-    std::map<uint32_t, HeapProfilerEvent> idEventMap_;
-    std::string path_;
-    bool isAllocationMsg_ {false};
-    uint32_t sessionId_;
+  std::string fileName_;
+  std::map<uint32_t, HeapProfilerEvent> idEventMap_;
+  std::string path_;
+  bool isAllocationMsg_{false};
+  uint32_t sessionId_;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

@@ -16,8 +16,8 @@
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
 
 #include "base/memory/ace_type.h"
-#include "core/common/container.h"
 #include "base/memory/referenced.h"
+#include "core/common/container.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
@@ -120,7 +120,7 @@ void NavBarNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFi
     auto layoutProperty = GetLayoutProperty<NavBarLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     layoutProperty->ToJsonValue(json, filter);
-    
+
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;

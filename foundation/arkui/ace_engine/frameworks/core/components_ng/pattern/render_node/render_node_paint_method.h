@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_NODE_RENDER_NODE_PAINT_METHOD_H
 
 #include <cstdint>
+
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/render_node/render_node_modifier.h"

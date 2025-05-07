@@ -24,36 +24,34 @@ using namespace panda::ecmascript;
 #define MAXBYTELEN sizeof(int32_t)
 
 namespace OHOS {
-    void DataViewRefNewFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        EcmaVM *vm = JSNApi::CreateJSVM(option);
-        int32_t input;
-        if (size <= 0) {
-            return;
-        }
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!";
-            UNREACHABLE();
-        }
-        const int32_t MaxMenory = 1024;
-        if (input > MaxMenory) {
-            input = MaxMenory;
-        }
-        Local<ArrayBufferRef> ref = ArrayBufferRef::New(vm, input);
-        DataViewRef::New(vm, ref, (uint32_t)size, (uint32_t)size);
-        JSNApi::DestroyJSVM(vm);
-    }
+void DataViewRefNewFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  int32_t input;
+  if (size <= 0) {
+    return;
+  }
+  if (size > MAXBYTELEN) {
+    size = MAXBYTELEN;
+  }
+  if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+    std::cout << "memcpy_s failed!";
+    UNREACHABLE();
+  }
+  const int32_t MaxMenory = 1024;
+  if (input > MaxMenory) {
+    input = MaxMenory;
+  }
+  Local<ArrayBufferRef> ref = ArrayBufferRef::New(vm, input);
+  DataViewRef::New(vm, ref, (uint32_t)size, (uint32_t)size);
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DataViewRefNewFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DataViewRefNewFuzzTest(data, size);
+  return 0;
 }

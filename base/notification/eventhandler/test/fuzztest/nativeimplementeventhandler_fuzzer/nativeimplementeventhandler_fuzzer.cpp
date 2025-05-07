@@ -13,56 +13,54 @@
  * limitations under the License.
  */
 
+#include "nativeimplementeventhandler_fuzzer.h"
 #include "native_implement_eventhandler.h"
 #include "native_interface_eventhandler.h"
-#include "nativeimplementeventhandler_fuzzer.h"
 #include "securec.h"
 
 namespace OHOS {
 namespace {
-    constexpr size_t U32_AT_SIZE = 4;
-    constexpr uint8_t ENABLE = 2;
+constexpr size_t U32_AT_SIZE = 4;
+constexpr uint8_t ENABLE = 2;
+} // namespace
+bool DoSomethingInterestingWithMyAPI(const char *data, size_t size) {
+  bool current = *data % ENABLE;
+  if (current == 0) {
+    int32_t fileDescriptor = U32_AT(reinterpret_cast<const uint8_t *>(data));
+    EventRunnerNativeImplement eventRunnerNativeImplement(current);
+    eventRunnerNativeImplement.RemoveFileDescriptorListener(fileDescriptor);
+    return true;
+  } else {
+    return false;
+  }
 }
-bool DoSomethingInterestingWithMyAPI(const char* data, size_t size)
-{
-    bool current = *data % ENABLE;
-    if (current == 0) {
-        int32_t fileDescriptor = U32_AT(reinterpret_cast<const uint8_t*>(data));
-        EventRunnerNativeImplement eventRunnerNativeImplement(current);
-        eventRunnerNativeImplement.RemoveFileDescriptorListener(fileDescriptor);
-        return true;
-    } else {
-        return false;
-    }
-}
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    if (data == nullptr) {
-        return 0;
-    }
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  if (data == nullptr) {
+    return 0;
+  }
 
-    if (size < OHOS::U32_AT_SIZE) {
-        return 0;
-    }
+  if (size < OHOS::U32_AT_SIZE) {
+    return 0;
+  }
 
-    char* ch = reinterpret_cast<char *>(malloc(size + 1));
-    if (ch == nullptr) {
-        return 0;
-    }
+  char *ch = reinterpret_cast<char *>(malloc(size + 1));
+  if (ch == nullptr) {
+    return 0;
+  }
 
-    (void)memset_s(ch, size + 1, 0x00, size + 1);
-    if (memcpy_s(ch, size, data, size) != EOK) {
-        free(ch);
-        ch = nullptr;
-        return 0;
-    }
-
-    OHOS::DoSomethingInterestingWithMyAPI(ch, size);
+  (void)memset_s(ch, size + 1, 0x00, size + 1);
+  if (memcpy_s(ch, size, data, size) != EOK) {
     free(ch);
     ch = nullptr;
     return 0;
+  }
+
+  OHOS::DoSomethingInterestingWithMyAPI(ch, size);
+  free(ch);
+  ch = nullptr;
+  return 0;
 }

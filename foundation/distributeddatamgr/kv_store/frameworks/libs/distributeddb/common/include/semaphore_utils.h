@@ -16,31 +16,31 @@
 #ifndef SEMAPHORE_UTILS_H
 #define SEMAPHORE_UTILS_H
 
-#include <mutex>
-#include <condition_variable>
 #include "macro_utils.h"
+#include <condition_variable>
+#include <mutex>
 
 namespace DistributedDB {
 class SemaphoreUtils {
 public:
-    explicit SemaphoreUtils(int count);
-    ~SemaphoreUtils();
+  explicit SemaphoreUtils(int count);
+  ~SemaphoreUtils();
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SemaphoreUtils);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SemaphoreUtils);
 
-    bool WaitSemaphore(int waitSecond);
+  bool WaitSemaphore(int waitSecond);
 
-    void WaitSemaphore();
+  void WaitSemaphore();
 
-    void SendSemaphore();
+  void SendSemaphore();
 
 private:
-    bool CompareCount() const;
-    std::mutex lockMutex_;
-    std::condition_variable cv_;
-    int count_;
+  bool CompareCount() const;
+  std::mutex lockMutex_;
+  std::condition_variable cv_;
+  int count_;
 };
-}
+} // namespace DistributedDB
 
 #endif

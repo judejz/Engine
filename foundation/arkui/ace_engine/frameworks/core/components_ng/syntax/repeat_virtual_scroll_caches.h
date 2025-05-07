@@ -107,7 +107,7 @@ public:
      * dito with only key as cb function parameter
      */
     bool RebuildL1WithKey(const std::function<bool(const std::string& key)>& cbFunc);
-    
+
     /*
         drop L1 entry with given index from L1
         keep it in L2
@@ -156,7 +156,10 @@ public:
      * memorize last active range(s)
      */
     void SetLastActiveRange(uint32_t from, uint32_t to);
-    std::pair<uint32_t, uint32_t> GetLastActiveRange() { return lastActiveRanges_[0]; };
+    std::pair<uint32_t, uint32_t> GetLastActiveRange()
+    {
+        return lastActiveRanges_[0];
+    };
 
     // formatting internal structures to string for debug output
     // and possibly in modified form for DFX in the future
@@ -228,12 +231,12 @@ private:
 
     /** find in node4key_ */
     std::optional<CacheItem> GetCachedNode4Key(const std::optional<std::string>& key);
-    
+
     /**
      *  if key and ttype given, search for UINode of given key and ttype
      * in caches, i.e. in node4key4ttype
-    * return nullptr in all other cases
-    */
+     * return nullptr in all other cases
+     */
     RefPtr<UINode> GetCachedNode4Key4Ttype(
         const std::optional<std::string>& key, const std::optional<std::string>& ttype);
 

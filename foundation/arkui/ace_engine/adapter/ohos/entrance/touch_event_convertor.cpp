@@ -29,4 +29,4 @@ void ConvertToMouseEvent(MouseEvent& mouseEvent, const std::shared_ptr<MMI::Poin
 {
     Platform::ConvertMouseEvent(srcPointerEvent, mouseEvent, Container::Current()->IsScenceBoardWindow());
 }
-}
+} // namespace OHOS::Ace::NG

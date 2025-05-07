@@ -516,6 +516,7 @@ public:
     }
 
     void UpdateInstanceId(int32_t newId);
+
 private:
     bool RemoveNamedObject(const std::string& name);
 
@@ -532,8 +533,8 @@ private:
     std::shared_ptr<NWebValue> GetJavaScriptResultSelf(std::vector<std::shared_ptr<NWebValue>> args,
         const std::string& method, const std::string& objName, int32_t routingId, int32_t objectId);
 
-    bool ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWebValue>> args,
-    	std::vector<napi_value>& argv, std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId);
+    bool ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWebValue>> args, std::vector<napi_value>& argv,
+        std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId);
 
     std::shared_ptr<NWebValue> GetJavaScriptResultSelfHelper(std::shared_ptr<JavaScriptOb> jsObj,
         const std::string& method, int32_t routingId, napi_handle_scope scope, std::vector<napi_value> argv);
@@ -550,5 +551,5 @@ private:
     ObjectMap objects_;
     std::unordered_set<std::shared_ptr<JavaScriptOb>> retainedObjectSet_;
 };
-}
+} // namespace OHOS::NWeb
 #endif

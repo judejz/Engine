@@ -17,10 +17,9 @@
 #define FRAMEWORKS_ANIMATION_SERVER_SERVER_INCLUDE_SHADER_H
 
 #include <cstdint>
-#include <unordered_map>
-#include <string>
-
 #include <matrix.h>
+#include <string>
+#include <unordered_map>
 
 class Shader {
 public:

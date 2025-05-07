@@ -16,30 +16,30 @@
 #ifndef AVCODEC_DATA_SINK_FILE_H
 #define AVCODEC_DATA_SINK_FILE_H
 
-#include <iostream>
 #include "plugin/data_sink.h"
+#include <iostream>
 
 namespace OHOS {
 namespace Media {
 class DataSinkFile : public Plugins::DataSink {
 public:
-    explicit DataSinkFile(FILE *file);
-    DataSinkFile(const DataSinkFile &other) = delete;
-    DataSinkFile& operator=(const DataSinkFile&) = delete;
-    virtual ~DataSinkFile();
+  explicit DataSinkFile(FILE *file);
+  DataSinkFile(const DataSinkFile &other) = delete;
+  DataSinkFile &operator=(const DataSinkFile &) = delete;
+  virtual ~DataSinkFile();
 
-    int32_t Read(uint8_t *buf, int32_t bufSize) override;
-    int32_t Write(const uint8_t *buf, int32_t bufSize) override;
-    int64_t Seek(int64_t offset, int whence) override;
-    int64_t GetCurrentPosition() const override;
-    bool CanRead() override;
+  int32_t Read(uint8_t *buf, int32_t bufSize) override;
+  int32_t Write(const uint8_t *buf, int32_t bufSize) override;
+  int64_t Seek(int64_t offset, int whence) override;
+  int64_t GetCurrentPosition() const override;
+  bool CanRead() override;
 
 private:
-    FILE *file_;
-    int64_t pos_;
-    int64_t end_;
-    bool isCanRead_;
+  FILE *file_;
+  int64_t pos_;
+  int64_t end_;
+  bool isCanRead_;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -15,30 +15,27 @@
 #ifndef PASTEBOARD_CLIENT_ADAPTER_IMPL_H
 #define PASTEBOARD_CLIENT_ADAPTER_IMPL_H
 
-#include "pasteboard_client_adapter.h"
-
 #include "paste_data.h"
 #include "paste_data_record.h"
 #include "pasteboard_client.h"
+#include "pasteboard_client_adapter.h"
 #include "pasteboard_observer.h"
 
 namespace OHOS::NWeb {
 class PasteboardObserverAdapterImpl : public MiscServices::PasteboardObserver {
 public:
-    explicit PasteboardObserverAdapterImpl(
-        std::shared_ptr<PasteboardObserverAdapter> observer);
+    explicit PasteboardObserverAdapterImpl(std::shared_ptr<PasteboardObserverAdapter> observer);
     void OnPasteboardChanged() override;
+
 private:
     std::shared_ptr<PasteboardObserverAdapter> observer_;
 };
 
 class PasteDataRecordAdapterImpl : public PasteDataRecordAdapter {
 public:
-    explicit PasteDataRecordAdapterImpl(
-        std::shared_ptr<MiscServices::PasteDataRecord> record);
-    PasteDataRecordAdapterImpl(const std::string& mimeType,
-                               std::shared_ptr<std::string> htmlText,
-                               std::shared_ptr<std::string> plainText);
+    explicit PasteDataRecordAdapterImpl(std::shared_ptr<MiscServices::PasteDataRecord> record);
+    PasteDataRecordAdapterImpl(
+        const std::string& mimeType, std::shared_ptr<std::string> htmlText, std::shared_ptr<std::string> plainText);
     explicit PasteDataRecordAdapterImpl(const std::string& mimeType);
     bool SetHtmlText(std::shared_ptr<std::string> htmlText) override;
     bool SetPlainText(std::shared_ptr<std::string> plainText) override;
@@ -53,13 +50,14 @@ public:
     std::shared_ptr<std::string> GetUri() override;
     std::shared_ptr<PasteCustomData> GetCustomData() override;
     void Clear();
+
 private:
     std::shared_ptr<MiscServices::PasteDataRecord> record_;
     std::shared_ptr<MiscServices::PasteDataRecord::Builder> builder_;
-    uint8_t *imgBuffer_ = nullptr;
+    uint8_t* imgBuffer_ = nullptr;
     uint32_t bufferSize_ = 0;
-    ClipBoardImageAlphaType ImageToClipboardAlphaType(const Media::ImageInfo &imgInfo);
-    ClipBoardImageColorType ImageToClipboardColorType(const Media::ImageInfo &imgInfo);
+    ClipBoardImageAlphaType ImageToClipboardAlphaType(const Media::ImageInfo& imgInfo);
+    ClipBoardImageColorType ImageToClipboardColorType(const Media::ImageInfo& imgInfo);
     Media::AlphaType ClipboardToImageAlphaType(ClipBoardImageAlphaType alphaType);
     Media::PixelFormat ClipboardToImageColorType(ClipBoardImageColorType colorType);
     void ClearImgBuffer();
@@ -69,8 +67,8 @@ class PasteDataAdapterImpl : public PasteDataAdapter {
 public:
     PasteDataAdapterImpl();
     explicit PasteDataAdapterImpl(std::shared_ptr<MiscServices::PasteData> data);
-    void AddHtmlRecord(const std::string &html) override;
-    void AddTextRecord(const std::string &text) override;
+    void AddHtmlRecord(const std::string& html) override;
+    void AddTextRecord(const std::string& text) override;
     std::vector<std::string> GetMimeTypes() override;
     std::shared_ptr<std::string> GetPrimaryHtml() override;
     std::shared_ptr<std::string> GetPrimaryText() override;
@@ -78,18 +76,17 @@ public:
     std::shared_ptr<PasteDataRecordAdapter> GetRecordAt(std::size_t index) override;
     std::size_t GetRecordCount() override;
     PasteRecordVector AllRecords() override;
+
 private:
     std::shared_ptr<MiscServices::PasteData> data_;
 };
 
-using ObserverMap =
-    std::map<int32_t, sptr<MiscServices::PasteboardObserver>>;
+using ObserverMap = std::map<int32_t, sptr<MiscServices::PasteboardObserver>>;
 class PasteBoardClientAdapterImpl : public PasteBoardClientAdapter {
 public:
     static PasteBoardClientAdapterImpl& GetInstance();
     bool GetPasteData(PasteRecordVector& data) override;
-    void SetPasteData(const PasteRecordVector& data,
-                      CopyOptionMode copyOption = CopyOptionMode::CROSS_DEVICE) override;
+    void SetPasteData(const PasteRecordVector& data, CopyOptionMode copyOption = CopyOptionMode::CROSS_DEVICE) override;
     bool HasPasteData() override;
     void Clear() override;
     int32_t OpenRemoteUri(const std::string& path) override;
@@ -97,6 +94,7 @@ public:
     uint32_t GetTokenId() override;
     int32_t AddPasteboardChangedObserver(std::shared_ptr<PasteboardObserverAdapter> callback) override;
     void RemovePasteboardChangedObserver(int32_t callbackId) override;
+
 private:
     PasteBoardClientAdapterImpl() = default;
     PasteBoardClientAdapterImpl(const PasteBoardClientAdapterImpl&) = delete;

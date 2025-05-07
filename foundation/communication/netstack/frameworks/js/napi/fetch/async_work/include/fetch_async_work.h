@@ -16,19 +16,19 @@
 #ifndef COMMUNICATIONNETSTACK_FETCH_ASYNC_WORK_H
 #define COMMUNICATIONNETSTACK_FETCH_ASYNC_WORK_H
 
+#include "fetch_context.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
 #include "nocopyable.h"
-#include "fetch_context.h"
 
 namespace OHOS::NetStack::Fetch {
 class FetchAsyncWork final {
 public:
-    DISALLOW_COPY_AND_MOVE(FetchAsyncWork);
+  DISALLOW_COPY_AND_MOVE(FetchAsyncWork);
 
-    static void ExecFetch(napi_env env, void *data);
+  static void ExecFetch(napi_env env, void *data);
 
-    static void FetchCallback(napi_env env, napi_status status, void *data);
+  static void FetchCallback(napi_env env, napi_status status, void *data);
 };
 } // namespace OHOS::NetStack::Fetch
 

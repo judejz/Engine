@@ -16,32 +16,32 @@
 #ifndef TEST_PLAYER_H
 #define TEST_PLAYER_H
 
-#include "player.h"
-#include "window.h"
-#include "surface.h"
 #include "display_type.h"
+#include "player.h"
+#include "surface.h"
+#include "window.h"
 
 namespace OHOS {
 namespace Media {
 class TestPlayer : public NoCopyable {
 public:
-    TestPlayer();
-    ~TestPlayer();
-    sptr<Surface> GetVideoSurface();
-    sptr<Rosen::Window> previewWindow_ = nullptr;
-    std::shared_ptr<Player> player_ = nullptr;
-    int32_t SetFdSource(const std::string &path);
+  TestPlayer();
+  ~TestPlayer();
+  sptr<Surface> GetVideoSurface();
+  sptr<Rosen::Window> previewWindow_ = nullptr;
+  std::shared_ptr<Player> player_ = nullptr;
+  int32_t SetFdSource(const std::string &path);
 };
 
 class TestPlayerCallback : public PlayerCallback {
 public:
-    TestPlayerCallback() = default;
-    ~TestPlayerCallback() = default;
-    DISALLOW_COPY_AND_MOVE(TestPlayerCallback);
-    void OnError(int32_t errorCode, const std::string &errorMsg);
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {});
+  TestPlayerCallback() = default;
+  ~TestPlayerCallback() = default;
+  DISALLOW_COPY_AND_MOVE(TestPlayerCallback);
+  void OnError(int32_t errorCode, const std::string &errorMsg);
+  void OnInfo(PlayerOnInfoType type, int32_t extra,
+              const Format &infoBody = {});
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif
-

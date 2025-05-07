@@ -16,18 +16,18 @@
 #ifndef ECMASCRIPT_JSFILE_PATH_H
 #define ECMASCRIPT_JSFILE_PATH_H
 
-#include <string>
 #include "ecmascript/jspandafile/js_pandafile.h"
+#include <string>
 
 namespace panda::ecmascript {
 
 class JSFilePath {
 public:
-    static std::string GetBaseName(const std::string &filePath);
-    static std::string GetFileName(const std::string &filePath);
-    static std::string GetFileExtension(const std::string &filePath);
-    static std::string GetHapName(const JSPandaFile *jsPandaFile);
-    static std::string GetAotFullPathName(const JSPandaFile *jsPandaFile);
+  static std::string GetBaseName(const std::string &filePath);
+  static std::string GetFileName(const std::string &filePath);
+  static std::string GetFileExtension(const std::string &filePath);
+  static std::string GetHapName(const JSPandaFile *jsPandaFile);
+  static std::string GetAotFullPathName(const JSPandaFile *jsPandaFile);
 };
-}
-#endif  // ECMASCRIPT_JSFILE_PATH_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JSFILE_PATH_H

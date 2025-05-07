@@ -18,16 +18,17 @@
 
 #include <atomic>
 
-#include "native_buffer_inner.h"
-#include "sync_fence.h"
-#include "rs_vulkan_context.h"
-#include "native_window.h"
-#include "include/gpu/GrDirectContext.h"
-#include "include/gpu/GrBackendSemaphore.h"
 #include "include/core/SkSurface.h"
+#include "include/gpu/GrBackendSemaphore.h"
+#include "include/gpu/GrDirectContext.h"
+#include "native_buffer_inner.h"
+#include "native_window.h"
+#include "rs_vulkan_context.h"
+#include "sync_fence.h"
+
 #include "draw/surface.h"
-#include "image/image.h"
 #include "drawing/engine_adapter/skia_adapater/skia_color_space.h"
+#include "image/image.h"
 
 namespace OHOS::Rosen {
 namespace NativeBufferUtils {
@@ -35,15 +36,12 @@ constexpr uint32_t VKIMAGE_LIMIT_SIZE = 10000 * 10000; // Vk-Image Size need les
 void DeleteVkImage(void* context);
 class VulkanCleanupHelper {
 public:
-    VulkanCleanupHelper(RsVulkanContext& vkContext, VkImage image, VkDeviceMemory memory,
-        const std::string& statName = "")
-        : fDevice_(vkContext.GetDevice()),
-          fImage_(image),
-          fMemory_(memory),
+    VulkanCleanupHelper(
+        RsVulkanContext& vkContext, VkImage image, VkDeviceMemory memory, const std::string& statName = "")
+        : fDevice_(vkContext.GetDevice()), fImage_(image), fMemory_(memory),
           fDestroyImage_(vkContext.GetRsVulkanInterface().vkDestroyImage),
-          fFreeMemory_(vkContext.GetRsVulkanInterface().vkFreeMemory),
-          fStatName(statName),
-          fRefCnt_(1) {}
+          fFreeMemory_(vkContext.GetRsVulkanInterface().vkFreeMemory), fStatName(statName), fRefCnt_(1)
+    {}
     ~VulkanCleanupHelper()
     {
         if (fStatName.length()) {
@@ -79,10 +77,10 @@ private:
 
 struct NativeSurfaceInfo {
     NativeSurfaceInfo() = default;
-    NativeSurfaceInfo(NativeSurfaceInfo &&) = default;
-    NativeSurfaceInfo &operator=(NativeSurfaceInfo &&) = default;
-    NativeSurfaceInfo(const NativeSurfaceInfo &) = delete;
-    NativeSurfaceInfo &operator=(const NativeSurfaceInfo &) = delete;
+    NativeSurfaceInfo(NativeSurfaceInfo&&) = default;
+    NativeSurfaceInfo& operator=(NativeSurfaceInfo&&) = default;
+    NativeSurfaceInfo(const NativeSurfaceInfo&) = delete;
+    NativeSurfaceInfo& operator=(const NativeSurfaceInfo&) = delete;
 
     NativeWindow* window = nullptr;
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
@@ -108,8 +106,8 @@ struct NativeSurfaceInfo {
 bool MakeFromNativeWindowBuffer(std::shared_ptr<Drawing::GPUContext> skContext, NativeWindowBuffer* nativeWindowBuffer,
     NativeSurfaceInfo& nativeSurface, int width, int height, bool isProtected = false);
 
-Drawing::BackendTexture MakeBackendTextureFromNativeBuffer(NativeWindowBuffer* nativeWindowBuffer,
-    int width, int height, bool isProtected = false);
-}
-} // OHOS::Rosen
+Drawing::BackendTexture MakeBackendTextureFromNativeBuffer(
+    NativeWindowBuffer* nativeWindowBuffer, int width, int height, bool isProtected = false);
+} // namespace NativeBufferUtils
+} // namespace OHOS::Rosen
 #endif

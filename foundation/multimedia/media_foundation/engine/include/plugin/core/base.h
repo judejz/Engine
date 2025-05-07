@@ -32,75 +32,74 @@ namespace Plugin {
 struct PluginBase;
 
 struct CallbackWrap {
-    virtual ~CallbackWrap() = default;
+  virtual ~CallbackWrap() = default;
 
-    virtual void OnEvent(const PluginEvent &event) = 0;
+  virtual void OnEvent(const PluginEvent &event) = 0;
 };
 
 class CallbackImpl : public Plugin::Callback {
 public:
-    void OnEvent(const PluginEvent &event) override
-    {
-        callbackWrap_->OnEvent(event);
-    }
+  void OnEvent(const PluginEvent &event) override {
+    callbackWrap_->OnEvent(event);
+  }
 
-    void SetCallbackWrap(CallbackWrap* callbackWrap)
-    {
-        callbackWrap_ = callbackWrap;
-    }
+  void SetCallbackWrap(CallbackWrap *callbackWrap) {
+    callbackWrap_ = callbackWrap;
+  }
 
 private:
-    CallbackWrap* callbackWrap_ {nullptr};
+  CallbackWrap *callbackWrap_{nullptr};
 };
 
 class Base {
 public:
-    Base(const Base &) = delete;
+  Base(const Base &) = delete;
 
-    Base operator=(const Base &) = delete;
+  Base operator=(const Base &) = delete;
 
-    virtual ~Base() = default;
+  virtual ~Base() = default;
 
-    virtual Status Init();
+  virtual Status Init();
 
-    virtual Status Deinit();
+  virtual Status Deinit();
 
-    virtual Status Prepare();
+  virtual Status Prepare();
 
-    virtual Status Reset();
+  virtual Status Reset();
 
-    virtual Status Start();
+  virtual Status Start();
 
-    virtual Status Stop();
+  virtual Status Stop();
 
-    virtual Status GetParameter(Tag tag, ValueType &value);
+  virtual Status GetParameter(Tag tag, ValueType &value);
 
-    virtual Status SetParameter(Tag tag, const ValueType &value);
+  virtual Status SetParameter(Tag tag, const ValueType &value);
 
-    virtual Status GetState(State &state);
+  virtual Status GetState(State &state);
 
-    virtual std::shared_ptr<Allocator> GetAllocator();
+  virtual std::shared_ptr<Allocator> GetAllocator();
 
-    virtual Status SetCallback(CallbackWrap* cb);
+  virtual Status SetCallback(CallbackWrap *cb);
 
-    std::string GetName();
-
-protected:
-    friend class PluginManager;
-
-    Base(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<PluginBase> plugin);
+  std::string GetName();
 
 protected:
-    const uint32_t pkgVersion_;
+  friend class PluginManager;
 
-    const uint32_t apiVersion_;
+  Base(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<PluginBase> plugin);
 
-    std::shared_ptr<PluginBase> plugin_;
+protected:
+  const uint32_t pkgVersion_;
 
-    OHOS::Media::OSAL::Mutex stateChangeMutex_ {};
-    std::atomic<State> pluginState_ {State::CREATED};
+  const uint32_t apiVersion_;
+
+  std::shared_ptr<PluginBase> plugin_;
+
+  OHOS::Media::OSAL::Mutex stateChangeMutex_{};
+  std::atomic<State> pluginState_{State::CREATED};
+
 private:
-    CallbackImpl pluginCallback_ {};
+  CallbackImpl pluginCallback_{};
 };
 } // namespace Plugin
 } // namespace Media

@@ -22,38 +22,36 @@
 namespace panda::ecmascript::kungfu {
 class MacroAssemblerX64 : public MacroAssembler {
 public:
-    explicit MacroAssemblerX64() : MacroAssembler(), assembler(&chunk) {}
-    ~MacroAssemblerX64() = default;
-    uint8_t *GetBegin() const override
-    {
-        return assembler.GetBegin();
-    }
+  explicit MacroAssemblerX64() : MacroAssembler(), assembler(&chunk) {}
+  ~MacroAssemblerX64() = default;
+  uint8_t *GetBegin() const override { return assembler.GetBegin(); }
 
-    size_t GetBufferCurrentSize() const override
-    {
-        return assembler.GetCurrentPosition();
-    }
+  size_t GetBufferCurrentSize() const override {
+    return assembler.GetCurrentPosition();
+  }
 
-    void Move(const StackSlotOperand &dstStackSlot, Immediate value) override;
-    void Move(const StackSlotOperand &dstStackSlot, const StackSlotOperand &srcStackSlot) override;
-    void Cmp(const StackSlotOperand &stackSlot, Immediate value) override;
-    void Bind(JumpLabel &label) override;
-    void Jz(JumpLabel &label) override;
-    void Jnz(JumpLabel &label) override;
-    void Jump(JumpLabel &label) override;
-    void SaveReturnRegister(const StackSlotOperand &dstStackSlot) override;
-    void CallBuiltin(Address funcAddress,
-                     const std::vector<MacroParameter> &parameters) override;
+  void Move(const StackSlotOperand &dstStackSlot, Immediate value) override;
+  void Move(const StackSlotOperand &dstStackSlot,
+            const StackSlotOperand &srcStackSlot) override;
+  void Cmp(const StackSlotOperand &stackSlot, Immediate value) override;
+  void Bind(JumpLabel &label) override;
+  void Jz(JumpLabel &label) override;
+  void Jnz(JumpLabel &label) override;
+  void Jump(JumpLabel &label) override;
+  void SaveReturnRegister(const StackSlotOperand &dstStackSlot) override;
+  void CallBuiltin(Address funcAddress,
+                   const std::vector<MacroParameter> &parameters) override;
 
 private:
-    x64::AssemblerX64 assembler;
-    static constexpr uint32_t PARAM_REGISTER_COUNT = 6;
-    const std::vector<x64::Register> registerParamVec {
-        x64::rdi, x64::rsi, x64::rdx, x64::rcx, x64::r8, x64::r9 };
-    static constexpr x64::Register GLUE_REGISTER = x64::r13;   // same with ghc callconv
-    static constexpr x64::Register LOCAL_SCOPE_REGISTER = x64::r10;
-    static constexpr x64::Register RETURN_REGISTER = x64::rax;
-    void MovParameterIntoParamReg(MacroParameter param, x64::Register paramReg);
+  x64::AssemblerX64 assembler;
+  static constexpr uint32_t PARAM_REGISTER_COUNT = 6;
+  const std::vector<x64::Register> registerParamVec{
+      x64::rdi, x64::rsi, x64::rdx, x64::rcx, x64::r8, x64::r9};
+  static constexpr x64::Register GLUE_REGISTER =
+      x64::r13; // same with ghc callconv
+  static constexpr x64::Register LOCAL_SCOPE_REGISTER = x64::r10;
+  static constexpr x64::Register RETURN_REGISTER = x64::rax;
+  void MovParameterIntoParamReg(MacroParameter param, x64::Register paramReg);
 };
-}  // namespace panda::ecmascript::kungfu
-#endif  // ECMASCRIPT_COMPILER_ASSEMBLER_X64_MACRO_ASSEMBLER_X64_H
+} // namespace panda::ecmascript::kungfu
+#endif // ECMASCRIPT_COMPILER_ASSEMBLER_X64_MACRO_ASSEMBLER_X64_H

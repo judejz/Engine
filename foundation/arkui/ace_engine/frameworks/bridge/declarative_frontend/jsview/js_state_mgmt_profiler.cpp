@@ -13,13 +13,12 @@
  * limitations under the License.
  */
 #include "frameworks/bridge/declarative_frontend/jsview/js_state_mgmt_profiler.h"
+
 #include "base/log/dump_log.h"
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-JSStateMgmtProfiler::JSStateMgmtProfiler(std::string profilerPackage) : profilerPackage_(std::move(profilerPackage))
-{
-}
+JSStateMgmtProfiler::JSStateMgmtProfiler(std::string profilerPackage) : profilerPackage_(std::move(profilerPackage)) {}
 
 void JSStateMgmtProfiler::JSBind(BindingTarget globalObj)
 {
@@ -118,7 +117,7 @@ void JSStateMgmtProfiler::ProfileBlock::Report(int32_t depth) const
     const int itemAdjustWidth = 12;
     const int itemPrecision = 3;
     const int nanoSecsInMilliSec = 1000000;
-    
+
     ss << std::left << std::string(depth, ' ');
     ss << name_;
     ss << std::setw(nameAdjustWidth - static_cast<int32_t>(name_.size()) - depth);

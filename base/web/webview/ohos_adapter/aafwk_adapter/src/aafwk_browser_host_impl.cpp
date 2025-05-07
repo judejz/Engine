@@ -15,34 +15,34 @@
 
 #include "aafwk_browser_host_impl.h"
 
-#include "nweb_log.h"
+#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
+#include "foundation/graphic/graphic_surface/surface/include/native_window.h"
 #include "graphic_adapter.h"
 #include "ibuffer_consumer_listener.h"
 #include "iconsumer_surface.h"
-#include "nweb_adapter_helper.h"
 #include "ipc_types.h"
+#include "nweb_adapter_helper.h"
+#include "nweb_log.h"
 #include "surface_utils.h"
-#include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
-#include "foundation/graphic/graphic_surface/surface/include/native_window.h"
 
 namespace OHOS::NWeb {
 
 BrowserHost::BrowserHost()
 {
     memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::QUERY_RENDER_SURFACE)] =
-        [](BrowserHost* that, MessageParcel &data, MessageParcel &reply) {
+        [](BrowserHost* that, MessageParcel& data, MessageParcel& reply) {
             return that->HandleQueryRenderSurface(data, reply);
         };
-    memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::REPORT_THREAD)] =
-        [](BrowserHost* that, MessageParcel &data, MessageParcel &reply) {
-            return that->HandleReportThread(data, reply);
-        };
-    memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::PASS_SURFACE)] =
-        [](BrowserHost* that, MessageParcel &data, MessageParcel &reply) {
-            return that->HandlePassSurface(data, reply);
-        };
+    memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::REPORT_THREAD)] = [](BrowserHost* that, MessageParcel& data,
+                                                                                  MessageParcel& reply) {
+        return that->HandleReportThread(data, reply);
+    };
+    memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::PASS_SURFACE)] = [](BrowserHost* that, MessageParcel& data,
+                                                                                 MessageParcel& reply) {
+        return that->HandlePassSurface(data, reply);
+    };
     memberFuncMap_[static_cast<uint32_t>(IBrowser::Message::DESTROY_RENDER_SURFACE)] =
-        [](BrowserHost* that, MessageParcel &data, MessageParcel &reply) {
+        [](BrowserHost* that, MessageParcel& data, MessageParcel& reply) {
             return that->HandleDestroyRenderSurface(data, reply);
         };
 }
@@ -52,8 +52,7 @@ BrowserHost::~BrowserHost()
     memberFuncMap_.clear();
 }
 
-int BrowserHost::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel& reply, MessageOption& option)
+int BrowserHost::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::u16string descriptor = BrowserHost::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
@@ -61,7 +60,7 @@ int BrowserHost::OnRemoteRequest(uint32_t code, MessageParcel &data,
         WVLOG_E("local descriptor is not equal to remote");
         return ERR_INVALID_STATE;
     }
-    
+
     auto itFunc = memberFuncMap_.find(code);
     if (itFunc != memberFuncMap_.end()) {
         auto& memberFunc = itFunc->second;
@@ -72,7 +71,7 @@ int BrowserHost::OnRemoteRequest(uint32_t code, MessageParcel &data,
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int BrowserHost::HandleQueryRenderSurface(MessageParcel &data, MessageParcel &reply)
+int BrowserHost::HandleQueryRenderSurface(MessageParcel& data, MessageParcel& reply)
 {
     int surface_id = data.ReadInt32();
 
@@ -83,7 +82,7 @@ int BrowserHost::HandleQueryRenderSurface(MessageParcel &data, MessageParcel &re
     return 0;
 }
 
-int BrowserHost::HandleReportThread(MessageParcel &data, MessageParcel &reply)
+int BrowserHost::HandleReportThread(MessageParcel& data, MessageParcel& reply)
 {
     int status = data.ReadInt32();
     int process_id = data.ReadInt32();
@@ -96,7 +95,7 @@ int BrowserHost::HandleReportThread(MessageParcel &data, MessageParcel &reply)
     return 0;
 }
 
-int BrowserHost::HandlePassSurface(MessageParcel &data, MessageParcel &reply)
+int BrowserHost::HandlePassSurface(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> surfaceObject = data.ReadRemoteObject();
     sptr<IBufferProducer> bufferProducer = iface_cast<IBufferProducer>(surfaceObject);
@@ -110,7 +109,7 @@ int BrowserHost::HandlePassSurface(MessageParcel &data, MessageParcel &reply)
     return 0;
 }
 
-int BrowserHost::HandleDestroyRenderSurface(MessageParcel &data, MessageParcel &reply)
+int BrowserHost::HandleDestroyRenderSurface(MessageParcel& data, MessageParcel& reply)
 {
     int32_t surface_id = data.ReadInt32();
     DestroyRenderSurface(surface_id);
@@ -118,7 +117,8 @@ int BrowserHost::HandleDestroyRenderSurface(MessageParcel &data, MessageParcel &
 }
 
 AafwkBrowserHostImpl::AafwkBrowserHostImpl(std::shared_ptr<AafwkBrowserHostAdapter> adapter)
-    : browserHostAdapter_(adapter) {}
+    : browserHostAdapter_(adapter)
+{}
 
 sptr<IRemoteObject> AafwkBrowserHostImpl::QueryRenderSurface(int32_t surface_id)
 {
@@ -142,8 +142,7 @@ void AafwkBrowserHostImpl::ReportThread(int32_t status, int32_t process_id, int3
 {
     ResSchedStatusAdapter resSchedStatus = static_cast<ResSchedStatusAdapter>(status);
     ResSchedRoleAdapter resSchedRole = static_cast<ResSchedRoleAdapter>(role);
-    OHOS::NWeb::ResSchedClientAdapter::ReportKeyThread(
-        resSchedStatus, process_id, thread_id, resSchedRole);
+    OHOS::NWeb::ResSchedClientAdapter::ReportKeyThread(resSchedStatus, process_id, thread_id, resSchedRole);
 }
 
 void AafwkBrowserHostImpl::PassSurface(sptr<Surface> surface, int64_t surface_id)

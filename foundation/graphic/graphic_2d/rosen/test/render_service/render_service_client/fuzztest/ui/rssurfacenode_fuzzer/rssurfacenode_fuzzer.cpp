@@ -200,9 +200,7 @@ bool DoSetBufferAvailableCallback(const uint8_t* data, size_t size)
     // test
     RSSurfaceNodeConfig config;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(config);
-    surfaceNode->SetBufferAvailableCallback([]() {
-        std::cout << "SetBufferAvailableCallback" << std::endl;
-    });
+    surfaceNode->SetBufferAvailableCallback([]() { std::cout << "SetBufferAvailableCallback" << std::endl; });
     return true;
 }
 
@@ -811,4 +809,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoSplitSurfaceNodeName(data, size);
     return 0;
 }
-

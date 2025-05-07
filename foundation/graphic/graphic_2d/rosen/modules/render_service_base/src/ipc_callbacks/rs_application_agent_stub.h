@@ -16,12 +16,13 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_APPLICATION_AGENT_STUB_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_APPLICATION_AGENT_STUB_H
 
-#include "common/rs_macros.h"
 #include <iremote_stub.h>
 
+#include "ipc_security/rs_ipc_interface_code_security_manager.h"
+
+#include "common/rs_macros.h"
 #include "ipc_callbacks/iapplication_agent.h"
 #include "ipc_callbacks/iapplication_agent_ipc_interface_code_access_verifier.h"
-#include "ipc_security/rs_ipc_interface_code_security_manager.h"
 
 namespace OHOS {
 namespace Rosen {

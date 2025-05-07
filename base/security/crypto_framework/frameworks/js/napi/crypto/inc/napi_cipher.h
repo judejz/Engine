@@ -18,38 +18,39 @@
 
 #include <string>
 
+#include "cipher.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
-#include "cipher.h"
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiCipher {
 public:
-    explicit NapiCipher(HcfCipher *cipher);
-    ~NapiCipher();
+  explicit NapiCipher(HcfCipher *cipher);
+  ~NapiCipher();
 
-    static void DefineCipherJSClass(napi_env env, napi_value exports);
-    static napi_value CreateCipher(napi_env env, napi_callback_info info);
-    static napi_value CipherConstructor(napi_env env, napi_callback_info info);
+  static void DefineCipherJSClass(napi_env env, napi_value exports);
+  static napi_value CreateCipher(napi_env env, napi_callback_info info);
+  static napi_value CipherConstructor(napi_env env, napi_callback_info info);
 
-    static napi_value JsCipherInit(napi_env env, napi_callback_info info);
-    static napi_value JsCipherUpdate(napi_env env, napi_callback_info info);
-    static napi_value JsCipherDoFinal(napi_env env, napi_callback_info info);
-    static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
+  static napi_value JsCipherInit(napi_env env, napi_callback_info info);
+  static napi_value JsCipherUpdate(napi_env env, napi_callback_info info);
+  static napi_value JsCipherDoFinal(napi_env env, napi_callback_info info);
+  static napi_value JsGetAlgorithm(napi_env env, napi_callback_info info);
 
-    static napi_value JsCipherInitSync(napi_env env, napi_callback_info info);
-    static napi_value JsCipherUpdateSync(napi_env env, napi_callback_info info);
-    static napi_value JsCipherDoFinalSync(napi_env env, napi_callback_info info);
+  static napi_value JsCipherInitSync(napi_env env, napi_callback_info info);
+  static napi_value JsCipherUpdateSync(napi_env env, napi_callback_info info);
+  static napi_value JsCipherDoFinalSync(napi_env env, napi_callback_info info);
 
-    static napi_value JsSetCipherSpec(napi_env env, napi_callback_info info);
-    static napi_value JsGetCipherSpec(napi_env env, napi_callback_info info);
-    HcfCipher *GetCipher() const;
+  static napi_value JsSetCipherSpec(napi_env env, napi_callback_info info);
+  static napi_value JsGetCipherSpec(napi_env env, napi_callback_info info);
+  HcfCipher *GetCipher() const;
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
+
 private:
-    HcfCipher *cipher_;
+  HcfCipher *cipher_;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

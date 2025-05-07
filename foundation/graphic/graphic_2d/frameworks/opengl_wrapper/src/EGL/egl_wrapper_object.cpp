@@ -18,7 +18,7 @@
 #include "egl_wrapper_display.h"
 #include "wrapper_log.h"
 namespace OHOS {
-EglWrapperObject::EglWrapperObject(EglWrapperDisplay *disp) : display_(disp)
+EglWrapperObject::EglWrapperObject(EglWrapperDisplay* disp) : display_(disp)
 {
     WLOGD("");
     if (display_) {
@@ -26,7 +26,7 @@ EglWrapperObject::EglWrapperObject(EglWrapperDisplay *disp) : display_(disp)
     }
 }
 
-EglWrapperDisplay *EglWrapperObject::GetDisplay()
+EglWrapperDisplay* EglWrapperObject::GetDisplay()
 {
     WLOGD("");
     return display_;

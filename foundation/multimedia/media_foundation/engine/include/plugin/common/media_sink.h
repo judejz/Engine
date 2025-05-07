@@ -16,24 +16,25 @@
 #ifndef HISTREAMER_PLUGIN_MEDIA_SINK_H
 #define HISTREAMER_PLUGIN_MEDIA_SINK_H
 
-#include <string>
 #include "plugin/common/plugin_tags.h"
+#include <string>
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 class MediaSink {
 public:
-    explicit MediaSink(ProtocolType protocolType);
-    virtual ~MediaSink() = default;
-    void SetFd(const int32_t fd);
-    void SetPath(const std::string& path);
-    ProtocolType GetProtocolType() const;
-    std::string GetPath() const;
-    int32_t GetFd() const;
+  explicit MediaSink(ProtocolType protocolType);
+  virtual ~MediaSink() = default;
+  void SetFd(const int32_t fd);
+  void SetPath(const std::string &path);
+  ProtocolType GetProtocolType() const;
+  std::string GetPath() const;
+  int32_t GetFd() const;
+
 private:
-    std::string path_ {};
-    int32_t fd_ {-1};
-    ProtocolType protocolType_;
+  std::string path_{};
+  int32_t fd_{-1};
+  ProtocolType protocolType_;
 };
 } // namespace Plugin
 } // namespace Media

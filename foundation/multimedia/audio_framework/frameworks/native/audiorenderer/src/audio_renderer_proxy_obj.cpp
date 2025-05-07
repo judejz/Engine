@@ -19,65 +19,58 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-void AudioRendererProxyObj::SaveRendererObj(AudioRenderer *rendererObj)
-{
-    renderer = rendererObj;
+void AudioRendererProxyObj::SaveRendererObj(AudioRenderer *rendererObj) {
+  renderer = rendererObj;
 }
 
-void AudioRendererProxyObj::UnsetRendererObj()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    renderer = nullptr;
+void AudioRendererProxyObj::UnsetRendererObj() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  renderer = nullptr;
 }
 
-void AudioRendererProxyObj::PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
-{
-    if (renderer != nullptr) {
-        renderer->Pause(CMD_FROM_SYSTEM);
-    }
+void AudioRendererProxyObj::PausedStreamImpl(
+    const StreamSetStateEventInternal &streamSetStateEventInternal) {
+  if (renderer != nullptr) {
+    renderer->Pause(CMD_FROM_SYSTEM);
+  }
 }
 
-void AudioRendererProxyObj::ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
-{
-    if (renderer != nullptr) {
-        renderer->Start(CMD_FROM_SYSTEM);
-    }
+void AudioRendererProxyObj::ResumeStreamImpl(
+    const StreamSetStateEventInternal &streamSetStateEventInternal) {
+  if (renderer != nullptr) {
+    renderer->Start(CMD_FROM_SYSTEM);
+  }
 }
 
-void AudioRendererProxyObj::SetLowPowerVolumeImpl(float volume)
-{
-    if (renderer != nullptr) {
-        renderer->SetLowPowerVolume(volume);
-    }
+void AudioRendererProxyObj::SetLowPowerVolumeImpl(float volume) {
+  if (renderer != nullptr) {
+    renderer->SetLowPowerVolume(volume);
+  }
 }
 
-void AudioRendererProxyObj::GetLowPowerVolumeImpl(float &volume)
-{
-    if (renderer != nullptr) {
-        volume = renderer->GetLowPowerVolume();
-    }
+void AudioRendererProxyObj::GetLowPowerVolumeImpl(float &volume) {
+  if (renderer != nullptr) {
+    volume = renderer->GetLowPowerVolume();
+  }
 }
 
-void AudioRendererProxyObj::SetOffloadModeImpl(int32_t state, bool isAppBack)
-{
-    if (renderer != nullptr) {
-        renderer->SetOffloadMode(state, isAppBack);
-    }
+void AudioRendererProxyObj::SetOffloadModeImpl(int32_t state, bool isAppBack) {
+  if (renderer != nullptr) {
+    renderer->SetOffloadMode(state, isAppBack);
+  }
 }
 
-void AudioRendererProxyObj::UnsetOffloadModeImpl()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (renderer != nullptr) {
-        renderer->UnsetOffloadMode();
-    }
+void AudioRendererProxyObj::UnsetOffloadModeImpl() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (renderer != nullptr) {
+    renderer->UnsetOffloadMode();
+  }
 }
 
-void AudioRendererProxyObj::GetSingleStreamVolumeImpl(float &volume)
-{
-    if (renderer != nullptr) {
-        volume = renderer->GetSingleStreamVolume();
-    }
+void AudioRendererProxyObj::GetSingleStreamVolumeImpl(float &volume) {
+  if (renderer != nullptr) {
+    volume = renderer->GetSingleStreamVolume();
+  }
 }
 } // namespace AudioStandard
 } // namespace OHOS

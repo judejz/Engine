@@ -27,8 +27,8 @@ class ACE_EXPORT ScrollFadeEffect final : public ScrollEdgeEffect {
     DECLARE_ACE_TYPE(ScrollFadeEffect, ScrollEdgeEffect);
 
 public:
-    explicit ScrollFadeEffect(const Color& color = Color::GRAY)
-        : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color) {}
+    explicit ScrollFadeEffect(const Color& color = Color::GRAY) : ScrollEdgeEffect(EdgeEffect::FADE), fadeColor_(color)
+    {}
     ~ScrollFadeEffect() override = default;
 
     const Color& GetFadeColor() const

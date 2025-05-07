@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include "rs_animation_test_utils.h"
-
 #include "gtest/gtest.h"
+#include "rs_animation_test_utils.h"
 #include "rs_motion_path_option.h"
 
 using namespace testing;

@@ -29,144 +29,118 @@
 namespace panda {
 class PandArgParser;
 class PandaArg;
-}  // namespace panda
+} // namespace panda
 
 namespace panda::es2panda::aot {
 enum class OptionFlags : uint8_t {
-    DEFAULT = 0,
-    PARSE_ONLY = 1 << 1,
-    SIZE_STAT = 1 << 2,
-    SIZE_PCT_STAT = 1 << 3,
+  DEFAULT = 0,
+  PARSE_ONLY = 1 << 1,
+  SIZE_STAT = 1 << 2,
+  SIZE_PCT_STAT = 1 << 3,
 };
 
-inline std::underlying_type_t<OptionFlags> operator&(OptionFlags a, OptionFlags b)
-{
-    using utype = std::underlying_type_t<OptionFlags>;
-    /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
-    return static_cast<utype>(static_cast<utype>(a) & static_cast<utype>(b));
+inline std::underlying_type_t<OptionFlags> operator&(OptionFlags a,
+                                                     OptionFlags b) {
+  using utype = std::underlying_type_t<OptionFlags>;
+  /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
+  return static_cast<utype>(static_cast<utype>(a) & static_cast<utype>(b));
 }
 
-inline OptionFlags &operator|=(OptionFlags &a, OptionFlags b)
-{
-    using utype = std::underlying_type_t<OptionFlags>;
-    /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
-    return a = static_cast<OptionFlags>(static_cast<utype>(a) | static_cast<utype>(b));
+inline OptionFlags &operator|=(OptionFlags &a, OptionFlags b) {
+  using utype = std::underlying_type_t<OptionFlags>;
+  /* NOLINTNEXTLINE(hicpp-signed-bitwise) */
+  return a = static_cast<OptionFlags>(static_cast<utype>(a) |
+                                      static_cast<utype>(b));
 }
 
 class Options {
 public:
-    Options();
-    NO_COPY_SEMANTIC(Options);
-    NO_MOVE_SEMANTIC(Options);
-    ~Options();
+  Options();
+  NO_COPY_SEMANTIC(Options);
+  NO_MOVE_SEMANTIC(Options);
+  ~Options();
 
-    bool Parse(int argc, const char **argv);
+  bool Parse(int argc, const char **argv);
 
-    const es2panda::CompilerOptions &CompilerOptions() const
-    {
-        return compilerOptions_;
-    }
+  const es2panda::CompilerOptions &CompilerOptions() const {
+    return compilerOptions_;
+  }
 
-    es2panda::CompilerOptions &CompilerOptions()
-    {
-        return compilerOptions_;
-    }
+  es2panda::CompilerOptions &CompilerOptions() { return compilerOptions_; }
 
-    es2panda::parser::ScriptKind ScriptKind() const
-    {
-        return scriptKind_;
-    }
+  es2panda::parser::ScriptKind ScriptKind() const { return scriptKind_; }
 
-    const std::string &CompilerOutput() const
-    {
-        return compilerOutput_;
-    }
+  const std::string &CompilerOutput() const { return compilerOutput_; }
 
-    const std::string &SourceFile() const
-    {
-        return sourceFile_;
-    }
+  const std::string &SourceFile() const { return sourceFile_; }
 
-    const std::string &RecordName() const
-    {
-        return recordName_;
-    }
+  const std::string &RecordName() const { return recordName_; }
 
-    const std::string &ErrorMsg() const
-    {
-        return errorMsg_;
-    }
+  const std::string &ErrorMsg() const { return errorMsg_; }
 
-    int OptLevel() const
-    {
-        return optLevel_;
-    }
+  int OptLevel() const { return optLevel_; }
 
-    bool ParseOnly() const
-    {
-        return (options_ & OptionFlags::PARSE_ONLY) != 0;
-    }
+  bool ParseOnly() const { return (options_ & OptionFlags::PARSE_ONLY) != 0; }
 
-    bool SizeStat() const
-    {
-        return (options_ & OptionFlags::SIZE_STAT) != 0;
-    }
+  bool SizeStat() const { return (options_ & OptionFlags::SIZE_STAT) != 0; }
 
-    bool SizePctStat() const
-    {
-        return (options_ & OptionFlags::SIZE_PCT_STAT) != 0;
-    }
+  bool SizePctStat() const {
+    return (options_ & OptionFlags::SIZE_PCT_STAT) != 0;
+  }
 
-    std::string ExtractContentFromBase64Input(const std::string &inputBase64String);
+  std::string
+  ExtractContentFromBase64Input(const std::string &inputBase64String);
 
-    const std::string &compilerProtoOutput() const
-    {
-        return compilerProtoOutput_;
-    }
+  const std::string &compilerProtoOutput() const {
+    return compilerProtoOutput_;
+  }
 
-    const std::string &NpmModuleEntryList() const
-    {
-        return npmModuleEntryList_;
-    }
+  const std::string &NpmModuleEntryList() const { return npmModuleEntryList_; }
 
-    const std::unordered_map<std::string, std::string> &OutputFiles() const
-    {
-        return outputFiles_;
-    }
+  const std::unordered_map<std::string, std::string> &OutputFiles() const {
+    return outputFiles_;
+  }
 
-    bool CollectInputFilesFromFileList(const std::string &input, const std::string &inputExtension);
-    bool CollectInputFilesFromFileDirectory(const std::string &input, const std::string &extension);
-    void ParseCacheFileOption(const std::string &cacheInput);
-    void ParseCompileContextInfo(const std::string compileContextInfoPath);
-    bool NeedCollectDepsRelation();
-    bool NeedRemoveRedundantRecord();
+  bool CollectInputFilesFromFileList(const std::string &input,
+                                     const std::string &inputExtension);
+  bool CollectInputFilesFromFileDirectory(const std::string &input,
+                                          const std::string &extension);
+  void ParseCacheFileOption(const std::string &cacheInput);
+  void ParseCompileContextInfo(const std::string compileContextInfoPath);
+  bool NeedCollectDepsRelation();
+  bool NeedRemoveRedundantRecord();
 
 private:
-    es2panda::CompilerOptions compilerOptions_ {};
-    void CollectInputAbcFile(const std::vector<std::string> &itemList, const std::string &inputExtension);
-    void CollectInputSourceFile(const std::vector<std::string> &itemList, const std::string &inputExtension);
-    bool CheckFilesValidity(const std::string &input, const std::vector<std::string> &itemList,
-                            const std::string &line);
-    void ParseUpdateVersionInfo(nlohmann::json &compileContextInfoJson);
-    bool IsAbcFile(const std::string &fileName, const std::string &inputExtension);
-    es2panda::parser::ScriptKind scriptKind_ {es2panda::parser::ScriptKind::SCRIPT};
-    OptionFlags options_ {OptionFlags::DEFAULT};
-    panda::PandArgParser *argparser_;
-    std::string base64Input_;
-    std::string compilerOutput_;
-    std::string result_;
-    std::string sourceFile_;
-    std::string recordName_;
-    std::string errorMsg_;
-    std::string compilerProtoOutput_;
-    int optLevel_ {0};
-    int functionThreadCount_ {0};
-    int fileThreadCount_ {0};
-    int abcClassThreadCount_ {0};
-    std::string npmModuleEntryList_;
-    std::vector<es2panda::SourceFile> sourceFiles_;
-    std::unordered_map<std::string, std::string> outputFiles_;
+  es2panda::CompilerOptions compilerOptions_{};
+  void CollectInputAbcFile(const std::vector<std::string> &itemList,
+                           const std::string &inputExtension);
+  void CollectInputSourceFile(const std::vector<std::string> &itemList,
+                              const std::string &inputExtension);
+  bool CheckFilesValidity(const std::string &input,
+                          const std::vector<std::string> &itemList,
+                          const std::string &line);
+  void ParseUpdateVersionInfo(nlohmann::json &compileContextInfoJson);
+  bool IsAbcFile(const std::string &fileName,
+                 const std::string &inputExtension);
+  es2panda::parser::ScriptKind scriptKind_{
+      es2panda::parser::ScriptKind::SCRIPT};
+  OptionFlags options_{OptionFlags::DEFAULT};
+  panda::PandArgParser *argparser_;
+  std::string base64Input_;
+  std::string compilerOutput_;
+  std::string result_;
+  std::string sourceFile_;
+  std::string recordName_;
+  std::string errorMsg_;
+  std::string compilerProtoOutput_;
+  int optLevel_{0};
+  int functionThreadCount_{0};
+  int fileThreadCount_{0};
+  int abcClassThreadCount_{0};
+  std::string npmModuleEntryList_;
+  std::vector<es2panda::SourceFile> sourceFiles_;
+  std::unordered_map<std::string, std::string> outputFiles_;
 };
-}  // namespace panda::es2panda::aot
+} // namespace panda::es2panda::aot
 
-#endif  // AOT_OPTIONS_H
+#endif // AOT_OPTIONS_H

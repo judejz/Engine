@@ -28,30 +28,30 @@
 namespace OHOS::NetStack::Socket {
 class CommonContext : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(CommonContext);
+  DISALLOW_COPY_AND_MOVE(CommonContext);
 
-    CommonContext() = delete;
+  CommonContext() = delete;
 
-    explicit CommonContext(napi_env env, EventManager *manager);
+  explicit CommonContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    SocketStateBase state_;
+  SocketStateBase state_;
 
-    NetAddress address_;
+  NetAddress address_;
 
-    NetAddress localAddress_;
+  NetAddress localAddress_;
 
-    int32_t errorNumber_ = 0;
+  int32_t errorNumber_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 typedef CommonContext GetStateContext;
@@ -64,13 +64,13 @@ typedef CommonContext GetSocketFdContext;
 
 class CloseContext final : public CommonContext {
 public:
-    DISALLOW_COPY_AND_MOVE(CloseContext);
+  DISALLOW_COPY_AND_MOVE(CloseContext);
 
-    CloseContext() = delete;
+  CloseContext() = delete;
 
-    explicit CloseContext(napi_env env, EventManager *manager);
+  explicit CloseContext(napi_env env, EventManager *manager);
 
-    void SetSocketFd(int sock);
+  void SetSocketFd(int sock);
 };
 } // namespace OHOS::NetStack::Socket
 

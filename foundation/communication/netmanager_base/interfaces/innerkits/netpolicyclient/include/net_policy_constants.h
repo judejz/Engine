@@ -68,7 +68,7 @@ enum NetBackgroundPolicy {
     /* Only apps in allowedlist can use metered networks on background. */
     NET_BACKGROUND_POLICY_TRUSTLIST = 3,
 };
- 
+
 enum PolicyTransCondition {
     POLICY_TRANS_CONDITION_UID_POLICY_NONE = 1 << 0,
     POLICY_TRANS_CONDITION_ALLOW_METERED_BACKGROUND = 1 << 1,

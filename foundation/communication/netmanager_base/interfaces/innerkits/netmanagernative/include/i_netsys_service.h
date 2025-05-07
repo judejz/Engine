@@ -16,27 +16,27 @@
 #define I_NETSYS_SERVICE_H
 
 #include <netdb.h>
-#include <string>
 #include <set>
+#include <string>
 
 #include "dns_config_client.h"
 #include "i_net_diag_callback.h"
-#include "i_notify_callback.h"
-#include "i_net_dns_result_callback.h"
 #include "i_net_dns_health_callback.h"
+#include "i_net_dns_result_callback.h"
+#include "i_notify_callback.h"
 #include "interface_type.h"
 #include "iremote_broker.h"
 #include "net_stats_info.h"
-#include "network_sharing.h"
 #include "netsys_ipc_interface_code.h"
+#include "network_sharing.h"
 #include "route_type.h"
 #ifdef FEATURE_NET_FIREWALL_ENABLE
 #include "i_netfirewall_callback.h"
 #include "netfirewall_parcel.h"
 #endif
-#include "uid_range.h"
-#include "netsys_access_policy.h"
 #include "net_all_capabilities.h"
+#include "netsys_access_policy.h"
+#include "uid_range.h"
 
 namespace OHOS {
 namespace NetsysNative {
@@ -145,16 +145,14 @@ public:
     virtual int32_t NetDiagUpdateInterfaceConfig(const NetDiagIfaceConfig &config, const std::string &ifaceName,
                                                  bool add) = 0;
     virtual int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) = 0;
-    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
-    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
+    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
+    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
     virtual int32_t RegisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback, uint32_t delay) = 0;
     virtual int32_t UnregisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback) = 0;
     virtual int32_t RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) = 0;
     virtual int32_t UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) = 0;
     virtual int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) = 0;
-    virtual int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn) = 0;
+    virtual int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) = 0;
     virtual int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) = 0;
 #ifdef FEATURE_NET_FIREWALL_ENABLE
     virtual int32_t SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,

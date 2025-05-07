@@ -34,8 +34,8 @@ HWTEST(WindowAdapterImplTest, NormalTest, TestSize.Level1)
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     auto window = OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().CreateNativeWindowFromSurface(&pSurface);
     EXPECT_NE(window, nullptr);
-    EXPECT_EQ(OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().NativeWindowSetBufferGeometry(
-        window, 0, 0), OHOS::GSERROR_OK);
+    EXPECT_EQ(OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().NativeWindowSetBufferGeometry(window, 0, 0),
+        OHOS::GSERROR_OK);
     OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().NativeWindowSurfaceCleanCache(window);
     OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().NativeWindowSurfaceCleanCacheWithPara(window, false);
     OhosAdapterHelper::GetInstance().GetWindowAdapterInstance().DestroyNativeWindow(window);

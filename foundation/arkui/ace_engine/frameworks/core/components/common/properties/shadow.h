@@ -21,10 +21,10 @@
 
 namespace OHOS::Ace {
 
-constexpr float LIGHT_HEIGHT = 600.0f; // System recommended value.
-constexpr float LIGHT_RADIUS = 800.0f; // System recommended value.
+constexpr float LIGHT_HEIGHT = 600.0f;     // System recommended value.
+constexpr float LIGHT_RADIUS = 800.0f;     // System recommended value.
 constexpr float LIGHT_POSITION_X = 540.0f; // System recommended value.
-constexpr float LIGHT_POSITION_Y = 0.0f; // System recommended value.
+constexpr float LIGHT_POSITION_Y = 0.0f;   // System recommended value.
 
 enum class ShadowStyle {
     OuterDefaultXS,
@@ -61,7 +61,7 @@ public:
         SetElevation(elevation);
     };
 
-     // create shadow for hardware rending.
+    // create shadow for hardware rending.
     Shadow(double radius, Offset offset, Color spotColor, ShadowStyle style)
         : offset_(offset), color_(spotColor), style_(style)
     {

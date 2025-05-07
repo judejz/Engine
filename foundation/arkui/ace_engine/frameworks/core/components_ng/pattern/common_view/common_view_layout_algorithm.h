@@ -22,6 +22,7 @@
 namespace OHOS::Ace::NG {
 class ACE_EXPORT CommonViewLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(CommonViewLayoutAlgorithm, BoxLayoutAlgorithm);
+
 public:
     CommonViewLayoutAlgorithm() {}
 

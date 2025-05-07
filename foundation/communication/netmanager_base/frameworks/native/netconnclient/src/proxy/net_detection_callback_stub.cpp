@@ -70,7 +70,7 @@ int32_t NetDetectionCallbackStub::OnNetDetectionResult(MessageParcel &data, Mess
 }
 
 int32_t NetDetectionCallbackStub::OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
-    const std::string &urlRedirect)
+                                                              const std::string &urlRedirect)
 {
     return NETMANAGER_SUCCESS;
 }

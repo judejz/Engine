@@ -14,6 +14,7 @@
  */
 
 #include "core/common/event_manager.h"
+
 #include <set>
 
 #include "base/geometry/ng/point_t.h"
@@ -43,7 +44,7 @@ constexpr int32_t DUMP_START_NUMBER = 4;
 constexpr int32_t DUMP_LIMIT_SIZE = 500;
 constexpr int64_t EVENT_CLEAR_DURATION = 1000;
 constexpr int64_t TRANSLATE_NS_TO_MS = 1000000;
-enum CtrlKeysBit: uint8_t {
+enum CtrlKeysBit : uint8_t {
     CTRL = 1,
     SHIFT = 2,
     ALT = 4,
@@ -165,8 +166,7 @@ void EventManager::TouchTest(const TouchEvent& touchPoint, const RefPtr<NG::Fram
 
         TouchTestResult reHitTestResult;
         ResponseLinkResult reResponseLinkResult;
-        frameNode->TouchTest(point, point, point, touchRestrict,
-            reHitTestResult, touchPoint.id, reResponseLinkResult);
+        frameNode->TouchTest(point, point, point, touchRestrict, reHitTestResult, touchPoint.id, reResponseLinkResult);
         SetResponseLinkRecognizers(reHitTestResult, reResponseLinkResult);
         if (!refereeNG_->IsReady()) {
             TAG_LOGW(AceLogTag::ACE_INPUTTRACKING,
@@ -299,10 +299,7 @@ void EventManager::LogTouchTestResultRecognizers(const TouchTestResult& result, 
     for (const auto& item : hittedRecognizerInfo) {
         hittedRecognizerTypeInfo.append("recognizer type ").append(item.first).append(" node info:");
         for (const auto& nodeInfo : item.second) {
-            hittedRecognizerTypeInfo.append(" { ")
-                .append("tag: ")
-                .append(nodeInfo.tag)
-                .append(" };");
+            hittedRecognizerTypeInfo.append(" { ").append("tag: ").append(nodeInfo.tag).append(" };");
         }
     }
     TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "%{public}s", hittedRecognizerTypeInfo.c_str());
@@ -533,8 +530,7 @@ void EventManager::HandleOutOfRectCallback(const Point& point, std::vector<RectC
     }
 }
 
-void EventManager::TouchTest(
-    const AxisEvent& event, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict)
+void EventManager::TouchTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict)
 {
     ContainerScope scope(instanceId_);
 
@@ -664,8 +660,8 @@ bool EventManager::DispatchTouchEvent(const TouchEvent& event)
         lastDownFingerNumber_ = static_cast<int32_t>(downFingerIds_.size());
         return false;
     }
-    ACE_SCOPED_TRACE("DispatchTouchEvent id:%d, pointX=%f pointY=%f type=%d",
-        point.id, point.x, point.y, (int)point.type);
+    ACE_SCOPED_TRACE(
+        "DispatchTouchEvent id:%d, pointX=%f pointY=%f type=%d", point.id, point.x, point.y, (int)point.type);
 
     if (point.type == TouchType::DOWN) {
         refereeNG_->CleanGestureRefereeState(event.id);
@@ -706,9 +702,9 @@ bool EventManager::DispatchTouchEvent(const TouchEvent& event)
             DispatchTouchEventToTouchTestResult(point, iter->second, true);
             if (!allDone && point.type == TouchType::DOWN && !hasFailRecognizer &&
                 refereeNG_->HasFailRecognizer(point.id) && downFingerIds_.size() <= 1) {
-                    refereeNG_->ForceCleanGestureReferee();
-                    DispatchTouchEventToTouchTestResult(point, iter->second, false);
-                }
+                refereeNG_->ForceCleanGestureReferee();
+                DispatchTouchEventToTouchTestResult(point, iter->second, false);
+            }
         } else {
             for (const auto& entry : iter->second) {
                 if (!entry->HandleMultiContainerEvent(point)) {
@@ -765,8 +761,8 @@ void EventManager::CleanRecognizersForDragBegin(TouchEvent& touchEvent)
     refereeNG_->CleanRedundanceScope();
 }
 
-void EventManager::DispatchTouchEventToTouchTestResult(TouchEvent touchEvent,
-    TouchTestResult touchTestResult, bool sendOnTouch)
+void EventManager::DispatchTouchEventToTouchTestResult(
+    TouchEvent touchEvent, TouchTestResult touchTestResult, bool sendOnTouch)
 {
     bool isStopTouchEvent = false;
     for (const auto& entry : touchTestResult) {
@@ -1090,8 +1086,7 @@ void EventManager::AccessibilityHoverTest(
     const NG::PointF point { event.x, event.y };
     TouchTestResult testResult;
     ResponseLinkResult responseLinkResult;
-    frameNode->TouchTest(
-        point, point, point, touchRestrict, testResult, event.id, responseLinkResult);
+    frameNode->TouchTest(point, point, point, touchRestrict, testResult, event.id, responseLinkResult);
     SetResponseLinkRecognizers(testResult, responseLinkResult);
     UpdateAccessibilityHoverNode(event, testResult);
 }
@@ -1100,8 +1095,8 @@ void EventManager::MouseTest(
     const MouseEvent& event, const RefPtr<NG::FrameNode>& frameNode, TouchRestrict& touchRestrict)
 {
     TAG_LOGD(AceLogTag::ACE_MOUSE,
-        "Mouse test start. Event is (%{public}f,%{public}f), button: %{public}d, action: %{public}d", event.x,
-        event.y, event.button, event.action);
+        "Mouse test start. Event is (%{public}f,%{public}f), button: %{public}d, action: %{public}d", event.x, event.y,
+        event.button, event.action);
     CHECK_NULL_VOID(frameNode);
     const NG::PointF point { event.x, event.y };
     TouchTestResult testResult;
@@ -1240,7 +1235,7 @@ bool EventManager::DispatchMouseEventNG(const MouseEvent& event)
                     return true;
                 }
             } else if (std::find(pressMouseTestResults_.begin(), pressMouseTestResults_.end(), mouseTarget) ==
-                pressMouseTestResults_.end()) {
+                       pressMouseTestResults_.end()) {
                 // if pressMouseTestResults has isStopPropagation, use pressMouseTestResults as handledResults.
                 if (mouseTarget->HandleMouseEvent(event)) {
                     return true;
@@ -1416,8 +1411,7 @@ void EventManager::AxisTest(const AxisEvent& event, const RefPtr<NG::FrameNode>&
 
 bool EventManager::DispatchAxisEventNG(const AxisEvent& event)
 {
-    if (event.horizontalAxis == 0 && event.verticalAxis == 0 && event.pinchAxisScale == 0 &&
-        !event.isRotationEvent) {
+    if (event.horizontalAxis == 0 && event.verticalAxis == 0 && event.pinchAxisScale == 0 && !event.isRotationEvent) {
         axisTestResults_.clear();
         return false;
     }
@@ -1510,7 +1504,7 @@ bool EventManager::IsSystemKeyboardShortcut(const std::string& value, uint8_t ke
         return false;
     }
 
-    const std::set<char> forbidValue{'X', 'Y', 'Z', 'A', 'C', 'V'};
+    const std::set<char> forbidValue { 'X', 'Y', 'Z', 'A', 'C', 'V' };
     auto c = std::toupper(value.front());
     if (forbidValue.count(c) == 0) {
         return false;
@@ -1727,14 +1721,12 @@ void AddKeyboardShortcutKeys(
         keyCodes.emplace_back(std::vector<KeyCode>());
     }
     // single key
-    if (keys == CtrlKeysBit::CTRL || keys == CtrlKeysBit::SHIFT ||
-        keys == CtrlKeysBit::ALT) {
+    if (keys == CtrlKeysBit::CTRL || keys == CtrlKeysBit::SHIFT || keys == CtrlKeysBit::ALT) {
         LOGI("AddKeyboardShortcutKeys single key");
         AddKeyboardShortcutSingleKey(keys, keyCodes, permutation);
     }
     // double keys
-    if (keys == CtrlKeysBit::CTRL + CtrlKeysBit::SHIFT ||
-        keys == CtrlKeysBit::CTRL + CtrlKeysBit::ALT ||
+    if (keys == CtrlKeysBit::CTRL + CtrlKeysBit::SHIFT || keys == CtrlKeysBit::CTRL + CtrlKeysBit::ALT ||
         keys == CtrlKeysBit::SHIFT + CtrlKeysBit::ALT) {
         LOGI("AddKeyboardShortcutKeys double keys");
         AddKeyboardShortcutDoubleKeys(keys, keyCodes, permutation);

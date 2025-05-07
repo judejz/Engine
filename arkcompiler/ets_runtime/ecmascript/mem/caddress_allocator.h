@@ -19,145 +19,124 @@
 #include "ecmascript/mem/chunk.h"
 
 namespace panda::ecmascript {
-template<typename T>
-class CAddressAllocator {
+template <typename T> class CAddressAllocator {
 public:
-    // using by std allocator
-    using value_type = T;
-    using pointer = T *;
-    using reference = T &;
-    using const_pointer = const T *;
-    using const_reference = const T &;
-    using size_type = size_t;
-    using difference_type = ptrdiff_t;
+  // using by std allocator
+  using value_type = T;
+  using pointer = T *;
+  using reference = T &;
+  using const_pointer = const T *;
+  using const_reference = const T &;
+  using size_type = size_t;
+  using difference_type = ptrdiff_t;
 
-    template<typename U>
-    struct Rebind {
-        using other = CAddressAllocator<U>;
-    };
+  template <typename U> struct Rebind { using other = CAddressAllocator<U>; };
 
-    template<typename U>
-    using rebind = Rebind<U>;
+  template <typename U> using rebind = Rebind<U>;
 
-    CAddressAllocator() = default;
+  CAddressAllocator() = default;
 
-    template<typename U>
-    explicit CAddressAllocator(const CAddressAllocator<U> &other [[maybe_unused]])
-    {
+  template <typename U>
+  explicit CAddressAllocator(const CAddressAllocator<U> &other
+                             [[maybe_unused]]) {}
+
+  CAddressAllocator(const CAddressAllocator &) = default;
+  CAddressAllocator &operator=(const CAddressAllocator &) = default;
+  CAddressAllocator(CAddressAllocator &&other) noexcept = default;
+  CAddressAllocator &operator=(CAddressAllocator &&other) noexcept = default;
+  ~CAddressAllocator() = default;
+
+  // NOLINTNEXTLINE(readability-identifier-naming)
+  size_type max_size() const { return static_cast<size_type>(-1) / sizeof(T); }
+
+  bool operator==([[maybe_unused]] CAddressAllocator const &other) const {
+    return false;
+  }
+
+  bool operator!=([[maybe_unused]] CAddressAllocator const &other) const {
+    return true;
+  }
+
+  // NOLINTNEXTLINE(readability-identifier-naming)
+  pointer allocate(size_type n, [[maybe_unused]] const void *ptr = nullptr) {
+    ASSERT(n <= max_size());
+    return static_cast<T *>(Allocate(n * sizeof(T)));
+  }
+
+  // NOLINTNEXTLINE(readability-identifier-naming)
+  void deallocate(pointer p, [[maybe_unused]] size_type n) {
+    Free(static_cast<void *>(p));
+  }
+
+  template <typename U, typename... Args>
+  void construct(U *p, Args &&...args) // NOLINT(readability-identifier-naming)
+  {
+    if (p == nullptr) {
+      return;
     }
-
-    CAddressAllocator(const CAddressAllocator &) = default;
-    CAddressAllocator &operator=(const CAddressAllocator &) = default;
-    CAddressAllocator(CAddressAllocator &&other) noexcept = default;
-    CAddressAllocator &operator=(CAddressAllocator &&other) noexcept = default;
-    ~CAddressAllocator() = default;
-
-    // NOLINTNEXTLINE(readability-identifier-naming)
-    size_type max_size() const
-    {
-        return static_cast<size_type>(-1) / sizeof(T);
+    ::new (static_cast<void *>(p)) U(std::forward<Args>(args)...);
+  }
+  template <typename U>
+  void destroy(U *p) // NOLINT(readability-identifier-naming)
+  {
+    if (p == nullptr) {
+      return;
     }
+    p->~U();
+  }
 
-    bool operator==([[maybe_unused]] CAddressAllocator const &other) const
-    {
-        return false;
+  [[nodiscard]] void *Allocate(size_t size) {
+    if (size == 0) {
+      LOG_ECMA_MEM(FATAL) << "size must have a size bigger than 0";
+      UNREACHABLE();
     }
+    // NOLINTNEXTLINE(cppcoreguidelines-no-malloc)
+    void *ptr = malloc(size);
+    if (ptr == nullptr) {
+      LOG_ECMA_MEM(FATAL) << "malloc failed";
+      UNREACHABLE();
+    }
+    return ptr;
+  }
 
-    bool operator!=([[maybe_unused]] CAddressAllocator const &other) const
-    {
-        return true;
-    }
+  template <typename S, typename... Args> [[nodiscard]] S *New(Args &&...args) {
+    auto p = reinterpret_cast<void *>(Allocate(sizeof(S)));
+    new (p) S(std::forward<Args>(args)...);
+    return reinterpret_cast<S *>(p);
+  }
 
-    // NOLINTNEXTLINE(readability-identifier-naming)
-    pointer allocate(size_type n, [[maybe_unused]] const void *ptr = nullptr)
-    {
-        ASSERT(n <= max_size());
-        return static_cast<T *>(Allocate(n * sizeof(T)));
+  template <class S> void Finalize(S *ptr) {
+    ASSERT(ptr != nullptr);
+    // NOLINTNEXTLINE(readability-braces-around-statements,bugprone-suspicious-semicolon)
+    if constexpr (std::is_class_v<S>) {
+      ptr->~S();
     }
+    Free(ptr);
+  }
 
-    // NOLINTNEXTLINE(readability-identifier-naming)
-    void deallocate(pointer p, [[maybe_unused]] size_type n)
-    {
-        Free(static_cast<void *>(p));
-    }
+  [[nodiscard]] T *AllocArray(size_t size) {
+    return static_cast<T *>(Allocate(size * sizeof(T)));
+  }
 
-    template<typename U, typename... Args>
-    void construct(U *p, Args &&... args)  // NOLINT(readability-identifier-naming)
-    {
-        if (p == nullptr) {
-            return;
-        }
-        ::new (static_cast<void *>(p)) U(std::forward<Args>(args)...);
+  void Delete(T *ptr) {
+    if (ptr == nullptr) {
+      return;
     }
-    template<typename U>
-    void destroy(U *p)  // NOLINT(readability-identifier-naming)
-    {
-        if (p == nullptr) {
-            return;
-        }
-        p->~U();
+    // NOLINTNEXTLINE(readability-braces-around-statements,bugprone-suspicious-semicolon)
+    if constexpr (std::is_class_v<T>) {
+      ptr->~T();
     }
+    Free(ptr);
+  }
 
-    [[nodiscard]] void *Allocate(size_t size)
-    {
-        if (size == 0) {
-            LOG_ECMA_MEM(FATAL) << "size must have a size bigger than 0";
-            UNREACHABLE();
-        }
-        // NOLINTNEXTLINE(cppcoreguidelines-no-malloc)
-        void *ptr = malloc(size);
-        if (ptr == nullptr) {
-            LOG_ECMA_MEM(FATAL) << "malloc failed";
-            UNREACHABLE();
-        }
-        return ptr;
+  void Free(void *mem) {
+    if (mem == nullptr) {
+      return;
     }
-
-    template<typename S, typename... Args>
-    [[nodiscard]] S *New(Args &&... args)
-    {
-        auto p = reinterpret_cast<void *>(Allocate(sizeof(S)));
-        new (p) S(std::forward<Args>(args)...);
-        return reinterpret_cast<S *>(p);
-    }
-
-    template<class S>
-    void Finalize(S *ptr)
-    {
-        ASSERT(ptr != nullptr);
-        // NOLINTNEXTLINE(readability-braces-around-statements,bugprone-suspicious-semicolon)
-        if constexpr (std::is_class_v<S>) {
-            ptr->~S();
-        }
-        Free(ptr);
-    }
-
-    [[nodiscard]] T *AllocArray(size_t size)
-    {
-        return static_cast<T *>(Allocate(size * sizeof(T)));
-    }
-
-    void Delete(T *ptr)
-    {
-        if (ptr == nullptr) {
-            return;
-        }
-        // NOLINTNEXTLINE(readability-braces-around-statements,bugprone-suspicious-semicolon)
-        if constexpr (std::is_class_v<T>) {
-            ptr->~T();
-        }
-        Free(ptr);
-    }
-
-    void Free(void *mem)
-    {
-        if (mem == nullptr) {
-            return;
-        }
-        // NOLINTNEXTLINE(cppcoreguidelines-no-malloc)
-        free(mem);
-    }
+    // NOLINTNEXTLINE(cppcoreguidelines-no-malloc)
+    free(mem);
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_MEM_C_ADDRESS_ALLOCATOR_H
+#endif // ECMASCRIPT_MEM_C_ADDRESS_ALLOCATOR_H

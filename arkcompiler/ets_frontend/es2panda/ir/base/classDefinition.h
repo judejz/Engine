@@ -25,29 +25,29 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::binder {
 class LocalScope;
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 namespace panda::es2panda::ir {
 
 enum class FieldType : uint16_t {
-    NONE = 0,
-    NUMBER = (1 << 0),
-    STRING = (1 << 1),
-    BOOLEAN = (1 << 2),
-    TS_TYPE_REF = (1 << 3),
-    BIGINT = (1 << 4),
-    GENERIC = (1 << 5), // import type / type parameter
-    TS_NULL = (1 << 6),
-    TS_UNDEFINED = (1 << 7),
+  NONE = 0,
+  NUMBER = (1 << 0),
+  STRING = (1 << 1),
+  BOOLEAN = (1 << 2),
+  TS_TYPE_REF = (1 << 3),
+  BIGINT = (1 << 4),
+  GENERIC = (1 << 5), // import type / type parameter
+  TS_NULL = (1 << 6),
+  TS_UNDEFINED = (1 << 7),
 };
 DEFINE_BITOPS(FieldType)
 
@@ -60,239 +60,164 @@ class TSIndexSignature;
 
 class ClassDefinition : public AstNode {
 public:
-    explicit ClassDefinition(binder::ClassScope *scope, Identifier *ident, TSTypeParameterDeclaration *typeParams,
-                             TSTypeParameterInstantiation *superTypeParams,
-                             ArenaVector<TSClassImplements *> &&implements, MethodDefinition *ctor,
-                             MethodDefinition *staticInitializer, MethodDefinition *instanceInitializer,
-                             Expression *superClass, ArenaVector<Statement *> &&body,
-                             ArenaVector<TSIndexSignature *> &&indexSignatures, bool declare, bool abstract)
-        : AstNode(AstNodeType::CLASS_DEFINITION),
-          scope_(scope),
-          ident_(ident),
-          typeParams_(typeParams),
-          superTypeParams_(superTypeParams),
-          implements_(std::move(implements)),
-          ctor_(ctor),
-          staticInitializer_(staticInitializer),
-          instanceInitializer_(instanceInitializer),
-          superClass_(superClass),
-          body_(std::move(body)),
-          indexSignatures_(std::move(indexSignatures)),
-          declare_(declare),
-          abstract_(abstract),
-          exportDefault_(false),
-          isClassDecoratorPresent_(false)
-    {
-    }
+  explicit ClassDefinition(binder::ClassScope *scope, Identifier *ident,
+                           TSTypeParameterDeclaration *typeParams,
+                           TSTypeParameterInstantiation *superTypeParams,
+                           ArenaVector<TSClassImplements *> &&implements,
+                           MethodDefinition *ctor,
+                           MethodDefinition *staticInitializer,
+                           MethodDefinition *instanceInitializer,
+                           Expression *superClass,
+                           ArenaVector<Statement *> &&body,
+                           ArenaVector<TSIndexSignature *> &&indexSignatures,
+                           bool declare, bool abstract)
+      : AstNode(AstNodeType::CLASS_DEFINITION), scope_(scope), ident_(ident),
+        typeParams_(typeParams), superTypeParams_(superTypeParams),
+        implements_(std::move(implements)), ctor_(ctor),
+        staticInitializer_(staticInitializer),
+        instanceInitializer_(instanceInitializer), superClass_(superClass),
+        body_(std::move(body)), indexSignatures_(std::move(indexSignatures)),
+        declare_(declare), abstract_(abstract), exportDefault_(false),
+        isClassDecoratorPresent_(false) {}
 
-    binder::ClassScope *Scope() const
-    {
-        return scope_;
-    }
+  binder::ClassScope *Scope() const { return scope_; }
 
-    const Identifier *Ident() const
-    {
-        return ident_;
-    }
+  const Identifier *Ident() const { return ident_; }
 
-    Identifier *Ident()
-    {
-        return ident_;
-    }
+  Identifier *Ident() { return ident_; }
 
-    Expression *Super()
-    {
-        return superClass_;
-    }
+  Expression *Super() { return superClass_; }
 
-    const Expression *Super() const
-    {
-        return superClass_;
-    }
+  const Expression *Super() const { return superClass_; }
 
-    bool Declare() const
-    {
-        return declare_;
-    }
+  bool Declare() const { return declare_; }
 
-    bool Abstract() const
-    {
-        return abstract_;
-    }
+  bool Abstract() const { return abstract_; }
 
-    void SetAsExportDefault()
-    {
-        exportDefault_ = true;
-    }
+  void SetAsExportDefault() { exportDefault_ = true; }
 
-    ArenaVector<Statement *> &Body()
-    {
-        return body_;
-    }
+  ArenaVector<Statement *> &Body() { return body_; }
 
-    const ArenaVector<Statement *> &Body() const
-    {
-        return body_;
-    }
+  const ArenaVector<Statement *> &Body() const { return body_; }
 
-    void AddToBody(Statement *statement)
-    {
-        body_.push_back(statement);
-    }
+  void AddToBody(Statement *statement) { body_.push_back(statement); }
 
-    TSTypeParameterDeclaration *TypeParams()
-    {
-        return typeParams_;
-    }
+  TSTypeParameterDeclaration *TypeParams() { return typeParams_; }
 
-    const TSTypeParameterDeclaration *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterDeclaration *TypeParams() const { return typeParams_; }
 
-    ArenaVector<TSClassImplements *> &Implements()
-    {
-        return implements_;
-    }
+  ArenaVector<TSClassImplements *> &Implements() { return implements_; }
 
-    const ArenaVector<TSClassImplements *> &Implements() const
-    {
-        return implements_;
-    }
+  const ArenaVector<TSClassImplements *> &Implements() const {
+    return implements_;
+  }
 
-    ArenaVector<TSIndexSignature *> &IndexSignatures()
-    {
-        return indexSignatures_;
-    }
+  ArenaVector<TSIndexSignature *> &IndexSignatures() {
+    return indexSignatures_;
+  }
 
-    const ArenaVector<TSIndexSignature *> &IndexSignatures() const
-    {
-        return indexSignatures_;
-    }
+  const ArenaVector<TSIndexSignature *> &IndexSignatures() const {
+    return indexSignatures_;
+  }
 
-    MethodDefinition *Ctor()
-    {
-        ASSERT(ctor_ != nullptr);
-        return ctor_;
-    }
+  MethodDefinition *Ctor() {
+    ASSERT(ctor_ != nullptr);
+    return ctor_;
+  }
 
-    MethodDefinition *StaticInitializer() const
-    {
-        return staticInitializer_;
-    }
+  MethodDefinition *StaticInitializer() const { return staticInitializer_; }
 
-    MethodDefinition *InstanceInitializer() const
-    {
-        return instanceInitializer_;
-    }
+  MethodDefinition *InstanceInitializer() const { return instanceInitializer_; }
 
-    const TSTypeParameterInstantiation *SuperTypeParams() const
-    {
-        return superTypeParams_;
-    }
+  const TSTypeParameterInstantiation *SuperTypeParams() const {
+    return superTypeParams_;
+  }
 
-    TSTypeParameterInstantiation *SuperTypeParams()
-    {
-        return superTypeParams_;
-    }
+  TSTypeParameterInstantiation *SuperTypeParams() { return superTypeParams_; }
 
-    bool NeedStaticInitializer() const
-    {
-        return needStaticInitializer_;
-    }
+  bool NeedStaticInitializer() const { return needStaticInitializer_; }
 
-    bool NeedInstanceInitializer() const
-    {
-        return needInstanceInitializer_;
-    }
+  bool NeedInstanceInitializer() const { return needInstanceInitializer_; }
 
-    uint32_t GetSlot(const Expression *key) const
-    {
-        return scope_->GetSlot(key);
-    }
+  uint32_t GetSlot(const Expression *key) const { return scope_->GetSlot(key); }
 
-    bool HasInstancePrivateMethod() const
-    {
-        return scope_->instanceMethodValidation_ != 0;
-    }
+  bool HasInstancePrivateMethod() const {
+    return scope_->instanceMethodValidation_ != 0;
+  }
 
-    bool HasStaticPrivateMethod() const
-    {
-        return scope_->staticMethodValidation_ != 0;
-    }
+  bool HasStaticPrivateMethod() const {
+    return scope_->staticMethodValidation_ != 0;
+  }
 
-    void SetSendable()
-    {
-        isSendable_ = true;
-    }
+  void SetSendable() { isSendable_ = true; }
 
-    bool IsSendable() const
-    {
-        return isSendable_;
-    }
+  bool IsSendable() const { return isSendable_; }
 
-    void SetClassDecoratorPresent()
-    {
-        isClassDecoratorPresent_ = true;
-    }
+  void SetClassDecoratorPresent() { isClassDecoratorPresent_ = true; }
 
-    bool IsClassDecoratorPresent() const
-    {
-        return isClassDecoratorPresent_;
-    }
+  bool IsClassDecoratorPresent() const { return isClassDecoratorPresent_; }
 
-    const FunctionExpression *Ctor() const;
+  const FunctionExpression *Ctor() const;
 
-    util::StringView GetName() const;
+  util::StringView GetName() const;
 
-    void BuildClassEnvironment(bool useDefineSemantic);
+  void BuildClassEnvironment(bool useDefineSemantic);
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
-    const ir::AstNode *GetDeclNodeFromIdentifier(const ir::Identifier *identifier) const;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb, binder::Binder *binder) override;
+  const ir::AstNode *
+  GetDeclNodeFromIdentifier(const ir::Identifier *identifier) const;
 
 private:
-    compiler::VReg CompileHeritageClause(compiler::PandaGen *pg) const;
-    void InitializeClassName(compiler::PandaGen *pg) const;
-    int32_t CreateClassPublicBuffer(compiler::PandaGen *pg, util::BitSet &compiled, int32_t fieldTypeBufIdx = 0) const;
-    int32_t CreateClassPrivateBuffer(compiler::PandaGen *pg) const;
-    void CompileMissingProperties(compiler::PandaGen *pg, const util::BitSet &compiled, compiler::VReg classReg) const;
-    void StaticInitialize(compiler::PandaGen *pg, compiler::VReg classReg) const;
-    void InstanceInitialize(compiler::PandaGen *pg, compiler::VReg classReg) const;
-    void CompileComputedKeys(compiler::PandaGen *pg) const;
-    void AddFieldType(FieldType &fieldType, const Expression *typeAnnotation, compiler::PandaGen *pg) const;
-    void AddFieldTypeForTypeReference(const TSTypeReference *typeReference, FieldType &fieldType,
-                                      compiler::PandaGen *pg) const;
-    bool IsTypeParam(const util::StringView &propertyName) const;
-    int32_t CreateFieldTypeBuffer(compiler::PandaGen *pg) const;
-    void CompileSendableClass(compiler::PandaGen *pg) const;
-    void CompileGetterOrSetter(compiler::PandaGen *pg, compiler::VReg dest, const MethodDefinition *prop) const;
+  compiler::VReg CompileHeritageClause(compiler::PandaGen *pg) const;
+  void InitializeClassName(compiler::PandaGen *pg) const;
+  int32_t CreateClassPublicBuffer(compiler::PandaGen *pg,
+                                  util::BitSet &compiled,
+                                  int32_t fieldTypeBufIdx = 0) const;
+  int32_t CreateClassPrivateBuffer(compiler::PandaGen *pg) const;
+  void CompileMissingProperties(compiler::PandaGen *pg,
+                                const util::BitSet &compiled,
+                                compiler::VReg classReg) const;
+  void StaticInitialize(compiler::PandaGen *pg, compiler::VReg classReg) const;
+  void InstanceInitialize(compiler::PandaGen *pg,
+                          compiler::VReg classReg) const;
+  void CompileComputedKeys(compiler::PandaGen *pg) const;
+  void AddFieldType(FieldType &fieldType, const Expression *typeAnnotation,
+                    compiler::PandaGen *pg) const;
+  void AddFieldTypeForTypeReference(const TSTypeReference *typeReference,
+                                    FieldType &fieldType,
+                                    compiler::PandaGen *pg) const;
+  bool IsTypeParam(const util::StringView &propertyName) const;
+  int32_t CreateFieldTypeBuffer(compiler::PandaGen *pg) const;
+  void CompileSendableClass(compiler::PandaGen *pg) const;
+  void CompileGetterOrSetter(compiler::PandaGen *pg, compiler::VReg dest,
+                             const MethodDefinition *prop) const;
 
-    binder::ClassScope *scope_;
-    Identifier *ident_;
-    TSTypeParameterDeclaration *typeParams_;
-    TSTypeParameterInstantiation *superTypeParams_;
-    ArenaVector<TSClassImplements *> implements_;
-    MethodDefinition *ctor_;
-    MethodDefinition *staticInitializer_;
-    MethodDefinition *instanceInitializer_;
-    Expression *superClass_;
-    ArenaVector<Statement *> body_;
-    ArenaVector<TSIndexSignature *> indexSignatures_;
-    bool declare_;
-    bool abstract_;
-    bool exportDefault_;
-    bool needStaticInitializer_ {false};
-    bool needInstanceInitializer_ {false};
-    bool hasComputedKey_ {false};
-    bool hasPrivateElement_ {false};
-    bool isSendable_ {false};
-    bool isClassDecoratorPresent_ {false};
+  binder::ClassScope *scope_;
+  Identifier *ident_;
+  TSTypeParameterDeclaration *typeParams_;
+  TSTypeParameterInstantiation *superTypeParams_;
+  ArenaVector<TSClassImplements *> implements_;
+  MethodDefinition *ctor_;
+  MethodDefinition *staticInitializer_;
+  MethodDefinition *instanceInitializer_;
+  Expression *superClass_;
+  ArenaVector<Statement *> body_;
+  ArenaVector<TSIndexSignature *> indexSignatures_;
+  bool declare_;
+  bool abstract_;
+  bool exportDefault_;
+  bool needStaticInitializer_{false};
+  bool needInstanceInitializer_{false};
+  bool hasComputedKey_{false};
+  bool hasPrivateElement_{false};
+  bool isSendable_{false};
+  bool isClassDecoratorPresent_{false};
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

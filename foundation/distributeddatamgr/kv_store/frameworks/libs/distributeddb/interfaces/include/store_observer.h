@@ -22,58 +22,58 @@
 namespace DistributedDB {
 
 enum ChangeType : uint32_t {
-    OP_INSERT = 0,
-    OP_UPDATE,
-    OP_DELETE,
-    OP_BUTT,
+  OP_INSERT = 0,
+  OP_UPDATE,
+  OP_DELETE,
+  OP_BUTT,
 };
 
 enum ChangedDataType : uint32_t {
-    DATA = 0,
-    ASSET = 1,
+  DATA = 0,
+  ASSET = 1,
 };
 
 struct ChangedData {
-    std::string tableName;
-    ChangedDataType type = DATA;
-    // CLOUD_COOPERATION mode, primaryData store primary keys
-    // primaryData store row id if have no data
-    std::vector<std::vector<Type>> primaryData[OP_BUTT];
-    std::vector<std::string> field;
-    ChangeProperties properties;
+  std::string tableName;
+  ChangedDataType type = DATA;
+  // CLOUD_COOPERATION mode, primaryData store primary keys
+  // primaryData store row id if have no data
+  std::vector<std::vector<Type>> primaryData[OP_BUTT];
+  std::vector<std::string> field;
+  ChangeProperties properties;
 };
 
 enum Origin : int32_t {
-    ORIGIN_CLOUD,
-    ORIGIN_LOCAL,
-    ORIGIN_REMOTE,
-    ORIGIN_ALL,
-    ORIGIN_BUTT
+  ORIGIN_CLOUD,
+  ORIGIN_LOCAL,
+  ORIGIN_REMOTE,
+  ORIGIN_ALL,
+  ORIGIN_BUTT
 };
 
 enum class CallbackDetailsType : uint32_t {
-    DEFAULT = 0x01,
-    BRIEF = 0x02,
-    DETAILED = DEFAULT | BRIEF
+  DEFAULT = 0x01,
+  BRIEF = 0x02,
+  DETAILED = DEFAULT | BRIEF
 };
 
 class StoreObserver {
 public:
-    virtual ~StoreObserver() {}
+  virtual ~StoreObserver() {}
 
-    using StoreChangedInfo = std::vector<ChangedData>;
+  using StoreChangedInfo = std::vector<ChangedData>;
 
-    // Data change callback
-    virtual void OnChange(const StoreChangedData &data) {};
+  // Data change callback
+  virtual void OnChange(const StoreChangedData &data){};
 
-    virtual void OnChange(Origin origin, const std::string &originalId, ChangedData &&data) {};
+  virtual void OnChange(Origin origin, const std::string &originalId,
+                        ChangedData &&data){};
 
-    virtual void OnChange(StoreChangedInfo &&data) {};
+  virtual void OnChange(StoreChangedInfo &&data){};
 
-    virtual uint32_t GetCallbackDetailsType() const
-    {
-        return static_cast<uint32_t>(CallbackDetailsType::DEFAULT);
-    }
+  virtual uint32_t GetCallbackDetailsType() const {
+    return static_cast<uint32_t>(CallbackDetailsType::DEFAULT);
+  }
 };
 } // namespace DistributedDB
 

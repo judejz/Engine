@@ -38,8 +38,8 @@ public:
      * @param asynccallbackinfo AsyncCallbackInfoPublish
      * @param callback NotificationCallback
      */
-    virtual void PublishNotification(const NotificationRequest &request,
-        void* asynccallbackinfo, NotificationCallback callback) = 0;
+    virtual void PublishNotification(
+        const NotificationRequest& request, void* asynccallbackinfo, NotificationCallback callback) = 0;
 
     /**
      * @brief Cancels a published notification.
@@ -83,7 +83,7 @@ public:
      */
     virtual void RequestEnableNotification(void* asynccallbackinfo, NotificationCallback callback) = 0;
 };
-}  // namespace Notification
-}  // namespace OHOS
+} // namespace Notification
+} // namespace OHOS
 
-#endif  // BASE_NOTIFICATION_ANS_STANDARD_FRAMEWORKS_ANS_CORE_INCLUDE_ANS_NOTIFICATION_H
+#endif // BASE_NOTIFICATION_ANS_STANDARD_FRAMEWORKS_ANS_CORE_INCLUDE_ANS_NOTIFICATION_H

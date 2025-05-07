@@ -30,9 +30,9 @@
 #endif
 
 class FFI_EXPORT CJLambda {
-    template <size_t I>
+    template<size_t I>
     struct TupleRuntimeHelper {
-        template <typename T>
+        template<typename T>
         static void* GetElementAddr(T& tup, size_t idx)
         {
             if (idx == I - 1) {
@@ -43,9 +43,9 @@ class FFI_EXPORT CJLambda {
         }
     };
 
-    template <>
+    template<>
     struct TupleRuntimeHelper<0> {
-        template <typename T>
+        template<typename T>
         static void* GetElementAddr(T& tup, size_t idx)
         {
             // Unreachable
@@ -53,23 +53,24 @@ class FFI_EXPORT CJLambda {
         }
     };
 
-    template <typename... Types>
+    template<typename... Types>
     static inline void* GetElementAddr(std::tuple<Types...> const& tup, size_t idx)
     {
         return TupleRuntimeHelper<sizeof...(Types)>::GetElementAddr(tup, idx);
     }
 
-    template <typename... Types>
+    template<typename... Types>
     static inline void* GetElementAddr(std::tuple<Types...>& tup, size_t idx)
     {
         return TupleRuntimeHelper<sizeof...(Types)>::GetElementAddr(tup, idx);
     }
+
 public:
     template<class... I>
     static std::function<void(I...)> Create(void (*callback)(I...))
     {
         auto handle = OHOS::FFI::RemoteData::Create<OHOS::FFI::CJLambdaRemoteData>(reinterpret_cast<int64_t>(callback));
-        return [handle](I...args) -> void {
+        return [handle](I... args) -> void {
             constexpr int32_t argc = std::tuple_size_v<std::tuple<I...>>;
             if (argc == 0) {
                 InvokeLambda(handle->GetID(), argc, nullptr, nullptr);
@@ -88,7 +89,7 @@ public:
     static std::function<R(I...)> Create(R (*callback)(I...))
     {
         auto handle = OHOS::FFI::RemoteData::Create<OHOS::FFI::CJLambdaRemoteData>(reinterpret_cast<int64_t>(callback));
-        return [handle](I...args) -> R {
+        return [handle](I... args) -> R {
             R res;
             constexpr int32_t argc = std::tuple_size_v<std::tuple<I...>>;
             if (argc == 0) {

@@ -274,7 +274,6 @@ HWTEST_F(UtNetPolicyTraffic, ResetPolicies001, TestSize.Level1)
     FAIL();
 }
 
-
 /**
  * @tc.name: ResetPolicies002
  * @tc.desc: Test NetPolicyTraffic ResetPolicies

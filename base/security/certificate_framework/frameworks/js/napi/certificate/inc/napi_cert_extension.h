@@ -25,20 +25,17 @@ namespace OHOS {
 namespace CertFramework {
 class NapiCertExtension {
 public:
-    explicit NapiCertExtension(CfObject *object);
-    ~NapiCertExtension();
+  explicit NapiCertExtension(CfObject *object);
+  ~NapiCertExtension();
 
-    static void DefineCertExtensionJsClass(napi_env env, napi_value exports);
+  static void DefineCertExtensionJsClass(napi_env env, napi_value exports);
 
-    CfObject *GetObject()
-    {
-        return object_;
-    }
+  CfObject *GetObject() { return object_; }
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    CfObject *object_ = nullptr;
+  CfObject *object_ = nullptr;
 };
 } // namespace CertFramework
 } // namespace OHOS

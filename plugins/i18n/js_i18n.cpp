@@ -15,8 +15,8 @@
 
 #include <cstddef>
 
-#include "log.h"
 #include "inner_api/plugin_utils_napi.h"
+#include "log.h"
 #include "plugin_utils.h"
 
 #include "plugins/i18n/i18n.h"

@@ -15,33 +15,34 @@
 #ifndef DFX_LOG_DUMP_H
 #define DFX_LOG_DUMP_H
 
-#include <string>
 #include <hilog/log.h>
-#include <thread>
 #include <mutex>
+#include <string>
+#include <thread>
 
 namespace OHOS {
 namespace Media {
 class __attribute__((visibility("default"))) DfxLogDump {
 public:
-    static DfxLogDump &GetInstance();
-    void SaveLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &label, const char *fmt, ...);
+  static DfxLogDump &GetInstance();
+  void SaveLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &label,
+               const char *fmt, ...);
 
 private:
-    DfxLogDump();
-    ~DfxLogDump();
-    void UpdateCheckEnable();
-    int32_t fileCount_ = 0;
-    int32_t lineCount_ = 0;
-    std::unique_ptr<std::thread> thread_;
-    void TaskProcessor();
-    std::mutex mutex_;
-    std::condition_variable cond_;
-    std::string logString_;
-    bool isDump_ = false;
-    bool isExit_ = false;
-    bool isEnable_ = false;
-    bool isNewFile_ = true;
+  DfxLogDump();
+  ~DfxLogDump();
+  void UpdateCheckEnable();
+  int32_t fileCount_ = 0;
+  int32_t lineCount_ = 0;
+  std::unique_ptr<std::thread> thread_;
+  void TaskProcessor();
+  std::mutex mutex_;
+  std::condition_variable cond_;
+  std::string logString_;
+  bool isDump_ = false;
+  bool isExit_ = false;
+  bool isEnable_ = false;
+  bool isNewFile_ = true;
 };
 } // namespace Media
 } // namespace OHOS

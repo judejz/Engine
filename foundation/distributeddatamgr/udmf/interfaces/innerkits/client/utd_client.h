@@ -16,43 +16,46 @@
 #ifndef UTD_CLIENT_H
 #define UTD_CLIENT_H
 
+#include "error_code.h"
+#include "flexible_type.h"
+#include "preset_type_descriptors.h"
+#include "type_descriptor.h"
+#include "utd_common.h"
+#include "visibility.h"
+#include <map>
 #include <string>
 #include <vector>
-#include <map>
-#include "utd_common.h"
-#include "preset_type_descriptors.h"
-#include "preset_type_descriptors.h"
-#include "flexible_type.h"
-#include "type_descriptor.h"
-#include "error_code.h"
-#include "visibility.h"
 namespace OHOS {
 namespace UDMF {
 class TypeDescriptor;
 class API_EXPORT UtdClient {
 public:
-    static UtdClient &GetInstance();
-    Status GetTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor);
-    Status GetUniformDataTypeByFilenameExtension(const std::string &fileExtension, std::string &typeId,
-                                                 std::string belongsTo = DEFAULT_TYPE_ID);
-    Status GetUniformDataTypeByMIMEType(const std::string &mimeType, std::string &typeId,
-                                        std::string belongsTo = DEFAULT_TYPE_ID);
-    Status IsUtd(std::string typeId, bool &result);
+  static UtdClient &GetInstance();
+  Status GetTypeDescriptor(const std::string &typeId,
+                           std::shared_ptr<TypeDescriptor> &descriptor);
+  Status GetUniformDataTypeByFilenameExtension(
+      const std::string &fileExtension, std::string &typeId,
+      std::string belongsTo = DEFAULT_TYPE_ID);
+  Status GetUniformDataTypeByMIMEType(const std::string &mimeType,
+                                      std::string &typeId,
+                                      std::string belongsTo = DEFAULT_TYPE_ID);
+  Status IsUtd(std::string typeId, bool &result);
 
 private:
-    UtdClient();
-    ~UtdClient();
-    UtdClient(const UtdClient &obj) = delete;
-    UtdClient &operator=(const UtdClient &obj) = delete;
-    void Init();
-    bool IsHapTokenType();
-    std::string GetCustomUtdPath();
-    Status GetCurrentActiveUserId(int32_t& userId);
-    bool IsValidFileExtension(const std::string &fileExtension);
-    bool IsValidMimeType(const std::string &mimeType);
-    Status GetFlexibleTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor);
-    std::string GetTypeIdFromCfg(const std::string &mimeType);
-    std::vector<TypeDescriptorCfg> descriptorCfgs_;
+  UtdClient();
+  ~UtdClient();
+  UtdClient(const UtdClient &obj) = delete;
+  UtdClient &operator=(const UtdClient &obj) = delete;
+  void Init();
+  bool IsHapTokenType();
+  std::string GetCustomUtdPath();
+  Status GetCurrentActiveUserId(int32_t &userId);
+  bool IsValidFileExtension(const std::string &fileExtension);
+  bool IsValidMimeType(const std::string &mimeType);
+  Status GetFlexibleTypeDescriptor(const std::string &typeId,
+                                   std::shared_ptr<TypeDescriptor> &descriptor);
+  std::string GetTypeIdFromCfg(const std::string &mimeType);
+  std::vector<TypeDescriptorCfg> descriptorCfgs_;
 };
 } // namespace UDMF
 } // namespace OHOS

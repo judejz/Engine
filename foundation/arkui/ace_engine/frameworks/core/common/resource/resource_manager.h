@@ -27,9 +27,9 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/resource_configuration.h"
+#include "core/common/lru/count_limit_lru.h"
 #include "core/common/resource/resource_object.h"
 #include "core/components/theme/resource_adapter.h"
-#include "core/common/lru/count_limit_lru.h"
 
 namespace OHOS::Ace {
 constexpr char DEFAULT_RESOURCE_KEY[] = "";

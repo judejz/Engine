@@ -17,10 +17,10 @@
 #define RS_CORE_PIPELINE_RS_COMPOSER_ADAPTER_H
 
 #include "hdi_backend.h"
+#include "rs_base_render_util.h"
 
 #include "pipeline/rs_display_render_node.h"
 #include "pipeline/rs_surface_render_node.h"
-#include "rs_base_render_util.h"
 #include "screen_manager/rs_screen_manager.h"
 
 namespace OHOS {
@@ -56,13 +56,10 @@ private:
     LayerInfoPtr CreateTunnelLayer(RSSurfaceRenderNode& node) const;
     ComposeInfo BuildComposeInfo(RSSurfaceRenderNode& node, bool isTunnelCheck = false) const;
     ComposeInfo BuildComposeInfo(RSDisplayRenderNode& node) const;
-    void SetComposeInfoToLayer(
-        const LayerInfoPtr& layer,
-        const ComposeInfo& info,
-        const sptr<IConsumerSurface>& surface,
-        RSBaseRenderNode* node) const;
-    void SetMetaDataInfoToLayer(const LayerInfoPtr& layer, const ComposeInfo& info,
-                                const sptr<IConsumerSurface>& surface) const;
+    void SetComposeInfoToLayer(const LayerInfoPtr& layer, const ComposeInfo& info,
+        const sptr<IConsumerSurface>& surface, RSBaseRenderNode* node) const;
+    void SetMetaDataInfoToLayer(
+        const LayerInfoPtr& layer, const ComposeInfo& info, const sptr<IConsumerSurface>& surface) const;
     void DealWithNodeGravity(const RSSurfaceRenderNode& node, ComposeInfo& info) const;
     void DumpLayersToFile(const std::vector<LayerInfoPtr>& layers);
 
@@ -75,7 +72,7 @@ private:
     static void GetComposerInfoSrcRect(ComposeInfo& info, const RSSurfaceRenderNode& node);
     bool GetComposerInfoNeedClient(const ComposeInfo& info, RSSurfaceRenderNode& node) const;
     bool CheckStatusBeforeCreateLayer(RSSurfaceRenderNode& node, bool isTunnelCheck = false) const;
-    HdiBackend *hdiBackend_ = nullptr;
+    HdiBackend* hdiBackend_ = nullptr;
     std::shared_ptr<HdiOutput> output_;
     ScreenInfo screenInfo_;
     ScreenInfo mirroredScreenInfo_;

@@ -26,7 +26,7 @@ class ACE_EXPORT DrawingLattice : public AceType {
 public:
     static RefPtr<DrawingLattice> CreateDrawingLattice(void* sptrAddr);
     static RefPtr<DrawingLattice> CreateDrawingLatticeFromNative(void* sptrAddr);
-    virtual void* GetDrawingLatticeSptrAddr() = 0; //define the return value as void is for tdd compilation
+    virtual void* GetDrawingLatticeSptrAddr() = 0; // define the return value as void is for tdd compilation
 };
 
 } // namespace Ace

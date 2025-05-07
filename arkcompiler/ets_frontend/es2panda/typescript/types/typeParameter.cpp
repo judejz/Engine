@@ -17,32 +17,31 @@
 
 namespace panda::es2panda::checker {
 
-void TypeParameter::ToString([[maybe_unused]] std::stringstream &ss) const
-{
-    UNREACHABLE();
+void TypeParameter::ToString([[maybe_unused]] std::stringstream &ss) const {
+  UNREACHABLE();
 }
 
-void TypeParameter::Identical([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *other)
-{
-    UNREACHABLE();
+void TypeParameter::Identical([[maybe_unused]] TypeRelation *relation,
+                              [[maybe_unused]] Type *other) {
+  UNREACHABLE();
 }
 
-void TypeParameter::AssignmentTarget([[maybe_unused]] TypeRelation *relation, [[maybe_unused]] Type *source)
-{
-    UNREACHABLE();
+void TypeParameter::AssignmentTarget([[maybe_unused]] TypeRelation *relation,
+                                     [[maybe_unused]] Type *source) {
+  UNREACHABLE();
 }
 
-TypeFacts TypeParameter::GetTypeFacts() const
-{
-    UNREACHABLE();
-    return TypeFacts::NONE;
+TypeFacts TypeParameter::GetTypeFacts() const {
+  UNREACHABLE();
+  return TypeFacts::NONE;
 }
 
-Type *TypeParameter::Instantiate([[maybe_unused]] ArenaAllocator *allocator, [[maybe_unused]] TypeRelation *relation,
-                                 [[maybe_unused]] GlobalTypesHolder *globalTypes)
-{
-    UNREACHABLE();
-    return nullptr;
+Type *
+TypeParameter::Instantiate([[maybe_unused]] ArenaAllocator *allocator,
+                           [[maybe_unused]] TypeRelation *relation,
+                           [[maybe_unused]] GlobalTypesHolder *globalTypes) {
+  UNREACHABLE();
+  return nullptr;
 }
 
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker

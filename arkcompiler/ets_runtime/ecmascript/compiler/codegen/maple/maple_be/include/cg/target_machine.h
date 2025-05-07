@@ -14,51 +14,30 @@
  */
 #ifndef MAPLEBE_INCLUDE_TARGET_MACHINE_H
 #define MAPLEBE_INCLUDE_TARGET_MACHINE_H
-#include "types_def.h"
 #include "cg.h"
 #include "target_registry.h"
+#include "types_def.h"
 
 namespace maplebe {
 using namespace maple;
-enum TargetKind : uint8 {
-    kAArch64,
-    kX8664,
-    kRiscV,
-    kArm32,
-    kArk
-};
+enum TargetKind : uint8 { kAArch64, kX8664, kRiscV, kArm32, kArk };
 
 class TargetMachine {
 public:
-    TargetMachine(TargetKind kind) : kind(kind) {}
-    bool isAArch64()
-    {
-        return kind == kAArch64;
-    }
+  TargetMachine(TargetKind kind) : kind(kind) {}
+  bool isAArch64() { return kind == kAArch64; }
 
-    bool isX8664()
-    {
-        return kind == kX8664;
-    }
+  bool isX8664() { return kind == kX8664; }
 
-    bool isRiscV()
-    {
-        return kind == kRiscV;
-    }
+  bool isRiscV() { return kind == kRiscV; }
 
-    bool isArm32()
-    {
-        return kind == kArm32;
-    }
+  bool isArm32() { return kind == kArm32; }
 
-    bool isArk()
-    {
-        return kind == kArk;
-    }
+  bool isArk() { return kind == kArk; }
 
 private:
-    TargetKind kind;
+  TargetKind kind;
 };
-}  /* namespace maplebe */
+} /* namespace maplebe */
 
-#endif  /* MAPLEBE_INCLUDE_TARGET_MACHINE_H */
+#endif /* MAPLEBE_INCLUDE_TARGET_MACHINE_H */

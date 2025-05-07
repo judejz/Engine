@@ -17,37 +17,39 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateSourceWithURI(char *uri)
-{
-    std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithURI(uri);
-    if (source != nullptr) {
-        return std::make_shared<AVSourceInnerMock>(source);
-    }
-    return nullptr;
+std::shared_ptr<AVSourceMock>
+AVSourceMockFactory::CreateSourceWithURI(char *uri) {
+  std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithURI(uri);
+  if (source != nullptr) {
+    return std::make_shared<AVSourceInnerMock>(source);
+  }
+  return nullptr;
 }
 
-std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateSourceWithFD(int32_t fd, int64_t offset, int64_t size)
-{
-    std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithFD(fd, offset, size);
-    if (source != nullptr) {
-        return std::make_shared<AVSourceInnerMock>(source);
-    }
-    return nullptr;
+std::shared_ptr<AVSourceMock>
+AVSourceMockFactory::CreateSourceWithFD(int32_t fd, int64_t offset,
+                                        int64_t size) {
+  std::shared_ptr<AVSource> source =
+      AVSourceFactory::CreateWithFD(fd, offset, size);
+  if (source != nullptr) {
+    return std::make_shared<AVSourceInnerMock>(source);
+  }
+  return nullptr;
 }
 
 std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(
-    const std::shared_ptr<Media::IMediaDataSource> &dataSource)
-{
-    std::shared_ptr<AVSource> source = AVSourceFactory::CreateWithDataSource(dataSource);
-    if (source != nullptr) {
-        return std::make_shared<AVSourceInnerMock>(source);
-    }
-    return nullptr;
+    const std::shared_ptr<Media::IMediaDataSource> &dataSource) {
+  std::shared_ptr<AVSource> source =
+      AVSourceFactory::CreateWithDataSource(dataSource);
+  if (source != nullptr) {
+    return std::make_shared<AVSourceInnerMock>(source);
+  }
+  return nullptr;
 }
 
-std::shared_ptr<AVSourceMock> AVSourceMockFactory::CreateWithDataSource(OH_AVDataSource *dataSource)
-{
-    return nullptr;
+std::shared_ptr<AVSourceMock>
+AVSourceMockFactory::CreateWithDataSource(OH_AVDataSource *dataSource) {
+  return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

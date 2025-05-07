@@ -23,45 +23,43 @@
 namespace panda::ecmascript::kungfu {
 class InductionVariableAnalysis {
 public:
-    InductionVariableAnalysis(Circuit* circuit, PassContext* ctx, bool enableLog,
-                              const std::string& name, Chunk* chunk, bool isTraced)
-        : enableLog_(enableLog), methodName_(name), circuit_(circuit),
-          builder_(circuit, ctx->GetCompilerConfig()), acc_(circuit),
-          graphLinearizer_(circuit, enableLog, name, chunk, false, true), isTraced_(isTraced) {}
-    
-    void Run();
+  InductionVariableAnalysis(Circuit *circuit, PassContext *ctx, bool enableLog,
+                            const std::string &name, Chunk *chunk,
+                            bool isTraced)
+      : enableLog_(enableLog), methodName_(name), circuit_(circuit),
+        builder_(circuit, ctx->GetCompilerConfig()), acc_(circuit),
+        graphLinearizer_(circuit, enableLog, name, chunk, false, true),
+        isTraced_(isTraced) {}
+
+  void Run();
+
 private:
-    bool IsLogEnabled() const
-    {
-        return enableLog_;
-    }
+  bool IsLogEnabled() const { return enableLog_; }
 
-    bool IsTraced() const
-    {
-        return isTraced_;
-    }
+  bool IsTraced() const { return isTraced_; }
 
-    const std::string& GetMethodName() const
-    {
-        return methodName_;
-    }
-    bool IsIntConstant(GateRef gate) const;
-    bool IsInductionVariable(GateRef gate) const;
-    bool IsLessOrGreaterCmp(GateRef gate) const;
-    std::pair<int32_t, int32_t> GetStartAndStride(GateRef gate) const;
-    bool TryGetLoopTimes(const GraphLinearizer::LoopInfo& loop, int32_t& loopTimes) const;
-    int32_t GetIntFromTaggedConstant(GateRef gate) const;
-    void CollectInductionSelector();
-    void TryReplaceOutOfLoopUses(GateRef gate, const GraphLinearizer::LoopInfo& loop, const int32_t result);
-    void ReplaceInductionVariable(const GraphLinearizer::LoopInfo& loop, const int32_t loopTimes);
-    bool enableLog_ {false};
-    std::string methodName_;
-    Circuit* circuit_ {nullptr};
-    CircuitBuilder builder_;
-    GateAccessor acc_;
-    GraphLinearizer graphLinearizer_;
-    bool isTraced_;
+  const std::string &GetMethodName() const { return methodName_; }
+  bool IsIntConstant(GateRef gate) const;
+  bool IsInductionVariable(GateRef gate) const;
+  bool IsLessOrGreaterCmp(GateRef gate) const;
+  std::pair<int32_t, int32_t> GetStartAndStride(GateRef gate) const;
+  bool TryGetLoopTimes(const GraphLinearizer::LoopInfo &loop,
+                       int32_t &loopTimes) const;
+  int32_t GetIntFromTaggedConstant(GateRef gate) const;
+  void CollectInductionSelector();
+  void TryReplaceOutOfLoopUses(GateRef gate,
+                               const GraphLinearizer::LoopInfo &loop,
+                               const int32_t result);
+  void ReplaceInductionVariable(const GraphLinearizer::LoopInfo &loop,
+                                const int32_t loopTimes);
+  bool enableLog_{false};
+  std::string methodName_;
+  Circuit *circuit_{nullptr};
+  CircuitBuilder builder_;
+  GateAccessor acc_;
+  GraphLinearizer graphLinearizer_;
+  bool isTraced_;
 };
 
-}
+} // namespace panda::ecmascript::kungfu
 #endif

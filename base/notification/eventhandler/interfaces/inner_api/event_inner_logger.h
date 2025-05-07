@@ -22,14 +22,14 @@ namespace OHOS {
 namespace AppExecFwk {
 class Logger {
 public:
-    virtual ~Logger() = default;
-    /**
-     * Processes the content of a specified string.
-     * @param message the content of a specified string.
-     */
-    virtual void Log(const std::string &line) = 0;
+  virtual ~Logger() = default;
+  /**
+   * Processes the content of a specified string.
+   * @param message the content of a specified string.
+   */
+  virtual void Log(const std::string &line) = 0;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // BASE_EVENTHANDLER_INTERFACES_INNER_API_LOGGER_H
+#endif // BASE_EVENTHANDLER_INTERFACES_INNER_API_LOGGER_H

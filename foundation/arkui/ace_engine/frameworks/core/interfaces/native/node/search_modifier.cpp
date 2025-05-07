@@ -17,18 +17,18 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
+#include "core/components/common/layout/constants.h"
+#include "core/components/common/properties/alignment.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
+#include "core/components/common/properties/text_style_parser.h"
 #include "core/components/search/search_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/search/search_model_ng.h"
 #include "core/components_ng/pattern/search/search_node.h"
-#include "core/components/common/layout/constants.h"
 #include "core/pipeline/base/element_register.h"
-#include "core/components_ng/base/view_abstract.h"
-#include "core/components/common/properties/alignment.h"
-#include "core/components/common/properties/text_style_parser.h"
 
 namespace OHOS::Ace::NG {
 constexpr uint32_t DEFAULT_SEARCH_COLOR = 0x99182431;
@@ -134,8 +134,8 @@ void ResetSearchTextAlign(ArkUINodeHandle node)
     SearchModelNG::SetTextAlign(frameNode, TextAlign::START);
 }
 
-void SetSearchCancelButton(ArkUINodeHandle node,
-    ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
+void SetSearchCancelButton(
+    ArkUINodeHandle node, ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -216,8 +216,8 @@ void SetSearchSearchButton(ArkUINodeHandle node, const struct ArkUISearchButtonO
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchButton(frameNode, value->value);
-    SearchModelNG::SetSearchButtonFontSize(frameNode, CalcDimension(value->sizeValue,
-        static_cast<DimensionUnit>(value->sizeUnit)));
+    SearchModelNG::SetSearchButtonFontSize(
+        frameNode, CalcDimension(value->sizeValue, static_cast<DimensionUnit>(value->sizeUnit)));
     SearchModelNG::SetSearchButtonFontColor(frameNode, Color(value->fontColor));
 }
 
@@ -261,14 +261,14 @@ void ResetSearchCopyOption(ArkUINodeHandle node)
 
 void SetSearchEnterKeyType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchEnterKeyType(frameNode, CastToTextInputAction(value));
 }
 
 void ResetSearchEnterKeyType(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchEnterKeyType(frameNode, TextInputAction::SEARCH);
 }
@@ -434,28 +434,28 @@ void ResetSearchTextIndent(ArkUINodeHandle node)
 
 void SetSearchMaxLength(ArkUINodeHandle node, ArkUI_Int32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetMaxLength(frameNode, value);
 }
 
 void ResetSearchMaxLength(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::ResetMaxLength(frameNode);
 }
 
 void SetSearchType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetType(frameNode, CastToTextInputType(value));
 }
 
 void ResetSearchType(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetType(frameNode, Ace::TextInputType::TEXT);
 }
@@ -493,7 +493,7 @@ void SetSearchOnSubmitWithEvent(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnSubmitWithEvent(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnSubmit(frameNode, nullptr);
 }
@@ -512,7 +512,7 @@ void SetSearchOnCopy(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnCopy(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnCopy(frameNode, nullptr);
 }
@@ -531,7 +531,7 @@ void SetSearchOnCut(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnCut(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnCut(frameNode, nullptr);
 }
@@ -541,8 +541,8 @@ void SetSearchOnPaste(ArkUINodeHandle node, void* callback)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if (callback) {
-        auto onPasteWithEvent = reinterpret_cast<std::function<void(
-                const std::string&, NG::TextCommonEvent&)>*>(callback);
+        auto onPasteWithEvent =
+            reinterpret_cast<std::function<void(const std::string&, NG::TextCommonEvent&)>*>(callback);
         SearchModelNG::SetOnPasteWithEvent(frameNode, std::move(*onPasteWithEvent));
     } else {
         SearchModelNG::SetOnPasteWithEvent(frameNode, nullptr);
@@ -551,7 +551,7 @@ void SetSearchOnPaste(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnPaste(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnPasteWithEvent(frameNode, nullptr);
 }
@@ -570,7 +570,7 @@ void SetSearchOnChange(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnChange(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnChange(frameNode, nullptr);
 }
@@ -589,7 +589,7 @@ void SetSearchOnTextSelectionChange(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnTextSelectionChange(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnTextSelectionChange(frameNode, nullptr);
 }
@@ -608,7 +608,7 @@ void SetSearchOnContentScroll(ArkUINodeHandle node, void* callback)
 
 void ResetSearchOnContentScroll(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnContentScroll(frameNode, nullptr);
 }
@@ -625,7 +625,7 @@ void SetSearchShowCounterOptions(
 
 void ResetSearchShowCounterOptions(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetShowCounter(frameNode, false);
     SearchModelNG::SetCounterType(frameNode, -1);
@@ -704,7 +704,7 @@ void SetSearchOnWillInsert(ArkUINodeHandle node, ArkUI_Int64 callback)
 
 void ResetSearchOnWillInsert(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnWillInsertValueEvent(frameNode, nullptr);
 }
@@ -723,7 +723,7 @@ void SetSearchOnDidInsert(ArkUINodeHandle node, ArkUI_Int64 callback)
 
 void ResetSearchOnDidInsert(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnDidInsertValueEvent(frameNode, nullptr);
 }
@@ -742,7 +742,7 @@ void SetSearchOnWillDelete(ArkUINodeHandle node, ArkUI_Int64 callback)
 
 void ResetSearchOnWillDelete(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnWillDeleteEvent(frameNode, nullptr);
 }
@@ -761,21 +761,21 @@ void SetSearchOnDidDelete(ArkUINodeHandle node, ArkUI_Int64 callback)
 
 void ResetSearchOnDidDelete(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnDidDeleteEvent(frameNode, nullptr);
 }
 
 void SetSearchEnablePreviewText(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetEnablePreviewText(frameNode, static_cast<bool>(value));
 }
 
 void ResetSearchEnablePreviewText(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetEnablePreviewText(frameNode, DEFAULT_ENABLE_PREVIEW_TEXT_VALUE);
 }
@@ -838,24 +838,19 @@ const ArkUISearchModifier* GetSearchModifier()
         ResetSearchCopyOption, SetSearchEnterKeyType, ResetSearchEnterKeyType, SetSearchHeight, ResetSearchHeight,
         SetSearchFontFeature, ResetSearchFontFeature, SetSearchDecoration, ResetSearchDecoration,
         SetSearchLetterSpacing, ResetSearchLetterSpacing, SetSearchLineHeight, ResetSearchLineHeight,
-        SetSearchAdaptMinFontSize, ResetSearchAdaptMinFontSize,
-        SetSearchAdaptMaxFontSize, ResetSearchAdaptMaxFontSize,
+        SetSearchAdaptMinFontSize, ResetSearchAdaptMinFontSize, SetSearchAdaptMaxFontSize, ResetSearchAdaptMaxFontSize,
         SetSearchSelectedBackgroundColor, ResetSearchSelectedBackgroundColor, SetSearchTextIndent,
-        ResetSearchTextIndent,
-        SetSearchMaxLength, ResetSearchMaxLength, SetSearchType, ResetSearchType,
+        ResetSearchTextIndent, SetSearchMaxLength, ResetSearchMaxLength, SetSearchType, ResetSearchType,
         SetSearchOnEditChange, ResetSearchOnEditChange, SetSearchOnSubmitWithEvent, ResetSearchOnSubmitWithEvent,
-        SetSearchOnCopy, ResetSearchOnCopy, SetSearchOnCut, ResetSearchOnCut,
-        SetSearchOnPaste, ResetSearchOnPaste, SetSearchOnChange, ResetSearchOnChange,
-        SetSearchOnTextSelectionChange, ResetSearchOnTextSelectionChange,
-        SetSearchOnContentScroll, ResetSearchOnContentScroll,
-        SetSearchShowCounterOptions, ResetSearchShowCounterOptions, GetSearchController, SetSearchValue,
-        ResetSearchValue, SetSearchPlaceholder, ResetSearchPlaceholder, SetSearchIcon, ResetSearchIcon,
-        SetSearchOnWillInsert, ResetSearchOnWillInsert,
-        SetSearchOnDidInsert, ResetSearchOnDidInsert,
-        SetSearchOnWillDelete, ResetSearchOnWillDelete,
+        SetSearchOnCopy, ResetSearchOnCopy, SetSearchOnCut, ResetSearchOnCut, SetSearchOnPaste, ResetSearchOnPaste,
+        SetSearchOnChange, ResetSearchOnChange, SetSearchOnTextSelectionChange, ResetSearchOnTextSelectionChange,
+        SetSearchOnContentScroll, ResetSearchOnContentScroll, SetSearchShowCounterOptions,
+        ResetSearchShowCounterOptions, GetSearchController, SetSearchValue, ResetSearchValue, SetSearchPlaceholder,
+        ResetSearchPlaceholder, SetSearchIcon, ResetSearchIcon, SetSearchOnWillInsert, ResetSearchOnWillInsert,
+        SetSearchOnDidInsert, ResetSearchOnDidInsert, SetSearchOnWillDelete, ResetSearchOnWillDelete,
         SetSearchOnDidDelete, ResetSearchOnDidDelete, SetSearchEnablePreviewText, ResetSearchEnablePreviewText,
-        SetSearchCaretPosition, ResetSearchCaretPosition,
-        SetSearchSelectionMenuOptions, ResetSearchSelectionMenuOptions };
+        SetSearchCaretPosition, ResetSearchCaretPosition, SetSearchSelectionMenuOptions,
+        ResetSearchSelectionMenuOptions };
     return &modifier;
 }
 
@@ -870,21 +865,16 @@ const CJUISearchModifier* GetCJUISearchModifier()
         ResetSearchCopyOption, SetSearchEnterKeyType, ResetSearchEnterKeyType, SetSearchHeight, ResetSearchHeight,
         SetSearchFontFeature, ResetSearchFontFeature, SetSearchDecoration, ResetSearchDecoration,
         SetSearchLetterSpacing, ResetSearchLetterSpacing, SetSearchLineHeight, ResetSearchLineHeight,
-        SetSearchAdaptMinFontSize, ResetSearchAdaptMinFontSize,
-        SetSearchAdaptMaxFontSize, ResetSearchAdaptMaxFontSize,
+        SetSearchAdaptMinFontSize, ResetSearchAdaptMinFontSize, SetSearchAdaptMaxFontSize, ResetSearchAdaptMaxFontSize,
         SetSearchSelectedBackgroundColor, ResetSearchSelectedBackgroundColor, SetSearchTextIndent,
-        ResetSearchTextIndent,
-        SetSearchMaxLength, ResetSearchMaxLength, SetSearchType, ResetSearchType,
+        ResetSearchTextIndent, SetSearchMaxLength, ResetSearchMaxLength, SetSearchType, ResetSearchType,
         SetSearchOnEditChange, ResetSearchOnEditChange, SetSearchOnSubmitWithEvent, ResetSearchOnSubmitWithEvent,
-        SetSearchOnCopy, ResetSearchOnCopy, SetSearchOnCut, ResetSearchOnCut,
-        SetSearchOnPaste, ResetSearchOnPaste, SetSearchOnChange, ResetSearchOnChange,
-        SetSearchOnTextSelectionChange, ResetSearchOnTextSelectionChange,
-        SetSearchOnContentScroll, ResetSearchOnContentScroll,
-        SetSearchShowCounterOptions, ResetSearchShowCounterOptions, GetSearchController, SetSearchValue,
-        ResetSearchValue, SetSearchPlaceholder, ResetSearchPlaceholder, SetSearchIcon, ResetSearchIcon,
-        SetSearchOnWillInsert, ResetSearchOnWillInsert,
-        SetSearchOnDidInsert, ResetSearchOnDidInsert,
-        SetSearchOnWillDelete, ResetSearchOnWillDelete,
+        SetSearchOnCopy, ResetSearchOnCopy, SetSearchOnCut, ResetSearchOnCut, SetSearchOnPaste, ResetSearchOnPaste,
+        SetSearchOnChange, ResetSearchOnChange, SetSearchOnTextSelectionChange, ResetSearchOnTextSelectionChange,
+        SetSearchOnContentScroll, ResetSearchOnContentScroll, SetSearchShowCounterOptions,
+        ResetSearchShowCounterOptions, GetSearchController, SetSearchValue, ResetSearchValue, SetSearchPlaceholder,
+        ResetSearchPlaceholder, SetSearchIcon, ResetSearchIcon, SetSearchOnWillInsert, ResetSearchOnWillInsert,
+        SetSearchOnDidInsert, ResetSearchOnDidInsert, SetSearchOnWillDelete, ResetSearchOnWillDelete,
         SetSearchOnDidDelete, ResetSearchOnDidDelete, SetSearchEnablePreviewText, ResetSearchEnablePreviewText,
         SetSearchCaretPosition, ResetSearchCaretPosition };
     return &modifier;
@@ -964,5 +954,5 @@ void SetOnSearchPaste(ArkUINodeHandle node, void* extraParam)
     };
     SearchModelNG::SetOnPasteWithEvent(frameNode, std::move(onEvent));
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

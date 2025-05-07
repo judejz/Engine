@@ -22,67 +22,69 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-void DataViewRefByteOffSetFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    const int32_t length = 15;
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
-    const uint32_t byteOffset = 5;
-    const uint32_t byteLength = 7;
-    Local<DataViewRef> dataView = DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    (void)dataView->ByteOffset();
-    JSNApi::DestroyJSVM(vm);
+void DataViewRefByteOffSetFuzzTest([[maybe_unused]] const uint8_t *data,
+                                   size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  const int32_t length = 15;
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
+  const uint32_t byteOffset = 5;
+  const uint32_t byteLength = 7;
+  Local<DataViewRef> dataView =
+      DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  (void)dataView->ByteOffset();
+  JSNApi::DestroyJSVM(vm);
 }
 
-void DataViewRefByteLengthFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    const int32_t length = 15;
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
-    const uint32_t byteOffset = 5;
-    const uint32_t byteLength = 7;
-    Local<DataViewRef> dataView = DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    (void)dataView->ByteLength();
-    JSNApi::DestroyJSVM(vm);
+void DataViewRefByteLengthFuzzTest([[maybe_unused]] const uint8_t *data,
+                                   size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  const int32_t length = 15;
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
+  const uint32_t byteOffset = 5;
+  const uint32_t byteLength = 7;
+  Local<DataViewRef> dataView =
+      DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  (void)dataView->ByteLength();
+  JSNApi::DestroyJSVM(vm);
 }
 
-void DataViewRefGetArrayBufferFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm = JSNApi::CreateJSVM(option);
-    const int32_t length = 15;
-    Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
-    const uint32_t byteOffset = 5;
-    const uint32_t byteLength = 7;
-    Local<DataViewRef> dataView = DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    (void)dataView->GetArrayBuffer(vm);
-    JSNApi::DestroyJSVM(vm);
+void DataViewRefGetArrayBufferFuzzTest([[maybe_unused]] const uint8_t *data,
+                                       size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm = JSNApi::CreateJSVM(option);
+  const int32_t length = 15;
+  Local<ArrayBufferRef> arrayBuffer = ArrayBufferRef::New(vm, length);
+  const uint32_t byteOffset = 5;
+  const uint32_t byteLength = 7;
+  Local<DataViewRef> dataView =
+      DataViewRef::New(vm, arrayBuffer, byteOffset, byteLength);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  (void)dataView->GetArrayBuffer(vm);
+  JSNApi::DestroyJSVM(vm);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::DataViewRefByteOffSetFuzzTest(data, size);
-    OHOS::DataViewRefByteLengthFuzzTest(data, size);
-    OHOS::DataViewRefGetArrayBufferFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::DataViewRefByteOffSetFuzzTest(data, size);
+  OHOS::DataViewRefByteLengthFuzzTest(data, size);
+  OHOS::DataViewRefGetArrayBufferFuzzTest(data, size);
+  return 0;
 }

@@ -26,8 +26,7 @@ class RSB_EXPORT RSRenderSpringAnimation : public RSRenderPropertyAnimation {
 public:
     explicit RSRenderSpringAnimation(AnimationId id, const PropertyId& propertyId,
         const std::shared_ptr<RSRenderPropertyBase>& originValue,
-        const std::shared_ptr<RSRenderPropertyBase>& startValue,
-        const std::shared_ptr<RSRenderPropertyBase>& endValue);
+        const std::shared_ptr<RSRenderPropertyBase>& startValue, const std::shared_ptr<RSRenderPropertyBase>& endValue);
 
     void DumpAnimationType(std::string& out) const override;
     void SetSpringParameters(float response, float dampingRatio, float blendDuration = 0.0f);
@@ -59,7 +58,8 @@ private:
     float prevMappedTime_ = 0.0f;
     // return current <value, velocity> as a tuple
     std::tuple<std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSRenderPropertyBase>,
-        std::shared_ptr<RSRenderPropertyBase>> GetSpringStatus() const;
+        std::shared_ptr<RSRenderPropertyBase>>
+    GetSpringStatus() const;
     bool InheritSpringStatus(const RSRenderSpringAnimation* from);
     std::shared_ptr<RSRenderPropertyBase> CalculateVelocity(float time) const;
     bool GetNeedLogicallyFinishCallback() const;

@@ -14,16 +14,17 @@
  */
 
 #include "rs_surface_buffer_callback_proxy.h"
+
 #include <message_option.h>
 #include <message_parcel.h>
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
 RSSurfaceBufferCallbackProxy::RSSurfaceBufferCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<RSISurfaceBufferCallback>(impl)
-{
-}
+{}
 
 void RSSurfaceBufferCallbackProxy::OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds)
 {

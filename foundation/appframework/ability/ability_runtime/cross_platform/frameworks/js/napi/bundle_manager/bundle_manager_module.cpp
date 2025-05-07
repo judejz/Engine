@@ -62,19 +62,17 @@ static napi_value BundleManagerExport(napi_env env, napi_value exports)
     return exports;
 }
 
-static napi_module bundle_manager_module = {
-    .nm_version = 1,
+static napi_module bundle_manager_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = BundleManagerExport,
     .nm_modname = "bundle.bundleManager",
-    .nm_priv = ((void *)0),
-    .reserved = {0}
-};
+    .nm_priv = ((void*)0),
+    .reserved = { 0 } };
 
 extern "C" __attribute__((constructor)) void BundleManagerRegister(void)
 {
     napi_module_register(&bundle_manager_module);
 }
-}
-}
+} // namespace AAFwk
+} // namespace OHOS

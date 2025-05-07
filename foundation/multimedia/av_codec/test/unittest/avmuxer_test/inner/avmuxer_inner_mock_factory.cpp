@@ -13,18 +13,19 @@
  * limitations under the License.
  */
 
-#include "avmuxer_mock.h"
 #include "avmuxer_inner_mock.h"
+#include "avmuxer_mock.h"
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<AVMuxerMock> AVMuxerMockFactory::CreateMuxer(int32_t fd, const OH_AVOutputFormat &format)
-{
-    auto muxer = AVMuxerFactory::CreateAVMuxer(fd, static_cast<Plugins::OutputFormat>(format));
-    if (muxer != nullptr) {
-        return std::make_shared<AVMuxerInnerMock>(muxer);
-    }
-    return nullptr;
+std::shared_ptr<AVMuxerMock>
+AVMuxerMockFactory::CreateMuxer(int32_t fd, const OH_AVOutputFormat &format) {
+  auto muxer = AVMuxerFactory::CreateAVMuxer(
+      fd, static_cast<Plugins::OutputFormat>(format));
+  if (muxer != nullptr) {
+    return std::make_shared<AVMuxerInnerMock>(muxer);
+  }
+  return nullptr;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

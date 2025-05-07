@@ -21,98 +21,103 @@
 
 #include "base_context.h"
 #include "constant.h"
-#include "nocopyable.h"
 #include "libwebsockets.h"
+#include "nocopyable.h"
 #include "secure_char.h"
 
 namespace OHOS::NetStack::Websocket {
 class ConnectContext final : public BaseContext {
 public:
-    friend class WebSocketExec;
-    DISALLOW_COPY_AND_MOVE(ConnectContext);
+  friend class WebSocketExec;
+  DISALLOW_COPY_AND_MOVE(ConnectContext);
 
-    ConnectContext() = delete;
+  ConnectContext() = delete;
 
-    ConnectContext(napi_env env, EventManager *manager);
+  ConnectContext(napi_env env, EventManager *manager);
 
-    ConnectContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager);
+  ConnectContext(napi_env env,
+                 const std::shared_ptr<EventManager> &sharedManager);
 
-    ~ConnectContext() override;
+  ~ConnectContext() override;
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    void SetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword);
+  void SetClientCert(std::string &cert, Secure::SecureChar &key,
+                     Secure::SecureChar &keyPassword);
 
-    void GetClientCert(std::string &cert, Secure::SecureChar &key, Secure::SecureChar &keyPassword);
+  void GetClientCert(std::string &cert, Secure::SecureChar &key,
+                     Secure::SecureChar &keyPassword);
 
-    void SetProtocol(std::string protocol);
+  void SetProtocol(std::string protocol);
 
-    [[nodiscard]] std::string GetProtocol() const;
+  [[nodiscard]] std::string GetProtocol() const;
 
-    void SetWebsocketProxyType(WebsocketProxyType type);
+  void SetWebsocketProxyType(WebsocketProxyType type);
 
-    [[nodiscard]] WebsocketProxyType GetUsingWebsocketProxyType() const;
+  [[nodiscard]] WebsocketProxyType GetUsingWebsocketProxyType() const;
 
-    void SetSpecifiedWebsocketProxy(const std::string &host, int32_t port, const std::string &exclusionList);
+  void SetSpecifiedWebsocketProxy(const std::string &host, int32_t port,
+                                  const std::string &exclusionList);
 
-    void GetSpecifiedWebsocketProxy(std::string &host, uint32_t &port, std::string &exclusionList) const;
+  void GetSpecifiedWebsocketProxy(std::string &host, uint32_t &port,
+                                  std::string &exclusionList) const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    void SetAtomicService(bool isAtomicService);
+  void SetAtomicService(bool isAtomicService);
 
-    [[nodiscard]] bool IsAtomicService() const;
+  [[nodiscard]] bool IsAtomicService() const;
 
-    void SetBundleName(const std::string &bundleName);
+  void SetBundleName(const std::string &bundleName);
 
-    [[nodiscard]] std::string GetBundleName() const;
+  [[nodiscard]] std::string GetBundleName() const;
 
-    std::string url;
+  std::string url;
 
-    std::map<std::string, std::string> header;
+  std::map<std::string, std::string> header;
 
-    std::string caPath_;
+  std::string caPath_;
 
-    std::string clientCert_;
+  std::string clientCert_;
 
-    Secure::SecureChar clientKey_;
+  Secure::SecureChar clientKey_;
 
-    Secure::SecureChar keyPassword_;
+  Secure::SecureChar keyPassword_;
 
-    std::string websocketProtocol_;
+  std::string websocketProtocol_;
 
-    WebsocketProxyType usingWebsocketProxyType_ = WebsocketProxyType::USE_SYSTEM;
+  WebsocketProxyType usingWebsocketProxyType_ = WebsocketProxyType::USE_SYSTEM;
 
-    std::string websocketProxyHost_;
+  std::string websocketProxyHost_;
 
-    int32_t websocketProxyPort_ = 0;
+  int32_t websocketProxyPort_ = 0;
 
-    std::string websocketProxyExclusions_;
+  std::string websocketProxyExclusions_;
 
-    bool isAtomicService_ = false;
+  bool isAtomicService_ = false;
 
-    std::string bundleName_;
+  std::string bundleName_;
 
 private:
-    std::string userCertPath_;
+  std::string userCertPath_;
 
-    void ParseHeader(napi_value optionsValue);
+  void ParseHeader(napi_value optionsValue);
 
-    void ParseCaPath(napi_value optionsValue);
+  void ParseCaPath(napi_value optionsValue);
 
-    void ParseClientCert(napi_value optionsValue);
+  void ParseClientCert(napi_value optionsValue);
 
-    bool ParseProxy(napi_value optionsValue);
+  bool ParseProxy(napi_value optionsValue);
 
-    bool ParseProtocol(napi_value optionsValue);
+  bool ParseProtocol(napi_value optionsValue);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    void ParseCallback(napi_value const *params, size_t paramsCount);
+  void ParseCallback(napi_value const *params, size_t paramsCount);
 
-    void ParseParamsCountThree(napi_value const *params);
+  void ParseParamsCountThree(napi_value const *params);
 };
 } // namespace OHOS::NetStack::Websocket
 

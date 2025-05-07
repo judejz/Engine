@@ -296,8 +296,7 @@ HWTEST_F(ListScrollerEventTestNg, Event007, TestSize.Level1)
 {
     int32_t startIndex = -1;
     int32_t endIndex = -1;
-    auto onScrollVisibleContentChange = [&startIndex, &endIndex](
-                                 const ListItemIndex start, const ListItemIndex end) {
+    auto onScrollVisibleContentChange = [&startIndex, &endIndex](const ListItemIndex start, const ListItemIndex end) {
         startIndex = start.index;
         endIndex = end.index;
     };
@@ -705,7 +704,7 @@ HWTEST_F(ListScrollerEventTestNg, OnScrollVisibleContentChange001, TestSize.Leve
     EXPECT_TRUE(IsEqual(startInfo, { 0 }));
     EXPECT_TRUE(IsEqual(endInfo, { 7 }));
 
-     /**
+    /**
      * @tc.steps: step6. scroll to the end
      * @tc.expected: startBottom.index = 4
      */

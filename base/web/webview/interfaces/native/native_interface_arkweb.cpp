@@ -35,9 +35,9 @@ namespace OHOS::NWeb {
 
 class NWebJsProxyCallbackImpl : public NWebJsProxyCallback {
 public:
-    NWebJsProxyCallbackImpl(const char *methodName, NativeArkWeb_OnJavaScriptProxyCallback methodCallback)
-        : methodName_(methodName), methodCallback_(methodCallback) {
-    }
+    NWebJsProxyCallbackImpl(const char* methodName, NativeArkWeb_OnJavaScriptProxyCallback methodCallback)
+        : methodName_(methodName), methodCallback_(methodCallback)
+    {}
     ~NWebJsProxyCallbackImpl() = default;
 
     std::string GetMethodName() override

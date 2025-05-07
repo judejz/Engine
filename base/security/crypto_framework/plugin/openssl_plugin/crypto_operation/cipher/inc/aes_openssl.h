@@ -21,13 +21,14 @@
 extern "C" {
 #endif
 
-HcfResult HcfCipherDesGeneratorSpiCreate(CipherAttr *attr, HcfCipherGeneratorSpi **generator);
+HcfResult HcfCipherDesGeneratorSpiCreate(CipherAttr *attr,
+                                         HcfCipherGeneratorSpi **generator);
 
-HcfResult HcfCipherAesGeneratorSpiCreate(CipherAttr *attr, HcfCipherGeneratorSpi **generator);
+HcfResult HcfCipherAesGeneratorSpiCreate(CipherAttr *attr,
+                                         HcfCipherGeneratorSpi **generator);
 
 #ifdef __cplusplus
 }
 #endif
 
 #endif
-

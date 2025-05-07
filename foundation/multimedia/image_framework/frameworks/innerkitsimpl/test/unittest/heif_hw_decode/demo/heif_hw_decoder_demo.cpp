@@ -19,15 +19,14 @@ namespace OHOS::ImagePlugin {
 using namespace std;
 
 extern "C" {
-int main(int argc, char *argv[])
-{
-    CommandOpt opt = Parse(argc, argv);
-    if (!opt.inputPath.empty()) {
-        opt.Print();
-        HeifHwDecoderFlow demo;
-        (void)demo.Run(opt);
-    }
-    return 0;
+int main(int argc, char *argv[]) {
+  CommandOpt opt = Parse(argc, argv);
+  if (!opt.inputPath.empty()) {
+    opt.Print();
+    HeifHwDecoderFlow demo;
+    (void)demo.Run(opt);
+  }
+  return 0;
 }
 }
-}
+} // namespace OHOS::ImagePlugin

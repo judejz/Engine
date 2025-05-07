@@ -17,8 +17,9 @@
 
 #include <cinttypes>
 
-#include "bridge/cj_frontend/cppview/native_view.h"
 #include "ffi_remote_data.h"
+
+#include "bridge/cj_frontend/cppview/native_view.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/components_ng/pattern/linear_layout/column_model_ng.h"
@@ -168,8 +169,8 @@ void FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged(int64_t nativeViewId, V
 {
     auto view = FFIData::GetData<NativeView>(nativeViewId);
     if (!view) {
-        LOGE("FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged fail, no NativeView of %{public}"
-            PRId64, nativeViewId);
+        LOGE("FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged fail, no NativeView of %{public}" PRId64,
+            nativeViewId);
         return;
     }
 

@@ -17,25 +17,24 @@
 #include "hcodec_log.h"
 
 namespace OHOS::MediaAVCodec {
-void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState)
-{
-    if (currState_ == targetState) {
-        LOGI("already %s", currState_->stateName_.c_str());
-        return;
-    }
-    std::shared_ptr<State> lastState = currState_;
-    currState_ = targetState;
-    if (lastState == nullptr) {
-        LOGI("change to %s", currState_->stateName_.c_str());
-    } else {
-        LOGI("%s -> %s", lastState->stateName_.c_str(), currState_->stateName_.c_str());
-        lastState->OnStateExited();
-    }
-    currState_->OnStateEntered();
+void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState) {
+  if (currState_ == targetState) {
+    LOGI("already %s", currState_->stateName_.c_str());
+    return;
+  }
+  std::shared_ptr<State> lastState = currState_;
+  currState_ = targetState;
+  if (lastState == nullptr) {
+    LOGI("change to %s", currState_->stateName_.c_str());
+  } else {
+    LOGI("%s -> %s", lastState->stateName_.c_str(),
+         currState_->stateName_.c_str());
+    lastState->OnStateExited();
+  }
+  currState_->OnStateEntered();
 }
 
-void StateMachine::OnMsgReceived(const MsgInfo &info)
-{
-    currState_->OnMsgReceived(info);
+void StateMachine::OnMsgReceived(const MsgInfo &info) {
+  currState_->OnMsgReceived(info);
 }
-}
+} // namespace OHOS::MediaAVCodec

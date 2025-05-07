@@ -19,10 +19,10 @@
 #include <atomic>
 #include <memory>
 #include <mutex>
+#include <parcel.h>
 #include <unordered_map>
 #include <vector>
 
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
-#include <parcel.h>
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_DRAW_CMD_LIST_H

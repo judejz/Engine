@@ -18,21 +18,21 @@
 #include <algorithm>
 
 namespace panda::es2panda::parser {
-const ParserContext *ParserContext::FindLabel(const util::StringView &label) const
-{
-    const auto *iter = this;
-    do {
-        if (iter->label_.Empty()) {
-            return nullptr;
-        }
+const ParserContext *
+ParserContext::FindLabel(const util::StringView &label) const {
+  const auto *iter = this;
+  do {
+    if (iter->label_.Empty()) {
+      return nullptr;
+    }
 
-        if (iter->label_ == label) {
-            return iter;
-        }
+    if (iter->label_ == label) {
+      return iter;
+    }
 
-        iter = iter->prev_;
-    } while (iter);
+    iter = iter->prev_;
+  } while (iter);
 
-    return nullptr;
+  return nullptr;
 }
-}  // namespace panda::es2panda::parser
+} // namespace panda::es2panda::parser

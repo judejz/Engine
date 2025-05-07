@@ -171,7 +171,7 @@ RefPtr<FrameNode> PanelTestNg::CreateSlidingPanel(const TestProperty& testProper
     if (testProperty.showCloseIcon.has_value()) {
         slidingPanelModelNG.SetShowCloseIcon(testProperty.showCloseIcon.value());
     }
-    
+
     return AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
 }
 

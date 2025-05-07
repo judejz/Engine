@@ -26,32 +26,33 @@ namespace Media {
 namespace VideoProcessingEngine {
 class DetailEnhancer {
 public:
-    enum Level {
-        LEVEL_NONE = 0,
-        LEVEL_LOW,
-        LEVEL_MEDIUM,
-        LEVEL_HIGH,
-    };
+  enum Level {
+    LEVEL_NONE = 0,
+    LEVEL_LOW,
+    LEVEL_MEDIUM,
+    LEVEL_HIGH,
+  };
 
-    DetailEnhancer() = default;
-    virtual ~DetailEnhancer() = default;
-    DetailEnhancer(const DetailEnhancer&) = delete;
-    DetailEnhancer& operator=(const DetailEnhancer&) = delete;
-    DetailEnhancer(DetailEnhancer&&) = delete;
-    DetailEnhancer& operator=(DetailEnhancer&&) = delete;
+  DetailEnhancer() = default;
+  virtual ~DetailEnhancer() = default;
+  DetailEnhancer(const DetailEnhancer &) = delete;
+  DetailEnhancer &operator=(const DetailEnhancer &) = delete;
+  DetailEnhancer(DetailEnhancer &&) = delete;
+  DetailEnhancer &operator=(DetailEnhancer &&) = delete;
 
-    AlgoErrorCode Initialize();
-    AlgoErrorCode Deinitialize();
-    AlgoErrorCode SetParameter(const Level& level);
-    AlgoErrorCode GetParameter(Level& level);
-    AlgoErrorCode Process(const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage);
+  AlgoErrorCode Initialize();
+  AlgoErrorCode Deinitialize();
+  AlgoErrorCode SetParameter(const Level &level);
+  AlgoErrorCode GetParameter(Level &level);
+  AlgoErrorCode Process(const sptr<SurfaceBuffer> &sourceImage,
+                        sptr<SurfaceBuffer> &destinationImage);
 
 private:
-    mutable std::mutex lock_{};
-    // Guarded by lock_ begin
-    bool isInitialized_{false};
-    Level level_{LEVEL_LOW};
-    // Guarded by lock_ end
+  mutable std::mutex lock_{};
+  // Guarded by lock_ begin
+  bool isInitialized_{false};
+  Level level_{LEVEL_LOW};
+  // Guarded by lock_ end
 };
 } // namespace VideoProcessingEngine
 } // namespace Media

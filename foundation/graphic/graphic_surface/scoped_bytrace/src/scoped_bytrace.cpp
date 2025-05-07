@@ -15,41 +15,38 @@
 
 #include "scoped_bytrace.h"
 
-#include <hitrace_meter.h>
-#include <hilog/log.h>
 #include "parameters.h"
+#include <hilog/log.h>
+#include <hitrace_meter.h>
 
-ScopedBytrace::ScopedBytrace(const std::string &proc) : proc_(proc)
-{
-    StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc_);
-    isEnd_ = false;
+ScopedBytrace::ScopedBytrace(const std::string &proc) : proc_(proc) {
+  StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc_);
+  isEnd_ = false;
 }
 
-ScopedBytrace::~ScopedBytrace()
-{
-    if (!isEnd_) {
-        FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
-    }
+ScopedBytrace::~ScopedBytrace() {
+  if (!isEnd_) {
+    FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
+  }
 }
 
-void ScopedBytrace::End()
-{
-    if (!isEnd_) {
-        FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
-    }
+void ScopedBytrace::End() {
+  if (!isEnd_) {
+    FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
+  }
 }
 
 bool ScopedDebugTrace::debugTraceEnabled_ =
-        std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
-ScopedDebugTrace::ScopedDebugTrace(const std::string &traceStr)
-{
-    if (debugTraceEnabled_) {
-        StartTrace(HITRACE_TAG_GRAPHIC_AGP, traceStr);
-    }
+    std::atoi(
+        (OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0"))
+            .c_str()) != 0;
+ScopedDebugTrace::ScopedDebugTrace(const std::string &traceStr) {
+  if (debugTraceEnabled_) {
+    StartTrace(HITRACE_TAG_GRAPHIC_AGP, traceStr);
+  }
 }
-ScopedDebugTrace::~ScopedDebugTrace()
-{
-    if (debugTraceEnabled_) {
-        FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
-    }
+ScopedDebugTrace::~ScopedDebugTrace() {
+  if (debugTraceEnabled_) {
+    FinishTrace(HITRACE_TAG_GRAPHIC_AGP);
+  }
 }

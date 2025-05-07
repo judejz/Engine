@@ -32,8 +32,7 @@ public:
     static bool CheckIsCard();
     static bool CheckResetImage(const JSCallbackInfo& info);
     static void CreateImage(const JSCallbackInfo& info, bool isImageSpan = false);
-    static void CreateImageAnimation(std::vector<RefPtr<PixelMap>>& pixelMaps,
-        int32_t duration, int32_t iterations);
+    static void CreateImageAnimation(std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t duration, int32_t iterations);
     static bool GetIsCard();
     static void HandleLoadImageSuccess(const BaseEventInfo& param);
     static void HandleLoadImageFail(const BaseEventInfo& param);
@@ -71,7 +70,7 @@ public:
     static void SetCopyOption(const JSCallbackInfo& info);
 
     static void EnableAnalyzer(bool isEnableAnalyzer);
-    static void AnalyzerConfig(const JSCallbackInfo &info);
+    static void AnalyzerConfig(const JSCallbackInfo& info);
     static void ParseResizableSlice(const JSRef<JSObject>& info);
     static void ParseResizableLattice(const JSRef<JSObject>& info);
     static void JsImageResizable(const JSCallbackInfo& info);

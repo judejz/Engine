@@ -18,72 +18,67 @@
 #include "utils/meta.h"
 
 namespace maple {
-template <typename ToT>
-struct SafeCastCondition : public std::false_type {
-};
+template <typename ToT> struct SafeCastCondition : public std::false_type {};
 
-#define REGISTER_SAFE_CAST(type, condition)                  \
-    template <>                                              \
-    struct SafeCastCondition<type> : public std::true_type { \
-        template <typename FromT>                            \
-        static inline bool DoIt(const FromT &from)           \
-        {                                                    \
-            return (condition);                              \
-        }                                                    \
-    }
+#define REGISTER_SAFE_CAST(type, condition)                                    \
+  template <> struct SafeCastCondition<type> : public std::true_type {         \
+    template <typename FromT> static inline bool DoIt(const FromT &from) {     \
+      return (condition);                                                      \
+    }                                                                          \
+  }
 
 namespace impl {
-template <typename ToT, typename FromT, typename = std::enable_if_t<std::is_base_of<FromT, ToT>::value>>
+template <typename ToT, typename FromT,
+          typename = std::enable_if_t<std::is_base_of<FromT, ToT>::value>>
 struct InstanceOfImpl {
-    static inline bool DoIt(const FromT &from)
-    {
-        return (SafeCastCondition<ToT>::DoIt(from));
-    }
+  static inline bool DoIt(const FromT &from) {
+    return (SafeCastCondition<ToT>::DoIt(from));
+  }
 };
 
 template <typename ToT, typename FromT>
-struct InstanceOfImpl<ToT, FromT, typename std::enable_if_t<std::is_base_of<ToT, FromT>::value>> {
-    static inline bool DoIt(const FromT &)
-    {
-        return true;
-    }
+struct InstanceOfImpl<
+    ToT, FromT, typename std::enable_if_t<std::is_base_of<ToT, FromT>::value>> {
+  static inline bool DoIt(const FromT &) { return true; }
 };
 
 template <typename ToT, typename FromT>
-struct EnabledSafeCast : public utils::meta_or<std::is_base_of<ToT, FromT>, SafeCastCondition<ToT>>::type {
-};
-}  // namespace impl
+struct EnabledSafeCast : public utils::meta_or<std::is_base_of<ToT, FromT>,
+                                               SafeCastCondition<ToT>>::type {};
+} // namespace impl
 
-template <typename ToT, typename FromT, typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
-inline bool instance_of(FromT &from)
-{
-    return impl::InstanceOfImpl<ToT, FromT>::DoIt(from);
+template <typename ToT, typename FromT,
+          typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
+inline bool instance_of(FromT &from) {
+  return impl::InstanceOfImpl<ToT, FromT>::DoIt(from);
 }
 
-template <typename ToT, typename FromT, typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
-inline bool instance_of(FromT *from)
-{
-    return (from != nullptr && instance_of<ToT>(*from));
+template <typename ToT, typename FromT,
+          typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
+inline bool instance_of(FromT *from) {
+  return (from != nullptr && instance_of<ToT>(*from));
 }
 
 template <typename ToT, typename FromT,
           typename RetT = std::conditional_t<
-              std::is_const<FromT>::value || std::is_const<std::remove_pointer_t<ToT>>::value,
-              std::add_pointer_t<std::add_const_t<std::remove_cv_t<ToT>>>, std::add_pointer_t<std::remove_cv_t<ToT>>>,
+              std::is_const<FromT>::value ||
+                  std::is_const<std::remove_pointer_t<ToT>>::value,
+              std::add_pointer_t<std::add_const_t<std::remove_cv_t<ToT>>>,
+              std::add_pointer_t<std::remove_cv_t<ToT>>>,
           typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
-inline RetT safe_cast(FromT &from)
-{
-    return (instance_of<ToT>(from) ? static_cast<RetT>(&from) : nullptr);
+inline RetT safe_cast(FromT &from) {
+  return (instance_of<ToT>(from) ? static_cast<RetT>(&from) : nullptr);
 }
 
 template <typename ToT, typename FromT,
           typename RetT = std::conditional_t<
-              std::is_const<FromT>::value || std::is_const<std::remove_pointer_t<ToT>>::value,
-              std::add_pointer_t<std::add_const_t<std::remove_cv_t<ToT>>>, std::add_pointer_t<std::remove_cv_t<ToT>>>,
+              std::is_const<FromT>::value ||
+                  std::is_const<std::remove_pointer_t<ToT>>::value,
+              std::add_pointer_t<std::add_const_t<std::remove_cv_t<ToT>>>,
+              std::add_pointer_t<std::remove_cv_t<ToT>>>,
           typename = std::enable_if_t<impl::EnabledSafeCast<ToT, FromT>::value>>
-inline RetT safe_cast(FromT *from)
-{
-    return (instance_of<ToT>(from) ? static_cast<RetT>(from) : nullptr);
+inline RetT safe_cast(FromT *from) {
+  return (instance_of<ToT>(from) ? static_cast<RetT>(from) : nullptr);
 }
-}  // namespace maple
-#endif  // MAPLE_UTIL_INCLUDE_SAFE_CAST_H
+} // namespace maple
+#endif // MAPLE_UTIL_INCLUDE_SAFE_CAST_H

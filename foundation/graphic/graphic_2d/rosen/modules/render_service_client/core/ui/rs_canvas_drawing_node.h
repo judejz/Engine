@@ -39,8 +39,8 @@ public:
 
     ~RSCanvasDrawingNode() override;
     static SharedPtr Create(bool isRenderServiceNode = false, bool isTextureExportNode = false);
-    bool GetBitmap(Drawing::Bitmap& bitmap,
-        std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr, const Drawing::Rect* rect = nullptr);
+    bool GetBitmap(Drawing::Bitmap& bitmap, std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr,
+        const Drawing::Rect* rect = nullptr);
     bool GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
         std::shared_ptr<Drawing::DrawCmdList> drawCmdList = nullptr, const Drawing::Rect* rect = nullptr);
     bool ResetSurface(int width, int height);

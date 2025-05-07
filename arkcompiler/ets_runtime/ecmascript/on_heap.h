@@ -20,31 +20,28 @@
 
 namespace panda::ecmascript {
 enum class OnHeapMode : uint8_t {
-    NONE = 0,
-    ON_HEAP,
-    NOT_ON_HEAP,
+  NONE = 0,
+  ON_HEAP,
+  NOT_ON_HEAP,
 };
 
 class OnHeap {
 public:
-    static bool IsNone(OnHeapMode mode)
-    {
-        return !(mode == OnHeapMode::ON_HEAP || mode == OnHeapMode::NOT_ON_HEAP);
-    }
+  static bool IsNone(OnHeapMode mode) {
+    return !(mode == OnHeapMode::ON_HEAP || mode == OnHeapMode::NOT_ON_HEAP);
+  }
 
-    static OnHeapMode Merge(OnHeapMode first, OnHeapMode second)
-    {
-        if (IsNone(first) || IsNone(second) || (first != second)) {
-            return OnHeapMode::NONE;
-        }
-        return first;
+  static OnHeapMode Merge(OnHeapMode first, OnHeapMode second) {
+    if (IsNone(first) || IsNone(second) || (first != second)) {
+      return OnHeapMode::NONE;
     }
+    return first;
+  }
 
-    static bool ToBoolean(OnHeapMode mode)
-    {
-        ASSERT(!IsNone(mode));
-        return mode == OnHeapMode::ON_HEAP;
-    }
+  static bool ToBoolean(OnHeapMode mode) {
+    ASSERT(!IsNone(mode));
+    return mode == OnHeapMode::ON_HEAP;
+  }
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_ON_HEAP_H

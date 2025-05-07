@@ -19,34 +19,34 @@ using namespace OHOS::FileManagement;
 using namespace OHOS::CJSystemapi::FileFs;
 
 namespace OHOS::CJSystemapi {
-ReadIteratorImpl::ReadIteratorImpl(std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> entity)
-{
-    entity_ = entity;
+ReadIteratorImpl::ReadIteratorImpl(
+    std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity>
+        entity) {
+  entity_ = entity;
 }
-std::tuple<int32_t, bool, char*> ReadIteratorImpl::Next()
-{
-    Str *str = NextLine(entity_->iterator);
-    if (str == nullptr) {
-        if (entity_->offset != 0) {
-            HILOGE("Failed to get next line, error:%{public}d", errno);
-            return {GetErrorCode(errno), entity_->offset == 0, nullptr};
-        }
-        entity_ = nullptr;
-        return {SUCCESS_CODE, true, nullptr};
+std::tuple<int32_t, bool, char *> ReadIteratorImpl::Next() {
+  Str *str = NextLine(entity_->iterator);
+  if (str == nullptr) {
+    if (entity_->offset != 0) {
+      HILOGE("Failed to get next line, error:%{public}d", errno);
+      return {GetErrorCode(errno), entity_->offset == 0, nullptr};
     }
-    bool done = entity_->offset == 0;
-    char* value = static_cast<char*>(malloc((str->len + 1) * sizeof(char)));
-    if (value == nullptr) {
-        return {GetErrorCode(ENOMEM), done, nullptr};
-    }
-    int ret = memcpy_s(value, str->len + 1, str->str, str->len + 1);
-    if (ret != EOK) {
-        free(value);
-        value = nullptr;
-        return { GetErrorCode(ENOMEM), done, value};
-    }
-    entity_->offset -= static_cast<int64_t>(str->len);
-    StrFree(str);
-    return { SUCCESS_CODE, done, value};
+    entity_ = nullptr;
+    return {SUCCESS_CODE, true, nullptr};
+  }
+  bool done = entity_->offset == 0;
+  char *value = static_cast<char *>(malloc((str->len + 1) * sizeof(char)));
+  if (value == nullptr) {
+    return {GetErrorCode(ENOMEM), done, nullptr};
+  }
+  int ret = memcpy_s(value, str->len + 1, str->str, str->len + 1);
+  if (ret != EOK) {
+    free(value);
+    value = nullptr;
+    return {GetErrorCode(ENOMEM), done, value};
+  }
+  entity_->offset -= static_cast<int64_t>(str->len);
+  StrFree(str);
+  return {SUCCESS_CODE, done, value};
 }
-}
+} // namespace OHOS::CJSystemapi

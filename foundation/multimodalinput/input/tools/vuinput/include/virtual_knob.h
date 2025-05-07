@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualKnob : public VirtualDevice {
 public:
-    VirtualKnob();
-    DISALLOW_COPY_AND_MOVE(VirtualKnob);
-    ~VirtualKnob() = default;
+  VirtualKnob();
+  DISALLOW_COPY_AND_MOVE(VirtualKnob);
+  ~VirtualKnob() = default;
 };
 } // namespace MMI
 } // namespace OHOS

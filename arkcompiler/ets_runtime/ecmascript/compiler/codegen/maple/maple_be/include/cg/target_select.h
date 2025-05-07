@@ -16,10 +16,11 @@
 #define MAPLEBE_INCLUDE_TARGET_SELECT_H
 #include "mempool.h"
 #include "mempool_allocator.h"
- 
+
 extern "C" {
-  // Declare all of the target-initialization functions that are available.
-#define MAPLE_TARGET(TargetName) void MAPLEInitialize##TargetName##TargetInfo(maple::MemPool * m)
+// Declare all of the target-initialization functions that are available.
+#define MAPLE_TARGET(TargetName)                                               \
+  void MAPLEInitialize##TargetName##TargetInfo(maple::MemPool *m)
 MAPLE_TARGET(AArch64);
 MAPLE_TARGET(X64);
 #undef MAPLE_TARGET
@@ -30,19 +31,17 @@ MAPLE_TARGET(X64);
 #undef MAPLE_TARGET
 }
 
-static inline void InitializeAllTargetInfos(maple::MemPool * m)
-{
-    #define MAPLE_TARGET(TargetName) MAPLEInitialize##TargetName##TargetInfo(m)
-    MAPLE_TARGET(AArch64);
-    MAPLE_TARGET(X64);
-    #undef MAPLE_TARGET
+static inline void InitializeAllTargetInfos(maple::MemPool *m) {
+#define MAPLE_TARGET(TargetName) MAPLEInitialize##TargetName##TargetInfo(m)
+  MAPLE_TARGET(AArch64);
+  MAPLE_TARGET(X64);
+#undef MAPLE_TARGET
 }
 
-static inline void InitializeAllTargets(void)
-{
-    #define MAPLE_TARGET(TargetName) MAPLEInitialize##TargetName##Target()
-    MAPLE_TARGET(AArch64);
-    MAPLE_TARGET(X64);
-    #undef MAPLE_TARGET
+static inline void InitializeAllTargets(void) {
+#define MAPLE_TARGET(TargetName) MAPLEInitialize##TargetName##Target()
+  MAPLE_TARGET(AArch64);
+  MAPLE_TARGET(X64);
+#undef MAPLE_TARGET
 }
 #endif

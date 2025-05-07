@@ -15,10 +15,10 @@
 
 #include "js_color_filter.h"
 
-#include "native_value.h"
-#include "draw/color.h"
-
 #include "js_drawing_utils.h"
+#include "native_value.h"
+
+#include "draw/color.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
@@ -26,18 +26,17 @@ const std::string CLASS_NAME = "ColorFilter";
 thread_local napi_ref JsColorFilter::constructor_ = nullptr;
 napi_value JsColorFilter::Init(napi_env env, napi_value exportObj)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_STATIC_FUNCTION("createBlendModeColorFilter", JsColorFilter::CreateBlendModeColorFilter),
+    napi_property_descriptor properties[] = { DECLARE_NAPI_STATIC_FUNCTION("createBlendModeColorFilter",
+                                                  JsColorFilter::CreateBlendModeColorFilter),
         DECLARE_NAPI_STATIC_FUNCTION("createComposeColorFilter", JsColorFilter::CreateComposeColorFilter),
         DECLARE_NAPI_STATIC_FUNCTION("createLinearToSRGBGamma", JsColorFilter::CreateLinearToSRGBGamma),
         DECLARE_NAPI_STATIC_FUNCTION("createSRGBGammaToLinear", JsColorFilter::CreateSRGBGammaToLinear),
         DECLARE_NAPI_STATIC_FUNCTION("createLumaColorFilter", JsColorFilter::CreateLumaColorFilter),
-        DECLARE_NAPI_STATIC_FUNCTION("createMatrixColorFilter", JsColorFilter::CreateMatrixColorFilter)
-    };
+        DECLARE_NAPI_STATIC_FUNCTION("createMatrixColorFilter", JsColorFilter::CreateMatrixColorFilter) };
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("Drawing_napi: Failed to define ColorFilter class");
         return nullptr;
@@ -83,7 +82,7 @@ napi_value JsColorFilter::Constructor(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsColorFilter *jsColorFilter = new JsColorFilter();
+    JsColorFilter* jsColorFilter = new JsColorFilter();
 
     status = napi_wrap(env, jsThis, jsColorFilter, JsColorFilter::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
@@ -94,20 +93,20 @@ napi_value JsColorFilter::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsColorFilter::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsColorFilter::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsColorFilter *napi = reinterpret_cast<JsColorFilter *>(nativeObject);
+        JsColorFilter* napi = reinterpret_cast<JsColorFilter*>(nativeObject);
         delete napi;
     }
 }
 
 napi_value JsColorFilter::CreateBlendModeColorFilter(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
-    int32_t argb[ARGC_FOUR] = {0};
+    int32_t argb[ARGC_FOUR] = { 0 };
     if (!ConvertFromJsColor(env, argv[ARGC_ZERO], argb, ARGC_FOUR)) {
         ROSEN_LOGE("JsPen::SetColor Argv[0] is invalid");
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
@@ -124,13 +123,13 @@ napi_value JsColorFilter::CreateBlendModeColorFilter(napi_env env, napi_callback
 
 napi_value JsColorFilter::CreateComposeColorFilter(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
-    JsColorFilter *jsColorFilter1 = nullptr;
+    JsColorFilter* jsColorFilter1 = nullptr;
     GET_UNWRAP_PARAM(ARGC_ZERO, jsColorFilter1);
 
-    JsColorFilter *jsColorFilter2 = nullptr;
+    JsColorFilter* jsColorFilter2 = nullptr;
     GET_UNWRAP_PARAM(ARGC_ONE, jsColorFilter2);
 
     std::shared_ptr<ColorFilter> colorFilter1 = jsColorFilter1->GetColorFilter();
@@ -164,7 +163,7 @@ napi_value JsColorFilter::CreateLumaColorFilter(napi_env env, napi_callback_info
 
 napi_value JsColorFilter::CreateMatrixColorFilter(napi_env env, napi_callback_info info)
 {
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     uint32_t arrayLength = 0;
@@ -172,8 +171,8 @@ napi_value JsColorFilter::CreateMatrixColorFilter(napi_env env, napi_callback_in
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid array length params.");
     }
     if (arrayLength != ColorMatrix::MATRIX_SIZE) {
-        return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM,
-            "parameter array length verification failed.");
+        return NapiThrowError(
+            env, DrawingErrorCode::ERROR_INVALID_PARAM, "parameter array length verification failed.");
     }
 
     scalar matrix[ColorMatrix::MATRIX_SIZE];

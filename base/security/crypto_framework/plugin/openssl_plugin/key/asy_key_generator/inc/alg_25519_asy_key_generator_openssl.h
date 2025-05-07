@@ -24,12 +24,13 @@
 extern "C" {
 #endif
 
-HcfResult HcfAsyKeyGeneratorSpiEd25519Create(HcfAsyKeyGenParams *params, HcfAsyKeyGeneratorSpi **returnObj);
+HcfResult HcfAsyKeyGeneratorSpiEd25519Create(HcfAsyKeyGenParams *params,
+                                             HcfAsyKeyGeneratorSpi **returnObj);
 
-HcfResult HcfAsyKeyGeneratorSpiX25519Create(HcfAsyKeyGenParams *params, HcfAsyKeyGeneratorSpi **returnObj);
+HcfResult HcfAsyKeyGeneratorSpiX25519Create(HcfAsyKeyGenParams *params,
+                                            HcfAsyKeyGeneratorSpi **returnObj);
 
 #ifdef __cplusplus
 }
 #endif
 #endif
-

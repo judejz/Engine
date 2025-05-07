@@ -17,7 +17,8 @@
  * @addtogroup CryptoCommonApi
  * @{
  *
- * @brief Describe openHarmony crypto common interfaces provide for applications.
+ * @brief Describe openHarmony crypto common interfaces provide for
+ * applications.
  *
  * @since 12
  */
@@ -36,8 +37,8 @@
 #ifndef CRYPTO_COMMON_H
 #define CRYPTO_COMMON_H
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -49,10 +50,10 @@ extern "C" {
  * @since 12
  */
 typedef struct Crypto_DataBlob {
-    /** Data buffer. */
-    uint8_t *data;
-    /** Data length. */
-    size_t len;
+  /** Data buffer. */
+  uint8_t *data;
+  /** Data length. */
+  size_t len;
 } Crypto_DataBlob;
 
 /**
@@ -61,16 +62,16 @@ typedef struct Crypto_DataBlob {
  * @since 12
  */
 typedef enum {
-    /** Indicates that crypto operation success. */
-    CRYPTO_SUCCESS = 0,
-    /** Indicates that input parameters is invalid. */
-    CRYPTO_INVALID_PARAMS = 401,
-    /** Indicates that function or algorithm is not supported. */
-    CRYPTO_NOT_SUPPORTED = 801,
-    /** Indicates the memory error. */
-    CRYPTO_MEMORY_ERROR = 17620001,
-    /** Indicates that crypto operation error. */
-    CRYPTO_OPERTION_ERROR = 17630001,
+  /** Indicates that crypto operation success. */
+  CRYPTO_SUCCESS = 0,
+  /** Indicates that input parameters is invalid. */
+  CRYPTO_INVALID_PARAMS = 401,
+  /** Indicates that function or algorithm is not supported. */
+  CRYPTO_NOT_SUPPORTED = 801,
+  /** Indicates the memory error. */
+  CRYPTO_MEMORY_ERROR = 17620001,
+  /** Indicates that crypto operation error. */
+  CRYPTO_OPERTION_ERROR = 17630001,
 } OH_Crypto_ErrCode;
 
 /**
@@ -79,10 +80,10 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /** Indicates encryption operation. */
-    CRYPTO_ENCRYPT_MODE = 0,
-    /** Indicates decryption operation. */
-    CRYPTO_DECRYPT_MODE = 1,
+  /** Indicates encryption operation. */
+  CRYPTO_ENCRYPT_MODE = 0,
+  /** Indicates decryption operation. */
+  CRYPTO_DECRYPT_MODE = 1,
 } Crypto_CipherMode;
 
 /**

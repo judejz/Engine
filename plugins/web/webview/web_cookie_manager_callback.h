@@ -16,16 +16,12 @@
 #ifndef PLUGIN_WEB_WEBVIEW_WEBVIEW_COOKIE_MANAGER_CALLBACK_H
 #define PLUGIN_WEB_WEBVIEW_WEBVIEW_COOKIE_MANAGER_CALLBACK_H
 
-#include "plugins/web/webview/napi_parse_utils.h"
 #include "web_errors.h"
 
+#include "plugins/web/webview/napi_parse_utils.h"
+
 namespace OHOS::Plugin {
-enum class TaskType {
-    NONE,
-    CONFIG_COOKIE,
-    FETCH_COOKIE,
-    CLEAR_ALL_COOKIES
-};
+enum class TaskType { NONE, CONFIG_COOKIE, FETCH_COOKIE, CLEAR_ALL_COOKIES };
 
 struct AsyncWorkCookieData {
     explicit AsyncWorkCookieData(napi_env napiEnv);
@@ -49,6 +45,6 @@ public:
 private:
     int32_t uniqueId_;
 };
-}
+} // namespace OHOS::Plugin
 
 #endif // PLUGIN_WEB_WEBVIEW_WEBVIEW_COOKIE_MANAGER_CALLBACK_H

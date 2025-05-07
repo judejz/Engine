@@ -19,10 +19,11 @@
 #include <cstdint>
 #include <string>
 
+#include "cj_animate_param_ffi.h"
 #include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components_ng/property/transition_property.h"
-#include "cj_animate_param_ffi.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -59,7 +60,7 @@ struct CRotateOptions {
     float perspective;
 };
 
-class ACE_EXPORT NativeTransitionEffect: public OHOS::FFI::FFIData {
+class ACE_EXPORT NativeTransitionEffect : public OHOS::FFI::FFIData {
     DECL_TYPE(NativeTransitionEffect, OHOS::FFI::FFIData)
 
 public:
@@ -98,8 +99,7 @@ public:
         NG::RotateOptions rotate(options.x, options.y, options.z, options.angle,
             CalcDimension(options.centerX, DimensionUnit(options.centerXType)),
             CalcDimension(options.centerY, DimensionUnit(options.centerYType)),
-            CalcDimension(options.centerZ, DimensionUnit(options.centerZType)),
-            options.perspective);
+            CalcDimension(options.centerZ, DimensionUnit(options.centerZType)), options.perspective);
         return AceType::MakeRefPtr<NG::ChainedRotateEffect>(rotate);
     }
 
@@ -108,7 +108,6 @@ public:
         return AceType::MakeRefPtr<NG::ChainedMoveEffect>(static_cast<NG::TransitionEdge>(edge));
     }
 
-    
     static RefPtr<NG::ChainedTransitionEffect> Asymmetric(int64_t appearId, int64_t disappearId)
     {
         auto appear = FFIData::GetData<NativeTransitionEffect>(appearId);

@@ -22,12 +22,12 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioStreamRemovedCallback {
 public:
-    AudioStreamRemovedCallback() = default;
-    virtual ~AudioStreamRemovedCallback() = default;
+  AudioStreamRemovedCallback() = default;
+  virtual ~AudioStreamRemovedCallback() = default;
 
-    virtual void OnAudioStreamRemoved(const uint64_t sessionID) = 0;
+  virtual void OnAudioStreamRemoved(const uint64_t sessionID) = 0;
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 
 #endif // ST_AUDIO_STREAM_REMOVED_CALLBACK_H

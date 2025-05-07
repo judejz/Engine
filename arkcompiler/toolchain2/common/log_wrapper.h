@@ -50,21 +50,21 @@ namespace OHOS::ArkCompiler::Toolchain {
 
 #if !defined(ENABLE_HILOG)
 enum class LogLevel {
-    UNKNOWN,
-    DEFAULT,
-    VERBOSE,
-    DEBUG,
-    INFO,
-    WARN,
-    ERROR,
-    FATAL
+  UNKNOWN,
+  DEFAULT,
+  VERBOSE,
+  DEBUG,
+  INFO,
+  WARN,
+  ERROR,
+  FATAL
 };
 class TOOLCHAIN_EXPORT StdLog {
 public:
-    StdLog() = default;
-    ~StdLog() = default;
+  StdLog() = default;
+  ~StdLog() = default;
 
-    static void PrintLog(LogLevel level, const char* fmt, ...);
+  static void PrintLog(LogLevel level, const char *fmt, ...);
 };
 #endif
 

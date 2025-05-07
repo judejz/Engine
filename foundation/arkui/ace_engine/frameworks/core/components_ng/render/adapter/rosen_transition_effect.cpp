@@ -248,11 +248,11 @@ bool RosenTransitionEffect::UpdateRosenTransitionEffect(
                 }
                 auto asymmetricEffect = AceType::DynamicCast<ChainedAsymmetricEffect>(nowEffect);
                 if (!UpdateRosenTransitionEffect(
-                    rosenAsymmetricEffect->GetTransitionInEffect(), asymmetricEffect->GetAppearEffect())) {
+                        rosenAsymmetricEffect->GetTransitionInEffect(), asymmetricEffect->GetAppearEffect())) {
                     return false;
                 }
                 if (!UpdateRosenTransitionEffect(
-                    rosenAsymmetricEffect->GetTransitionOutEffect(), asymmetricEffect->GetDisappearEffect())) {
+                        rosenAsymmetricEffect->GetTransitionOutEffect(), asymmetricEffect->GetDisappearEffect())) {
                     return false;
                 }
                 break;

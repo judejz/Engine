@@ -20,8 +20,7 @@ namespace OHOS::Ace::NG {
 namespace {
 bool removeOverlayFlag = false;
 } // namespace
-void OverlayManager::ShowToast(const NG::ToastInfo& toastInfo)
-{}
+void OverlayManager::ShowToast(const NG::ToastInfo& toastInfo) {}
 
 void OverlayManager::ClearToastInSubwindow() {}
 

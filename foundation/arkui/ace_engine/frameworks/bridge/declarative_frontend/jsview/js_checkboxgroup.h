@@ -16,8 +16,8 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_CHECKBOXGROUP_H
 
-#include "core/components/checkable/checkable_component.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "core/components/checkable/checkable_component.h"
 
 namespace OHOS::Ace::Framework {
 class JSCheckboxGroup : public JSViewAbstract {

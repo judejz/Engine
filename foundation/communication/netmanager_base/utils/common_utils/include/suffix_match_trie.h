@@ -16,16 +16,16 @@
 #ifndef NETMANAGER_BASE_SUFFIX_MATCH_TRIE_H
 #define NETMANAGER_BASE_SUFFIX_MATCH_TRIE_H
 
-#include <string>
 #include <cctype>
+#include <string>
 
 #include <securec.h>
 
 namespace OHOS::NetManagerStandard {
-static constexpr const int DOMAIN_NUM_SIZE = 10;     // [0-9]
-static constexpr const int DOMAIN_DOT_INDEX = 36;    // [.]
-static constexpr const int DOMAIN_DASH_INDEX = 37;   // [-]
-static constexpr const int DOMAIN_CHAR_RANGE = 38;   // [a-z][0-9][-][.]
+static constexpr const int DOMAIN_NUM_SIZE = 10;   // [0-9]
+static constexpr const int DOMAIN_DOT_INDEX = 36;  // [.]
+static constexpr const int DOMAIN_DASH_INDEX = 37; // [-]
+static constexpr const int DOMAIN_CHAR_RANGE = 38; // [a-z][0-9][-][.]
 
 /**
  * @brief Longest suffix match trie

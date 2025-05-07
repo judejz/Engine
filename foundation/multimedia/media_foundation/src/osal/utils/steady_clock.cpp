@@ -15,11 +15,12 @@
 
 #define HST_LOG_TAG "SteadyClock"
 
-#include "common/log.h"
 #include "osal/utils/steady_clock.h"
+#include "common/log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "SteadyClock" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "SteadyClock"};
 }
 
 namespace OHOS {
@@ -28,44 +29,43 @@ namespace {
 using namespace std::chrono;
 }
 
-int64_t SteadyClock::GetCurrentTimeMs()
-{
-    return duration_cast<milliseconds>(high_resolution_clock::now().time_since_epoch()).count();
+int64_t SteadyClock::GetCurrentTimeMs() {
+  return duration_cast<milliseconds>(
+             high_resolution_clock::now().time_since_epoch())
+      .count();
 }
 
-int64_t SteadyClock::GetCurrentTimeNanoSec()
-{
-    return duration_cast<nanoseconds>(high_resolution_clock::now().time_since_epoch()).count();
+int64_t SteadyClock::GetCurrentTimeNanoSec() {
+  return duration_cast<nanoseconds>(
+             high_resolution_clock::now().time_since_epoch())
+      .count();
 }
-SteadyClock::SteadyClock() : begin_(high_resolution_clock::now())
-{
-    MEDIA_LOG_D("ctor called.");
-}
-
-void SteadyClock::Reset()
-{
-    MEDIA_LOG_D("Reset timer.");
-    begin_ = high_resolution_clock::now();
+SteadyClock::SteadyClock() : begin_(high_resolution_clock::now()) {
+  MEDIA_LOG_D("ctor called.");
 }
 
-int64_t SteadyClock::ElapsedMilliseconds()
-{
-    return duration_cast<milliseconds>(high_resolution_clock::now() - begin_).count();
+void SteadyClock::Reset() {
+  MEDIA_LOG_D("Reset timer.");
+  begin_ = high_resolution_clock::now();
 }
 
-int64_t SteadyClock::ElapsedMicroseconds()
-{
-    return duration_cast<microseconds>(high_resolution_clock::now() - begin_).count();
+int64_t SteadyClock::ElapsedMilliseconds() {
+  return duration_cast<milliseconds>(high_resolution_clock::now() - begin_)
+      .count();
 }
 
-int64_t SteadyClock::ElapsedNanoseconds()
-{
-    return duration_cast<nanoseconds>(high_resolution_clock::now() - begin_).count();
+int64_t SteadyClock::ElapsedMicroseconds() {
+  return duration_cast<microseconds>(high_resolution_clock::now() - begin_)
+      .count();
 }
 
-int64_t SteadyClock::ElapsedSeconds()
-{
-    return duration_cast<seconds>(high_resolution_clock::now() - begin_).count();
+int64_t SteadyClock::ElapsedNanoseconds() {
+  return duration_cast<nanoseconds>(high_resolution_clock::now() - begin_)
+      .count();
+}
+
+int64_t SteadyClock::ElapsedSeconds() {
+  return duration_cast<seconds>(high_resolution_clock::now() - begin_).count();
 }
 } // namespace Media
 } // namespace OHOS

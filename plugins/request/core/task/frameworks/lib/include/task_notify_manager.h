@@ -20,15 +20,16 @@
 #include <memory>
 #include <mutex>
 #include <set>
+
 #include "i_task_notify.h"
 
 namespace OHOS::Plugin::Request {
 class TaskNotifyManager {
 public:
     static TaskNotifyManager& Get();
-    int32_t RegisterNotify(const std::string &eventType, std::shared_ptr<TaskNotifyInterface> listener);
-    int32_t RemoveNotify(const std::string &eventType);
-    void SendNotify(const std::string &eventType, const std::string &params);
+    int32_t RegisterNotify(const std::string& eventType, std::shared_ptr<TaskNotifyInterface> listener);
+    int32_t RemoveNotify(const std::string& eventType);
+    void SendNotify(const std::string& eventType, const std::string& params);
 
 private:
     TaskNotifyManager() = default;

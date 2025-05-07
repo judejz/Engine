@@ -782,7 +782,7 @@ public:
 
 protected:
     BaseMethodItem(BaseClassItem *cls, StringItem *name, ProtoItem *proto, uint32_t access_flags,
-        ItemContainer *container);
+                   ItemContainer *container);
 
     size_t CalculateSize() const override;
 
@@ -1000,7 +1000,9 @@ public:
 
 protected:
     explicit BaseClassItem(const std::string &name, ItemContainer *container)
-        : TypeItem(Type::TypeId::REFERENCE, container), name_(name, container) {}
+        : TypeItem(Type::TypeId::REFERENCE, container), name_(name, container)
+    {
+    }
 
     ~BaseClassItem() override = default;
 
@@ -1207,7 +1209,9 @@ public:
 class ForeignFieldItem : public BaseFieldItem {
 public:
     ForeignFieldItem(BaseClassItem *cls, StringItem *name, TypeItem *type, ItemContainer *container)
-        : BaseFieldItem(cls, name, type, container) {}
+        : BaseFieldItem(cls, name, type, container)
+    {
+    }
 
     ~ForeignFieldItem() override = default;
 
@@ -1228,7 +1232,8 @@ public:
 class ForeignMethodItem : public BaseMethodItem {
 public:
     ForeignMethodItem(BaseClassItem *cls, StringItem *name, ProtoItem *proto, uint32_t access_flags,
-        ItemContainer *container) : BaseMethodItem(cls, name, proto, access_flags, container)
+                      ItemContainer *container)
+        : BaseMethodItem(cls, name, proto, access_flags, container)
     {
     }
 

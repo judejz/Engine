@@ -13,36 +13,34 @@
  * limitations under the License.
  */
 
-
+#include "jsnapivalue_fuzzer.h"
 #include "ecmascript/ecma_string-inl.h"
 #include "ecmascript/log_wrapper.h"
 #include "ecmascript/napi/include/jsnapi.h"
-#include "jsnapivalue_fuzzer.h"
 
 using namespace panda;
 using namespace panda::ecmascript;
 namespace OHOS {
-void JSNApiValueFuzzTest([[maybe_unused]]const uint8_t *data, size_t size)
-{
-    RuntimeOption option;
-    option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-    EcmaVM *vm_ = JSNApi::CreateJSVM(option);
-    if (size <= 0) {
-        LOG_ECMA(ERROR) << "illegal input!";
-        return;
-    }
-    void *vps = static_cast<void *>(new std::string("test"));
-    void *vps1 = static_cast<void *>(new std::string("test"));
-    Local<NativePointerRef> res_vps = NativePointerRef::New(vm_, vps, NativeAreaAllocator::FreeBufferFunc, vps1, 0);
-    res_vps->Value();
-    JSNApi::DestroyJSVM(vm_);
+void JSNApiValueFuzzTest([[maybe_unused]] const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  EcmaVM *vm_ = JSNApi::CreateJSVM(option);
+  if (size <= 0) {
+    LOG_ECMA(ERROR) << "illegal input!";
+    return;
+  }
+  void *vps = static_cast<void *>(new std::string("test"));
+  void *vps1 = static_cast<void *>(new std::string("test"));
+  Local<NativePointerRef> res_vps = NativePointerRef::New(
+      vm_, vps, NativeAreaAllocator::FreeBufferFunc, vps1, 0);
+  res_vps->Value();
+  JSNApi::DestroyJSVM(vm_);
 }
-}
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
-{
-    // Run your code on data.
-    OHOS::JSNApiValueFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::JSNApiValueFuzzTest(data, size);
+  return 0;
 }

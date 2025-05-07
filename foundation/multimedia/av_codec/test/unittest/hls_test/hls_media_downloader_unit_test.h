@@ -27,21 +27,22 @@ namespace HttpPlugin {
 class HlsMediaDownloaderUnitTest : public testing::Test {
 
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
+
 protected:
-    HlsMediaDownloader* hlsMediaDownloader;
+  HlsMediaDownloader *hlsMediaDownloader;
 };
 constexpr uint32_t RING_BUFFER_SIZE = 5 * 1024 * 1024;
 constexpr uint32_t MAX_BUFFER_SIZE = 20 * 1024 * 1024;
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

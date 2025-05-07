@@ -131,7 +131,7 @@ bool INetAddr::Marshalling(Parcel &parcel, const sptr<INetAddr> &object)
 
 std::string INetAddr::ToString(const std::string &tab) const
 {
-    std::string str;  // print the member values of the INetAddr class
+    std::string str; // print the member values of the INetAddr class
     str.append(tab);
     str.append("[INetAddr]");
 

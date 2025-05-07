@@ -23,75 +23,72 @@
 namespace panda::es2panda::util {
 class SymbolTable {
 public:
-    static const std::string FIRST_LEVEL_SEPERATOR;
-    static const std::string SECOND_LEVEL_SEPERATOR;
+  static const std::string FIRST_LEVEL_SEPERATOR;
+  static const std::string SECOND_LEVEL_SEPERATOR;
 
-    struct OriginFunctionInfo {
-        std::string recordName;
-        std::string funcInternalName;
-        std::string funcHash;
-        ArenaMap<uint32_t, std::pair<std::string, int>> lexenv;  // lexenv: <slot, <name, type>>
-        ArenaMap<std::string, std::string> classHash;
+  struct OriginFunctionInfo {
+    std::string recordName;
+    std::string funcInternalName;
+    std::string funcHash;
+    ArenaMap<uint32_t, std::pair<std::string, int>>
+        lexenv; // lexenv: <slot, <name, type>>
+    ArenaMap<std::string, std::string> classHash;
 
-        explicit OriginFunctionInfo(ArenaAllocator *allocator) : lexenv(allocator->Adapter()),
-                                                                 classHash(allocator->Adapter()) {}
-    };
+    explicit OriginFunctionInfo(ArenaAllocator *allocator)
+        : lexenv(allocator->Adapter()), classHash(allocator->Adapter()) {}
+  };
 
-    SymbolTable(const std::string &inputSymbolTable, const std::string &dumpSymbolTable)
-        : symbolTable_(inputSymbolTable), dumpSymbolTable_(dumpSymbolTable),
+  SymbolTable(const std::string &inputSymbolTable,
+              const std::string &dumpSymbolTable)
+      : symbolTable_(inputSymbolTable), dumpSymbolTable_(dumpSymbolTable),
         allocator_(SpaceType::SPACE_TYPE_COMPILER, nullptr, true),
         originFunctionInfo_(allocator_.Adapter()),
         originModuleInfo_(allocator_.Adapter()),
         originRecordHashFunctionNames_(allocator_.Adapter()) {}
 
-    bool Initialize(int targetApiVersion, std::string targetApiSubVersion);
-    void FillSymbolTable(const std::stringstream &content);
-    void WriteSymbolTable();
+  bool Initialize(int targetApiVersion, std::string targetApiSubVersion);
+  void FillSymbolTable(const std::stringstream &content);
+  void WriteSymbolTable();
 
-    ArenaUnorderedMap<std::string, OriginFunctionInfo> *GetOriginFunctionInfo()
-    {
-        return &originFunctionInfo_;
-    }
+  ArenaUnorderedMap<std::string, OriginFunctionInfo> *GetOriginFunctionInfo() {
+    return &originFunctionInfo_;
+  }
 
-    ArenaUnorderedMap<std::string, std::string> *GetOriginModuleInfo()
-    {
-        return &originModuleInfo_;
-    }
+  ArenaUnorderedMap<std::string, std::string> *GetOriginModuleInfo() {
+    return &originModuleInfo_;
+  }
 
-    ArenaUnorderedMap<std::string, std::unordered_map<std::string, std::string>> *GetOriginRecordHashFunctionNames()
-    {
-        return &originRecordHashFunctionNames_;
-    }
+  ArenaUnorderedMap<std::string, std::unordered_map<std::string, std::string>> *
+  GetOriginRecordHashFunctionNames() {
+    return &originRecordHashFunctionNames_;
+  }
 
-    int GetTargetApiVersion()
-    {
-        return targetApiVersion_;
-    }
+  int GetTargetApiVersion() { return targetApiVersion_; }
 
-    std::string GetTargetApiSubVersion() const
-    {
-        return targetApiSubVersion_;
-    }
+  std::string GetTargetApiSubVersion() const { return targetApiSubVersion_; }
 
 private:
-    bool ReadSymbolTable(const std::string &symbolTable);
-    std::vector<std::string_view> GetStringItems(std::string_view input, const std::string &separator);
-    void ReadRecordHashFunctionNames(const std::string &recordName, const std::string &funcInternalName,
-                                     const std::string &specialFuncIndex);
+  bool ReadSymbolTable(const std::string &symbolTable);
+  std::vector<std::string_view> GetStringItems(std::string_view input,
+                                               const std::string &separator);
+  void ReadRecordHashFunctionNames(const std::string &recordName,
+                                   const std::string &funcInternalName,
+                                   const std::string &specialFuncIndex);
 
-    std::mutex m_;
-    std::string symbolTable_;
-    std::string dumpSymbolTable_;
-    int targetApiVersion_ {0};
-    std::string targetApiSubVersion_;
-    ArenaAllocator allocator_;
-    ArenaUnorderedMap<std::string, OriginFunctionInfo> originFunctionInfo_;
-    ArenaUnorderedMap<std::string, std::string> originModuleInfo_;
-    // <recordName, <specialFuncIndex, specialFuncName>>
-    ArenaUnorderedMap<std::string, std::unordered_map<std::string, std::string>> originRecordHashFunctionNames_;
+  std::mutex m_;
+  std::string symbolTable_;
+  std::string dumpSymbolTable_;
+  int targetApiVersion_{0};
+  std::string targetApiSubVersion_;
+  ArenaAllocator allocator_;
+  ArenaUnorderedMap<std::string, OriginFunctionInfo> originFunctionInfo_;
+  ArenaUnorderedMap<std::string, std::string> originModuleInfo_;
+  // <recordName, <specialFuncIndex, specialFuncName>>
+  ArenaUnorderedMap<std::string, std::unordered_map<std::string, std::string>>
+      originRecordHashFunctionNames_;
 
-    std::stringstream symbolTableContent_;
+  std::stringstream symbolTableContent_;
 };
-}  // namespace panda::es2panda::util
+} // namespace panda::es2panda::util
 
-#endif  // ES2PANDA_UTIL_SYMBOL_TABLE_H
+#endif // ES2PANDA_UTIL_SYMBOL_TABLE_H

@@ -86,6 +86,7 @@ public:
     {
         onSelectedChangeEvent_ = std::move(onSelectedChangeEvent);
     }
+
 private:
     TextChangeEvent TextChangeEvent_;
     DialogTextEvent DialogChangeEvent_;

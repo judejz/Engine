@@ -16,17 +16,19 @@
 #ifndef MERGE_ABC_ASSEMBLY_FIELD_H
 #define MERGE_ABC_ASSEMBLY_FIELD_H
 
+#include "assembly-program.h"
 #include "assemblyField.pb.h"
 #include "assemblyTypeProto.h"
-#include "assembly-program.h"
 #include "metaProto.h"
 
 namespace panda::proto {
 class Field {
 public:
-    static void Serialize(const panda::pandasm::Field &field, protoPanda::Field &protoField);
-    static void Deserialize(const protoPanda::Field &protoField, panda::pandasm::Field &field,
-                            panda::ArenaAllocator *allocator);
+  static void Serialize(const panda::pandasm::Field &field,
+                        protoPanda::Field &protoField);
+  static void Deserialize(const protoPanda::Field &protoField,
+                          panda::pandasm::Field &field,
+                          panda::ArenaAllocator *allocator);
 };
-} // panda::proto
+} // namespace panda::proto
 #endif

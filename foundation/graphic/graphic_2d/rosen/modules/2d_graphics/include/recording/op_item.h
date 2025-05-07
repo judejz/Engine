@@ -55,6 +55,7 @@ public:
     OpItem(const OpItem&) = default;
     OpItem& operator=(OpItem&&) = delete;
     OpItem& operator=(const OpItem&) = default;
+
 private:
     uint32_t nextOpItem_ = 0;
     uint32_t type_;

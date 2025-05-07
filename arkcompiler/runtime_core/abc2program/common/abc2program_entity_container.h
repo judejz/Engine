@@ -29,12 +29,11 @@ const panda::panda_file::SourceLang LANG_ECMA = panda::panda_file::SourceLang::E
 
 class Abc2ProgramEntityContainer {
 public:
-    Abc2ProgramEntityContainer(const panda_file::File &file,
-                               pandasm::Program &program,
-                               const panda_file::DebugInfoExtractor &debug_info_extractor,
-                               uint32_t class_id)
-        : file_(file), program_(program), debug_info_extractor_(debug_info_extractor),
-          current_class_id_(class_id) {}
+    Abc2ProgramEntityContainer(const panda_file::File &file, pandasm::Program &program,
+                               const panda_file::DebugInfoExtractor &debug_info_extractor, uint32_t class_id)
+        : file_(file), program_(program), debug_info_extractor_(debug_info_extractor), current_class_id_(class_id)
+    {
+    }
     const panda_file::File &GetAbcFile() const;
     pandasm::Program &GetProgram() const;
 
@@ -69,7 +68,7 @@ private:
     std::unordered_set<uint32_t> unnested_literal_array_id_set_;
     std::unordered_set<uint32_t> processed_nested_literal_array_id_set_;
     std::unordered_set<uint32_t> unprocessed_nested_literal_array_id_set_;
-    uint32_t current_class_id_{0};
+    uint32_t current_class_id_ {0};
 };  // class Abc2ProgramEntityContainer
 
 }  // namespace panda::abc2program

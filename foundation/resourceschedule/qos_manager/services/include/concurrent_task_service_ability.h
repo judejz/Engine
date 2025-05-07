@@ -16,30 +16,33 @@
 #ifndef CONCURRENT_TASK_SEVICES_INCLUDE_CONCURRENT_TASK_SERVICE_ABILITY_H
 #define CONCURRENT_TASK_SEVICES_INCLUDE_CONCURRENT_TASK_SERVICE_ABILITY_H
 
-#include "system_ability.h"
 #include "concurrent_task_service.h"
+#include "system_ability.h"
 
 namespace OHOS {
 namespace ConcurrentTask {
 class ConcurrentTaskServiceAbility : public SystemAbility {
-    DECLARE_SYSTEM_ABILITY(ConcurrentTaskServiceAbility);
+  DECLARE_SYSTEM_ABILITY(ConcurrentTaskServiceAbility);
 
 public:
-    ConcurrentTaskServiceAbility(int32_t sysAbilityId, bool runOnCreate) : SystemAbility(sysAbilityId, runOnCreate) {}
-    ~ConcurrentTaskServiceAbility() override = default;
+  ConcurrentTaskServiceAbility(int32_t sysAbilityId, bool runOnCreate)
+      : SystemAbility(sysAbilityId, runOnCreate) {}
+  ~ConcurrentTaskServiceAbility() override = default;
 
 private:
-    void OnStart() override;
+  void OnStart() override;
 
-    void OnStop() override;
+  void OnStop() override;
 
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+  void OnAddSystemAbility(int32_t systemAbilityId,
+                          const std::string &deviceId) override;
 
-    void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+  void OnRemoveSystemAbility(int32_t systemAbilityId,
+                             const std::string &deviceId) override;
 
-    sptr<ConcurrentTaskService> service_;
+  sptr<ConcurrentTaskService> service_;
 
-    DISALLOW_COPY_AND_MOVE(ConcurrentTaskServiceAbility);
+  DISALLOW_COPY_AND_MOVE(ConcurrentTaskServiceAbility);
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

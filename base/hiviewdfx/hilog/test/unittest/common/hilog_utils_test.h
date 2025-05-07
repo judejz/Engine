@@ -21,10 +21,10 @@ namespace OHOS {
 namespace HiviewDFX {
 class HilogUtilsTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
-    static void TearDownTestCase() {}
-    void SetUp() {}
-    void TearDown() {};
+  static void SetUpTestCase() {}
+  static void TearDownTestCase() {}
+  void SetUp() {}
+  void TearDown(){};
 };
 } // namespace HiviewDFX
 } // namespace OHOS

@@ -17,52 +17,50 @@
 
 #include <compiler/core/pandagen.h>
 #include <compiler/function/generatorFunctionBuilder.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
-void YieldExpression::Iterate(const NodeTraverser &cb) const
-{
-    if (argument_) {
-        cb(argument_);
-    }
+void YieldExpression::Iterate(const NodeTraverser &cb) const {
+  if (argument_) {
+    cb(argument_);
+  }
 }
 
-void YieldExpression::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "YieldExpression"}, {"delegate", delegate_}, {"argument", AstDumper::Nullable(argument_)}});
+void YieldExpression::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "YieldExpression"},
+               {"delegate", delegate_},
+               {"argument", AstDumper::Nullable(argument_)}});
 }
 
-void YieldExpression::Compile(compiler::PandaGen *pg) const
-{
-    compiler::RegScope rs(pg);
+void YieldExpression::Compile(compiler::PandaGen *pg) const {
+  compiler::RegScope rs(pg);
 
-    if (argument_) {
-        argument_->Compile(pg);
-    } else {
-        pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-    }
+  if (argument_) {
+    argument_->Compile(pg);
+  } else {
+    pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+  }
 
-    if (delegate_) {
-        ASSERT(argument_);
-        pg->FuncBuilder()->YieldStar(this);
-    } else {
-        pg->FuncBuilder()->Yield(this);
-    }
+  if (delegate_) {
+    ASSERT(argument_);
+    pg->FuncBuilder()->YieldStar(this);
+  } else {
+    pg->FuncBuilder()->Yield(this);
+  }
 }
 
-checker::Type *YieldExpression::Check(checker::Checker *checker) const
-{
-    // TODO(aszilagyi)
-    return checker->GlobalAnyType();
+checker::Type *YieldExpression::Check(checker::Checker *checker) const {
+  // TODO(aszilagyi)
+  return checker->GlobalAnyType();
 }
 
-void YieldExpression::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (argument_) {
-        argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
-    }
+void YieldExpression::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  if (argument_) {
+    argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
+  }
 }
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

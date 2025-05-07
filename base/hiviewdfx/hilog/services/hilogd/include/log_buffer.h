@@ -33,53 +33,51 @@ namespace OHOS {
 namespace HiviewDFX {
 class HilogBuffer {
 public:
-    using LogMsgContainer = std::list<HilogData>;
-    using ReaderId = uintptr_t;
+  using LogMsgContainer = std::list<HilogData>;
+  using ReaderId = uintptr_t;
 
-    HilogBuffer(bool isSupportSkipLog);
-    ~HilogBuffer();
+  HilogBuffer(bool isSupportSkipLog);
+  ~HilogBuffer();
 
-    size_t Insert(const HilogMsg& msg, bool& isFull);
-    std::optional<HilogData> Query(const LogFilter& filter, const ReaderId& id, int tailCount = 0);
+  size_t Insert(const HilogMsg &msg, bool &isFull);
+  std::optional<HilogData> Query(const LogFilter &filter, const ReaderId &id,
+                                 int tailCount = 0);
 
-    ReaderId CreateBufReader(std::function<void()> onNewDataCallback);
-    void RemoveBufReader(const ReaderId& id);
+  ReaderId CreateBufReader(std::function<void()> onNewDataCallback);
+  void RemoveBufReader(const ReaderId &id);
 
-    int32_t Delete(uint16_t logType);
+  int32_t Delete(uint16_t logType);
 
-    void InitBuffLen();
-    void InitBuffHead();
-    int64_t GetBuffLen(uint16_t logType);
-    int32_t SetBuffLen(uint16_t logType, uint64_t buffSize);
+  void InitBuffLen();
+  void InitBuffHead();
+  int64_t GetBuffLen(uint16_t logType);
+  int32_t SetBuffLen(uint16_t logType, uint64_t buffSize);
 
-    void CountLog(const StatsInfo &info);
-    void ResetStats();
-    LogStats& GetStatsInfo();
+  void CountLog(const StatsInfo &info);
+  void ResetStats();
+  LogStats &GetStatsInfo();
 
 private:
-    struct BufferReader {
-        LogMsgContainer::iterator m_pos;
-        LogMsgContainer* m_msgList = nullptr;
-        uint32_t skipped;
-        std::function<void()> m_onNewDataCallback;
-    };
-    enum class DeleteReason {
-        BUFF_OVERFLOW,
-        CMD_CLEAR
-    };
-    bool IsItemUsed(LogMsgContainer::iterator itemPos);
-    void OnDeleteItem(LogMsgContainer::iterator itemPos, DeleteReason reason);
-    void OnPushBackedItem(LogMsgContainer& msgList);
-    void OnNewItem(LogMsgContainer& msgList);
-    std::shared_ptr<BufferReader> GetReader(const ReaderId& id);
+  struct BufferReader {
+    LogMsgContainer::iterator m_pos;
+    LogMsgContainer *m_msgList = nullptr;
+    uint32_t skipped;
+    std::function<void()> m_onNewDataCallback;
+  };
+  enum class DeleteReason { BUFF_OVERFLOW, CMD_CLEAR };
+  bool IsItemUsed(LogMsgContainer::iterator itemPos);
+  void OnDeleteItem(LogMsgContainer::iterator itemPos, DeleteReason reason);
+  void OnPushBackedItem(LogMsgContainer &msgList);
+  void OnNewItem(LogMsgContainer &msgList);
+  std::shared_ptr<BufferReader> GetReader(const ReaderId &id);
 
-    size_t sizeByType[LOG_TYPE_MAX];
-    LogMsgContainer hilogDataList;
-    std::shared_mutex hilogBufferMutex;
-    std::map<ReaderId, std::shared_ptr<BufferReader>> m_logReaders;
-    std::shared_mutex m_logReaderMtx;
-    LogStats stats;
-    bool m_isSupportSkipLog;
+  size_t sizeByType[LOG_TYPE_MAX];
+  LogMsgContainer hilogDataList;
+  std::shared_mutex hilogBufferMutex;
+  std::map<ReaderId, std::shared_ptr<BufferReader>> m_logReaders;
+  std::shared_mutex m_logReaderMtx;
+  LogStats stats;
+  bool m_isSupportSkipLog;
 };
 } // namespace HiviewDFX
 } // namespace OHOS

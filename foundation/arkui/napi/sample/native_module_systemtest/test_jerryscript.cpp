@@ -13,9 +13,8 @@
  * limitations under the License.
  */
 
-#include "test.h"
-
 #include "jerryscript_native_engine.h"
+#include "test.h"
 
 static NativeEngine* g_nativeEngine = nullptr;
 static constexpr size_t JERRY_SCRIPT_MEM_SIZE = 50 * 1024 * 1024;

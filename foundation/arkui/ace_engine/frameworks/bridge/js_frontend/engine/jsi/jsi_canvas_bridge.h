@@ -135,8 +135,8 @@ public:
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     static shared_ptr<JsValue> JsTransferFromImageBitmap(const shared_ptr<JsRuntime>& runtime,
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsDrawBitmapMesh(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsDrawBitmapMesh(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
     // support to read inner json data by lottie
     static shared_ptr<JsValue> JsGetJsonData(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
@@ -216,10 +216,10 @@ public:
         const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
 
     // support only read attribute for lottie
-    static shared_ptr<JsValue> JsWidthGetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    static shared_ptr<JsValue> JsHeightGetter(const shared_ptr<JsRuntime>& runtime,
-        const shared_ptr<JsValue>& value, const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsWidthGetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
+    static shared_ptr<JsValue> JsHeightGetter(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
+        const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
 
     static shared_ptr<JsValue> JsPath2DAddPath(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
@@ -255,8 +255,8 @@ private:
     static void JsSetAntiAlias(const shared_ptr<JsRuntime>& runtime, NodeId id, const std::string& args);
     static RefPtr<CanvasPath2D> JsMakePath2D(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& value,
         const std::vector<shared_ptr<JsValue>>& argv, int32_t argc);
-    void HandleWebglContext(const shared_ptr<JsRuntime>& runtime,
-        NodeId id, const std::string& args, CanvasRenderContextBase*& canvasRenderContext);
+    void HandleWebglContext(const shared_ptr<JsRuntime>& runtime, NodeId id, const std::string& args,
+        CanvasRenderContextBase*& canvasRenderContext);
     shared_ptr<JsValue> renderContext_;
     shared_ptr<JsValue> dataURL_;
 

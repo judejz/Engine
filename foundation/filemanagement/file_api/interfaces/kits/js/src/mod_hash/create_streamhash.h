@@ -23,9 +23,9 @@ namespace FileManagement {
 namespace ModuleFileIO {
 class CreateStreamHash final {
 public:
-    static napi_value Hash(napi_env env, napi_callback_info info);
+  static napi_value Hash(napi_env env, napi_callback_info info);
 };
-}  // namespace ModuleFileIO
-}  // namespace FileManagement
-}  // namespace OHOS
-#endif  // INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_CREATE_STREAMHASH_H
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS
+#endif // INTERFACES_KITS_JS_SRC_MOD_FS_PROPERTIES_CREATE_STREAMHASH_H

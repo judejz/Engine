@@ -22,21 +22,21 @@
 namespace panda::ecmascript {
 class JSAPIBitVectorIterator : public JSObject {
 public:
-    static JSAPIBitVectorIterator* Cast(TaggedObject* obj)
-    {
-        ASSERT(JSTaggedValue(obj).IsJSAPIBitVectorIterator());
-        return static_cast<JSAPIBitVectorIterator*>(obj);
-    }
-    static JSTaggedValue Next(EcmaRuntimeCallInfo* argv);
+  static JSAPIBitVectorIterator *Cast(TaggedObject *obj) {
+    ASSERT(JSTaggedValue(obj).IsJSAPIBitVectorIterator());
+    return static_cast<JSAPIBitVectorIterator *>(obj);
+  }
+  static JSTaggedValue Next(EcmaRuntimeCallInfo *argv);
 
-    static constexpr size_t ITERATED_BITVECTOR_OFFSET = JSObject::SIZE;
-    ACCESSORS(IteratedBitVector, ITERATED_BITVECTOR_OFFSET, NEXT_INDEX_OFFSET)
-    ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t ITERATED_BITVECTOR_OFFSET = JSObject::SIZE;
+  ACCESSORS(IteratedBitVector, ITERATED_BITVECTOR_OFFSET, NEXT_INDEX_OFFSET)
+  ACCESSORS_PRIMITIVE_FIELD(NextIndex, uint32_t, NEXT_INDEX_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_BITVECTOR_OFFSET, NEXT_INDEX_OFFSET)
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, ITERATED_BITVECTOR_OFFSET,
+                                  NEXT_INDEX_OFFSET)
 
-    DECL_DUMP()
+  DECL_DUMP()
 };
 } // namespace panda::ecmascript
 

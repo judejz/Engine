@@ -21,22 +21,23 @@
 namespace maplebe {
 class AsmFuncEmitInfo : public FuncEmitInfo {
 public:
-    explicit AsmFuncEmitInfo(CGFunc &func) : FuncEmitInfo(func) {}
-    virtual ~AsmFuncEmitInfo() = default;
+  explicit AsmFuncEmitInfo(CGFunc &func) : FuncEmitInfo(func) {}
+  virtual ~AsmFuncEmitInfo() = default;
 };
 
 class AsmEmitter : public Emitter {
 protected:
-    AsmEmitter(CG &cg, const std::string &asmFileName) : Emitter(cg, asmFileName)
-    {
-        fileStream.open(asmFileName, std::ios::trunc);
-    }
+  AsmEmitter(CG &cg, const std::string &asmFileName)
+      : Emitter(cg, asmFileName) {
+    fileStream.open(asmFileName, std::ios::trunc);
+  }
 
-    virtual ~AsmEmitter() = default;
+  virtual ~AsmEmitter() = default;
 
-    virtual void EmitFastLSDA(FuncEmitInfo &funcEmitInfo) = 0;
-    virtual void EmitBBHeaderLabel(FuncEmitInfo &funcEmitInfo, const std::string &name, LabelIdx labIdx) = 0;
-    virtual void Run(FuncEmitInfo &funcEmitInfo) = 0;
+  virtual void EmitFastLSDA(FuncEmitInfo &funcEmitInfo) = 0;
+  virtual void EmitBBHeaderLabel(FuncEmitInfo &funcEmitInfo,
+                                 const std::string &name, LabelIdx labIdx) = 0;
+  virtual void Run(FuncEmitInfo &funcEmitInfo) = 0;
 };
 } /* namespace maplebe */
 

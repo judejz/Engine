@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "base/utils/utils.h"
 #include "storage_impl.h"
+
+#include "base/utils/utils.h"
 
 namespace OHOS::Ace {
 std::shared_ptr<NativePreferences::Preferences> StorageImpl::GetPreference(const std::string& fileName)
@@ -32,8 +33,8 @@ void StorageImpl::SetString(const std::string& key, const std::string& value)
 {
     std::shared_ptr<NativePreferences::Preferences> pref = GetPreference(fileName_);
     CHECK_NULL_VOID(pref);
-    TAG_LOGD(AceLogTag::ACE_STATE_MGMT, "Set preference with key %{public}s, value %{public}s",
-        key.c_str(), value.c_str());
+    TAG_LOGD(
+        AceLogTag::ACE_STATE_MGMT, "Set preference with key %{public}s, value %{public}s", key.c_str(), value.c_str());
     pref->PutString(key, value);
     pref->Flush();
 }

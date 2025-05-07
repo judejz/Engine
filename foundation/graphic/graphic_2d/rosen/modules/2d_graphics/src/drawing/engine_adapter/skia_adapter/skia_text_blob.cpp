@@ -16,25 +16,26 @@
 #include "skia_text_blob.h"
 
 #include <map>
+
 #include "include/core/SkFontTypes.h"
 #include "include/core/SkRSXform.h"
 #include "include/core/SkSerialProcs.h"
-
 #include "skia_adapter/skia_convert_utils.h"
 #include "skia_adapter/skia_data.h"
 #include "skia_adapter/skia_font.h"
 #include "skia_adapter/skia_path.h"
-#include "skia_adapter/skia_typeface.h"
-#include "utils/log.h"
 #include "skia_adapter/skia_path_effect.h"
+#include "skia_adapter/skia_typeface.h"
+
+#include "utils/log.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 static const std::map<Drawing::Paint::PaintStyle, SkPaint::Style> PAINT_STYLE = {
-    {Drawing::Paint::PaintStyle::PAINT_FILL, SkPaint::kFill_Style},
-    {Drawing::Paint::PaintStyle::PAINT_STROKE, SkPaint::kStroke_Style},
-    {Drawing::Paint::PaintStyle::PAINT_FILL_STROKE, SkPaint::kStrokeAndFill_Style},
+    { Drawing::Paint::PaintStyle::PAINT_FILL, SkPaint::kFill_Style },
+    { Drawing::Paint::PaintStyle::PAINT_STROKE, SkPaint::kStroke_Style },
+    { Drawing::Paint::PaintStyle::PAINT_FILL_STROKE, SkPaint::kStrokeAndFill_Style },
 };
 
 SkiaTextBlob::SkiaTextBlob(sk_sp<SkTextBlob> skTextBlob) : skTextBlob_(skTextBlob) {}
@@ -44,8 +45,8 @@ sk_sp<SkTextBlob> SkiaTextBlob::GetTextBlob() const
     return skTextBlob_;
 }
 
-std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromText(const void* text, size_t byteLength,
-    const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromText(
+    const void* text, size_t byteLength, const Font& font, TextEncoding encoding)
 {
     auto skiaFont = font.GetImpl<SkiaFont>();
     if (!skiaFont) {
@@ -62,8 +63,8 @@ std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromText(const void* text, size_t by
     return std::make_shared<TextBlob>(textBlobImpl);
 }
 
-std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromPosText(const void* text, size_t byteLength,
-    const Point pos[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromPosText(
+    const void* text, size_t byteLength, const Point pos[], const Font& font, TextEncoding encoding)
 {
     auto skiaFont = font.GetImpl<SkiaFont>();
     if (!skiaFont) {
@@ -76,7 +77,7 @@ std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromPosText(const void* text, size_t
     const int count = skFont.countText(text, byteLength, skEncoding);
     SkPoint skPts[count];
     for (int i = 0; i < count; ++i) {
-        skPts[i] = {pos[i].GetX(), pos[i].GetY()};
+        skPts[i] = { pos[i].GetX(), pos[i].GetY() };
     }
     sk_sp<SkTextBlob> skTextBlob = SkTextBlob::MakeFromPosText(text, byteLength, skPts, skFont, skEncoding);
     if (!skTextBlob) {
@@ -87,8 +88,8 @@ std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromPosText(const void* text, size_t
     return std::make_shared<TextBlob>(textBlobImpl);
 }
 
-std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromRSXform(const void* text, size_t byteLength,
-    const RSXform xform[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaTextBlob::MakeFromRSXform(
+    const void* text, size_t byteLength, const RSXform xform[], const Font& font, TextEncoding encoding)
 {
     auto skiaFont = font.GetImpl<SkiaFont>();
     if (!skiaFont) {
@@ -153,7 +154,7 @@ static SkPaint::Style ConvertSkStyle(Paint::PaintStyle style)
     }
 }
 
-static void ConvertSkPaint(const Paint* drawingPaint, SkPaint &skPaint)
+static void ConvertSkPaint(const Paint* drawingPaint, SkPaint& skPaint)
 {
     if (drawingPaint == nullptr) {
         return;
@@ -165,7 +166,7 @@ static void ConvertSkPaint(const Paint* drawingPaint, SkPaint &skPaint)
     skPaint.setStrokeWidth(drawingPaint->GetWidth());
     const std::shared_ptr<PathEffect> effect = drawingPaint->GetPathEffect();
     if (effect != nullptr) {
-        SkiaPathEffect *skiaEffect = effect->GetImpl<SkiaPathEffect>();
+        SkiaPathEffect* skiaEffect = effect->GetImpl<SkiaPathEffect>();
         if (skiaEffect != nullptr) {
             skPaint.setPathEffect(skiaEffect->GetPathEffect());
         }

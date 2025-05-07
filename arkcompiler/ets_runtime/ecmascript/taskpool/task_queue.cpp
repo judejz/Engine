@@ -16,59 +16,54 @@
 #include "ecmascript/taskpool/task_queue.h"
 
 namespace panda::ecmascript {
-void TaskQueue::PostTask(std::unique_ptr<Task> task)
-{
-    LockHolder holder(mtx_);
-    ASSERT(!terminate_);
-    tasks_.push_back(std::move(task));
-    cv_.Signal();
+void TaskQueue::PostTask(std::unique_ptr<Task> task) {
+  LockHolder holder(mtx_);
+  ASSERT(!terminate_);
+  tasks_.push_back(std::move(task));
+  cv_.Signal();
 }
 
-std::unique_ptr<Task> TaskQueue::PopTask()
-{
-    LockHolder holder(mtx_);
-    while (true) {
-        if (!tasks_.empty()) {
-            std::unique_ptr<Task> task = std::move(tasks_.front());
-            tasks_.pop_front();
-            return task;
-        }
-        if (terminate_) {
-            cv_.SignalAll();
-            return nullptr;
-        }
-        cv_.Wait(&mtx_);
+std::unique_ptr<Task> TaskQueue::PopTask() {
+  LockHolder holder(mtx_);
+  while (true) {
+    if (!tasks_.empty()) {
+      std::unique_ptr<Task> task = std::move(tasks_.front());
+      tasks_.pop_front();
+      return task;
     }
-}
-
-void TaskQueue::TerminateTask(int32_t id, TaskType type)
-{
-    LockHolder holder(mtx_);
-    for (auto &task : tasks_) {
-        if (id != ALL_TASK_ID && id != task->GetId()) {
-            continue;
-        }
-        if (type != TaskType::ALL && type != task->GetTaskType()) {
-            continue;
-        }
-        task->Terminated();
+    if (terminate_) {
+      cv_.SignalAll();
+      return nullptr;
     }
+    cv_.Wait(&mtx_);
+  }
 }
 
-void TaskQueue::Terminate()
-{
-    LockHolder holder(mtx_);
-    terminate_ = true;
-    cv_.SignalAll();
-}
-
-void TaskQueue::ForEachTask(const std::function<void(Task*)> &f)
-{
-    LockHolder holder(mtx_);
-    for (auto &task : tasks_) {
-        if (task.get() != nullptr) {
-            f(task.get());
-        }
+void TaskQueue::TerminateTask(int32_t id, TaskType type) {
+  LockHolder holder(mtx_);
+  for (auto &task : tasks_) {
+    if (id != ALL_TASK_ID && id != task->GetId()) {
+      continue;
     }
+    if (type != TaskType::ALL && type != task->GetTaskType()) {
+      continue;
+    }
+    task->Terminated();
+  }
 }
-}  // namespace panda::ecmascript
+
+void TaskQueue::Terminate() {
+  LockHolder holder(mtx_);
+  terminate_ = true;
+  cv_.SignalAll();
+}
+
+void TaskQueue::ForEachTask(const std::function<void(Task *)> &f) {
+  LockHolder holder(mtx_);
+  for (auto &task : tasks_) {
+    if (task.get() != nullptr) {
+      f(task.get());
+    }
+  }
+}
+} // namespace panda::ecmascript

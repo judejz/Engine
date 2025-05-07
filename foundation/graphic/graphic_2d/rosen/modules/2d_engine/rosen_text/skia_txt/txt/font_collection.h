@@ -17,10 +17,10 @@
 #define ROSEN_MODULES_SPTEXT_FONT_COLLECTION_H
 
 #include <memory>
+#include <mutex>
 #include <set>
 #include <string>
 #include <unordered_map>
-#include <mutex>
 
 #include "modules/skparagraph/include/FontCollection.h"
 #include "txt/asset_font_manager.h"

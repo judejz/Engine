@@ -21,32 +21,20 @@
 namespace maple {
 class PreMeMIRExtension {
 public:
-    BaseNode *parent;
-    union {
-        MeExpr *meexpr;
-        MeStmt *mestmt;
-    };
+  BaseNode *parent;
+  union {
+    MeExpr *meexpr;
+    MeStmt *mestmt;
+  };
 
-    explicit PreMeMIRExtension(BaseNode *p) : parent(p), meexpr(nullptr) {}
-    PreMeMIRExtension(BaseNode *p, MeExpr *expr) : parent(p), meexpr(expr) {}
-    PreMeMIRExtension(BaseNode *p, MeStmt *stmt) : parent(p), mestmt(stmt) {}
-    virtual ~PreMeMIRExtension() = default;
-    BaseNode *GetParent()
-    {
-        return parent;
-    }
-    MeExpr *GetMeExpr()
-    {
-        return meexpr;
-    }
-    MeStmt *GetMeStmt()
-    {
-        return mestmt;
-    }
-    void SetParent(BaseNode *p)
-    {
-        parent = p;
-    }
+  explicit PreMeMIRExtension(BaseNode *p) : parent(p), meexpr(nullptr) {}
+  PreMeMIRExtension(BaseNode *p, MeExpr *expr) : parent(p), meexpr(expr) {}
+  PreMeMIRExtension(BaseNode *p, MeStmt *stmt) : parent(p), mestmt(stmt) {}
+  virtual ~PreMeMIRExtension() = default;
+  BaseNode *GetParent() { return parent; }
+  MeExpr *GetMeExpr() { return meexpr; }
+  MeStmt *GetMeStmt() { return mestmt; }
+  void SetParent(BaseNode *p) { parent = p; }
 };
-}  // namespace maple
-#endif  // MAPLE_ME_INCLUDE_PME_MIR_EXTENSION_H_
+} // namespace maple
+#endif // MAPLE_ME_INCLUDE_PME_MIR_EXTENSION_H_

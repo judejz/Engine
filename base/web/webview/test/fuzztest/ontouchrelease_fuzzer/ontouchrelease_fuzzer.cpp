@@ -21,32 +21,32 @@
 #include "nweb_create_window.h"
 
 namespace OHOS {
-    std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
-    bool OnTouchReleaseFuzzTest(const uint8_t* data, size_t size)
-    {
-        if ((data == nullptr) || (size < sizeof(double))) {
-            return true;
-        }
-        g_nweb = NWeb::GetNwebForTest();
-        if (g_nweb == nullptr) {
-            return true;
-        }
-        uint32_t id;
-        double x;
-        double y;
-        if (memcpy_s(&id, sizeof(uint32_t), data, sizeof(uint32_t)) != 0) {
-            return true;
-        }
-        if (memcpy_s(&x, sizeof(double), data, sizeof(double)) != 0) {
-            return true;
-        }
-        if (memcpy_s(&y, sizeof(double), data, sizeof(double)) != 0) {
-            return true;
-        }
-        g_nweb->OnTouchRelease(id, x, y);
+std::shared_ptr<OHOS::NWeb::NWeb> g_nweb = nullptr;
+bool OnTouchReleaseFuzzTest(const uint8_t* data, size_t size)
+{
+    if ((data == nullptr) || (size < sizeof(double))) {
         return true;
     }
+    g_nweb = NWeb::GetNwebForTest();
+    if (g_nweb == nullptr) {
+        return true;
+    }
+    uint32_t id;
+    double x;
+    double y;
+    if (memcpy_s(&id, sizeof(uint32_t), data, sizeof(uint32_t)) != 0) {
+        return true;
+    }
+    if (memcpy_s(&x, sizeof(double), data, sizeof(double)) != 0) {
+        return true;
+    }
+    if (memcpy_s(&y, sizeof(double), data, sizeof(double)) != 0) {
+        return true;
+    }
+    g_nweb->OnTouchRelease(id, x, y);
+    return true;
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

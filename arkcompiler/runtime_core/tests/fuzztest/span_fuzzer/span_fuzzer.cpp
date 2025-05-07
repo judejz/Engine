@@ -20,36 +20,36 @@
 #include <vector>
 
 namespace OHOS {
-    void SpanFuzzTest(const uint8_t* data, size_t size)
-    {
-        const int num = 1;
+void SpanFuzzTest(const uint8_t *data, size_t size)
+{
+    const int num = 1;
 
-        std::vector<uint8_t*> dataVector(size, const_cast<uint8_t*>(data));
-        panda::Span<uint8_t*> instance(dataVector.data(), dataVector.data() + dataVector.size());
+    std::vector<uint8_t *> dataVector(size, const_cast<uint8_t *>(data));
+    panda::Span<uint8_t *> instance(dataVector.data(), dataVector.data() + dataVector.size());
 
-        const std::vector<const uint8_t*> constDataVector(size, data);
-        auto spanInstance = panda::Span(constDataVector);
-        spanInstance.begin();
-        spanInstance.cbegin();
-        spanInstance.end();
-        spanInstance.cend();
-        spanInstance.crbegin();
-        spanInstance.crend();
-        spanInstance[num];
-        spanInstance.Size();
-        spanInstance.Data();
-        spanInstance.First(num);
-        spanInstance.Last(num);
-        spanInstance.SubSpan(num, num);
-        spanInstance.SubSpan(num);
-        spanInstance.size();
-        spanInstance.empty();
-        spanInstance.data();
-    }
+    const std::vector<const uint8_t *> constDataVector(size, data);
+    auto spanInstance = panda::Span(constDataVector);
+    spanInstance.begin();
+    spanInstance.cbegin();
+    spanInstance.end();
+    spanInstance.cend();
+    spanInstance.crbegin();
+    spanInstance.crend();
+    spanInstance[num];
+    spanInstance.Size();
+    spanInstance.Data();
+    spanInstance.First(num);
+    spanInstance.Last(num);
+    spanInstance.SubSpan(num, num);
+    spanInstance.SubSpan(num);
+    spanInstance.size();
+    spanInstance.empty();
+    spanInstance.data();
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::SpanFuzzTest(data, size);

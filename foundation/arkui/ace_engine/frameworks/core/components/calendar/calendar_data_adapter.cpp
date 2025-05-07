@@ -168,12 +168,12 @@ void CalendarDataAdapter::RequestData(const CalendarDataRequest& request)
         }
         context->GetTaskExecutor()->PostTask(
             [weak]() {
-              auto dataAdapter = weak.Upgrade();
-              if (!dataAdapter) {
-                  LOGW("dataAdapter is null");
-                  return;
-              }
-              dataAdapter->RequestNextData();
+                auto dataAdapter = weak.Upgrade();
+                if (!dataAdapter) {
+                    LOGW("dataAdapter is null");
+                    return;
+                }
+                dataAdapter->RequestNextData();
             },
             TaskExecutor::TaskType::UI, "ArkUICalendarRequestData");
         return;
@@ -505,7 +505,7 @@ void CalendarDataAdapter::ParseCalendarData(std::queue<ObtainedMonth>&& months)
             }
         }
 
-        if (hasMoved_  && indexOfContainer != requestNextIndex_) {
+        if (hasMoved_ && indexOfContainer != requestNextIndex_) {
             months.pop();
             continue;
         }

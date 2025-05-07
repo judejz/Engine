@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include "render/rs_colorspace_convert.h"
-
 #include "gtest/gtest.h"
-#include "effect/image_filter.h"
 #include "luminance/rs_luminance_control.h"
 #include "metadata_helper.h"
+
+#include "effect/image_filter.h"
 #include "platform/common/rs_log.h"
+#include "render/rs_colorspace_convert.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -52,8 +52,8 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor001, TestSize.Level1)
     ScreenId screenId = 0;
     uint32_t dynamicRangeMode = 1;
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(nullptr, nullptr, paint, targetColorSpace,
-        screenId, dynamicRangeMode);
+    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+        nullptr, nullptr, paint, targetColorSpace, screenId, dynamicRangeMode);
     ASSERT_TRUE(ret == false);
 }
 
@@ -71,7 +71,7 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor002, TestSize.Level1)
     uint32_t dynamicRangeMode = 1;
 
     Drawing::SamplingOptions sampling;
-    Drawing::Matrix matrix;  //Identity Matrix
+    Drawing::Matrix matrix; // Identity Matrix
     std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
     ASSERT_TRUE(img != nullptr);
 
@@ -79,8 +79,8 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor002, TestSize.Level1)
         *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling, matrix);
     ASSERT_TRUE(imageShader != nullptr);
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(imageShader, nullptr, paint, targetColorSpace,
-        screenId, dynamicRangeMode);
+    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+        imageShader, nullptr, paint, targetColorSpace, screenId, dynamicRangeMode);
     ASSERT_TRUE(ret == false);
 }
 
@@ -98,7 +98,7 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor003, TestSize.Level1)
     uint32_t dynamicRangeMode = 1;
 
     Drawing::SamplingOptions sampling;
-    Drawing::Matrix matrix;  //Identity Matrix
+    Drawing::Matrix matrix; // Identity Matrix
     std::shared_ptr<Drawing::Image> img = std::make_shared<Drawing::Image>();
     ASSERT_TRUE(img != nullptr);
 
@@ -108,8 +108,8 @@ HWTEST_F(RSColorspaceConvertTest, ColorSpaceConvertor003, TestSize.Level1)
         *img, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, sampling, matrix);
     ASSERT_TRUE(imageShader != nullptr);
 
-    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(imageShader, surfaceBuffer, paint,
-        targetColorSpace, screenId, dynamicRangeMode);
+    bool ret = RSColorSpaceConvert::Instance().ColorSpaceConvertor(
+        imageShader, surfaceBuffer, paint, targetColorSpace, screenId, dynamicRangeMode);
     ASSERT_TRUE(ret == false);
 }
 
@@ -129,8 +129,8 @@ HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter001, Tes
     ASSERT_TRUE(surfaceBuffer != nullptr);
     VPEParameter parameter;
 
-    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(surfaceBuffer, parameter,
-        targetColorSpace, screenId, dynamicRangeMode);
+    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(
+        surfaceBuffer, parameter, targetColorSpace, screenId, dynamicRangeMode);
     ASSERT_TRUE(ret == false);
 }
 
@@ -149,8 +149,8 @@ HWTEST_F(RSColorspaceConvertTest, SetColorSpaceConverterDisplayParameter002, Tes
     sptr<SurfaceBuffer> surfaceBuffer;
     VPEParameter parameter;
 
-    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(nullptr, parameter,
-        targetColorSpace, screenId, dynamicRangeMode);
+    bool ret = RSColorSpaceConvert::Instance().SetColorSpaceConverterDisplayParameter(
+        nullptr, parameter, targetColorSpace, screenId, dynamicRangeMode);
     ASSERT_TRUE(ret == false);
 }
 

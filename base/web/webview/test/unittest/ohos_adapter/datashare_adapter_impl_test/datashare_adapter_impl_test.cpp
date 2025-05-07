@@ -31,17 +31,13 @@ public:
     void TearDown();
 };
 
-void DatashareAdapterImplTest::SetUpTestCase(void)
-{}
+void DatashareAdapterImplTest::SetUpTestCase(void) {}
 
-void DatashareAdapterImplTest::TearDownTestCase(void)
-{}
+void DatashareAdapterImplTest::TearDownTestCase(void) {}
 
-void DatashareAdapterImplTest::SetUp(void)
-{}
+void DatashareAdapterImplTest::SetUp(void) {}
 
-void DatashareAdapterImplTest::TearDown(void)
-{}
+void DatashareAdapterImplTest::TearDown(void) {}
 
 /**
  * @tc.name: DatashareAdapterImplTest_GetInstance_001
@@ -57,4 +53,4 @@ HWTEST_F(DatashareAdapterImplTest, DatashareAdapterImplTest_GetInstance_001, Tes
     std::string displayName = DatashareAdapterImpl::GetInstance().GetFileDisplayName(uri);
     EXPECT_EQ(displayName, "test.txt");
 }
-} // namespace OHOS
+} // namespace OHOS::NWeb

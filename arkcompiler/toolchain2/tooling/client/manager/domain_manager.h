@@ -27,66 +27,48 @@
 namespace OHOS::ArkCompiler::Toolchain {
 class DomainManager {
 public:
-    explicit DomainManager(uint32_t sessionId);
-    ~DomainManager() = default;
+  explicit DomainManager(uint32_t sessionId);
+  ~DomainManager() = default;
 
-    void DispatcherReply(char* msg);
+  void DispatcherReply(char *msg);
 
-    std::string GetDomainById(uint32_t id)
-    {
-        auto iter = idDomainMap_.find(id);
-        if (iter == idDomainMap_.end()) {
-            return "";
-        }
-        return iter->second;
+  std::string GetDomainById(uint32_t id) {
+    auto iter = idDomainMap_.find(id);
+    if (iter == idDomainMap_.end()) {
+      return "";
     }
+    return iter->second;
+  }
 
-    void SetDomainById(uint32_t id, std::string domain)
-    {
-        idDomainMap_.emplace(id, domain);
-    }
+  void SetDomainById(uint32_t id, std::string domain) {
+    idDomainMap_.emplace(id, domain);
+  }
 
-    void RemoveDomainById(uint32_t id)
-    {
-        auto it = idDomainMap_.find(id);
-        if (it != idDomainMap_.end()) {
-            idDomainMap_.erase(it);
-        }
+  void RemoveDomainById(uint32_t id) {
+    auto it = idDomainMap_.find(id);
+    if (it != idDomainMap_.end()) {
+      idDomainMap_.erase(it);
     }
+  }
 
-    HeapProfilerClient &GetHeapProfilerClient()
-    {
-        return heapProfilerClient_;
-    }
+  HeapProfilerClient &GetHeapProfilerClient() { return heapProfilerClient_; }
 
-    ProfilerClient &GetProfilerClient()
-    {
-        return profilerClient_;
-    }
+  ProfilerClient &GetProfilerClient() { return profilerClient_; }
 
-    DebuggerClient &GetDebuggerClient()
-    {
-        return debuggerClient_;
-    }
+  DebuggerClient &GetDebuggerClient() { return debuggerClient_; }
 
-    RuntimeClient &GetRuntimeClient()
-    {
-        return runtimeClient_;
-    }
+  RuntimeClient &GetRuntimeClient() { return runtimeClient_; }
 
-    TestClient &GetTestClient()
-    {
-        return testClient_;
-    }
+  TestClient &GetTestClient() { return testClient_; }
 
 private:
-    [[maybe_unused]] uint32_t sessionId_;
-    HeapProfilerClient heapProfilerClient_;
-    ProfilerClient profilerClient_;
-    DebuggerClient debuggerClient_;
-    RuntimeClient runtimeClient_;
-    TestClient testClient_;
-    std::map<uint32_t, std::string> idDomainMap_ {};
+  [[maybe_unused]] uint32_t sessionId_;
+  HeapProfilerClient heapProfilerClient_;
+  ProfilerClient profilerClient_;
+  DebuggerClient debuggerClient_;
+  RuntimeClient runtimeClient_;
+  TestClient testClient_;
+  std::map<uint32_t, std::string> idDomainMap_{};
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

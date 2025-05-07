@@ -20,70 +20,70 @@ using namespace Media;
 extern "C" {
 #endif
 
-OH_ImageSourceNative::~OH_ImageSourceNative()
-{
-    if (innerImageSource_) {
-        innerImageSource_ = nullptr;
-    }
+OH_ImageSourceNative::~OH_ImageSourceNative() {
+  if (innerImageSource_) {
+    innerImageSource_ = nullptr;
+  }
 }
 
-std::shared_ptr<ImageSource> OH_ImageSourceNative::GetInnerImageSource()
-{
-    return innerImageSource_;
+std::shared_ptr<ImageSource> OH_ImageSourceNative::GetInnerImageSource() {
+  return innerImageSource_;
 }
 
-OH_ImageSourceNative::OH_ImageSourceNative(std::shared_ptr<ImageSource> imageSource)
-{
-    innerImageSource_ = imageSource;
+OH_ImageSourceNative::OH_ImageSourceNative(
+    std::shared_ptr<ImageSource> imageSource) {
+  innerImageSource_ = imageSource;
 }
 
-OH_ImageSourceNative::OH_ImageSourceNative(char *uri, size_t size, SourceOptions opts)
-{
-    std::string strUri = std::string(uri, size);
-    std::string path = UrlToPath(strUri);
-    uint32_t errorCode = IMAGE_BAD_PARAMETER;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(path, opts, errorCode);
-    if (nativeImageSource == nullptr) {
-        innerImageSource_ = nullptr;
-        return;
-    }
-    innerImageSource_ = std::move(nativeImageSource);
+OH_ImageSourceNative::OH_ImageSourceNative(char *uri, size_t size,
+                                           SourceOptions opts) {
+  std::string strUri = std::string(uri, size);
+  std::string path = UrlToPath(strUri);
+  uint32_t errorCode = IMAGE_BAD_PARAMETER;
+  std::unique_ptr<ImageSource> nativeImageSource =
+      ImageSource::CreateImageSource(path, opts, errorCode);
+  if (nativeImageSource == nullptr) {
+    innerImageSource_ = nullptr;
+    return;
+  }
+  innerImageSource_ = std::move(nativeImageSource);
 }
 
-OH_ImageSourceNative::OH_ImageSourceNative(int32_t fd, SourceOptions opts)
-{
-    uint32_t errorCode = IMAGE_BAD_PARAMETER;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(fd, opts, errorCode);
-    if (nativeImageSource == nullptr) {
-        innerImageSource_ = nullptr;
-        return;
-    }
-    innerImageSource_ = std::move(nativeImageSource);
+OH_ImageSourceNative::OH_ImageSourceNative(int32_t fd, SourceOptions opts) {
+  uint32_t errorCode = IMAGE_BAD_PARAMETER;
+  std::unique_ptr<ImageSource> nativeImageSource =
+      ImageSource::CreateImageSource(fd, opts, errorCode);
+  if (nativeImageSource == nullptr) {
+    innerImageSource_ = nullptr;
+    return;
+  }
+  innerImageSource_ = std::move(nativeImageSource);
 }
 
-OH_ImageSourceNative::OH_ImageSourceNative(uint8_t *data, size_t dataSize, SourceOptions opts)
-{
-    uint32_t errorCode = IMAGE_BAD_PARAMETER;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(
-        data, dataSize, opts, errorCode);
-    if (nativeImageSource == nullptr) {
-        innerImageSource_ = nullptr;
-        return;
-    }
-    innerImageSource_ = std::move(nativeImageSource);
+OH_ImageSourceNative::OH_ImageSourceNative(uint8_t *data, size_t dataSize,
+                                           SourceOptions opts) {
+  uint32_t errorCode = IMAGE_BAD_PARAMETER;
+  std::unique_ptr<ImageSource> nativeImageSource =
+      ImageSource::CreateImageSource(data, dataSize, opts, errorCode);
+  if (nativeImageSource == nullptr) {
+    innerImageSource_ = nullptr;
+    return;
+  }
+  innerImageSource_ = std::move(nativeImageSource);
 }
 
-OH_ImageSourceNative::OH_ImageSourceNative(RawFileDescriptor rawFile, SourceOptions opts)
-{
-    uint32_t errorCode = IMAGE_BAD_PARAMETER;
-    int32_t rawFileLength = rawFile.start + rawFile.length;
-    std::unique_ptr<ImageSource> nativeImageSource = ImageSource::CreateImageSource(
-        rawFile.fd, rawFile.start, rawFileLength, opts, errorCode);
-    if (nativeImageSource == nullptr) {
-        innerImageSource_ = nullptr;
-        return;
-    }
-    innerImageSource_ = std::move(nativeImageSource);
+OH_ImageSourceNative::OH_ImageSourceNative(RawFileDescriptor rawFile,
+                                           SourceOptions opts) {
+  uint32_t errorCode = IMAGE_BAD_PARAMETER;
+  int32_t rawFileLength = rawFile.start + rawFile.length;
+  std::unique_ptr<ImageSource> nativeImageSource =
+      ImageSource::CreateImageSource(rawFile.fd, rawFile.start, rawFileLength,
+                                     opts, errorCode);
+  if (nativeImageSource == nullptr) {
+    innerImageSource_ = nullptr;
+    return;
+  }
+  innerImageSource_ = std::move(nativeImageSource);
 }
 
 #ifdef __cplusplus

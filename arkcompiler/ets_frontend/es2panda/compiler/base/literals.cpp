@@ -24,59 +24,59 @@ namespace panda::es2panda::compiler {
 
 // Literals
 
-void Literals::GetTemplateObject(PandaGen *pg, const ir::TaggedTemplateExpression *lit)
-{
-    RegScope rs(pg);
-    VReg templateArg = pg->AllocReg();
-    VReg indexReg = pg->AllocReg();
-    VReg rawArr = pg->AllocReg();
-    VReg cookedArr = pg->AllocReg();
+void Literals::GetTemplateObject(PandaGen *pg,
+                                 const ir::TaggedTemplateExpression *lit) {
+  RegScope rs(pg);
+  VReg templateArg = pg->AllocReg();
+  VReg indexReg = pg->AllocReg();
+  VReg rawArr = pg->AllocReg();
+  VReg cookedArr = pg->AllocReg();
 
-    const ir::TemplateLiteral *templateLit = lit->Quasi();
+  const ir::TemplateLiteral *templateLit = lit->Quasi();
 
-    pg->CreateEmptyArray(templateLit);
-    pg->StoreAccumulator(templateLit, rawArr);
+  pg->CreateEmptyArray(templateLit);
+  pg->StoreAccumulator(templateLit, rawArr);
 
-    pg->CreateEmptyArray(templateLit);
-    pg->StoreAccumulator(templateLit, cookedArr);
+  pg->CreateEmptyArray(templateLit);
+  pg->StoreAccumulator(templateLit, cookedArr);
 
-    size_t elemIndex = 0;
+  size_t elemIndex = 0;
 
-    for (const auto *element : templateLit->Quasis()) {
-        pg->LoadAccumulatorInt(element, elemIndex);
-        pg->StoreAccumulator(element, indexReg);
+  for (const auto *element : templateLit->Quasis()) {
+    pg->LoadAccumulatorInt(element, elemIndex);
+    pg->StoreAccumulator(element, indexReg);
 
-        pg->LoadAccumulatorString(element, element->Raw());
-        pg->DefineFieldByValue(element, rawArr, indexReg);
-        // Generate ldundefined when element is escape error
-        if (element->EscapeError()) {
-            pg->LoadConst(element, compiler::Constant::JS_UNDEFINED);
-        } else {
-            pg->LoadAccumulatorString(element, element->Cooked());
-        }
-        pg->DefineFieldByValue(element, cookedArr, indexReg);
-
-        elemIndex++;
+    pg->LoadAccumulatorString(element, element->Raw());
+    pg->DefineFieldByValue(element, rawArr, indexReg);
+    // Generate ldundefined when element is escape error
+    if (element->EscapeError()) {
+      pg->LoadConst(element, compiler::Constant::JS_UNDEFINED);
+    } else {
+      pg->LoadAccumulatorString(element, element->Cooked());
     }
-
-    pg->CreateEmptyArray(lit);
-    pg->StoreAccumulator(lit, templateArg);
-
-    elemIndex = 0;
-    pg->LoadAccumulatorInt(lit, elemIndex);
-    pg->StoreAccumulator(lit, indexReg);
-
-    pg->LoadAccumulator(lit, rawArr);
-    pg->DefineFieldByValue(lit, templateArg, indexReg);
+    pg->DefineFieldByValue(element, cookedArr, indexReg);
 
     elemIndex++;
-    pg->LoadAccumulatorInt(lit, elemIndex);
-    pg->StoreAccumulator(lit, indexReg);
+  }
 
-    pg->LoadAccumulator(lit, cookedArr);
-    pg->DefineFieldByValue(lit, templateArg, indexReg);
+  pg->CreateEmptyArray(lit);
+  pg->StoreAccumulator(lit, templateArg);
 
-    pg->GetTemplateObject(lit, templateArg);
+  elemIndex = 0;
+  pg->LoadAccumulatorInt(lit, elemIndex);
+  pg->StoreAccumulator(lit, indexReg);
+
+  pg->LoadAccumulator(lit, rawArr);
+  pg->DefineFieldByValue(lit, templateArg, indexReg);
+
+  elemIndex++;
+  pg->LoadAccumulatorInt(lit, elemIndex);
+  pg->StoreAccumulator(lit, indexReg);
+
+  pg->LoadAccumulator(lit, cookedArr);
+  pg->DefineFieldByValue(lit, templateArg, indexReg);
+
+  pg->GetTemplateObject(lit, templateArg);
 }
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler

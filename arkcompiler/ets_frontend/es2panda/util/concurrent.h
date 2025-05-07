@@ -43,20 +43,26 @@ class Program;
 namespace panda::es2panda::util {
 
 enum class ConcurrentInvalidFlag {
-    NOT_ORDINARY_FUNCTION = 1,
-    NOT_IMPORT_VARIABLE = 2
+  NOT_ORDINARY_FUNCTION = 1,
+  NOT_IMPORT_VARIABLE = 2
 };
 
 class Concurrent {
 public:
-    Concurrent() = delete;
+  Concurrent() = delete;
 
-    static void SetConcurrent(ir::ScriptFunction *func, const ir::AstNode *node, const lexer::LineIndex &lineIndex);
-    static void ThrowInvalidConcurrentFunction(const lexer::LineIndex &lineIndex, const ir::AstNode *expr,
-                                               ConcurrentInvalidFlag errFlag, util::StringView varName = "");
-    static void CollectRelativeModule(const binder::ScopeFindResult &result, parser::Program *program);
-    static void ProcessConcurrent(const lexer::LineIndex &lineIndex, const ir::AstNode *node,
-                                  const binder::ScopeFindResult &result, parser::Program *program);
+  static void SetConcurrent(ir::ScriptFunction *func, const ir::AstNode *node,
+                            const lexer::LineIndex &lineIndex);
+  static void ThrowInvalidConcurrentFunction(const lexer::LineIndex &lineIndex,
+                                             const ir::AstNode *expr,
+                                             ConcurrentInvalidFlag errFlag,
+                                             util::StringView varName = "");
+  static void CollectRelativeModule(const binder::ScopeFindResult &result,
+                                    parser::Program *program);
+  static void ProcessConcurrent(const lexer::LineIndex &lineIndex,
+                                const ir::AstNode *node,
+                                const binder::ScopeFindResult &result,
+                                parser::Program *program);
 };
 
 } // namespace panda::es2panda::util

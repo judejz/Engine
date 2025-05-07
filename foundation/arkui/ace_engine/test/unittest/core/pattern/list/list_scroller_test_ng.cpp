@@ -68,12 +68,12 @@ HWTEST_F(ListScrollerTestNg, ScrollToIndex002, TestSize.Level1)
     int32_t index = 2;
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::START, ITEM_HEIGHT * index)); // 200.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::CENTER,
-                              ITEM_HEIGHT * index - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 50.f
+        ITEM_HEIGHT * index - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 50.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::END, 0.f));
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::AUTO, 0.f));
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::START, ITEM_HEIGHT * index)); // 200.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::CENTER,
-                              ITEM_HEIGHT * index - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 50.f
+        ITEM_HEIGHT * index - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 50.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::END, 0.f));
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::AUTO, 0.f));
 
@@ -97,21 +97,21 @@ HWTEST_F(ListScrollerTestNg, ScrollToIndex003, TestSize.Level1)
     CreateListItems(20);
     CreateDone(frameNode_);
     int32_t index = 9;
-    float scrollToStartDistance = ITEM_HEIGHT * index; // 900.f
+    float scrollToStartDistance = ITEM_HEIGHT * index;                                   // 900.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::START, scrollToStartDistance)); // 900.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 550.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 550.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT)));                          // 200.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::START, scrollToStartDistance)); // 900.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 550.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 550.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 200.f
 }
 
 /**
@@ -244,21 +244,21 @@ HWTEST_F(ListScrollerTestNg, ScrollToIndex008, TestSize.Level1)
     float scrollableDistance = pattern_->GetScrollableDistance();
     EXPECT_EQ(scrollableDistance, ITEM_HEIGHT * 12 + SPACE * 15); // 1200.f + 150.f
     int32_t index = 12;
-    float scrollToStartDistance = (ITEM_HEIGHT + SPACE) * index; // 1320.f
+    float scrollToStartDistance = (ITEM_HEIGHT + SPACE) * index;                         // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::START, scrollToStartDistance)); // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 970.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 970.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT)));                          // 620.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::START, scrollToStartDistance)); // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 970.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 970.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 620.f
 }
 
 /**
@@ -304,24 +304,24 @@ HWTEST_F(ListScrollerTestNg, DISABLED_ScrollToIndex010, TestSize.Level1)
     CreateList();
     CreateGroupWithSetting(5, V2::ListItemGroupStyle::NONE); // each group height:530.f
     CreateDone(frameNode_);
-    float groupHeight = ITEM_HEIGHT * 4 + GROUP_HEADER_LEN * 2 + SPACE * 3; // 530.f
+    float groupHeight = ITEM_HEIGHT * 4 + GROUP_HEADER_LEN * 2 + SPACE * 3;      // 530.f
     EXPECT_EQ(pattern_->GetScrollableDistance(), groupHeight * 5 - LIST_HEIGHT); // 1850.f
     int32_t index = 3;
-    float scrollToStartDistance = groupHeight * index; // 1590.f
+    float scrollToStartDistance = groupHeight * index;                                   // 1590.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::START, scrollToStartDistance)); // 1590.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1455.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1455.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, false, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT)));                          // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::START, scrollToStartDistance)); // 1590.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::CENTER,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1455.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1455.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::END,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::AUTO,
-                              scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 1320.f
 }
 
 /**
@@ -376,7 +376,7 @@ HWTEST_F(ListScrollerTestNg, ScrollToIndex011, TestSize.Level1)
      * @tc.steps: step3. Scroll to finally listItem.
      * @tc.expected: check whether the properties is correct.
      */
-    index = 20; //ListLayoutAlgorithm::LAST_ITEM
+    index = 20; // ListLayoutAlgorithm::LAST_ITEM
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::START, scrollableDistance));
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::CENTER, scrollableDistance));
     EXPECT_TRUE(ScrollToIndex(index, true, ScrollAlign::END, scrollableDistance));
@@ -437,7 +437,7 @@ HWTEST_F(ListScrollerTestNg, ScrollToIndex013, TestSize.Level1)
     CreateItemWithSize(4, itemSize);
     CreateDone(frameNode_);
 
-     /**
+    /**
      * @tc.cases: bottomOffset > topOffset > 0
      * @tc.expected: top Align
      */
@@ -647,15 +647,15 @@ HWTEST_F(ListScrollerTestNg, DISABLED_ScrollToItemInGroup002, TestSize.Level1)
     int32_t indexInGroup = 1;
     float groupHeight = GROUP_ITEM_NUMBER * ITEM_HEIGHT;
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::START,
-                                    groupHeight * index + ITEM_HEIGHT * indexInGroup)); // 300.f
+        groupHeight * index + ITEM_HEIGHT * indexInGroup)); // 300.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::CENTER,
-                                    ITEM_HEIGHT * (indexInGroup + 0.5))); // 150.f
+        ITEM_HEIGHT * (indexInGroup + 0.5))); // 150.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::END, 0.f));
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::AUTO, 0.f));
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::START,
-                                    groupHeight * index + ITEM_HEIGHT * indexInGroup)); // 300.f
+        groupHeight * index + ITEM_HEIGHT * indexInGroup)); // 300.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::CENTER,
-                                    ITEM_HEIGHT * (indexInGroup + 0.5))); // 150.f
+        ITEM_HEIGHT * (indexInGroup + 0.5))); // 150.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::END, 0.f));
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::AUTO, 0.f));
 }
@@ -677,21 +677,21 @@ HWTEST_F(ListScrollerTestNg, DISABLED_ScrollToItemInGroup003, TestSize.Level1)
     float groupHeight = GROUP_ITEM_NUMBER * ITEM_HEIGHT; // 400.f
     int32_t index = 3;
     int32_t indexInGroup = 2;
-    float scrollToStartDistance = groupHeight * index + ITEM_HEIGHT * indexInGroup; // 1400.f
+    float scrollToStartDistance = groupHeight * index + ITEM_HEIGHT * indexInGroup;                        // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::START, scrollToStartDistance)); // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::END,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::AUTO,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT)));                                            // 700.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::START, scrollToStartDistance)); // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::END,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::AUTO,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
 }
 
 /**
@@ -827,29 +827,29 @@ HWTEST_F(ListScrollerTestNg, DISABLED_ScrollToItemInGroup008, TestSize.Level1)
      * @tc.expected: Each test scroll the correct distance
      */
     ListModelNG model = CreateList();
-    model.SetSpace(Dimension(SPACE)); // 10.f
+    model.SetSpace(Dimension(SPACE));                        // 10.f
     CreateGroupWithSetting(8, V2::ListItemGroupStyle::NONE); // each group height:530.f
     CreateDone(frameNode_);
-    float groupHeight = ITEM_HEIGHT * 4 + GROUP_HEADER_LEN * 2 + SPACE * 3; // 530.f
+    float groupHeight = ITEM_HEIGHT * 4 + GROUP_HEADER_LEN * 2 + SPACE * 3;                  // 530.f
     EXPECT_EQ(pattern_->GetScrollableDistance(), groupHeight * 8 + SPACE * 7 - LIST_HEIGHT); // 3510.f
     int32_t index = 4;
     int32_t indexInGroup = 2;
-    float scrollToStartDistance = groupHeight * index + GROUP_HEADER_LEN
-                                  + (ITEM_HEIGHT + SPACE) * indexInGroup - SPACE; // 2380.f
+    float scrollToStartDistance =
+        groupHeight * index + GROUP_HEADER_LEN + (ITEM_HEIGHT + SPACE) * indexInGroup - SPACE;             // 2380.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::START, scrollToStartDistance)); // 2380.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 2030.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 2030.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::END,
-                                    scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
+        scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::AUTO,
-                                    scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
+        scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT));                                              // 1680.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::START, scrollToStartDistance)); // 2380.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 2030.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 2030.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::END,
-                                    scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
+        scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::AUTO,
-                                    scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
+        scrollToStartDistance - LIST_HEIGHT + ITEM_HEIGHT)); // 1680.f
 }
 
 /**
@@ -867,25 +867,25 @@ HWTEST_F(ListScrollerTestNg, DISABLED_ScrollToItemInGroup009, TestSize.Level1)
     model.SetLanes(2);
     CreateGroupWithSetting(8, V2::ListItemGroupStyle::NONE); // each group height:310.f
     CreateDone(frameNode_);
-    float groupHeight = ITEM_HEIGHT * 2 + GROUP_HEADER_LEN * 2 + SPACE; // 310.f
+    float groupHeight = ITEM_HEIGHT * 2 + GROUP_HEADER_LEN * 2 + SPACE;          // 310.f
     EXPECT_EQ(pattern_->GetScrollableDistance(), groupHeight * 8 - LIST_HEIGHT); // 1680.f
     int32_t index = 4;
     int32_t indexInGroup = 2;
-    float scrollToStartDistance = groupHeight * index + GROUP_HEADER_LEN + ITEM_HEIGHT + SPACE; // 1400.f
+    float scrollToStartDistance = groupHeight * index + GROUP_HEADER_LEN + ITEM_HEIGHT + SPACE;            // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::START, scrollToStartDistance)); // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::END,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, false, ScrollAlign::AUTO,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
-    EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::START, scrollToStartDistance));  // 1400.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT)));                                            // 700.f
+    EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::START, scrollToStartDistance)); // 1400.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::CENTER,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT) / 2)); // 1050.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::END,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
     EXPECT_TRUE(JumpToItemInGroup(index, indexInGroup, true, ScrollAlign::AUTO,
-                                    scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
+        scrollToStartDistance - (LIST_HEIGHT - ITEM_HEIGHT))); // 700.f
 }
 
 /**
@@ -1354,7 +1354,7 @@ HWTEST_F(ListScrollerTestNg, PositionController007, TestSize.Level1)
 namespace {
 constexpr float SCROLL_FIXED_VELOCITY_008 = 400.f;
 constexpr float OFFSET_TIME_008 = 200.f;
-constexpr int32_t TIME_CHANGED_COUNTS_008 = 20 *10;
+constexpr int32_t TIME_CHANGED_COUNTS_008 = 20 * 10;
 } // namespace
 /**
  * @tc.name: PositionController008
@@ -1466,7 +1466,7 @@ HWTEST_F(ListScrollerTestNg, PositionController009, TestSize.Level1)
      */
     constexpr int32_t itemNumber = 20;
     ListModelNG model = CreateList();
-    
+
     /**
      * @tc.steps: step2. Set the direction to VERTICAL
      * expected: 1.The direction to VERTICAL
@@ -1559,7 +1559,7 @@ HWTEST_F(ListScrollerTestNg, PositionController010, TestSize.Level1)
      */
     constexpr int32_t itemNumber = 20;
     ListModelNG model = CreateList();
-    
+
     /**
      * @tc.steps: step2. Set the direction to VERTICAL
      * expected: 1.The direction to VERTICAL

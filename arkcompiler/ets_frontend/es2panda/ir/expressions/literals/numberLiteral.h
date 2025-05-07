@@ -21,57 +21,50 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
 class NumberLiteral : public Literal {
 public:
-    explicit NumberLiteral(double num) : Literal(AstNodeType::NUMBER_LITERAL), number_(num) {}
-    explicit NumberLiteral(double num, util::StringView str)
-        : Literal(AstNodeType::NUMBER_LITERAL), number_(num), str_(str)
-    {
-    }
+  explicit NumberLiteral(double num)
+      : Literal(AstNodeType::NUMBER_LITERAL), number_(num) {}
+  explicit NumberLiteral(double num, util::StringView str)
+      : Literal(AstNodeType::NUMBER_LITERAL), number_(num), str_(str) {}
 
-    template <typename T = double>
-    T Number() const
-    {
-        return static_cast<T>(number_);
-    }
+  template <typename T = double> T Number() const {
+    return static_cast<T>(number_);
+  }
 
-    const util::StringView &Str() const
-    {
-        return str_;
-    }
+  const util::StringView &Str() const { return str_; }
 
-    LiteralTag Tag() const override
-    {
-        return IsInteger() ? LiteralTag::INTEGER : LiteralTag::DOUBLE;
-    }
+  LiteralTag Tag() const override {
+    return IsInteger() ? LiteralTag::INTEGER : LiteralTag::DOUBLE;
+  }
 
-    bool operator==(const NumberLiteral &other) const
-    {
-        return number_ == other.number_;
-    }
+  bool operator==(const NumberLiteral &other) const {
+    return number_ == other.number_;
+  }
 
-    bool IsInteger() const;
+  bool IsInteger() const;
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    double number_;
-    util::StringView str_;
+  double number_;
+  util::StringView str_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif /* NUMBER_LITERAL_H */

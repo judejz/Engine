@@ -22,18 +22,23 @@ namespace panda::ecmascript {
 
 class ModuleTools {
 public:
-    static JSTaggedValue GetModuleValueFromIndexBindingForLog(JSThread *thread,
-        JSHandle<SourceTextModule> module, JSTaggedValue resolvedBinding, int32_t index);
+  static JSTaggedValue GetModuleValueFromIndexBindingForLog(
+      JSThread *thread, JSHandle<SourceTextModule> module,
+      JSTaggedValue resolvedBinding, int32_t index);
 
-    static JSTaggedValue GetModuleValueFromRecordBindingForLog(JSThread *thread,
-        JSHandle<SourceTextModule> module, JSTaggedValue resolvedBinding, int32_t index);
+  static JSTaggedValue GetModuleValueFromRecordBindingForLog(
+      JSThread *thread, JSHandle<SourceTextModule> module,
+      JSTaggedValue resolvedBinding, int32_t index);
 
-    static JSTaggedValue ProcessModuleLoadInfo(JSThread *thread, JSHandle<SourceTextModule> currentModule,
-                                               JSTaggedValue resolvedBinding, int32_t index);
+  static JSTaggedValue
+  ProcessModuleLoadInfo(JSThread *thread,
+                        JSHandle<SourceTextModule> currentModule,
+                        JSTaggedValue resolvedBinding, int32_t index);
 
-    static JSTaggedValue ProcessModuleNameSpaceLoadInfo(JSThread *thread,
-                                                        JSHandle<SourceTextModule> currentModule,
-                                                        JSHandle<SourceTextModule> requiredModule);
+  static JSTaggedValue
+  ProcessModuleNameSpaceLoadInfo(JSThread *thread,
+                                 JSHandle<SourceTextModule> currentModule,
+                                 JSHandle<SourceTextModule> requiredModule);
 };
 } // namespace panda::ecmascript
 #endif // ECMASCRIPT_MODULE_MODULE_TOOLS_H

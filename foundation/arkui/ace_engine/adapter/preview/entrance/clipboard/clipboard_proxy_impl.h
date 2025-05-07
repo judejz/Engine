@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_ACE_ENGINE_ADAPTER_PREVIEW_ENTRANCE_CLIPBOARD_CLIPBOARD_PROXY_IMPL_H
 #define FOUNDATION_ACE_ACE_ENGINE_ADAPTER_PREVIEW_ENTRANCE_CLIPBOARD_CLIPBOARD_PROXY_IMPL_H
 
+#include "adapter/preview/entrance/clipboard/clipboard_impl.h"
 #include "base/utils/macros.h"
 #include "core/common/clipboard/clipboard.h"
-#include "adapter/preview/entrance/clipboard/clipboard_impl.h"
 
 namespace OHOS::Ace::Platform {
 

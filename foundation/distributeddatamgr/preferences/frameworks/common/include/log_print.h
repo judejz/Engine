@@ -22,83 +22,84 @@
 
 namespace OHOS {
 namespace PreferencesJsKit {
-static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
-{
-    return { LOG_CORE, 0xD001653, "PreferencesJsKit" };
+static inline OHOS::HiviewDFX::HiLogLabel LogLabel() {
+  return {LOG_CORE, 0xD001653, "PreferencesJsKit"};
 }
-}
+} // namespace PreferencesJsKit
 
 namespace NativePreferences {
-static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
-{
-    return { LOG_CORE, 0xD001653, "NativePreferences" };
+static inline OHOS::HiviewDFX::HiLogLabel LogLabel() {
+  return {LOG_CORE, 0xD001653, "NativePreferences"};
 }
-}
+} // namespace NativePreferences
 namespace StorageJsKit {
-static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
-{
-    return { LOG_CORE, 0xD001653, "StorageJsKit" };
+static inline OHOS::HiviewDFX::HiLogLabel LogLabel() {
+  return {LOG_CORE, 0xD001653, "StorageJsKit"};
 }
-}
+} // namespace StorageJsKit
 namespace Sendable::JSPreferences {
-static inline OHOS::HiviewDFX::HiLogLabel LogLabel()
-{
-    return { LOG_CORE, 0xD001653, "JSPreferences" };
+static inline OHOS::HiviewDFX::HiLogLabel LogLabel() {
+  return {LOG_CORE, 0xD001653, "JSPreferences"};
 }
-}
+} // namespace Sendable::JSPreferences
 
 } // namespace OHOS
-#define LOG_DEBUG(fmt, ...)                                                             \
-    do {                                                                                \
-        auto lable = LogLabel();                                                        \
-        if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_DEBUG)) {            \
-            ((void)HILOG_IMPL(lable.type, LogLevel::LOG_DEBUG, lable.domain, lable.tag, \
-                              "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));        \
-        }                                                                               \
-    } while (0)
+#define LOG_DEBUG(fmt, ...)                                                    \
+  do {                                                                         \
+    auto lable = LogLabel();                                                   \
+    if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_DEBUG)) {       \
+      ((void)HILOG_IMPL(lable.type, LogLevel::LOG_DEBUG, lable.domain,         \
+                        lable.tag, "%{public}s: " fmt, __FUNCTION__,           \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
-#define LOG_RECORD_FILE_NAME(message)                                                   \
-    do {                                                                                \
-        const char *name = fileName.data();                                             \
-        auto pos = fileName.rfind('/');                                                 \
-        pos = (pos != std::string::npos) ? pos + 1 : 0;                                 \
-        LOG_DEBUG(message " fileName is %{private}s.", name + pos);                     \
-    } while (0)
+#define LOG_RECORD_FILE_NAME(message)                                          \
+  do {                                                                         \
+    const char *name = fileName.data();                                        \
+    auto pos = fileName.rfind('/');                                            \
+    pos = (pos != std::string::npos) ? pos + 1 : 0;                            \
+    LOG_DEBUG(message " fileName is %{private}s.", name + pos);                \
+  } while (0)
 
-#define LOG_INFO(fmt, ...)                                                              \
-    do {                                                                                \
-        auto lable = LogLabel();                                                        \
-        if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_INFO)) {             \
-            ((void)HILOG_IMPL(lable.type, LogLevel::LOG_INFO, lable.domain, lable.tag,  \
-                              "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));        \
-        }                                                                               \
-    } while (0)
+#define LOG_INFO(fmt, ...)                                                     \
+  do {                                                                         \
+    auto lable = LogLabel();                                                   \
+    if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_INFO)) {        \
+      ((void)HILOG_IMPL(lable.type, LogLevel::LOG_INFO, lable.domain,          \
+                        lable.tag, "%{public}s: " fmt, __FUNCTION__,           \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
-#define LOG_WARN(fmt, ...)                                                              \
-    do {                                                                                \
-        auto lable = LogLabel();                                                        \
-        if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_WARN)) {             \
-            ((void)HILOG_IMPL(lable.type, LogLevel::LOG_WARN, lable.domain, lable.tag,  \
-                              "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));        \
-        }                                                                               \
-    } while (0)
+#define LOG_WARN(fmt, ...)                                                     \
+  do {                                                                         \
+    auto lable = LogLabel();                                                   \
+    if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_WARN)) {        \
+      ((void)HILOG_IMPL(lable.type, LogLevel::LOG_WARN, lable.domain,          \
+                        lable.tag, "%{public}s: " fmt, __FUNCTION__,           \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
-#define LOG_ERROR(fmt, ...)                                                             \
-    do {                                                                                \
-        auto lable = LogLabel();                                                        \
-        if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_ERROR)) {            \
-            ((void)HILOG_IMPL(lable.type, LogLevel::LOG_ERROR, lable.domain, lable.tag, \
-                              "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));        \
-        }                                                                               \
-    } while (0)
+#define LOG_ERROR(fmt, ...)                                                    \
+  do {                                                                         \
+    auto lable = LogLabel();                                                   \
+    if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_ERROR)) {       \
+      ((void)HILOG_IMPL(lable.type, LogLevel::LOG_ERROR, lable.domain,         \
+                        lable.tag, "%{public}s: " fmt, __FUNCTION__,           \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
-#define LOG_FATAL(fmt, ...)                                                             \
-    do {                                                                                \
-        auto lable = LogLabel();                                                        \
-        if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_FATAL)) {            \
-            ((void)HILOG_IMPL(lable.type, LogLevel::LOG_FATAL, lable.domain, lable.tag, \
-                              "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));        \
-        }                                                                               \
-    } while (0)
+#define LOG_FATAL(fmt, ...)                                                    \
+  do {                                                                         \
+    auto lable = LogLabel();                                                   \
+    if (HiLogIsLoggable(lable.domain, lable.tag, LogLevel::LOG_FATAL)) {       \
+      ((void)HILOG_IMPL(lable.type, LogLevel::LOG_FATAL, lable.domain,         \
+                        lable.tag, "%{public}s: " fmt, __FUNCTION__,           \
+                        ##__VA_ARGS__));                                       \
+    }                                                                          \
+  } while (0)
 
 #endif

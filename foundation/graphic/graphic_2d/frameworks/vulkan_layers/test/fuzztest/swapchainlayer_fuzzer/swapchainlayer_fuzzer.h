@@ -16,12 +16,12 @@
 #ifndef TEST_FUZZTEST_SWAPCHAINLAYER_FUZZER_H
 #define TEST_FUZZTEST_SWAPCHAINLAYER_FUZZER_H
 
-#include <cstdint>
-#include <unistd.h>
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "swapchainlayer_fuzzer"
 

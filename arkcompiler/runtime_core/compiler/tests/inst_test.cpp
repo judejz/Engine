@@ -22,8 +22,7 @@ inline bool operator==(const Input &lhs, const Inst *rhs)
     return lhs.GetInst() == rhs;
 }
 
-class InstTest : public GraphTest {
-};
+class InstTest : public GraphTest {};
 
 TEST_F(InstTest, Dataflow)
 {

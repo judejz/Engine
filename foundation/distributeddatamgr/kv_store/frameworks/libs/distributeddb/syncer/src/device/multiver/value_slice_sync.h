@@ -26,101 +26,116 @@
 namespace DistributedDB {
 class ValueSliceHashPacket {
 public:
-    ValueSliceHashPacket() : errCode_(E_OK) {};
-    ~ValueSliceHashPacket() {};
+  ValueSliceHashPacket() : errCode_(E_OK){};
+  ~ValueSliceHashPacket(){};
 
-    uint32_t CalculateLen() const;
+  uint32_t CalculateLen() const;
 
-    void SetValueSliceHash(ValueSliceHash &hash);
+  void SetValueSliceHash(ValueSliceHash &hash);
 
-    void GetValueSliceHash(ValueSliceHash &hash) const;
+  void GetValueSliceHash(ValueSliceHash &hash) const;
 
-    void SetErrCode(int32_t errCode);
+  void SetErrCode(int32_t errCode);
 
-    int32_t GetErrCode() const;
+  int32_t GetErrCode() const;
+
 private:
-    ValueSliceHash valueSliceHash_;
-    int32_t errCode_;
+  ValueSliceHash valueSliceHash_;
+  int32_t errCode_;
 };
 
 class ValueSlicePacket {
 public:
-    ValueSlicePacket() : errorCode_(0) {};
-    ~ValueSlicePacket() {};
+  ValueSlicePacket() : errorCode_(0){};
+  ~ValueSlicePacket(){};
 
-    uint32_t CalculateLen() const;
+  uint32_t CalculateLen() const;
 
-    void SetData(const ValueSlice &data);
+  void SetData(const ValueSlice &data);
 
-    void GetData(ValueSlice &data) const;
+  void GetData(ValueSlice &data) const;
 
-    void SetErrorCode(int32_t errCode);
+  void SetErrorCode(int32_t errCode);
 
-    void GetErrorCode(int32_t &errCode) const;
+  void GetErrorCode(int32_t &errCode) const;
+
 private:
-    ValueSlice valueSlice_;
-    int32_t errorCode_;
+  ValueSlice valueSlice_;
+  int32_t errorCode_;
 };
 
 class ValueSliceSync {
 public:
-    ValueSliceSync() : storagePtr_(nullptr), communicateHandle_(nullptr) {};
-    ~ValueSliceSync();
-    DISABLE_COPY_ASSIGN_MOVE(ValueSliceSync);
+  ValueSliceSync() : storagePtr_(nullptr), communicateHandle_(nullptr){};
+  ~ValueSliceSync();
+  DISABLE_COPY_ASSIGN_MOVE(ValueSliceSync);
 
-    static int RegisterTransformFunc();
+  static int RegisterTransformFunc();
 
-    int Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunicator *communicateHandle);
+  int Initialize(MultiVerKvDBSyncInterface *storagePtr,
+                 ICommunicator *communicateHandle);
 
-    static int Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int Serialization(uint8_t *buffer, uint32_t length,
+                           const Message *inMsg);
 
-    static int DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int DeSerialization(const uint8_t *buffer, uint32_t length,
+                             Message *inMsg);
 
-    static uint32_t CalculateLen(const Message *inMsg);
+  static uint32_t CalculateLen(const Message *inMsg);
 
-    int SyncStart(MultiVerSyncTaskContext *context);
+  int SyncStart(MultiVerSyncTaskContext *context);
 
-    int RequestRecvCallback(const MultiVerSyncTaskContext *context, const Message *message);
+  int RequestRecvCallback(const MultiVerSyncTaskContext *context,
+                          const Message *message);
 
-    int AckRecvCallback(const MultiVerSyncTaskContext *context, const Message *message);
+  int AckRecvCallback(const MultiVerSyncTaskContext *context,
+                      const Message *message);
 
-    void SendFinishedRequest(const MultiVerSyncTaskContext *context);
+  void SendFinishedRequest(const MultiVerSyncTaskContext *context);
 
 private:
-    static int RequestPacketCalculateLen(const Message *inMsg, uint32_t &len);
+  static int RequestPacketCalculateLen(const Message *inMsg, uint32_t &len);
 
-    static int RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int RequestPacketSerialization(uint8_t *buffer, uint32_t length,
+                                        const Message *inMsg);
 
-    static int RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int RequestPacketDeSerialization(const uint8_t *buffer,
+                                          uint32_t length, Message *inMsg);
 
-    static int AckPacketCalculateLen(const Message *inMsg, uint32_t &len);
+  static int AckPacketCalculateLen(const Message *inMsg, uint32_t &len);
 
-    static int AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg);
+  static int AckPacketSerialization(uint8_t *buffer, uint32_t length,
+                                    const Message *inMsg);
 
-    static int AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg);
+  static int AckPacketDeSerialization(const uint8_t *buffer, uint32_t length,
+                                      Message *inMsg);
 
-    static bool IsPacketValid(const Message *inMsg, uint16_t messageType);
+  static bool IsPacketValid(const Message *inMsg, uint16_t messageType);
 
-    int GetValidValueSliceHashNode(MultiVerSyncTaskContext *context, ValueSliceHash &valueHashNode);
+  int GetValidValueSliceHashNode(MultiVerSyncTaskContext *context,
+                                 ValueSliceHash &valueHashNode);
 
-    int Send(const DeviceID &deviceId, const Message *inMsg);
+  int Send(const DeviceID &deviceId, const Message *inMsg);
 
-    int SendRequestPacket(const MultiVerSyncTaskContext *context, ValueSliceHash &valueSliceHash);
+  int SendRequestPacket(const MultiVerSyncTaskContext *context,
+                        ValueSliceHash &valueSliceHash);
 
-    int SendAckPacket(const MultiVerSyncTaskContext *context, const ValueSlice &value, int ackCode,
-        const Message *message);
+  int SendAckPacket(const MultiVerSyncTaskContext *context,
+                    const ValueSlice &value, int ackCode,
+                    const Message *message);
 
-    bool IsValueSliceExisted(const ValueSliceHash &value);
+  bool IsValueSliceExisted(const ValueSliceHash &value);
 
-    int GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue);
+  int GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue);
 
-    int PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue);
+  int PutValueSlice(const ValueSliceHash &hashValue,
+                    const ValueSlice &sliceValue);
 
-    static const int MAX_VALUE_NODE_SIZE;
-    MultiVerKvDBSyncInterface *storagePtr_;
-    ICommunicator *communicateHandle_;
+  static const int MAX_VALUE_NODE_SIZE;
+  MultiVerKvDBSyncInterface *storagePtr_;
+  ICommunicator *communicateHandle_;
 };
-}
+} // namespace DistributedDB
 
 #endif
 #endif

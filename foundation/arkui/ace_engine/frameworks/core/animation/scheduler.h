@@ -69,8 +69,7 @@ public:
 
     bool CloseImplicitAnimation();
 
-    void AddKeyFrame(
-        float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback);
+    void AddKeyFrame(float fraction, const RefPtr<Curve>& curve, const std::function<void()>& propertyCallback);
 
     void AddKeyFrame(float fraction, const std::function<void()>& propertyCallback);
 

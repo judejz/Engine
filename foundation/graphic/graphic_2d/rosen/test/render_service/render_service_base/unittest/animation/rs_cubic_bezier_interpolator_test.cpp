@@ -14,7 +14,6 @@
  */
 
 #include "gtest/gtest.h"
-
 #include "include/animation/rs_cubic_bezier_interpolator.h"
 
 using namespace testing;

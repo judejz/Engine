@@ -25,21 +25,21 @@ namespace NetStack {
 namespace TlsSocket {
 class SecureData {
 public:
-    SecureData();
-    ~SecureData();
-    explicit SecureData(const std::string &secureData);
-    SecureData(const uint8_t *SecureData, size_t length);
+  SecureData();
+  ~SecureData();
+  explicit SecureData(const std::string &secureData);
+  SecureData(const uint8_t *SecureData, size_t length);
 
-    SecureData(const SecureData &secureData);
-    SecureData &operator=(const SecureData &secureData);
+  SecureData(const SecureData &secureData);
+  SecureData &operator=(const SecureData &secureData);
 
 public:
-    const char *Data() const;
-    size_t Length() const;
+  const char *Data() const;
+  size_t Length() const;
 
 private:
-    size_t length_ = 0;
-    std::unique_ptr<char[]> data_ = nullptr;
+  size_t length_ = 0;
+  std::unique_ptr<char[]> data_ = nullptr;
 };
 } // namespace TlsSocket
 } // namespace NetStack

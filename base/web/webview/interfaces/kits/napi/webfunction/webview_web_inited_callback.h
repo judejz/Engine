@@ -35,11 +35,11 @@ public:
 
 class WebRunInitedCallbackImpl : public WebRunInitedCallback {
 public:
-    explicit WebRunInitedCallbackImpl(WebInitedCallbackParam *param) : param_(param) {}
+    explicit WebRunInitedCallbackImpl(WebInitedCallbackParam* param) : param_(param) {}
     ~WebRunInitedCallbackImpl() override {}
     void RunInitedCallback() override;
 
-    WebInitedCallbackParam *param_ = nullptr;
+    WebInitedCallbackParam* param_ = nullptr;
 };
-}
+} // namespace OHOS::NWeb
 #endif

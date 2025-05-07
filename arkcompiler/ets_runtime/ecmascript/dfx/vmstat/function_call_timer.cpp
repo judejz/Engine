@@ -18,114 +18,113 @@
 #include <iomanip>
 
 namespace panda::ecmascript {
-void FunctionCallTimer::StartCount(size_t id, bool isAot)
-{
-    PandaRuntimeTimer *callerTimer = currentTimer_;
-    auto calleeTimer = &callTimer_[id];
-    if (callerTimer != nullptr) {
-        calleeTimer->SetParent(callerTimer);
-    }
-    currentTimer_ = calleeTimer;
-    FunctionCallStat *calleeStat = nullptr;
-    if (isAot) {
-        calleeStat = &aotCallStat_[id];
-    } else {
-        calleeStat = &intCallStat_[id];
-    }
-    calleeTimer->Start(calleeStat, callerTimer);
+void FunctionCallTimer::StartCount(size_t id, bool isAot) {
+  PandaRuntimeTimer *callerTimer = currentTimer_;
+  auto calleeTimer = &callTimer_[id];
+  if (callerTimer != nullptr) {
+    calleeTimer->SetParent(callerTimer);
+  }
+  currentTimer_ = calleeTimer;
+  FunctionCallStat *calleeStat = nullptr;
+  if (isAot) {
+    calleeStat = &aotCallStat_[id];
+  } else {
+    calleeStat = &intCallStat_[id];
+  }
+  calleeTimer->Start(calleeStat, callerTimer);
 }
 
-void FunctionCallTimer::StopCount(Method *method)
-{
-    size_t id = method->GetMethodId().GetOffset();
-    auto callee = &callTimer_[id];
-    if (callee != currentTimer_) {
-        LOG_ECMA(INFO) << "EndCallTimer and StartCallTimer have different functions. Current function: "
-                       << GetFullName(method) << "has been skipped";
-        return;
-    }
+void FunctionCallTimer::StopCount(Method *method) {
+  size_t id = method->GetMethodId().GetOffset();
+  auto callee = &callTimer_[id];
+  if (callee != currentTimer_) {
+    LOG_ECMA(INFO) << "EndCallTimer and StartCallTimer have different "
+                      "functions. Current function: "
+                   << GetFullName(method) << "has been skipped";
+    return;
+  }
 
-    PandaRuntimeTimer *callerTimer = callee->Stop();
-    currentTimer_ = callerTimer;
+  PandaRuntimeTimer *callerTimer = callee->Stop();
+  currentTimer_ = callerTimer;
 }
 
-CString FunctionCallTimer::GetFullName(Method *method)
-{
-    CString funcName(method->GetMethodName());
-    CString recordName = method->GetRecordNameStr();
-    CString fullName = funcName + "@" + recordName;
-    return fullName;
+CString FunctionCallTimer::GetFullName(Method *method) {
+  CString funcName(method->GetMethodName());
+  CString recordName = method->GetRecordNameStr();
+  CString fullName = funcName + "@" + recordName;
+  return fullName;
 }
 
-void FunctionCallTimer::InitialStatAndTimer(Method *method, size_t methodId, bool isAot)
-{
-    if (isAot) {
-        auto iter = aotCallStat_.find(methodId);
-        if (iter == aotCallStat_.end()) {
-            CString funcName = GetFullName(method);
-            FunctionCallStat stat(funcName, isAot);
-            aotCallStat_[methodId] = stat;
-        }
-    } else {
-        auto iter = intCallStat_.find(methodId);
-        if (iter == intCallStat_.end()) {
-            CString funcName = GetFullName(method);
-            FunctionCallStat stat(funcName, isAot);
-            intCallStat_[methodId] = stat;
-        }
+void FunctionCallTimer::InitialStatAndTimer(Method *method, size_t methodId,
+                                            bool isAot) {
+  if (isAot) {
+    auto iter = aotCallStat_.find(methodId);
+    if (iter == aotCallStat_.end()) {
+      CString funcName = GetFullName(method);
+      FunctionCallStat stat(funcName, isAot);
+      aotCallStat_[methodId] = stat;
     }
+  } else {
+    auto iter = intCallStat_.find(methodId);
+    if (iter == intCallStat_.end()) {
+      CString funcName = GetFullName(method);
+      FunctionCallStat stat(funcName, isAot);
+      intCallStat_[methodId] = stat;
+    }
+  }
 
-    PandaRuntimeTimer timer;
-    callTimer_[methodId] = timer;
+  PandaRuntimeTimer timer;
+  callTimer_[methodId] = timer;
 }
 
-void FunctionCallTimer::PrintAllStats()
-{
-    LOG_ECMA(INFO) << "function call stat:";
-    static constexpr int nameRightAdjustment = 45;
-    static constexpr int numberRightAdjustment = 15;
-    LOG_ECMA(INFO) << std::right << std::setw(nameRightAdjustment) << "JS && TS Function Name"
-        << std::setw(numberRightAdjustment) << "Type"
-        << std::setw(numberRightAdjustment) << "Time(ns)" << std::setw(numberRightAdjustment) << "Count"
-        << std::setw(numberRightAdjustment) << "MaxTime(ns)"
-        << std::setw(numberRightAdjustment) << "AvgTime(ns)";
-    LOG_ECMA(INFO) << "============================================================="
-                   << "=============================================================";
+void FunctionCallTimer::PrintAllStats() {
+  LOG_ECMA(INFO) << "function call stat:";
+  static constexpr int nameRightAdjustment = 45;
+  static constexpr int numberRightAdjustment = 15;
+  LOG_ECMA(INFO) << std::right << std::setw(nameRightAdjustment)
+                 << "JS && TS Function Name" << std::setw(numberRightAdjustment)
+                 << "Type" << std::setw(numberRightAdjustment) << "Time(ns)"
+                 << std::setw(numberRightAdjustment) << "Count"
+                 << std::setw(numberRightAdjustment) << "MaxTime(ns)"
+                 << std::setw(numberRightAdjustment) << "AvgTime(ns)";
+  LOG_ECMA(INFO)
+      << "============================================================="
+      << "=============================================================";
 
-    CVector<FunctionCallStat> callStatVec;
-    for (auto &stat : aotCallStat_) {
-        callStatVec.emplace_back(stat.second);
-    }
-    for (auto &stat : intCallStat_) {
-        callStatVec.emplace_back(stat.second);
-    }
-    // Sort by TotalTime
-    std::sort(callStatVec.begin(), callStatVec.end(),
-        [](const FunctionCallStat &a, const FunctionCallStat &b) -> bool {
-            return a.TotalTime() > b.TotalTime();
-    });
+  CVector<FunctionCallStat> callStatVec;
+  for (auto &stat : aotCallStat_) {
+    callStatVec.emplace_back(stat.second);
+  }
+  for (auto &stat : intCallStat_) {
+    callStatVec.emplace_back(stat.second);
+  }
+  // Sort by TotalTime
+  std::sort(callStatVec.begin(), callStatVec.end(),
+            [](const FunctionCallStat &a, const FunctionCallStat &b) -> bool {
+              return a.TotalTime() > b.TotalTime();
+            });
 
-    for (auto &stat : callStatVec) {
-        if (stat.TotalCount() != 0) {
-            CString type = stat.IsAot() ? "Aot" : "Interpreter";
-            LOG_ECMA(INFO) << std::right << std::setw(nameRightAdjustment) << stat.Name()
-                << std::setw(numberRightAdjustment) << type
-                << std::setw(numberRightAdjustment) << stat.TotalTime()
-                << std::setw(numberRightAdjustment) << stat.TotalCount()
-                << std::setw(numberRightAdjustment) << stat.MaxTime()
-                << std::setw(numberRightAdjustment) << stat.TotalTime() / stat.TotalCount();
-        }
+  for (auto &stat : callStatVec) {
+    if (stat.TotalCount() != 0) {
+      CString type = stat.IsAot() ? "Aot" : "Interpreter";
+      LOG_ECMA(INFO) << std::right << std::setw(nameRightAdjustment)
+                     << stat.Name() << std::setw(numberRightAdjustment) << type
+                     << std::setw(numberRightAdjustment) << stat.TotalTime()
+                     << std::setw(numberRightAdjustment) << stat.TotalCount()
+                     << std::setw(numberRightAdjustment) << stat.MaxTime()
+                     << std::setw(numberRightAdjustment)
+                     << stat.TotalTime() / stat.TotalCount();
     }
+  }
 }
 
-void FunctionCallTimer::ResetStat()
-{
-    for (auto &stat : aotCallStat_) {
-        stat.second.Reset();
-    }
+void FunctionCallTimer::ResetStat() {
+  for (auto &stat : aotCallStat_) {
+    stat.second.Reset();
+  }
 
-    for (auto &stat : intCallStat_) {
-        stat.second.Reset();
-    }
+  for (auto &stat : intCallStat_) {
+    stat.second.Reset();
+  }
 }
-}
+} // namespace panda::ecmascript

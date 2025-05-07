@@ -24,9 +24,11 @@ extern "C" {
 
 int32_t CfExtensionCreate(const CfEncodingBlob *in, CfBase **obj);
 
-int32_t CfExtensionGet(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
+int32_t CfExtensionGet(const CfBase *obj, const CfParamSet *in,
+                       CfParamSet **out);
 
-int32_t CfExtensionCheck(const CfBase *obj, const CfParamSet *in, CfParamSet **out);
+int32_t CfExtensionCheck(const CfBase *obj, const CfParamSet *in,
+                         CfParamSet **out);
 
 void CfExtensionDestroy(CfBase **obj);
 

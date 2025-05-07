@@ -14,6 +14,7 @@
  */
 
 #include "rs_profiler_packet.h"
+
 #include <set>
 namespace OHOS::Rosen {
 

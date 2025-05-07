@@ -15,6 +15,12 @@
 
 #include "skia_image.h"
 
+#include "skia_bitmap.h"
+#include "skia_data.h"
+#include "skia_image_info.h"
+#include "skia_pixmap.h"
+#include "skia_surface.h"
+#include "skia_texture_info.h"
 #include "src/core/SkAutoMalloc.h"
 #include "src/core/SkReadBuffer.h"
 #include "src/core/SkWriteBuffer.h"
@@ -27,13 +33,6 @@
 #include "utils/data.h"
 #include "utils/log.h"
 #include "utils/system_properties.h"
-
-#include "skia_bitmap.h"
-#include "skia_data.h"
-#include "skia_image_info.h"
-#include "skia_pixmap.h"
-#include "skia_surface.h"
-#include "skia_texture_info.h"
 
 #ifdef ACE_ENABLE_GPU
 #include "include/core/SkYUVAPixmaps.h"
@@ -69,8 +68,8 @@ void SkiaImage::PostSkImgToTargetThread()
     }
 }
 
-std::shared_ptr<Image> SkiaImage::MakeFromRaster(const Pixmap& pixmap,
-    RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
+std::shared_ptr<Image> SkiaImage::MakeFromRaster(
+    const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
 {
     auto& skPixmap = pixmap.GetImpl<SkiaPixmap>()->ExportSkiaPixmap();
     sk_sp<SkImage> skImage = SkImage::MakeFromRaster(skPixmap, rasterReleaseProc, releaseContext);
@@ -82,8 +81,7 @@ std::shared_ptr<Image> SkiaImage::MakeFromRaster(const Pixmap& pixmap,
     return std::make_shared<Image>(imageImpl);
 }
 
-std::shared_ptr<Image> SkiaImage::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-    size_t rowBytes)
+std::shared_ptr<Image> SkiaImage::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes)
 {
     if (pixels == nullptr) {
         LOGD("SkiaImage::MakeRasterData pixels is nullptr");
@@ -117,21 +115,20 @@ bool SkiaImage::BuildFromBitmap(const Bitmap& bitmap)
 std::shared_ptr<Image> SkiaImage::MakeFromYUVAPixmaps(GPUContext& gpuContext, const YUVInfo& info, void* memory)
 {
     if (!memory) {
-        LOGD("memory nullprt, %{public}s, %{public}d",  __FUNCTION__, __LINE__);
+        LOGD("memory nullprt, %{public}s, %{public}d", __FUNCTION__, __LINE__);
         return nullptr;
     }
-    
+
     auto grContext = gpuContext.GetImpl<SkiaGPUContext>()->GetGrContext();
     if (grContext == nullptr) {
-        LOGD("grContext nullprt, %{public}s, %{public}d",  __FUNCTION__, __LINE__);
+        LOGD("grContext nullprt, %{public}s, %{public}d", __FUNCTION__, __LINE__);
         return nullptr;
     }
-    SkYUVAPixmapInfo pixmapInfo({{info.GetWidth(), info.GetHeight()},
-                                 SkiaYUVInfo::ConvertToSkPlaneConfig(info.GetConfig()),
-                                 SkiaYUVInfo::ConvertToSkSubSampling(info.GetSampling()),
-                                 SkiaYUVInfo::ConvertToSkYUVColorSpace(info.GetColorSpace())},
-                                 SkYUVAPixmapInfo::DataType::kUnorm8,
-                                 nullptr);
+    SkYUVAPixmapInfo pixmapInfo(
+        { { info.GetWidth(), info.GetHeight() }, SkiaYUVInfo::ConvertToSkPlaneConfig(info.GetConfig()),
+            SkiaYUVInfo::ConvertToSkSubSampling(info.GetSampling()),
+            SkiaYUVInfo::ConvertToSkYUVColorSpace(info.GetColorSpace()) },
+        SkYUVAPixmapInfo::DataType::kUnorm8, nullptr);
     auto skYUVAPixmaps = SkYUVAPixmaps::FromExternalMemory(pixmapInfo, memory);
     auto skImage = SkImage::MakeFromYUVAPixmaps(grContext.get(), skYUVAPixmaps);
     if (skImage == nullptr) {
@@ -203,9 +200,8 @@ bool SkiaImage::BuildFromCompressed(GPUContext& gpuContext, const std::shared_pt
         auto colorSpaceImpl = colorSpace->GetImpl<SkiaColorSpace>();
         skColorSpace = colorSpaceImpl ? colorSpaceImpl->GetColorSpace() : SkColorSpace::MakeSRGB();
     }
-    skiaImage_ = SkImage::MakeTextureFromCompressed(grContext_.get(),
-        skData, width, height, static_cast<SkImage::CompressionType>(type),
-        GrMipmapped::kNo, GrProtected::kNo, skColorSpace);
+    skiaImage_ = SkImage::MakeTextureFromCompressed(grContext_.get(), skData, width, height,
+        static_cast<SkImage::CompressionType>(type), GrMipmapped::kNo, GrProtected::kNo, skColorSpace);
     return (skiaImage_ != nullptr) ? true : false;
 }
 
@@ -219,8 +215,8 @@ void SkiaImage::DeleteCleanupHelper(void (*deleteFunc)(void*), void* cleanupHelp
 }
 
 bool SkiaImage::BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,
-    BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace,
-    void (*deleteFunc)(void*), void* cleanupHelper)
+    BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace, void (*deleteFunc)(void*),
+    void* cleanupHelper)
 {
     grContext_ = gpuContext.GetImpl<SkiaGPUContext>()->GetGrContext();
     if (!grContext_) {
@@ -253,20 +249,20 @@ bool SkiaImage::BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info
             SkiaImageInfo::ConvertToSkAlphaType(bitmapFormat.alphaType), skColorSpace, deleteFunc, cleanupHelper);
     } else {
         PostSkImgToTargetThread();
-        skiaImage_ = SkImage::MakeFromTexture(grContext_.get(),  SkiaTextureInfo::ConvertToGrBackendTexture(info),
+        skiaImage_ = SkImage::MakeFromTexture(grContext_.get(), SkiaTextureInfo::ConvertToGrBackendTexture(info),
             SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin),
             SkiaImageInfo::ConvertToSkColorType(bitmapFormat.colorType),
             SkiaImageInfo::ConvertToSkAlphaType(bitmapFormat.alphaType), skColorSpace);
     }
 #else
     PostSkImgToTargetThread();
-    skiaImage_ = SkImage::MakeFromTexture(grContext_.get(),  SkiaTextureInfo::ConvertToGrBackendTexture(info),
+    skiaImage_ = SkImage::MakeFromTexture(grContext_.get(), SkiaTextureInfo::ConvertToGrBackendTexture(info),
         SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin), SkiaImageInfo::ConvertToSkColorType(bitmapFormat.colorType),
         SkiaImageInfo::ConvertToSkAlphaType(bitmapFormat.alphaType), skColorSpace);
 #endif
     if (skiaImage_ == nullptr) {
         LOGE("SkiaImage::MakeFromTexture skiaImage_ is nullptr!!!! "
-            "TextureInfo format:%{public}u, w:%{public}d, h:%{public}d , bitmapFormat.colorType is %{public}d",
+             "TextureInfo format:%{public}u, w:%{public}d, h:%{public}d , bitmapFormat.colorType is %{public}d",
             info.GetFormat(), info.GetWidth(), info.GetHeight(), static_cast<int>(bitmapFormat.colorType));
         return false;
     }
@@ -282,8 +278,8 @@ bool SkiaImage::BuildFromSurface(GPUContext& gpuContext, Surface& surface, Textu
         return false;
     }
 
-    GrBackendTexture grBackendTexture
-            = skSurface->getBackendTexture(SkSurface::BackendHandleAccess::kFlushRead_BackendHandleAccess);
+    GrBackendTexture grBackendTexture =
+        skSurface->getBackendTexture(SkSurface::BackendHandleAccess::kFlushRead_BackendHandleAccess);
     if (!grBackendTexture.isValid()) {
         LOGD("SkiaImage::BuildFromSurface grBackendTexture is invalid");
         return false;
@@ -315,12 +311,10 @@ BackendTexture SkiaImage::GetBackendTexture(bool flushPendingGrContextIO, Textur
     }
     GrBackendTexture skBackendTexture;
     if (origin == nullptr) {
-        skBackendTexture =
-            skiaImage_->getBackendTexture(flushPendingGrContextIO);
+        skBackendTexture = skiaImage_->getBackendTexture(flushPendingGrContextIO);
     } else {
         GrSurfaceOrigin grOrigin = SkiaTextureInfo::ConvertToGrSurfaceOrigin(*origin);
-        skBackendTexture =
-            skiaImage_->getBackendTexture(flushPendingGrContextIO, &grOrigin);
+        skBackendTexture = skiaImage_->getBackendTexture(flushPendingGrContextIO, &grOrigin);
     }
     if (!skBackendTexture.isValid()) {
         LOGD("SkiaImage::GetBackendTexture, skBackendTexture is nullptr!");
@@ -383,14 +377,14 @@ int SkiaImage::GetHeight() const
 
 ColorType SkiaImage::GetColorType() const
 {
-    return (skiaImage_ == nullptr) ? ColorType::COLORTYPE_UNKNOWN :
-                                     SkiaImageInfo::ConvertToColorType(skiaImage_->colorType());
+    return (skiaImage_ == nullptr) ? ColorType::COLORTYPE_UNKNOWN
+                                   : SkiaImageInfo::ConvertToColorType(skiaImage_->colorType());
 }
 
 AlphaType SkiaImage::GetAlphaType() const
 {
-    return (skiaImage_ == nullptr) ? AlphaType::ALPHATYPE_UNKNOWN :
-                                     SkiaImageInfo::ConvertToAlphaType(skiaImage_->alphaType());
+    return (skiaImage_ == nullptr) ? AlphaType::ALPHATYPE_UNKNOWN
+                                   : SkiaImageInfo::ConvertToAlphaType(skiaImage_->alphaType());
 }
 
 std::shared_ptr<ColorSpace> SkiaImage::GetColorSpace() const
@@ -434,8 +428,8 @@ bool SkiaImage::ReadPixels(Pixmap& pixmap, int x, int y)
     return (skiaImage_ == nullptr) ? false : skiaImage_->readPixels(skPixmap, x, y);
 }
 
-bool SkiaImage::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-    int32_t srcX, int32_t srcY) const
+bool SkiaImage::ReadPixels(
+    const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const
 {
     SkImageInfo skImageInfo = SkiaImageInfo::ConvertToSkImageInfo(dstInfo);
     return (skiaImage_ == nullptr) ? false : skiaImage_->readPixels(skImageInfo, dstPixels, dstRowBytes, srcX, srcY);
@@ -455,8 +449,8 @@ bool SkiaImage::ScalePixels(const Bitmap& bitmap, const SamplingOptions& samplin
     if (sampling.GetUseCubic()) {
         samplingOptions = SkSamplingOptions({ sampling.GetCubicCoffB(), sampling.GetCubicCoffC() });
     } else {
-        samplingOptions = SkSamplingOptions(static_cast<SkFilterMode>(sampling.GetFilterMode()),
-            static_cast<SkMipmapMode>(sampling.GetMipmapMode()));
+        samplingOptions = SkSamplingOptions(
+            static_cast<SkFilterMode>(sampling.GetFilterMode()), static_cast<SkMipmapMode>(sampling.GetMipmapMode()));
     }
 
     SkImage::CachingHint skCachingHint;

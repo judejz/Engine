@@ -410,4 +410,4 @@ auto FrameLayerInfoIpbAvc = R"([
 
 ])"_json;
 
-#endif //LAYER_INFO_IPB_AVC_H
+#endif // LAYER_INFO_IPB_AVC_H

@@ -55,171 +55,188 @@ constexpr uint32_t g_defaultSize = 8;
 
 class EcmaContainerCommon {
 public:
-    static JSObject *JSObjectTestCreate(JSThread *thread)
-    {
-        [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
-        EcmaVM *ecmaVM = thread->GetEcmaVM();
-        auto globalEnv = ecmaVM->GetGlobalEnv();
-        JSHandle<JSTaggedValue> jsFunc = globalEnv->GetObjectFunction();
-        JSHandle<JSObject> newObj =
-            ecmaVM->GetFactory()->NewJSObjectByConstructor(JSHandle<JSFunction>(jsFunc), jsFunc);
-        return *newObj;
-    }
+  static JSObject *JSObjectTestCreate(JSThread *thread) {
+    [[maybe_unused]] ecmascript::EcmaHandleScope scope(thread);
+    EcmaVM *ecmaVM = thread->GetEcmaVM();
+    auto globalEnv = ecmaVM->GetGlobalEnv();
+    JSHandle<JSTaggedValue> jsFunc = globalEnv->GetObjectFunction();
+    JSHandle<JSObject> newObj = ecmaVM->GetFactory()->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(jsFunc), jsFunc);
+    return *newObj;
+  }
 
-    static JSAPIArrayList *CreateArrayList(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::ArrayList);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIArrayList> arrayList(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<TaggedArray> taggedArray = factory->NewTaggedArray(JSAPIArrayList::DEFAULT_CAPACITY_LENGTH);
-        arrayList->SetElements(thread, taggedArray);
-        return *arrayList;
-    }
+  static JSAPIArrayList *CreateArrayList(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::ArrayList);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIArrayList> arrayList(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<TaggedArray> taggedArray =
+        factory->NewTaggedArray(JSAPIArrayList::DEFAULT_CAPACITY_LENGTH);
+    arrayList->SetElements(thread, taggedArray);
+    return *arrayList;
+  }
 
-    static JSAPIPlainArray *CreatePlainArray(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::PlainArray);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIPlainArray> plainArray(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<JSTaggedValue> keyArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        JSHandle<JSTaggedValue> valueArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        plainArray->SetKeys(thread, keyArray);
-        plainArray->SetValues(thread, valueArray);
-        return *plainArray;
-    }
+  static JSAPIPlainArray *CreatePlainArray(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::PlainArray);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIPlainArray> plainArray(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<JSTaggedValue> keyArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    JSHandle<JSTaggedValue> valueArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    plainArray->SetKeys(thread, keyArray);
+    plainArray->SetValues(thread, valueArray);
+    return *plainArray;
+  }
 
-    static JSAPIDeque *CreateJSApiDeque(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::Deque);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIDeque> deque(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<TaggedArray> newElements = factory->NewTaggedArray(JSAPIDeque::DEFAULT_CAPACITY_LENGTH);
-        deque->SetElements(thread, newElements);
-        return *deque;
-    }
+  static JSAPIDeque *CreateJSApiDeque(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::Deque);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIDeque> deque(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<TaggedArray> newElements =
+        factory->NewTaggedArray(JSAPIDeque::DEFAULT_CAPACITY_LENGTH);
+    deque->SetElements(thread, newElements);
+    return *deque;
+  }
 
-    static JSAPIHashMap *CreateHashMap(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::HashMap);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIHashMap> map(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSTaggedValue hashMapArray = TaggedHashArray::Create(thread);
-        map->SetTable(thread, hashMapArray);
-        map->SetSize(0);
-        return *map;
-    }
+  static JSAPIHashMap *CreateHashMap(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::HashMap);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIHashMap> map(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSTaggedValue hashMapArray = TaggedHashArray::Create(thread);
+    map->SetTable(thread, hashMapArray);
+    map->SetSize(0);
+    return *map;
+  }
 
-    static JSAPIHashSet *CreateHashSet(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::HashSet);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIHashSet> set(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSTaggedValue hashSetArray = TaggedHashArray::Create(thread);
-        set->SetTable(thread, hashSetArray);
-        set->SetSize(0);
-        return *set;
-    }
+  static JSAPIHashSet *CreateHashSet(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::HashSet);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIHashSet> set(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSTaggedValue hashSetArray = TaggedHashArray::Create(thread);
+    set->SetTable(thread, hashSetArray);
+    set->SetSize(0);
+    return *set;
+  }
 
-    static JSAPILightWeightMap *CreateLightWeightMap(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::LightWeightMap);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPILightWeightMap> lightWeightMap = JSHandle<JSAPILightWeightMap>::Cast(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<JSTaggedValue> hashArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        JSHandle<JSTaggedValue> keyArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        JSHandle<JSTaggedValue> valueArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        lightWeightMap->SetHashes(thread, hashArray);
-        lightWeightMap->SetKeys(thread, keyArray);
-        lightWeightMap->SetValues(thread, valueArray);
-        lightWeightMap->SetLength(0);
-        return *lightWeightMap;
-    }
+  static JSAPILightWeightMap *CreateLightWeightMap(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::LightWeightMap);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPILightWeightMap> lightWeightMap =
+        JSHandle<JSAPILightWeightMap>::Cast(factory->NewJSObjectByConstructor(
+            JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<JSTaggedValue> hashArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    JSHandle<JSTaggedValue> keyArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    JSHandle<JSTaggedValue> valueArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    lightWeightMap->SetHashes(thread, hashArray);
+    lightWeightMap->SetKeys(thread, keyArray);
+    lightWeightMap->SetValues(thread, valueArray);
+    lightWeightMap->SetLength(0);
+    return *lightWeightMap;
+  }
 
-    static JSAPILightWeightSet *CreateLightWeightSet(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::LightWeightSet);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPILightWeightSet> lightweightSet = JSHandle<JSAPILightWeightSet>::Cast(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<JSTaggedValue> hashArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        JSHandle<JSTaggedValue> valueArray = JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
-        lightweightSet->SetHashes(thread, hashArray);
-        lightweightSet->SetValues(thread, valueArray);
-        lightweightSet->SetLength(0);  // 0 means the value
-        return *lightweightSet;
-    }
+  static JSAPILightWeightSet *CreateLightWeightSet(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::LightWeightSet);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPILightWeightSet> lightweightSet =
+        JSHandle<JSAPILightWeightSet>::Cast(factory->NewJSObjectByConstructor(
+            JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<JSTaggedValue> hashArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    JSHandle<JSTaggedValue> valueArray =
+        JSHandle<JSTaggedValue>(factory->NewTaggedArray(g_defaultSize));
+    lightweightSet->SetHashes(thread, hashArray);
+    lightweightSet->SetValues(thread, valueArray);
+    lightweightSet->SetLength(0); // 0 means the value
+    return *lightweightSet;
+  }
 
-    static JSAPILinkedList *CreateLinkedList(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::LinkedList);
+  static JSAPILinkedList *CreateLinkedList(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::LinkedList);
 
-        JSHandle<JSTaggedValue> contianer(thread, result);
-        JSHandle<JSAPILinkedList> linkedList = JSHandle<JSAPILinkedList>::Cast(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(contianer), contianer));
-        JSTaggedValue doubleList = TaggedDoubleList::Create(thread);
-        linkedList->SetDoubleList(thread, doubleList);
-        return *linkedList;
-    }
+    JSHandle<JSTaggedValue> contianer(thread, result);
+    JSHandle<JSAPILinkedList> linkedList =
+        JSHandle<JSAPILinkedList>::Cast(factory->NewJSObjectByConstructor(
+            JSHandle<JSFunction>(contianer), contianer));
+    JSTaggedValue doubleList = TaggedDoubleList::Create(thread);
+    linkedList->SetDoubleList(thread, doubleList);
+    return *linkedList;
+  }
 
-    static JSAPIList *CreateList(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::List);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIList> list(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSTaggedValue singleList = TaggedSingleList::Create(thread);
-        list->SetSingleList(thread, singleList);
-        return *list;
-    }
+  static JSAPIList *CreateList(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::List);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIList> list(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSTaggedValue singleList = TaggedSingleList::Create(thread);
+    list->SetSingleList(thread, singleList);
+    return *list;
+  }
 
-    static JSHandle<JSAPIQueue> CreateQueue(JSThread *thread, int capacaty)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::Queue);
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIQueue> jsQueue(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSHandle<TaggedArray> newElements = factory->NewTaggedArray(capacaty);
-        jsQueue->SetElements(thread, newElements);
-        jsQueue->SetLength(thread, JSTaggedValue(0));
-        jsQueue->SetFront(0);
-        jsQueue->SetTail(0);
-        return jsQueue;
-    }
+  static JSHandle<JSAPIQueue> CreateQueue(JSThread *thread, int capacaty) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::Queue);
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIQueue> jsQueue(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSHandle<TaggedArray> newElements = factory->NewTaggedArray(capacaty);
+    jsQueue->SetElements(thread, newElements);
+    jsQueue->SetLength(thread, JSTaggedValue(0));
+    jsQueue->SetFront(0);
+    jsQueue->SetTail(0);
+    return jsQueue;
+  }
 
-    static JSHandle<JSAPIStack> CreateJSApiStack(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::Stack);
+  static JSHandle<JSAPIStack> CreateJSApiStack(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::Stack);
 
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPIStack> jsStack(factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        jsStack->SetTop(-1);
-        return jsStack;
-    }
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPIStack> jsStack(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    jsStack->SetTop(-1);
+    return jsStack;
+  }
 
-    static JSHandle<JSAPITreeMap> CreateTreeMap(JSThread *thread)
-    {
-        ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-        auto result = TestCommon::CreateContainerTaggedValue(thread, containers::ContainerTag::TreeMap);
+  static JSHandle<JSAPITreeMap> CreateTreeMap(JSThread *thread) {
+    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+    auto result = TestCommon::CreateContainerTaggedValue(
+        thread, containers::ContainerTag::TreeMap);
 
-        JSHandle<JSTaggedValue> constructor(thread, result);
-        JSHandle<JSAPITreeMap> jsTreeMap(
-            factory->NewJSObjectByConstructor(JSHandle<JSFunction>(constructor), constructor));
-        JSTaggedValue internal = TaggedTreeMap::Create(thread);
-        jsTreeMap->SetTreeMap(thread, internal);
-        return jsTreeMap;
-    }
+    JSHandle<JSTaggedValue> constructor(thread, result);
+    JSHandle<JSAPITreeMap> jsTreeMap(factory->NewJSObjectByConstructor(
+        JSHandle<JSFunction>(constructor), constructor));
+    JSTaggedValue internal = TaggedTreeMap::Create(thread);
+    jsTreeMap->SetTreeMap(thread, internal);
+    return jsTreeMap;
+  }
 };
-};
+}; // namespace panda::test
 #endif

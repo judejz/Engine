@@ -23,13 +23,12 @@ static napi_module mmiShortkeyModule = {
     .nm_filename = nullptr,
     .nm_register_func = JsShortKeyContext::Export,
     .nm_modname = "multimodalInput.shortKey",
-    .nm_priv = ((void*)0),
-    .reserved = { 0 },
+    .nm_priv = ((void *)0),
+    .reserved = {0},
 };
 
-extern "C" __attribute__((constructor)) void RegisterModule(void)
-{
-    napi_module_register(&mmiShortkeyModule);
+extern "C" __attribute__((constructor)) void RegisterModule(void) {
+  napi_module_register(&mmiShortkeyModule);
 }
 } // namespace MMI
 } // namespace OHOS

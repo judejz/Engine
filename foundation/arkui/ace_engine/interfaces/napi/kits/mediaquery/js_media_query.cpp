@@ -31,7 +31,7 @@ namespace OHOS::Ace::Napi {
 namespace {
 constexpr size_t STR_BUFFER_SIZE = 1024;
 constexpr int32_t TWO_ARGS = 2;
-}
+} // namespace
 
 using namespace OHOS::Ace::Framework;
 struct MediaQueryResult {
@@ -133,8 +133,8 @@ public:
                 if (delayDeleteCallbacks_->find(cbRef) != delayDeleteCallbacks_->end()) {
                     continue;
                 }
-                TAG_LOGI(AceLogTag::ACE_MEDIA_QUERY, "trigger:%{public}s matches:%{public}d",
-                    listener->media_.c_str(), listener->matches_);
+                TAG_LOGI(AceLogTag::ACE_MEDIA_QUERY, "trigger:%{public}s matches:%{public}d", listener->media_.c_str(),
+                    listener->matches_);
                 napi_handle_scope scope = nullptr;
                 napi_open_handle_scope(listener->env_, &scope);
                 if (scope == nullptr) {

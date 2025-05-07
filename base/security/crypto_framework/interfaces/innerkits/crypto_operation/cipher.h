@@ -16,32 +16,32 @@
 #ifndef HCF_CIPHER_H
 #define HCF_CIPHER_H
 
+#include "algorithm_parameter.h"
 #include "blob.h"
 #include "key.h"
-#include "algorithm_parameter.h"
 
 enum HcfCryptoMode {
-    /**
-     * The value of aes and 3des encrypt operation
-     * @syscap SystemCapability.Security.CryptoFramework
-     * @since 9
-     */
-    ENCRYPT_MODE = 0,
+  /**
+   * The value of aes and 3des encrypt operation
+   * @syscap SystemCapability.Security.CryptoFramework
+   * @since 9
+   */
+  ENCRYPT_MODE = 0,
 
-    /**
-     * The value of aes and 3des decrypt operation
-     * @syscap SystemCapability.Security.CryptoFramework
-     * @since 9
-     */
-    DECRYPT_MODE = 1,
+  /**
+   * The value of aes and 3des decrypt operation
+   * @syscap SystemCapability.Security.CryptoFramework
+   * @since 9
+   */
+  DECRYPT_MODE = 1,
 };
 
 typedef enum {
-    OAEP_MD_NAME_STR = 100,
-    OAEP_MGF_NAME_STR = 101,
-    OAEP_MGF1_MD_STR = 102,
-    OAEP_MGF1_PSRC_UINT8ARR = 103,
-    SM2_MD_NAME_STR = 104
+  OAEP_MD_NAME_STR = 100,
+  OAEP_MGF_NAME_STR = 101,
+  OAEP_MGF1_MD_STR = 102,
+  OAEP_MGF1_PSRC_UINT8ARR = 103,
+  SM2_MD_NAME_STR = 104
 } CipherSpecItem;
 
 typedef struct HcfCipher HcfCipher;
@@ -53,22 +53,25 @@ typedef struct HcfCipher HcfCipher;
  * @version 1.0
  */
 struct HcfCipher {
-    HcfObjectBase base;
+  HcfObjectBase base;
 
-    HcfResult (*init)(HcfCipher *self, enum HcfCryptoMode opMode,
-        HcfKey *key, HcfParamsSpec *params);
+  HcfResult (*init)(HcfCipher *self, enum HcfCryptoMode opMode, HcfKey *key,
+                    HcfParamsSpec *params);
 
-    HcfResult (*update)(HcfCipher *self, HcfBlob *input, HcfBlob *output);
+  HcfResult (*update)(HcfCipher *self, HcfBlob *input, HcfBlob *output);
 
-    HcfResult (*doFinal)(HcfCipher *self, HcfBlob *input, HcfBlob *output);
+  HcfResult (*doFinal)(HcfCipher *self, HcfBlob *input, HcfBlob *output);
 
-    const char *(*getAlgorithm)(HcfCipher *self);
+  const char *(*getAlgorithm)(HcfCipher *self);
 
-    HcfResult (*setCipherSpecUint8Array)(HcfCipher *self, CipherSpecItem item, HcfBlob blob);
+  HcfResult (*setCipherSpecUint8Array)(HcfCipher *self, CipherSpecItem item,
+                                       HcfBlob blob);
 
-    HcfResult (*getCipherSpecString)(HcfCipher *self, CipherSpecItem item, char **returnString);
+  HcfResult (*getCipherSpecString)(HcfCipher *self, CipherSpecItem item,
+                                   char **returnString);
 
-    HcfResult (*getCipherSpecUint8Array)(HcfCipher *self, CipherSpecItem item, HcfBlob *returnUint8Array);
+  HcfResult (*getCipherSpecUint8Array)(HcfCipher *self, CipherSpecItem item,
+                                       HcfBlob *returnUint8Array);
 };
 
 #ifdef __cplusplus
@@ -76,7 +79,8 @@ extern "C" {
 #endif
 
 /**
- * @brief Generate a corresponding cryptographic operation cipher object according to the algorithm name.
+ * @brief Generate a corresponding cryptographic operation cipher object
+ * according to the algorithm name.
  *
  * @param transformation Specifies the type of generated cipher object.
  * @param returnObj The address of the pointer to the generated cipher object.

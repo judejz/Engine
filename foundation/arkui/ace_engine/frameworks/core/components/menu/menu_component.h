@@ -27,11 +27,7 @@
 
 namespace OHOS::Ace {
 
-enum MenuStatus {
-    OFF = 0,
-    ON,
-    INIT
-};
+enum MenuStatus { OFF = 0, ON, INIT };
 
 class ACE_EXPORT MenuComponent : public ComposedComponent {
     DECLARE_ACE_TYPE(MenuComponent, ComposedComponent);

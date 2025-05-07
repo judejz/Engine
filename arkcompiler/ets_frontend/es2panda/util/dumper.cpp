@@ -16,41 +16,46 @@
 
 namespace panda::es2panda::util {
 
-void Dumper::DumpLiterals(std::map<std::string, panda::pandasm::LiteralArray> const &literalTable)
-{
-    std::cout << "======> literal array buffer <======" << std::endl;
-    for (auto it : literalTable) {
-        std::cout << "------------------------------------" << std::endl;
-        std::cout << "slot " << it.first << std::endl;
-        int count = 0;
-        for (auto literal : it.second.literals_) {
-            std::cout << "{" << std::endl;
-            std::cout << "  index: " << count++ << std::endl;
-            std::cout << "    tag: " <<
-                unsigned(static_cast<std::underlying_type<panda::panda_file::LiteralTag>::type>(literal.tag_)) <<
-                std::endl;
-            std::visit([](auto&& element) {
-                if constexpr (std::is_same_v<decltype(element), unsigned char &>) {
-                    std::cout << "    val: " << unsigned(element) << std::endl;
-                } else if constexpr (std::is_same_v<decltype(element), unsigned int &>) {
-                    std::cout << "    val: " << signed(element) << std::endl;
-                } else {
-                    std::cout << "    val: " << element << std::endl;
-                }
-            }, literal.value_);
-            std::cout << "}," << std::endl;
-        }
+void Dumper::DumpLiterals(
+    std::map<std::string, panda::pandasm::LiteralArray> const &literalTable) {
+  std::cout << "======> literal array buffer <======" << std::endl;
+  for (auto it : literalTable) {
+    std::cout << "------------------------------------" << std::endl;
+    std::cout << "slot " << it.first << std::endl;
+    int count = 0;
+    for (auto literal : it.second.literals_) {
+      std::cout << "{" << std::endl;
+      std::cout << "  index: " << count++ << std::endl;
+      std::cout
+          << "    tag: "
+          << unsigned(
+                 static_cast<
+                     std::underlying_type<panda::panda_file::LiteralTag>::type>(
+                     literal.tag_))
+          << std::endl;
+      std::visit(
+          [](auto &&element) {
+            if constexpr (std::is_same_v<decltype(element), unsigned char &>) {
+              std::cout << "    val: " << unsigned(element) << std::endl;
+            } else if constexpr (std::is_same_v<decltype(element),
+                                                unsigned int &>) {
+              std::cout << "    val: " << signed(element) << std::endl;
+            } else {
+              std::cout << "    val: " << element << std::endl;
+            }
+          },
+          literal.value_);
+      std::cout << "}," << std::endl;
     }
+  }
 }
 
-void Dumper::DumpStrings(std::set<std::string> const &strings)
-{
-    std::cout << "======> strings <======" << std::endl;
-    for (auto &string : strings) {
-        std::cout << "\"" << string << "\"; ";
-    }
-    std::cout << std::endl;
+void Dumper::DumpStrings(std::set<std::string> const &strings) {
+  std::cout << "======> strings <======" << std::endl;
+  for (auto &string : strings) {
+    std::cout << "\"" << string << "\"; ";
+  }
+  std::cout << std::endl;
 }
 
-}  // namespace panda::es2panda::util
-
+} // namespace panda::es2panda::util

@@ -16,12 +16,12 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_OSAL_VIEW_DATA_WRAP_OHOS_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_VIEW_DATA_WRAP_OHOS_H
 
-#include "base/view_data/view_data_wrap.h"
-
 #include <string>
 #include <vector>
 
 #include "view_data.h"
+
+#include "base/view_data/view_data_wrap.h"
 
 namespace OHOS::Ace {
 class PageNodeInfoWrapOhos : public PageNodeInfoWrap {
@@ -29,7 +29,7 @@ class PageNodeInfoWrapOhos : public PageNodeInfoWrap {
 
 public:
     PageNodeInfoWrapOhos() {}
-    PageNodeInfoWrapOhos(const AbilityBase::PageNodeInfo& pageNodeInfo): pageNodeInfo_(pageNodeInfo) {}
+    PageNodeInfoWrapOhos(const AbilityBase::PageNodeInfo& pageNodeInfo) : pageNodeInfo_(pageNodeInfo) {}
     ~PageNodeInfoWrapOhos() = default;
 
     const AbilityBase::PageNodeInfo& GetPageNodeInfo() const;

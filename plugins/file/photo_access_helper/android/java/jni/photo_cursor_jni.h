@@ -33,18 +33,18 @@ public:
     int GoToFirstRow();
     int GoToLastRow();
     int GoToNextRow();
-    int IsAtLastRow(bool &result);
-    int GetColumnCount(int &count);
-    int GetRowCount(int &count);
+    int IsAtLastRow(bool& result);
+    int GetColumnCount(int& count);
+    int GetRowCount(int& count);
     int GoToRow(int position);
-    int GetColumnIndex(const std::string &columnName, int &columnIndex);
-    int GetColumnName(int columnIndex, std::string &columnName);
-    int GetAllColumnNames(std::vector<std::string> &columnNames);
-    int GetBlob(int columnIndex, std::vector<uint8_t> &blob);
-    int GetString(int columnIndex, std::string &value);
-    int GetInt(int columnIndex, int &value);
-    int GetLong(int columnIndex, int64_t &value);
-    int GetDouble(int columnIndex, double &value);
+    int GetColumnIndex(const std::string& columnName, int& columnIndex);
+    int GetColumnName(int columnIndex, std::string& columnName);
+    int GetAllColumnNames(std::vector<std::string>& columnNames);
+    int GetBlob(int columnIndex, std::vector<uint8_t>& blob);
+    int GetString(int columnIndex, std::string& value);
+    int GetInt(int columnIndex, int& value);
+    int GetLong(int columnIndex, int64_t& value);
+    int GetDouble(int columnIndex, double& value);
 };
 } // namespace OHOS::Plugin
 #endif // PLUGINS_PHOTO_CURSOR_ANDROID_JAVA_JNI_PHOTO_CURSOR_JNI_H

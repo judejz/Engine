@@ -18,16 +18,17 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
-#include "core/common/container_scope.h"
 #include "napi_parse_utils.h"
 #include "native_engine/native_engine.h"
 #include "nweb_helper.h"
 #include "nweb_log.h"
 #include "ohos_adapter_helper.h"
 
+#include "core/common/container_scope.h"
+
 #define MAX_FLOWBUF_DATA_SIZE 52428800 /* 50MB*/
 #define MAX_ENTRIES 10
-#define HEADER_SIZE (MAX_ENTRIES * 8)  /* 10 * (int position + int length) */
+#define HEADER_SIZE (MAX_ENTRIES * 8) /* 10 * (int position + int length) */
 #define INDEX_SIZE 2
 
 namespace OHOS::NWeb {
@@ -40,10 +41,10 @@ const uint32_t MAX_DATA_LENGTH = 10000;
 std::unordered_map<int32_t, WebviewJavaScriptResultCallBack*> g_webviewJsResultCallbackMap;
 std::mutex g_objectMtx;
 
-std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value& value,
-    std::shared_ptr<NWebValue> nwebValue, bool* isObject);
-std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value* value,
-    std::shared_ptr<NWebValue> nwebValue, bool* isObject);
+std::vector<std::string> ParseNapiValue2NwebValue(
+    napi_env env, napi_value& value, std::shared_ptr<NWebValue> nwebValue, bool* isObject);
+std::vector<std::string> ParseNapiValue2NwebValue(
+    napi_env env, napi_value* value, std::shared_ptr<NWebValue> nwebValue, bool* isObject);
 
 class ValueConvertState {
 public:
@@ -63,9 +64,7 @@ public:
         ValueConvertState* state_;
     };
 
-    explicit ValueConvertState() : maxRecursionDepth_(MAX_RECURSION_DEPTH)
-    {
-    }
+    explicit ValueConvertState() : maxRecursionDepth_(MAX_RECURSION_DEPTH) {}
 
     ValueConvertState(const ValueConvertState&) = delete;
     ValueConvertState& operator=(const ValueConvertState&) = delete;
@@ -523,8 +522,8 @@ napi_value ParseNwebValue2NapiValue(napi_env env, std::shared_ptr<NWebValue> val
     return ParseNwebValue2NapiValueHelper(env, value, objectsMap, nwebId, frameId);
 }
 
-bool ParseBasicTypeNapiValue2NwebValue(napi_env env, napi_value& value,
-    std::shared_ptr<NWebValue>& nwebValue, bool* isObject)
+bool ParseBasicTypeNapiValue2NwebValue(
+    napi_env env, napi_value& value, std::shared_ptr<NWebValue>& nwebValue, bool* isObject)
 {
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, value, &valueType);
@@ -575,8 +574,7 @@ bool ParseBasicTypeNapiValue2NwebValue(napi_env env, napi_value& value,
 }
 
 void ParseNapiValue2NwebValueHelper(
-    napi_env env, ValueConvertState* state, napi_value& value,
-    std::shared_ptr<NWebValue> nwebValue, bool* isOject)
+    napi_env env, ValueConvertState* state, napi_value& value, std::shared_ptr<NWebValue> nwebValue, bool* isOject)
 {
     ValueConvertState::Level stateLevel(state);
     if (state->HasReachedMaxRecursionDepth()) {
@@ -675,8 +673,7 @@ bool HasAnnotationProperty(napi_env env, napi_value& value)
     napi_status s = napi_ok;
     bool hasProperty = false;
     napi_value napi_str;
-    s = napi_create_string_utf8(env, annotation.c_str(), NAPI_AUTO_LENGTH,
-                                &napi_str);
+    s = napi_create_string_utf8(env, annotation.c_str(), NAPI_AUTO_LENGTH, &napi_str);
     if (s != napi_ok) {
         WVLOG_E("HasAnnotationProperty napi api call fail");
     }
@@ -684,22 +681,18 @@ bool HasAnnotationProperty(napi_env env, napi_value& value)
     if (s != napi_ok) {
         WVLOG_D("HasAnnotationProperty napi api call fail");
     }
-    WVLOG_D(
-        "HasAnnotationProperty hasProperty = "
-        "%{public}d",
+    WVLOG_D("HasAnnotationProperty hasProperty = "
+            "%{public}d",
         hasProperty);
     return hasProperty;
 }
 
-bool IsCallableObject(napi_env env,
-                      napi_value& value,
-                      std::vector<std::string>* methodNameList)
+bool IsCallableObject(napi_env env, napi_value& value, std::vector<std::string>* methodNameList)
 {
     std::string annotation = "methodNameListForJsProxy";
     napi_status s = napi_ok;
     napi_value napi_str;
-    s = napi_create_string_utf8(env, annotation.c_str(), NAPI_AUTO_LENGTH,
-                                &napi_str);
+    s = napi_create_string_utf8(env, annotation.c_str(), NAPI_AUTO_LENGTH, &napi_str);
     if (s != napi_ok) {
         WVLOG_E("IsCallableObject napi api call fail");
     }
@@ -744,8 +737,8 @@ bool IsCallableObject(napi_env env,
     return true;
 }
 
-std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value& value,
-    std::shared_ptr<NWebValue> nwebValue, bool* isObject)
+std::vector<std::string> ParseNapiValue2NwebValue(
+    napi_env env, napi_value& value, std::shared_ptr<NWebValue> nwebValue, bool* isObject)
 {
     napi_status s = napi_ok;
     std::vector<std::string> methodNameList;
@@ -756,7 +749,7 @@ std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value& valu
     }
 
     if (*isObject) {
-        return std::vector<std::string>{"then", "catch", "finally"};
+        return std::vector<std::string> { "then", "catch", "finally" };
     }
 
     if (IsCallableObject(env, value, &methodNameList)) {
@@ -770,8 +763,8 @@ std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value& valu
     return methodNameList;
 }
 
-std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value* value,
-    std::shared_ptr<NWebValue> nwebValue, bool* isObject)
+std::vector<std::string> ParseNapiValue2NwebValue(
+    napi_env env, napi_value* value, std::shared_ptr<NWebValue> nwebValue, bool* isObject)
 {
     napi_status s = napi_ok;
     std::vector<std::string> methodNameList;
@@ -782,7 +775,7 @@ std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value* valu
     }
 
     if (*isObject) {
-        return std::vector<std::string>{"then", "catch", "finally"};
+        return std::vector<std::string> { "then", "catch", "finally" };
     }
 
     if (IsCallableObject(env, *value, &methodNameList)) {
@@ -797,8 +790,7 @@ std::vector<std::string> ParseNapiValue2NwebValue(napi_env env, napi_value* valu
 }
 } // namespace
 
-WebviewJavaScriptResultCallBack::WebviewJavaScriptResultCallBack(int32_t nwebId)
-    : nwebId_(nwebId)
+WebviewJavaScriptResultCallBack::WebviewJavaScriptResultCallBack(int32_t nwebId) : nwebId_(nwebId)
 {
     std::unique_lock<std::mutex> lk(g_objectMtx);
     g_webviewJsResultCallbackMap.emplace(nwebId, this);
@@ -822,8 +814,7 @@ std::shared_ptr<JavaScriptOb> WebviewJavaScriptResultCallBack::FindObject(JavaSc
     return nullptr;
 }
 
-void ProcessObjectCaseInJsTd(
-    napi_env env, WebviewJavaScriptResultCallBack::NapiJsCallBackParm* param,
+void ProcessObjectCaseInJsTd(napi_env env, WebviewJavaScriptResultCallBack::NapiJsCallBackParm* param,
     napi_value callResult, std::vector<std::string>& methodNameList)
 {
     if (!param) {
@@ -964,9 +955,8 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBack::GetJavaScriptResult(
     int32_t routingId, int32_t objectId)
 {
     (void)objName; // to be compatible with older webcotroller, classname may be empty
-    WVLOG_D(
-        "GetJavaScriptResult objName = %{public}s, method = %{public}s, "
-        "routingId = %{public}d, objectId = %{public}d",
+    WVLOG_D("GetJavaScriptResult objName = %{public}s, method = %{public}s, "
+            "routingId = %{public}d, objectId = %{public}d",
         objName.c_str(), method.c_str(), routingId, objectId);
     std::shared_ptr<NWebValue> ret = std::make_shared<NWebValue>(NWebValue::Type::NONE);
     std::shared_ptr<JavaScriptOb> jsObj = FindObject(objectId);
@@ -992,7 +982,7 @@ char* WebviewJavaScriptResultCallBack::FlowbufStrAtIndex(void* mem, int flowbufI
     int* header = static_cast<int*>(mem); // Cast the memory block to int* for easier access
     int offset = 0;
 
-    if (flowbufIndex >=  MAX_ENTRIES) {
+    if (flowbufIndex >= MAX_ENTRIES) {
         *argIndex = -1;
         return nullptr;
     }
@@ -1017,11 +1007,8 @@ char* WebviewJavaScriptResultCallBack::FlowbufStrAtIndex(void* mem, int flowbufI
     return currentString;
 }
 
-bool WebviewJavaScriptResultCallBack::ConstructArgv(void* ashmem,
-    std::vector<std::shared_ptr<NWebValue>> args,
-    std::vector<napi_value>& argv,
-    std::shared_ptr<JavaScriptOb> jsObj,
-    int32_t routingId)
+bool WebviewJavaScriptResultCallBack::ConstructArgv(void* ashmem, std::vector<std::shared_ptr<NWebValue>> args,
+    std::vector<napi_value>& argv, std::shared_ptr<JavaScriptOb> jsObj, int32_t routingId)
 {
     int argIndex = -1;
     int currIndex = 0;
@@ -1052,7 +1039,7 @@ bool WebviewJavaScriptResultCallBack::ConstructArgv(void* ashmem,
                 WVLOG_E("ParseBasicTypeNwebValue2NapiValue napi api call fail");
             }
             argv.push_back(napiValue);
-            currIndex ++;
+            currIndex++;
             flowbufStr = FlowbufStrAtIndex(ashmem, flowbufIndex, &argIndex, &strLen);
             flowbufIndex++;
         }
@@ -1077,10 +1064,7 @@ bool WebviewJavaScriptResultCallBack::ConstructArgv(void* ashmem,
 }
 
 std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBack::GetJavaScriptResultSelfHelper(
-    std::shared_ptr<JavaScriptOb> jsObj,
-    const std::string& method,
-    int32_t routingId,
-    napi_handle_scope scope,
+    std::shared_ptr<JavaScriptOb> jsObj, const std::string& method, int32_t routingId, napi_handle_scope scope,
     std::vector<napi_value> argv)
 {
     std::shared_ptr<NWebValue> ret = std::make_shared<NWebValue>(NWebValue::Type::NONE);
@@ -1144,7 +1128,7 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBack::GetJavaScriptResultS
     std::vector<napi_value> argv = {};
     if (!ConstructArgv(ashmem, args, argv, jsObj, routingId)) {
         napi_close_handle_scope(jsObj->GetEnv(), scope);
-    	return ret;
+        return ret;
     }
     close(fd);
 
@@ -1345,9 +1329,8 @@ bool WebviewJavaScriptResultCallBack::HasJavaScriptObjectMethods(int32_t objectI
         return ret;
     }
     if (pthread_self() == engine->GetTid()) {
-        WVLOG_D(
-            "has javaScript object methods already in js thread, objectId = "
-            "%{public}d, methodName = %{public}s",
+        WVLOG_D("has javaScript object methods already in js thread, objectId = "
+                "%{public}d, methodName = %{public}s",
             objectId, methodName.c_str());
         napi_handle_scope scope = nullptr;
         napi_open_handle_scope(env, &scope);
@@ -1365,10 +1348,9 @@ bool WebviewJavaScriptResultCallBack::HasJavaScriptObjectMethods(int32_t objectI
         napi_close_handle_scope(env, scope);
         return ret;
     } else {
-        WVLOG_D(
-            "has javaScript object methods, not in js thread, post task to js "
-            "thread, objectId = "
-            "%{public}d, methodName = %{public}s",
+        WVLOG_D("has javaScript object methods, not in js thread, post task to js "
+                "thread, objectId = "
+                "%{public}d, methodName = %{public}s",
             objectId, methodName.c_str());
         return PostHasJavaScriptObjectMethodsToJsThread(objectId, methodName);
     }
@@ -1457,9 +1439,8 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBack::GetJavaScriptObjectM
     }
 
     if (pthread_self() == engine->GetTid()) {
-        WVLOG_D(
-            "get javaScript object methods already in js thread, objectId = "
-            "%{public}d",
+        WVLOG_D("get javaScript object methods already in js thread, objectId = "
+                "%{public}d",
             objectId);
         napi_handle_scope scope = nullptr;
         napi_open_handle_scope(env, &scope);
@@ -1477,9 +1458,8 @@ std::shared_ptr<NWebValue> WebviewJavaScriptResultCallBack::GetJavaScriptObjectM
         napi_close_handle_scope(env, scope);
         return ret;
     } else {
-        WVLOG_D(
-            "get javaScript object methods, not in js thread, post task to js "
-            "thread, objectId = %{public}d",
+        WVLOG_D("get javaScript object methods, not in js thread, post task to js "
+                "thread, objectId = %{public}d",
             objectId);
         return PostGetJavaScriptObjectMethodsToJsThread(objectId);
     }
@@ -1653,9 +1633,8 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBack::AddObject(
         auto new_object = methodName ? JavaScriptOb::CreateNamed(env, containerScopeId, object)
                                      : JavaScriptOb::CreateTransient(env, containerScopeId, object, holder);
         objectId = nextObjectId_++;
-        WVLOG_D(
-            "WebviewJavaScriptResultCallBack::AddObject objectId = "
-            "%{public}d",
+        WVLOG_D("WebviewJavaScriptResultCallBack::AddObject objectId = "
+                "%{public}d",
             static_cast<int32_t>(objectId));
         objects_[objectId] = new_object;
         retainedObjectSet_.insert(new_object);
@@ -1671,10 +1650,9 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBack::AddNamedObject(
     bool methodName = FindObjectIdInJsTd(env, obj, &objectId);
     if (methodName && iter != namedObjects_.end() && iter->second == objectId) {
         // Nothing to do.
-        WVLOG_D(
-            "WebviewJavaScriptResultCallBack::AddNamedObject obj and "
-            "objName(%{public}s) "
-            "already exist",
+        WVLOG_D("WebviewJavaScriptResultCallBack::AddNamedObject obj and "
+                "objName(%{public}s) "
+                "already exist",
             objName.c_str());
         return objectId;
     }
@@ -1707,8 +1685,7 @@ WebviewJavaScriptResultCallBack::ObjectMap WebviewJavaScriptResultCallBack::GetO
     return objects_;
 }
 
-JavaScriptOb::ObjectID WebviewJavaScriptResultCallBack::RegisterJavaScriptProxy(
-    RegisterJavaScriptProxyParam& param)
+JavaScriptOb::ObjectID WebviewJavaScriptResultCallBack::RegisterJavaScriptProxy(RegisterJavaScriptProxyParam& param)
 {
     JavaScriptOb::ObjectID objId = AddNamedObject(param.env, param.obj, param.objName);
     // set up named object method
@@ -1719,9 +1696,8 @@ JavaScriptOb::ObjectID WebviewJavaScriptResultCallBack::RegisterJavaScriptProxy(
         jsObj->SetPermission(param.permission);
     }
     for (auto& item : param.syncMethodList) {
-        WVLOG_D(
-            "WebviewJavaScriptResultCallBack::RegisterJavaScriptProxy called, "
-            "objectId = %{public}d, objName = %{public}s, method = %{public}s",
+        WVLOG_D("WebviewJavaScriptResultCallBack::RegisterJavaScriptProxy called, "
+                "objectId = %{public}d, objName = %{public}s, method = %{public}s",
             static_cast<int32_t>(objId), param.objName.c_str(), item.c_str());
     }
     return objId;

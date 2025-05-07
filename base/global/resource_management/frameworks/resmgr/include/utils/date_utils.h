@@ -27,11 +27,10 @@ namespace Resource {
  * @return  the difference, measured in milliseconds, between
  *          the current time and midnight, January 1, 1970 UTC.
  */
-inline long CurrentTimeMillis()
-{
-    struct timeval time;
-    gettimeofday(&time, nullptr);
-    return (time.tv_sec * KILO + time.tv_usec / KILO);
+inline long CurrentTimeMillis() {
+  struct timeval time;
+  gettimeofday(&time, nullptr);
+  return (time.tv_sec * KILO + time.tv_usec / KILO);
 }
 
 /**
@@ -40,11 +39,10 @@ inline long CurrentTimeMillis()
  * @return  the difference, measured in microseconds, between
  *          the current time and midnight, January 1, 1970 UTC.
  */
-inline long CurrentTimeUsec()
-{
-    struct timeval time;
-    gettimeofday(&time, nullptr);
-    return (time.tv_sec * MILLION + time.tv_usec);
+inline long CurrentTimeUsec() {
+  struct timeval time;
+  gettimeofday(&time, nullptr);
+  return (time.tv_sec * MILLION + time.tv_usec);
 }
 } // namespace Resource
 } // namespace Global

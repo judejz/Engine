@@ -28,24 +28,26 @@ class JSThread;
 class EcmaVM;
 class SamplingProcessor {
 public:
-    static uint64_t GetMicrosecondsTimeStamp();
-    static void *PostSemAndLogEnd(SamplesRecord *generator, pthread_t tid);
-    virtual ~SamplingProcessor();
+  static uint64_t GetMicrosecondsTimeStamp();
+  static void *PostSemAndLogEnd(SamplesRecord *generator, pthread_t tid);
+  virtual ~SamplingProcessor();
 
-    static void *Run(void *arg);
+  static void *Run(void *arg);
 
-    NO_COPY_SEMANTIC(SamplingProcessor);
-    NO_MOVE_SEMANTIC(SamplingProcessor);
+  NO_COPY_SEMANTIC(SamplingProcessor);
+  NO_MOVE_SEMANTIC(SamplingProcessor);
 };
 
 struct RunParams {
-    SamplesRecord *generator_;
-    uint32_t interval_;
-    pthread_t tid_;
-    void *taskHandle_;
+  SamplesRecord *generator_;
+  uint32_t interval_;
+  pthread_t tid_;
+  void *taskHandle_;
 
-    RunParams(SamplesRecord *generator, uint32_t interval, pthread_t tid, void *taskHandle)
-        :generator_(generator), interval_(interval), tid_(tid), taskHandle_(taskHandle) {};
+  RunParams(SamplesRecord *generator, uint32_t interval, pthread_t tid,
+            void *taskHandle)
+      : generator_(generator), interval_(interval), tid_(tid),
+        taskHandle_(taskHandle){};
 };
 } // namespace panda::ecmascript
 #endif // ECMASCRIPT_DFX_CPU_PROFILER_SAMPLING_PROCESSOR_H

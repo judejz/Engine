@@ -19,34 +19,34 @@
 namespace OHOS {
 namespace NativeRdb {
 enum class ConflictResolution {
-    ON_CONFLICT_NONE = 0,
-    ON_CONFLICT_ROLLBACK,
-    ON_CONFLICT_ABORT,
-    ON_CONFLICT_FAIL,
-    ON_CONFLICT_IGNORE,
-    ON_CONFLICT_REPLACE,
+  ON_CONFLICT_NONE = 0,
+  ON_CONFLICT_ROLLBACK,
+  ON_CONFLICT_ABORT,
+  ON_CONFLICT_FAIL,
+  ON_CONFLICT_IGNORE,
+  ON_CONFLICT_REPLACE,
 };
 
 enum RebuiltType : uint32_t {
-    NONE,
-    REBUILT,
-    REPAIRED,
+  NONE,
+  REBUILT,
+  REPAIRED,
 };
 
 enum SlaveStatus : uint32_t {
-    UNDEFINED,
-    DB_NOT_EXITS,
-    BACKING_UP,
-    BACKUP_INTERRUPT,
-    BACKUP_FINISHED,
+  UNDEFINED,
+  DB_NOT_EXITS,
+  BACKING_UP,
+  BACKUP_INTERRUPT,
+  BACKUP_FINISHED,
 };
 
 enum ExchangeStrategy : uint32_t {
-    NOT_HANDLE,
-    BACKUP,
-    RESTORE,
+  NOT_HANDLE,
+  BACKUP,
+  RESTORE,
 };
-}
-}
+} // namespace NativeRdb
+} // namespace OHOS
 
 #endif // NATIVE_RDB_RDB_COMMON_H

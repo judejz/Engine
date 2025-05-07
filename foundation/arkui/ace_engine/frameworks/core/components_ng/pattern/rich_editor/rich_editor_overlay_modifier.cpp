@@ -15,6 +15,7 @@
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_overlay_modifier.h"
 
+#include "base/log/ace_trace.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/pattern/progress/progress_modifier.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
@@ -22,7 +23,6 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
-#include "base/log/ace_trace.h"
 
 namespace OHOS::Ace::NG {
 RichEditorOverlayModifier::RichEditorOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern,
@@ -193,7 +193,8 @@ void RichEditorOverlayModifier::PaintCaret(DrawingContext& drawingContext) const
     float midPosX = offset.GetX() + caretWidth / 2;
     float startPosY = offset.GetY();
     float endPosY = LessOrEqual(offset.GetY() + caretHeight, contentRect_.value().Bottom())
-                        ? offset.GetY() + caretHeight : contentRect_.value().Bottom();
+                        ? offset.GetY() + caretHeight
+                        : contentRect_.value().Bottom();
     float roundCapRadius = caretWidth / 2;
     canvas.DrawLine(RSPoint(midPosX, startPosY + roundCapRadius), RSPoint(midPosX, endPosY - roundCapRadius));
     canvas.DetachPen();

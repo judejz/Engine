@@ -20,22 +20,25 @@
 namespace DistributedDB {
 class CloudMergeStrategy : public CloudSyncStrategy {
 public:
-    CloudMergeStrategy() = default;
-    ~CloudMergeStrategy() override = default;
+  CloudMergeStrategy() = default;
+  ~CloudMergeStrategy() override = default;
 
-    OpType TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-        const LogInfo &cloudInfo) override;
+  OpType TagSyncDataStatus(bool existInLocal, bool isCloudWin,
+                           const LogInfo &localInfo,
+                           const LogInfo &cloudInfo) override;
 
-    bool JudgeUpdateCursor() override;
+  bool JudgeUpdateCursor() override;
 
-    bool JudgeUpload() override;
+  bool JudgeUpload() override;
+
 private:
-    OpType TagLocallyNewer(const LogInfo &localInfo, const LogInfo &cloudInfo, bool isCloudDelete, bool isLocalDelete);
+  OpType TagLocallyNewer(const LogInfo &localInfo, const LogInfo &cloudInfo,
+                         bool isCloudDelete, bool isLocalDelete);
 
-    OpType TagCloudUpdateLocal(const LogInfo &localInfo, const LogInfo &cloudInfo, bool isCloudDelete,
-        bool isLocalDelete);
+  OpType TagCloudUpdateLocal(const LogInfo &localInfo, const LogInfo &cloudInfo,
+                             bool isCloudDelete, bool isLocalDelete);
 
-    OpType TagLocalNotExist(bool isCloudDelete);
+  OpType TagLocalNotExist(bool isCloudDelete);
 };
-}
+} // namespace DistributedDB
 #endif // DIFFERENTIAL_STRATEGY_H

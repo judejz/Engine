@@ -20,287 +20,302 @@
 #include "ecmascript/tagged_array-inl.h"
 
 namespace panda::ecmascript {
-CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> Elements::InitializeHClassMap()
-{
-    CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> result;
-#define INIT_ARRAY_HCLASS_INDEX_MAPS(name)                                                                       \
-    result.emplace(ElementsKind::name, std::make_pair(ConstantIndex::ELEMENT_##name##_HCLASS_INDEX,              \
-                                                      ConstantIndex::ELEMENT_##name##_PROTO_HCLASS_INDEX));
-    ELEMENTS_KIND_INIT_HCLASS_LIST(INIT_ARRAY_HCLASS_INDEX_MAPS)
+CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>>
+Elements::InitializeHClassMap() {
+  CMap<ElementsKind, std::pair<ConstantIndex, ConstantIndex>> result;
+#define INIT_ARRAY_HCLASS_INDEX_MAPS(name)                                     \
+  result.emplace(                                                              \
+      ElementsKind::name,                                                      \
+      std::make_pair(ConstantIndex::ELEMENT_##name##_HCLASS_INDEX,             \
+                     ConstantIndex::ELEMENT_##name##_PROTO_HCLASS_INDEX));
+  ELEMENTS_KIND_INIT_HCLASS_LIST(INIT_ARRAY_HCLASS_INDEX_MAPS)
 #undef INIT_ARRAY_HCLASS_INDEX_MAPS
-    return result;
+  return result;
 }
 
-std::string Elements::GetString(ElementsKind kind)
-{
-    return std::to_string(static_cast<uint32_t>(kind));
+std::string Elements::GetString(ElementsKind kind) {
+  return std::to_string(static_cast<uint32_t>(kind));
 }
 
-bool Elements::IsInt(ElementsKind kind)
-{
-    return kind == ElementsKind::INT;
+bool Elements::IsInt(ElementsKind kind) { return kind == ElementsKind::INT; }
+
+bool Elements::IsNumber(ElementsKind kind) {
+  return kind == ElementsKind::NUMBER;
 }
 
-bool Elements::IsNumber(ElementsKind kind)
-{
-    return kind == ElementsKind::NUMBER;
+bool Elements::IsTagged(ElementsKind kind) {
+  return kind == ElementsKind::TAGGED;
 }
 
-bool Elements::IsTagged(ElementsKind kind)
-{
-    return kind == ElementsKind::TAGGED;
+bool Elements::IsObject(ElementsKind kind) {
+  return kind == ElementsKind::OBJECT;
 }
 
-bool Elements::IsObject(ElementsKind kind)
-{
-    return kind == ElementsKind::OBJECT;
+bool Elements::IsHole(ElementsKind kind) {
+  static constexpr uint8_t EVEN_NUMBER = 2;
+  return static_cast<uint8_t>(kind) % EVEN_NUMBER == 1;
 }
 
-bool Elements::IsHole(ElementsKind kind)
-{
-    static constexpr uint8_t EVEN_NUMBER = 2;
-    return static_cast<uint8_t>(kind) % EVEN_NUMBER == 1;
+ConstantIndex Elements::GetGlobalContantIndexByKind(ElementsKind kind) {
+  switch (kind) {
+  case ElementsKind::NONE:
+    return ConstantIndex::ELEMENT_NONE_HCLASS_INDEX;
+  case ElementsKind::INT:
+    return ConstantIndex::ELEMENT_INT_HCLASS_INDEX;
+  case ElementsKind::NUMBER:
+    return ConstantIndex::ELEMENT_NUMBER_HCLASS_INDEX;
+  case ElementsKind::STRING:
+    return ConstantIndex::ELEMENT_STRING_HCLASS_INDEX;
+  case ElementsKind::OBJECT:
+    return ConstantIndex::ELEMENT_OBJECT_HCLASS_INDEX;
+  case ElementsKind::TAGGED:
+    return ConstantIndex::ELEMENT_TAGGED_HCLASS_INDEX;
+  case ElementsKind::HOLE:
+    return ConstantIndex::ELEMENT_HOLE_HCLASS_INDEX;
+  case ElementsKind::HOLE_INT:
+    return ConstantIndex::ELEMENT_HOLE_INT_HCLASS_INDEX;
+  case ElementsKind::HOLE_NUMBER:
+    return ConstantIndex::ELEMENT_HOLE_NUMBER_HCLASS_INDEX;
+  case ElementsKind::HOLE_STRING:
+    return ConstantIndex::ELEMENT_HOLE_STRING_HCLASS_INDEX;
+  case ElementsKind::HOLE_OBJECT:
+    return ConstantIndex::ELEMENT_HOLE_OBJECT_HCLASS_INDEX;
+  case ElementsKind::HOLE_TAGGED:
+    return ConstantIndex::ELEMENT_HOLE_TAGGED_HCLASS_INDEX;
+  default:
+    LOG_ECMA(FATAL) << "Unknown elementsKind when getting constantIndx: "
+                    << static_cast<int32_t>(kind);
+  }
 }
 
-ConstantIndex Elements::GetGlobalContantIndexByKind(ElementsKind kind)
-{
-    switch (kind) {
-        case ElementsKind::NONE:
-            return ConstantIndex::ELEMENT_NONE_HCLASS_INDEX;
-        case ElementsKind::INT:
-            return ConstantIndex::ELEMENT_INT_HCLASS_INDEX;
-        case ElementsKind::NUMBER:
-            return ConstantIndex::ELEMENT_NUMBER_HCLASS_INDEX;
-        case ElementsKind::STRING:
-            return ConstantIndex::ELEMENT_STRING_HCLASS_INDEX;
-        case ElementsKind::OBJECT:
-            return ConstantIndex::ELEMENT_OBJECT_HCLASS_INDEX;
-        case ElementsKind::TAGGED:
-            return ConstantIndex::ELEMENT_TAGGED_HCLASS_INDEX;
-        case ElementsKind::HOLE:
-            return ConstantIndex::ELEMENT_HOLE_HCLASS_INDEX;
-        case ElementsKind::HOLE_INT:
-            return ConstantIndex::ELEMENT_HOLE_INT_HCLASS_INDEX;
-        case ElementsKind::HOLE_NUMBER:
-            return ConstantIndex::ELEMENT_HOLE_NUMBER_HCLASS_INDEX;
-        case ElementsKind::HOLE_STRING:
-            return ConstantIndex::ELEMENT_HOLE_STRING_HCLASS_INDEX;
-        case ElementsKind::HOLE_OBJECT:
-            return ConstantIndex::ELEMENT_HOLE_OBJECT_HCLASS_INDEX;
-        case ElementsKind::HOLE_TAGGED:
-            return ConstantIndex::ELEMENT_HOLE_TAGGED_HCLASS_INDEX;
-        default:
-            LOG_ECMA(FATAL) << "Unknown elementsKind when getting constantIndx: " << static_cast<int32_t>(kind);
-    }
+ElementsKind Elements::MergeElementsKind(ElementsKind curKind,
+                                         ElementsKind newKind) {
+  auto result = ElementsKind(static_cast<uint8_t>(curKind) |
+                             static_cast<uint8_t>(newKind));
+  result = FixElementsKind(result);
+  return result;
 }
 
-ElementsKind Elements::MergeElementsKind(ElementsKind curKind, ElementsKind newKind)
-{
-    auto result = ElementsKind(static_cast<uint8_t>(curKind) | static_cast<uint8_t>(newKind));
-    result = FixElementsKind(result);
-    return result;
-}
-
-ElementsKind Elements::FixElementsKind(ElementsKind oldKind)
-{
-    auto result = oldKind;
-    switch (result) {
-        case ElementsKind::NONE:
-        case ElementsKind::INT:
-        case ElementsKind::NUMBER:
-        case ElementsKind::STRING:
-        case ElementsKind::OBJECT:
-        case ElementsKind::HOLE:
-        case ElementsKind::HOLE_INT:
-        case ElementsKind::HOLE_NUMBER:
-        case ElementsKind::HOLE_STRING:
-        case ElementsKind::HOLE_OBJECT:
-            break;
-        default:
-            if (IsHole(result)) {
-                result = ElementsKind::HOLE_TAGGED;
-            } else {
-                result = ElementsKind::TAGGED;
-            }
-            break;
-    }
-    return result;
-}
-
-ElementsKind Elements::ToElementsKind(JSTaggedValue value, ElementsKind kind)
-{
-    ElementsKind valueKind = ElementsKind::NONE;
-    if (value.IsInt()) {
-        valueKind = ElementsKind::INT;
-    } else if (value.IsDouble()) {
-        valueKind = ElementsKind::NUMBER;
-    } else if (value.IsString()) {
-        valueKind = ElementsKind::STRING;
-    } else if (value.IsHeapObject()) {
-        valueKind = ElementsKind::OBJECT;
-    } else if (value.IsHole()) {
-        valueKind = ElementsKind::HOLE;
+ElementsKind Elements::FixElementsKind(ElementsKind oldKind) {
+  auto result = oldKind;
+  switch (result) {
+  case ElementsKind::NONE:
+  case ElementsKind::INT:
+  case ElementsKind::NUMBER:
+  case ElementsKind::STRING:
+  case ElementsKind::OBJECT:
+  case ElementsKind::HOLE:
+  case ElementsKind::HOLE_INT:
+  case ElementsKind::HOLE_NUMBER:
+  case ElementsKind::HOLE_STRING:
+  case ElementsKind::HOLE_OBJECT:
+    break;
+  default:
+    if (IsHole(result)) {
+      result = ElementsKind::HOLE_TAGGED;
     } else {
-        valueKind = ElementsKind::TAGGED;
+      result = ElementsKind::TAGGED;
     }
-    return MergeElementsKind(valueKind, kind);
+    break;
+  }
+  return result;
 }
 
-void Elements::HandleIntKindMigration(const JSThread *thread, const JSHandle<JSObject> &object,
-                                      const ElementsKind newKind, bool needCOW)
-{
-    if (IsStringOrNoneOrHole(newKind)) {
-        JSTaggedValue newElements = MigrateFromRawValueToHeapValue(thread, object, needCOW, true);
-        object->SetElements(thread, newElements);
-    } else if (newKind == ElementsKind::NUMBER || newKind == ElementsKind::HOLE_NUMBER) {
-        MigrateFromHoleIntToHoleNumber(thread, object);
-    }
+ElementsKind Elements::ToElementsKind(JSTaggedValue value, ElementsKind kind) {
+  ElementsKind valueKind = ElementsKind::NONE;
+  if (value.IsInt()) {
+    valueKind = ElementsKind::INT;
+  } else if (value.IsDouble()) {
+    valueKind = ElementsKind::NUMBER;
+  } else if (value.IsString()) {
+    valueKind = ElementsKind::STRING;
+  } else if (value.IsHeapObject()) {
+    valueKind = ElementsKind::OBJECT;
+  } else if (value.IsHole()) {
+    valueKind = ElementsKind::HOLE;
+  } else {
+    valueKind = ElementsKind::TAGGED;
+  }
+  return MergeElementsKind(valueKind, kind);
 }
 
-bool Elements::IsNumberKind(const ElementsKind kind)
-{
-    return static_cast<uint32_t>(kind) >= static_cast<uint32_t>(ElementsKind::NUMBER) &&
-           static_cast<uint32_t>(kind) <= static_cast<uint32_t>(ElementsKind::HOLE_NUMBER);
+void Elements::HandleIntKindMigration(const JSThread *thread,
+                                      const JSHandle<JSObject> &object,
+                                      const ElementsKind newKind,
+                                      bool needCOW) {
+  if (IsStringOrNoneOrHole(newKind)) {
+    JSTaggedValue newElements =
+        MigrateFromRawValueToHeapValue(thread, object, needCOW, true);
+    object->SetElements(thread, newElements);
+  } else if (newKind == ElementsKind::NUMBER ||
+             newKind == ElementsKind::HOLE_NUMBER) {
+    MigrateFromHoleIntToHoleNumber(thread, object);
+  }
 }
 
-bool Elements::IsStringOrNoneOrHole(const ElementsKind kind)
-{
-    return static_cast<uint32_t>(kind) >= static_cast<uint32_t>(ElementsKind::STRING) ||
-           kind == ElementsKind::NONE || kind == ElementsKind::HOLE;
+bool Elements::IsNumberKind(const ElementsKind kind) {
+  return static_cast<uint32_t>(kind) >=
+             static_cast<uint32_t>(ElementsKind::NUMBER) &&
+         static_cast<uint32_t>(kind) <=
+             static_cast<uint32_t>(ElementsKind::HOLE_NUMBER);
 }
 
-void Elements::HandleNumberKindMigration(const JSThread *thread, const JSHandle<JSObject> &object,
-                                         const ElementsKind newKind, bool needCOW)
-{
-    if (IsStringOrNoneOrHole(newKind)) {
-        JSTaggedValue newElements = MigrateFromRawValueToHeapValue(thread, object, needCOW, false);
-        object->SetElements(thread, newElements);
-    } else if (newKind == ElementsKind::INT || newKind == ElementsKind::HOLE_INT) {
-        MigrateFromHoleNumberToHoleInt(thread, object);
-    }
+bool Elements::IsStringOrNoneOrHole(const ElementsKind kind) {
+  return static_cast<uint32_t>(kind) >=
+             static_cast<uint32_t>(ElementsKind::STRING) ||
+         kind == ElementsKind::NONE || kind == ElementsKind::HOLE;
 }
 
-void Elements::HandleOtherKindMigration(const JSThread *thread, const JSHandle<JSObject> &object,
-                                        const ElementsKind newKind, bool needCOW)
-{
-    if (newKind == ElementsKind::INT || newKind == ElementsKind::HOLE_INT) {
-        JSTaggedValue newElements = MigrateFromHeapValueToRawValue(thread, object, needCOW, true);
-        object->SetElements(thread, newElements);
-    } else if (IsNumberKind(newKind)) {
-        JSTaggedValue newElements = MigrateFromHeapValueToRawValue(thread, object, needCOW, false);
-        object->SetElements(thread, newElements);
-    }
+void Elements::HandleNumberKindMigration(const JSThread *thread,
+                                         const JSHandle<JSObject> &object,
+                                         const ElementsKind newKind,
+                                         bool needCOW) {
+  if (IsStringOrNoneOrHole(newKind)) {
+    JSTaggedValue newElements =
+        MigrateFromRawValueToHeapValue(thread, object, needCOW, false);
+    object->SetElements(thread, newElements);
+  } else if (newKind == ElementsKind::INT ||
+             newKind == ElementsKind::HOLE_INT) {
+    MigrateFromHoleNumberToHoleInt(thread, object);
+  }
 }
 
-void Elements::MigrateArrayWithKind(const JSThread *thread, const JSHandle<JSObject> &object,
-                                    const ElementsKind oldKind, const ElementsKind newKind)
-{
-    if (!thread->GetEcmaVM()->IsEnableElementsKind()) {
-        return;
-    }
+void Elements::HandleOtherKindMigration(const JSThread *thread,
+                                        const JSHandle<JSObject> &object,
+                                        const ElementsKind newKind,
+                                        bool needCOW) {
+  if (newKind == ElementsKind::INT || newKind == ElementsKind::HOLE_INT) {
+    JSTaggedValue newElements =
+        MigrateFromHeapValueToRawValue(thread, object, needCOW, true);
+    object->SetElements(thread, newElements);
+  } else if (IsNumberKind(newKind)) {
+    JSTaggedValue newElements =
+        MigrateFromHeapValueToRawValue(thread, object, needCOW, false);
+    object->SetElements(thread, newElements);
+  }
+}
 
-    if (oldKind == newKind ||
-        (oldKind == ElementsKind::INT && newKind == ElementsKind::HOLE_INT) ||
-        (oldKind == ElementsKind::NUMBER && newKind == ElementsKind::HOLE_NUMBER)) {
-        return;
-    }
+void Elements::MigrateArrayWithKind(const JSThread *thread,
+                                    const JSHandle<JSObject> &object,
+                                    const ElementsKind oldKind,
+                                    const ElementsKind newKind) {
+  if (!thread->GetEcmaVM()->IsEnableElementsKind()) {
+    return;
+  }
 
-    bool needCOW = object->GetElements().IsCOWArray();
+  if (oldKind == newKind ||
+      (oldKind == ElementsKind::INT && newKind == ElementsKind::HOLE_INT) ||
+      (oldKind == ElementsKind::NUMBER &&
+       newKind == ElementsKind::HOLE_NUMBER)) {
+    return;
+  }
 
-    if (oldKind == ElementsKind::INT || oldKind == ElementsKind::HOLE_INT) {
-        HandleIntKindMigration(thread, object, newKind, needCOW);
-    } else if ((IsNumberKind(oldKind))) {
-        HandleNumberKindMigration(thread, object, newKind, needCOW);
+  bool needCOW = object->GetElements().IsCOWArray();
+
+  if (oldKind == ElementsKind::INT || oldKind == ElementsKind::HOLE_INT) {
+    HandleIntKindMigration(thread, object, newKind, needCOW);
+  } else if ((IsNumberKind(oldKind))) {
+    HandleNumberKindMigration(thread, object, newKind, needCOW);
+  } else {
+    HandleOtherKindMigration(thread, object, newKind, needCOW);
+  }
+}
+
+JSTaggedValue
+Elements::MigrateFromRawValueToHeapValue(const JSThread *thread,
+                                         const JSHandle<JSObject> object,
+                                         bool needCOW, bool isIntKind) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<MutantTaggedArray> elements =
+      JSHandle<MutantTaggedArray>(thread, object->GetElements());
+  uint32_t length = elements->GetLength();
+  JSMutableHandle<TaggedArray> newElements(thread, JSTaggedValue::Undefined());
+  if (needCOW) {
+    newElements.Update(factory->NewCOWTaggedArray(length));
+  } else {
+    newElements.Update(factory->NewTaggedArray(length));
+  }
+  for (uint32_t i = 0; i < length; i++) {
+    JSTaggedType value = elements->Get(i).GetRawData();
+    if (value == base::SPECIAL_HOLE) {
+      newElements->Set(thread, i, JSTaggedValue::Hole());
+    } else if (isIntKind) {
+      int convertedValue = static_cast<int>(value);
+      newElements->Set(thread, i, JSTaggedValue(convertedValue));
     } else {
-        HandleOtherKindMigration(thread, object, newKind, needCOW);
+      double convertedValue = base::bit_cast<double>(value);
+      newElements->Set(thread, i, JSTaggedValue(convertedValue));
     }
+  }
+  return newElements.GetTaggedValue();
 }
 
-JSTaggedValue Elements::MigrateFromRawValueToHeapValue(const JSThread *thread, const JSHandle<JSObject> object,
-                                                       bool needCOW, bool isIntKind)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<MutantTaggedArray> elements = JSHandle<MutantTaggedArray>(thread, object->GetElements());
-    uint32_t length = elements->GetLength();
-    JSMutableHandle<TaggedArray> newElements(thread, JSTaggedValue::Undefined());
-    if (needCOW) {
-        newElements.Update(factory->NewCOWTaggedArray(length));
+JSTaggedValue
+Elements::MigrateFromHeapValueToRawValue(const JSThread *thread,
+                                         const JSHandle<JSObject> object,
+                                         bool needCOW, bool isIntKind) {
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<TaggedArray> elements =
+      JSHandle<TaggedArray>(thread, object->GetElements());
+  uint32_t length = elements->GetLength();
+  JSMutableHandle<MutantTaggedArray> newElements(thread,
+                                                 JSTaggedValue::Undefined());
+  if (needCOW) {
+    newElements.Update(factory->NewCOWMutantTaggedArray(length));
+  } else {
+    newElements.Update(factory->NewMutantTaggedArray(length));
+  }
+  for (uint32_t i = 0; i < length; i++) {
+    JSTaggedValue value = elements->Get(i);
+    JSTaggedType convertedValue = 0;
+    // To distinguish Hole (0x5) in taggedvalue with Interger 5
+    if (value.IsHole()) {
+      convertedValue = base::SPECIAL_HOLE;
+    } else if (isIntKind) {
+      convertedValue = static_cast<JSTaggedType>(value.GetInt());
+    } else if (value.IsInt()) {
+      int intValue = value.GetInt();
+      convertedValue =
+          base::bit_cast<JSTaggedType>(static_cast<double>(intValue));
     } else {
-        newElements.Update(factory->NewTaggedArray(length));
+      convertedValue = base::bit_cast<JSTaggedType>(value.GetDouble());
     }
-    for (uint32_t i = 0; i < length; i++) {
-        JSTaggedType value = elements->Get(i).GetRawData();
-        if (value == base::SPECIAL_HOLE) {
-            newElements->Set(thread, i, JSTaggedValue::Hole());
-        } else if (isIntKind) {
-            int convertedValue = static_cast<int>(value);
-            newElements->Set(thread, i, JSTaggedValue(convertedValue));
-        } else {
-            double convertedValue = base::bit_cast<double>(value);
-            newElements->Set(thread, i, JSTaggedValue(convertedValue));
-        }
-    }
-    return newElements.GetTaggedValue();
+    newElements->Set<false>(thread, i, JSTaggedValue(convertedValue));
+  }
+  return newElements.GetTaggedValue();
 }
 
-JSTaggedValue Elements::MigrateFromHeapValueToRawValue(const JSThread *thread, const JSHandle<JSObject> object,
-                                                       bool needCOW, bool isIntKind)
-{
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<TaggedArray> elements = JSHandle<TaggedArray>(thread, object->GetElements());
-    uint32_t length = elements->GetLength();
-    JSMutableHandle<MutantTaggedArray> newElements(thread, JSTaggedValue::Undefined());
-    if (needCOW) {
-        newElements.Update(factory->NewCOWMutantTaggedArray(length));
-    } else {
-        newElements.Update(factory->NewMutantTaggedArray(length));
+void Elements::MigrateFromHoleIntToHoleNumber(const JSThread *thread,
+                                              const JSHandle<JSObject> object) {
+  JSHandle<MutantTaggedArray> elements =
+      JSHandle<MutantTaggedArray>(thread, object->GetElements());
+  uint32_t length = elements->GetLength();
+  for (uint32_t i = 0; i < length; i++) {
+    JSTaggedType value = elements->Get(i).GetRawData();
+    if (value == base::SPECIAL_HOLE) {
+      continue;
     }
-    for (uint32_t i = 0; i < length; i++) {
-        JSTaggedValue value = elements->Get(i);
-        JSTaggedType convertedValue = 0;
-        // To distinguish Hole (0x5) in taggedvalue with Interger 5
-        if (value.IsHole()) {
-            convertedValue = base::SPECIAL_HOLE;
-        } else if (isIntKind) {
-            convertedValue = static_cast<JSTaggedType>(value.GetInt());
-        } else if (value.IsInt()) {
-            int intValue = value.GetInt();
-            convertedValue = base::bit_cast<JSTaggedType>(static_cast<double>(intValue));
-        } else {
-            convertedValue = base::bit_cast<JSTaggedType>(value.GetDouble());
-        }
-        newElements->Set<false>(thread, i, JSTaggedValue(convertedValue));
-    }
-    return newElements.GetTaggedValue();
+    int intValue = static_cast<int>(elements->Get(i).GetRawData());
+    double convertedValue = static_cast<double>(intValue);
+    elements->Set<false>(
+        thread, i, JSTaggedValue(base::bit_cast<JSTaggedType>(convertedValue)));
+  }
 }
 
-void Elements::MigrateFromHoleIntToHoleNumber(const JSThread *thread, const JSHandle<JSObject> object)
-{
-    JSHandle<MutantTaggedArray> elements = JSHandle<MutantTaggedArray>(thread, object->GetElements());
-    uint32_t length = elements->GetLength();
-    for (uint32_t i = 0; i < length; i++) {
-        JSTaggedType value = elements->Get(i).GetRawData();
-        if (value == base::SPECIAL_HOLE) {
-            continue;
-        }
-        int intValue = static_cast<int>(elements->Get(i).GetRawData());
-        double convertedValue = static_cast<double>(intValue);
-        elements->Set<false>(thread, i, JSTaggedValue(base::bit_cast<JSTaggedType>(convertedValue)));
+void Elements::MigrateFromHoleNumberToHoleInt(const JSThread *thread,
+                                              const JSHandle<JSObject> object) {
+  JSHandle<MutantTaggedArray> elements =
+      JSHandle<MutantTaggedArray>(thread, object->GetElements());
+  uint32_t length = elements->GetLength();
+  for (uint32_t i = 0; i < length; i++) {
+    JSTaggedType value = elements->Get(i).GetRawData();
+    if (value == base::SPECIAL_HOLE) {
+      continue;
     }
+    double intValue = base::bit_cast<double>(elements->Get(i).GetRawData());
+    int64_t convertedValue = static_cast<int64_t>(intValue);
+    elements->Set<false>(
+        thread, i, JSTaggedValue(base::bit_cast<JSTaggedType>(convertedValue)));
+  }
 }
-
-void Elements::MigrateFromHoleNumberToHoleInt(const JSThread *thread, const JSHandle<JSObject> object)
-{
-    JSHandle<MutantTaggedArray> elements = JSHandle<MutantTaggedArray>(thread, object->GetElements());
-    uint32_t length = elements->GetLength();
-    for (uint32_t i = 0; i < length; i++) {
-        JSTaggedType value = elements->Get(i).GetRawData();
-        if (value == base::SPECIAL_HOLE) {
-            continue;
-        }
-        double intValue = base::bit_cast<double>(elements->Get(i).GetRawData());
-        int64_t convertedValue = static_cast<int64_t>(intValue);
-        elements->Set<false>(thread, i, JSTaggedValue(base::bit_cast<JSTaggedType>(convertedValue)));
-    }
-}
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

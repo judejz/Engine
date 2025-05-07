@@ -27,7 +27,7 @@ class TSInterfaceDeclaration;
 class TSModuleDeclaration;
 class TSEnumDeclaration;
 class ImportDeclaration;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::binder {
 
@@ -41,325 +41,218 @@ DECLARATION_KINDS(DECLARE_CLASSES)
 
 class Decl {
 public:
-    virtual ~Decl() = default;
-    NO_COPY_SEMANTIC(Decl);
-    NO_MOVE_SEMANTIC(Decl);
+  virtual ~Decl() = default;
+  NO_COPY_SEMANTIC(Decl);
+  NO_MOVE_SEMANTIC(Decl);
 
-    virtual DeclType Type() const = 0;
+  virtual DeclType Type() const = 0;
 
-    const util::StringView &Name() const
-    {
-        return name_;
-    }
+  const util::StringView &Name() const { return name_; }
 
-    const ir::AstNode *Node() const
-    {
-        return node_;
-    }
+  const ir::AstNode *Node() const { return node_; }
 
-#define DECLARE_CHECKS_CASTS(declKind, className)         \
-    bool Is##className() const                            \
-    {                                                     \
-        return Type() == DeclType::declKind;              \
-    }                                                     \
-    className *As##className()                            \
-    {                                                     \
-        ASSERT(Is##className());                          \
-        return reinterpret_cast<className *>(this);       \
-    }                                                     \
-    const className *As##className() const                \
-    {                                                     \
-        ASSERT(Is##className());                          \
-        return reinterpret_cast<const className *>(this); \
-    }
-    DECLARATION_KINDS(DECLARE_CHECKS_CASTS)
+#define DECLARE_CHECKS_CASTS(declKind, className)                              \
+  bool Is##className() const { return Type() == DeclType::declKind; }          \
+  className *As##className() {                                                 \
+    ASSERT(Is##className());                                                   \
+    return reinterpret_cast<className *>(this);                                \
+  }                                                                            \
+  const className *As##className() const {                                     \
+    ASSERT(Is##className());                                                   \
+    return reinterpret_cast<const className *>(this);                          \
+  }
+  DECLARATION_KINDS(DECLARE_CHECKS_CASTS)
 #undef DECLARE_CHECKS_CASTS
 
-    void BindNode(const ir::AstNode *node)
-    {
-        node_ = node;
-    }
+  void BindNode(const ir::AstNode *node) { node_ = node; }
 
-    bool IsLetOrConstOrClassDecl() const
-    {
-        return IsLetDecl() || IsConstDecl() || IsClassDecl();
-    }
+  bool IsLetOrConstOrClassDecl() const {
+    return IsLetDecl() || IsConstDecl() || IsClassDecl();
+  }
 
-    DeclarationFlags Flags() const
-    {
-        return flags_;
-    }
+  DeclarationFlags Flags() const { return flags_; }
 
-    void AddFlag(DeclarationFlags flag)
-    {
-        flags_ |= flag;
-    }
+  void AddFlag(DeclarationFlags flag) { flags_ |= flag; }
 
-    bool HasFlag(DeclarationFlags flag) const
-    {
-        return (flags_ & flag) != 0;
-    }
+  bool HasFlag(DeclarationFlags flag) const { return (flags_ & flag) != 0; }
 
-    bool IsImportDecl() const
-    {
-        return HasFlag(DeclarationFlags::IMPORT);
-    }
+  bool IsImportDecl() const { return HasFlag(DeclarationFlags::IMPORT); }
 
-    bool IsImportOrExportDecl() const
-    {
-        return HasFlag(DeclarationFlags::IMPORT | DeclarationFlags::EXPORT);
-    }
+  bool IsImportOrExportDecl() const {
+    return HasFlag(DeclarationFlags::IMPORT | DeclarationFlags::EXPORT);
+  }
 
-    bool IsExportDeclInTsModule() const
-    {
-        return HasFlag(DeclarationFlags::EXPORT_IN_TSMODULE);
-    }
+  bool IsExportDeclInTsModule() const {
+    return HasFlag(DeclarationFlags::EXPORT_IN_TSMODULE);
+  }
 
-    void SetDeclare(bool isDeclare)
-    {
-        isDeclare_ = isDeclare;
-    }
+  void SetDeclare(bool isDeclare) { isDeclare_ = isDeclare; }
 
-    bool IsDeclare() const
-    {
-        return isDeclare_;
-    }
+  bool IsDeclare() const { return isDeclare_; }
 
-    bool IsSendableClassDecl() const;
+  bool IsSendableClassDecl() const;
 
-    bool IsSendableFunctionDecl() const;
+  bool IsSendableFunctionDecl() const;
 
-    bool NeedSetInSendableEnv(Scope *scope) const;
+  bool NeedSetInSendableEnv(Scope *scope) const;
 
 protected:
-    explicit Decl(util::StringView name) : name_(name) {}
+  explicit Decl(util::StringView name) : name_(name) {}
 
-    util::StringView name_;
-    DeclarationFlags flags_ {};
-    const ir::AstNode *node_ {};
-    bool isDeclare_ {false};
+  util::StringView name_;
+  DeclarationFlags flags_{};
+  const ir::AstNode *node_{};
+  bool isDeclare_{false};
 };
 
-template <typename T>
-class MultiDecl : public Decl {
+template <typename T> class MultiDecl : public Decl {
 public:
-    explicit MultiDecl(ArenaAllocator *allocator, util::StringView name)
-        : Decl(name), declarations_(allocator->Adapter())
-    {
-    }
+  explicit MultiDecl(ArenaAllocator *allocator, util::StringView name)
+      : Decl(name), declarations_(allocator->Adapter()) {}
 
-    const ArenaVector<T *> &Decls() const
-    {
-        return declarations_;
-    }
+  const ArenaVector<T *> &Decls() const { return declarations_; }
 
-    void Add(T *decl)
-    {
-        declarations_.push_back(decl);
-    }
+  void Add(T *decl) { declarations_.push_back(decl); }
 
 private:
-    ArenaVector<T *> declarations_;
+  ArenaVector<T *> declarations_;
 };
 
 class EnumLiteralDecl : public MultiDecl<ir::TSEnumDeclaration> {
 public:
-    explicit EnumLiteralDecl(ArenaAllocator *allocator, util::StringView name, bool isExport, bool isConst)
-        : MultiDecl(allocator, name), isExport_(isExport), isConst_(isConst) {}
+  explicit EnumLiteralDecl(ArenaAllocator *allocator, util::StringView name,
+                           bool isExport, bool isConst)
+      : MultiDecl(allocator, name), isExport_(isExport), isConst_(isConst) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::ENUM_LITERAL;
-    }
+  DeclType Type() const override { return DeclType::ENUM_LITERAL; }
 
-    bool IsExport() const
-    {
-        return isExport_;
-    }
+  bool IsExport() const { return isExport_; }
 
-    bool IsConst() const
-    {
-        return isConst_;
-    }
+  bool IsConst() const { return isConst_; }
 
-    void BindScope(TSEnumScope *scope)
-    {
-        scope_ = scope;
-    }
+  void BindScope(TSEnumScope *scope) { scope_ = scope; }
 
-    TSEnumScope *Scope()
-    {
-        return scope_;
-    }
+  TSEnumScope *Scope() { return scope_; }
 
 private:
-    TSEnumScope *scope_ {nullptr};
-    bool isExport_ {};
-    bool isConst_ {};
+  TSEnumScope *scope_{nullptr};
+  bool isExport_{};
+  bool isConst_{};
 };
 
 class InterfaceDecl : public MultiDecl<ir::TSInterfaceDeclaration> {
 public:
-    explicit InterfaceDecl(ArenaAllocator *allocator, util::StringView name) : MultiDecl(allocator, name) {}
+  explicit InterfaceDecl(ArenaAllocator *allocator, util::StringView name)
+      : MultiDecl(allocator, name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::INTERFACE;
-    }
+  DeclType Type() const override { return DeclType::INTERFACE; }
 };
 
 class TypeParameterDecl : public Decl {
 public:
-    explicit TypeParameterDecl(util::StringView name, const ir::AstNode *node);
+  explicit TypeParameterDecl(util::StringView name, const ir::AstNode *node);
 
-    DeclType Type() const override
-    {
-        return DeclType::TYPE_PARAMETER;
-    }
+  DeclType Type() const override { return DeclType::TYPE_PARAMETER; }
 };
 
 class PropertyDecl : public Decl {
 public:
-    explicit PropertyDecl(util::StringView name) : Decl(name) {}
+  explicit PropertyDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::PROPERTY;
-    }
+  DeclType Type() const override { return DeclType::PROPERTY; }
 };
 
 class MethodDecl : public Decl {
 public:
-    explicit MethodDecl(util::StringView name) : Decl(name) {}
+  explicit MethodDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::METHOD;
-    }
+  DeclType Type() const override { return DeclType::METHOD; }
 };
 
 class EnumDecl : public Decl {
 public:
-    explicit EnumDecl(util::StringView name) : Decl(name) {}
+  explicit EnumDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::ENUM;
-    }
+  DeclType Type() const override { return DeclType::ENUM; }
 };
 
 class TypeAliasDecl : public Decl {
 public:
-    explicit TypeAliasDecl(util::StringView name) : Decl(name) {}
+  explicit TypeAliasDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::TYPE_ALIAS;
-    }
+  DeclType Type() const override { return DeclType::TYPE_ALIAS; }
 };
 
 class NamespaceDecl : public MultiDecl<ir::TSModuleDeclaration> {
 public:
-    explicit NamespaceDecl(ArenaAllocator *allocator, util::StringView name)
-        : MultiDecl(allocator, name)
-    {
-    }
+  explicit NamespaceDecl(ArenaAllocator *allocator, util::StringView name)
+      : MultiDecl(allocator, name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::NAMESPACE;
-    }
+  DeclType Type() const override { return DeclType::NAMESPACE; }
 
-    bool IsInstantiated() const;
+  bool IsInstantiated() const;
 };
 
 class VarDecl : public Decl {
 public:
-    explicit VarDecl(util::StringView name) : Decl(name) {}
+  explicit VarDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::VAR;
-    }
+  DeclType Type() const override { return DeclType::VAR; }
 };
 
 class LetDecl : public Decl {
 public:
-    explicit LetDecl(util::StringView name) : Decl(name) {}
+  explicit LetDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::LET;
-    }
+  DeclType Type() const override { return DeclType::LET; }
 };
 
 class ConstDecl : public Decl {
 public:
-    explicit ConstDecl(util::StringView name) : Decl(name) {}
+  explicit ConstDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::CONST;
-    }
+  DeclType Type() const override { return DeclType::CONST; }
 };
 
 class ClassDecl : public Decl {
 public:
-    explicit ClassDecl(util::StringView name) : Decl(name) {}
+  explicit ClassDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::CLASS;
-    }
+  DeclType Type() const override { return DeclType::CLASS; }
 };
 
 class FunctionDecl : public MultiDecl<ir::ScriptFunction> {
 public:
-    explicit FunctionDecl(ArenaAllocator *allocator, util::StringView name, const ir::AstNode *node)
-        : MultiDecl(allocator, name)
-    {
-        node_ = node;
-    }
+  explicit FunctionDecl(ArenaAllocator *allocator, util::StringView name,
+                        const ir::AstNode *node)
+      : MultiDecl(allocator, name) {
+    node_ = node;
+  }
 
-    DeclType Type() const override
-    {
-        return DeclType::FUNC;
-    }
+  DeclType Type() const override { return DeclType::FUNC; }
 
-    void SetDeclClass(ClassDecl *declClass)
-    {
-        declClass_ = declClass;
-    }
+  void SetDeclClass(ClassDecl *declClass) { declClass_ = declClass; }
 
-    ClassDecl *GetDeclClass()
-    {
-        return declClass_;
-    }
+  ClassDecl *GetDeclClass() { return declClass_; }
 
 private:
-    ClassDecl *declClass_ {nullptr};
+  ClassDecl *declClass_{nullptr};
 };
 
 class ParameterDecl : public Decl {
 public:
-    explicit ParameterDecl(util::StringView name) : Decl(name) {}
+  explicit ParameterDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::PARAM;
-    }
+  DeclType Type() const override { return DeclType::PARAM; }
 };
 
 class ImportEqualsDecl : public Decl {
 public:
-    explicit ImportEqualsDecl(util::StringView name) : Decl(name) {}
+  explicit ImportEqualsDecl(util::StringView name) : Decl(name) {}
 
-    DeclType Type() const override
-    {
-        return DeclType::IMPORT_EQUALS;
-    }
+  DeclType Type() const override { return DeclType::IMPORT_EQUALS; }
 };
 
-}  // namespace panda::es2panda::binder
+} // namespace panda::es2panda::binder
 
 #endif

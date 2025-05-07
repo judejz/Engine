@@ -27,65 +27,70 @@
 
 namespace panda::ecmascript {
 enum class ListTypeOption : uint8_t {
-    CONJUNCTION = 0x01,
-    DISJUNCTION,
-    UNIT,
-    EXCEPTION
+  CONJUNCTION = 0x01,
+  DISJUNCTION,
+  UNIT,
+  EXCEPTION
 };
 
-enum class ListStyleOption : uint8_t {
-    LONG = 0x01,
-    SHORT,
-    NARROW,
-    EXCEPTION
-};
+enum class ListStyleOption : uint8_t { LONG = 0x01, SHORT, NARROW, EXCEPTION };
 
 class JSListFormat : public JSObject {
 public:
-    CAST_CHECK(JSListFormat, IsJSListFormat);
+  CAST_CHECK(JSListFormat, IsJSListFormat);
 
-    static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
-    ACCESSORS(Locale, LOCALE_OFFSET, ICU_LIST_FORMAT)
-    ACCESSORS(IcuLF, ICU_LIST_FORMAT, BIT_FIELD_OFFSET)
-    ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
-    DEFINE_ALIGN_SIZE(LAST_OFFSET);
+  static constexpr size_t LOCALE_OFFSET = JSObject::SIZE;
+  ACCESSORS(Locale, LOCALE_OFFSET, ICU_LIST_FORMAT)
+  ACCESSORS(IcuLF, ICU_LIST_FORMAT, BIT_FIELD_OFFSET)
+  ACCESSORS_BIT_FIELD(BitField, BIT_FIELD_OFFSET, LAST_OFFSET)
+  DEFINE_ALIGN_SIZE(LAST_OFFSET);
 
-    // define BitField
-    static constexpr size_t TYPE_BITS = 3;
-    static constexpr size_t STYLE_BITS = 3;
-    FIRST_BIT_FIELD(BitField, Type, ListTypeOption, TYPE_BITS)
-    NEXT_BIT_FIELD(BitField, Style, ListStyleOption, STYLE_BITS, Type)
+  // define BitField
+  static constexpr size_t TYPE_BITS = 3;
+  static constexpr size_t STYLE_BITS = 3;
+  FIRST_BIT_FIELD(BitField, Type, ListTypeOption, TYPE_BITS)
+  NEXT_BIT_FIELD(BitField, Style, ListStyleOption, STYLE_BITS, Type)
 
-    DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
-    DECL_DUMP()
+  DECL_VISIT_OBJECT_FOR_JS_OBJECT(JSObject, LOCALE_OFFSET, BIT_FIELD_OFFSET)
+  DECL_DUMP()
 
-    icu::ListFormatter *GetIcuListFormatter() const;
+  icu::ListFormatter *GetIcuListFormatter() const;
 
-    static void FreeIcuListFormatter(void *env, void *pointer, [[maybe_unused]] void* hint);
+  static void FreeIcuListFormatter(void *env, void *pointer,
+                                   [[maybe_unused]] void *hint);
 
-    static void SetIcuListFormatter(JSThread *thread, const JSHandle<JSListFormat> obj,
-                                    icu::ListFormatter *icuListFormatter, const NativePointerCallback &callback);
+  static void SetIcuListFormatter(JSThread *thread,
+                                  const JSHandle<JSListFormat> obj,
+                                  icu::ListFormatter *icuListFormatter,
+                                  const NativePointerCallback &callback);
 
-    static JSHandle<TaggedArray> GetAvailableLocales(JSThread *thread);
+  static JSHandle<TaggedArray> GetAvailableLocales(JSThread *thread);
 
-    // 13. InitializeListFormat ( listformat, locales, options )
-    static JSHandle<JSListFormat> InitializeListFormat(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
-                                                       const JSHandle<JSTaggedValue> &locales,
-                                                       const JSHandle<JSTaggedValue> &options);
+  // 13. InitializeListFormat ( listformat, locales, options )
+  static JSHandle<JSListFormat>
+  InitializeListFormat(JSThread *thread,
+                       const JSHandle<JSListFormat> &listFormat,
+                       const JSHandle<JSTaggedValue> &locales,
+                       const JSHandle<JSTaggedValue> &options);
 
-    // 13.1.3 FormatList ( listFormat, list )
-    static JSHandle<EcmaString> FormatList(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
-                                            const JSHandle<JSArray> &listArray);
+  // 13.1.3 FormatList ( listFormat, list )
+  static JSHandle<EcmaString>
+  FormatList(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
+             const JSHandle<JSArray> &listArray);
 
-    // 13.1.4 FormatListToParts ( listFormat, list )
-    static JSHandle<JSArray> FormatListToParts(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
-                                                const JSHandle<JSArray> &listArray);
+  // 13.1.4 FormatListToParts ( listFormat, list )
+  static JSHandle<JSArray>
+  FormatListToParts(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
+                    const JSHandle<JSArray> &listArray);
 
-    // 13.1.5 StringListFromIterable ( iterable )
-    static JSHandle<JSTaggedValue> StringListFromIterable(JSThread *thread, const JSHandle<JSTaggedValue> &iterable);
+  // 13.1.5 StringListFromIterable ( iterable )
+  static JSHandle<JSTaggedValue>
+  StringListFromIterable(JSThread *thread,
+                         const JSHandle<JSTaggedValue> &iterable);
 
-    static void ResolvedOptions(JSThread *thread, const JSHandle<JSListFormat> &listFormat,
-                                const JSHandle<JSObject> &options);
+  static void ResolvedOptions(JSThread *thread,
+                              const JSHandle<JSListFormat> &listFormat,
+                              const JSHandle<JSObject> &options);
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JS_LIST_FORMAT_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JS_LIST_FORMAT_H

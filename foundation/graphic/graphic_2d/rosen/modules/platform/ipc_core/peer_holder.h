@@ -21,7 +21,7 @@
 namespace OHOS {
 class PeerHolder {
 protected:
-    PeerHolder(const sptr<IRemoteObject> &object);
+    PeerHolder(const sptr<IRemoteObject>& object);
 
     ~PeerHolder() = default;
 

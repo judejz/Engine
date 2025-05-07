@@ -25,41 +25,37 @@ namespace OHOS {
 namespace MMI {
 class InputEventConsumerTest : public IInputEventConsumer {
 public:
-    void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override {};
-    void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override
-    {
-        MMI_HILOGD("Report pointer event success");
-    };
-    void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override {};
+  void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override{};
+  void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override {
+    MMI_HILOGD("Report pointer event success");
+  };
+  void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override{};
 };
 
-bool AddMonitorFuzzTeset(const uint8_t* data, size_t /* size */)
-{
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
-    int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
-    InputManager::GetInstance()->RemoveMonitor(monitorId);
+bool AddMonitorFuzzTeset(const uint8_t *data, size_t /* size */) {
+  auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
+    MMI_HILOGD("Add monitor success");
+  };
+  int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
+  InputManager::GetInstance()->RemoveMonitor(monitorId);
 
-    auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
-    monitorId = InputManager::GetInstance()->AddMonitor(pointerEventFun);
-    InputManager::GetInstance()->RemoveMonitor(monitorId);
+  auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) {
+    MMI_HILOGD("Add monitor success");
+  };
+  monitorId = InputManager::GetInstance()->AddMonitor(pointerEventFun);
+  InputManager::GetInstance()->RemoveMonitor(monitorId);
 
-    auto consumer = std::make_shared<InputEventConsumerTest>();
-    monitorId = InputManager::GetInstance()->AddMonitor(consumer);
-    InputManager::GetInstance()->RemoveMonitor(monitorId);
-    return true;
+  auto consumer = std::make_shared<InputEventConsumerTest>();
+  monitorId = InputManager::GetInstance()->AddMonitor(consumer);
+  InputManager::GetInstance()->RemoveMonitor(monitorId);
+  return true;
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::AddMonitorFuzzTeset(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::AddMonitorFuzzTeset(data, size);
+  return 0;
 }
-

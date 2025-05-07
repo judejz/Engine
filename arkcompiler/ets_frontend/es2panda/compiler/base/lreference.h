@@ -21,48 +21,49 @@
 
 namespace panda::es2panda::ir {
 class AstNode;
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 namespace panda::es2panda::compiler {
 
 enum class ReferenceKind {
-    MEMBER,
-    VAR_OR_GLOBAL,
-    DESTRUCTURING,
+  MEMBER,
+  VAR_OR_GLOBAL,
+  DESTRUCTURING,
 };
 
 enum class ReferenceFlags {
-    NONE = 0,
-    DECLARATION = 1U << 0U,
+  NONE = 0,
+  DECLARATION = 1U << 0U,
 };
 
 class PandaGen;
 
 class LReference {
 public:
-    LReference(const ir::AstNode *node, PandaGen *pg, bool isDeclaration, ReferenceKind refKind,
-               binder::ScopeFindResult res);
-    ~LReference() = default;
-    NO_COPY_SEMANTIC(LReference);
-    NO_MOVE_SEMANTIC(LReference);
+  LReference(const ir::AstNode *node, PandaGen *pg, bool isDeclaration,
+             ReferenceKind refKind, binder::ScopeFindResult res);
+  ~LReference() = default;
+  NO_COPY_SEMANTIC(LReference);
+  NO_MOVE_SEMANTIC(LReference);
 
-    void GetValue();
-    void SetValue();
-    binder::Variable *Variable() const;
-    ReferenceKind Kind() const;
+  void GetValue();
+  void SetValue();
+  binder::Variable *Variable() const;
+  ReferenceKind Kind() const;
 
-    static LReference CreateLRef(PandaGen *pg, const ir::AstNode *node, bool isDeclaration);
+  static LReference CreateLRef(PandaGen *pg, const ir::AstNode *node,
+                               bool isDeclaration);
 
 private:
-    const ir::AstNode *node_;
-    PandaGen *pg_;
-    ReferenceKind refKind_;
-    binder::ScopeFindResult res_;
-    VReg obj_;
-    Operand prop_;
-    bool isDeclaration_;
+  const ir::AstNode *node_;
+  PandaGen *pg_;
+  ReferenceKind refKind_;
+  binder::ScopeFindResult res_;
+  VReg obj_;
+  Operand prop_;
+  bool isDeclaration_;
 };
 
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 #endif

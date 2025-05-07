@@ -28,47 +28,39 @@ static const int INVALID_HANDLE = -1;
 using Handle = int;
 static const int INVALID_HANDLE = -1;
 #define IS_VALID_HANDLE(h) ((h) > 0)
-#define CLOSE_HANDLE(h) do { close(h); } while (0)
+#define CLOSE_HANDLE(h)                                                        \
+  do {                                                                         \
+    close(h);                                                                  \
+  } while (0)
 #endif
 
 namespace DistributedDB {
 class EventFd final {
 public:
-    EventFd() : fd_(INVALID_HANDLE) {}
-    explicit EventFd(Handle handle) : fd_(handle) {}
+  EventFd() : fd_(INVALID_HANDLE) {}
+  explicit EventFd(Handle handle) : fd_(handle) {}
 
-    ~EventFd()
-    {
-        // we can't close it.
-        fd_ = INVALID_HANDLE;
-    }
+  ~EventFd() {
+    // we can't close it.
+    fd_ = INVALID_HANDLE;
+  }
 
-    bool IsValid() const
-    {
-        return IS_VALID_HANDLE(fd_);
-    }
+  bool IsValid() const { return IS_VALID_HANDLE(fd_); }
 
-    operator Handle() const
-    {
-        return fd_;
-    }
+  operator Handle() const { return fd_; }
 
-    bool operator==(const EventFd &other) const
-    {
-        return other.fd_ == fd_;
-    }
+  bool operator==(const EventFd &other) const { return other.fd_ == fd_; }
 
-    void Close()
-    {
-        if (IsValid()) {
-            CLOSE_HANDLE(fd_);
-            fd_ = INVALID_HANDLE;
-        }
+  void Close() {
+    if (IsValid()) {
+      CLOSE_HANDLE(fd_);
+      fd_ = INVALID_HANDLE;
     }
+  }
 
 private:
-    Handle fd_;
+  Handle fd_;
 };
-}
+} // namespace DistributedDB
 
 #endif // EVENT_FD_H

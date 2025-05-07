@@ -22,66 +22,64 @@
 
 namespace panda::es2panda::ir {
 
-void ExportNamedDeclaration::Iterate(const NodeTraverser &cb) const
-{
-    if (decl_) {
-        cb(decl_);
-    } else {
-        if (source_) {
-            cb(source_);
-        }
-
-        for (auto *it : specifiers_) {
-            cb(it);
-        }
-
-        if (assertClause_) {
-            cb(assertClause_);
-        }
-    }
-}
-
-void ExportNamedDeclaration::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ExportNamedDeclaration"},
-                 {"declaration", AstDumper::Nullable(decl_)},
-                 {"source", AstDumper::Nullable(source_)},
-                 {"specifiers", specifiers_},
-                 {"assertClause", AstDumper::Optional(assertClause_)},
-                 {"isType", AstDumper::Optional(IsType())}});
-}
-
-void ExportNamedDeclaration::Compile(compiler::PandaGen *pg) const
-{
-    if (!decl_) {
-        return;
+void ExportNamedDeclaration::Iterate(const NodeTraverser &cb) const {
+  if (decl_) {
+    cb(decl_);
+  } else {
+    if (source_) {
+      cb(source_);
     }
 
-    decl_->Compile(pg);
-}
-
-checker::Type *ExportNamedDeclaration::Check([[maybe_unused]] checker::Checker *checker) const
-{
-    return nullptr;
-}
-
-void ExportNamedDeclaration::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (decl_) {
-        decl_ = std::get<ir::AstNode *>(cb(decl_))->AsStatement();
-    } else {
-        if (source_) {
-            source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
-        }
-
-        for (auto iter = specifiers_.begin(); iter != specifiers_.end(); iter++) {
-            *iter = std::get<ir::AstNode *>(cb(*iter))->AsExportSpecifier();
-        }
-
-        if (assertClause_) {
-            assertClause_ = std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
-        }
+    for (auto *it : specifiers_) {
+      cb(it);
     }
+
+    if (assertClause_) {
+      cb(assertClause_);
+    }
+  }
 }
 
-}  // namespace panda::es2panda::ir
+void ExportNamedDeclaration::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ExportNamedDeclaration"},
+               {"declaration", AstDumper::Nullable(decl_)},
+               {"source", AstDumper::Nullable(source_)},
+               {"specifiers", specifiers_},
+               {"assertClause", AstDumper::Optional(assertClause_)},
+               {"isType", AstDumper::Optional(IsType())}});
+}
+
+void ExportNamedDeclaration::Compile(compiler::PandaGen *pg) const {
+  if (!decl_) {
+    return;
+  }
+
+  decl_->Compile(pg);
+}
+
+checker::Type *ExportNamedDeclaration::Check(
+    [[maybe_unused]] checker::Checker *checker) const {
+  return nullptr;
+}
+
+void ExportNamedDeclaration::UpdateSelf(
+    const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {
+  if (decl_) {
+    decl_ = std::get<ir::AstNode *>(cb(decl_))->AsStatement();
+  } else {
+    if (source_) {
+      source_ = std::get<ir::AstNode *>(cb(source_))->AsStringLiteral();
+    }
+
+    for (auto iter = specifiers_.begin(); iter != specifiers_.end(); iter++) {
+      *iter = std::get<ir::AstNode *>(cb(*iter))->AsExportSpecifier();
+    }
+
+    if (assertClause_) {
+      assertClause_ =
+          std::get<ir::AstNode *>(cb(assertClause_))->AsAssertClause();
+    }
+  }
+}
+
+} // namespace panda::es2panda::ir

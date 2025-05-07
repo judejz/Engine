@@ -22,35 +22,33 @@ using namespace panda;
 using namespace panda::ecmascript;
 
 namespace OHOS {
-    void SnapshotSerializeBuiltinsFuzzTest(const uint8_t* data, size_t size)
-    {
-        // remove builtins.snapshot file first if exist
-        const CString fileName = "builtins.snapshot";
-        std::remove(fileName.c_str());
-        // generate builtins.snapshot file
-        RuntimeOption option1;
-        option1.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        option1.SetArkProperties(ArkProperties::ENABLE_SNAPSHOT_SERIALIZE);
-        // create vm and generate builtins.snapshot file
-        EcmaVM *vm1 = JSNApi::CreateJSVM(option1);
-        if (size <= 0 || data == nullptr) {
-            return;
-        }
-        JSNApi::DestroyJSVM(vm1);
+void SnapshotSerializeBuiltinsFuzzTest(const uint8_t *data, size_t size) {
+  // remove builtins.snapshot file first if exist
+  const CString fileName = "builtins.snapshot";
+  std::remove(fileName.c_str());
+  // generate builtins.snapshot file
+  RuntimeOption option1;
+  option1.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  option1.SetArkProperties(ArkProperties::ENABLE_SNAPSHOT_SERIALIZE);
+  // create vm and generate builtins.snapshot file
+  EcmaVM *vm1 = JSNApi::CreateJSVM(option1);
+  if (size <= 0 || data == nullptr) {
+    return;
+  }
+  JSNApi::DestroyJSVM(vm1);
 
-        RuntimeOption option2;
-        option2.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        option2.SetArkProperties(ArkProperties::ENABLE_SNAPSHOT_DESERIALIZE);
-        // create vm by deserialize builtins.snapshot file
-        EcmaVM *vm2 = JSNApi::CreateJSVM(option2);
-        JSNApi::DestroyJSVM(vm2);
-    }
+  RuntimeOption option2;
+  option2.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  option2.SetArkProperties(ArkProperties::ENABLE_SNAPSHOT_DESERIALIZE);
+  // create vm by deserialize builtins.snapshot file
+  EcmaVM *vm2 = JSNApi::CreateJSVM(option2);
+  JSNApi::DestroyJSVM(vm2);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::SnapshotSerializeBuiltinsFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::SnapshotSerializeBuiltinsFuzzTest(data, size);
+  return 0;
 }

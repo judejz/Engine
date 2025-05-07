@@ -16,72 +16,71 @@
 #ifndef DDS_TRACE_H
 #define DDS_TRACE_H
 
-#include <atomic>
-#include <cinttypes>
-#include <string>
-#include <functional>
-#include <chrono>
 #include "hitrace/trace.h"
 #include "hitrace_meter.h"
+#include <atomic>
+#include <chrono>
+#include <cinttypes>
+#include <functional>
+#include <string>
 namespace OHOS {
 namespace DistributedDataDfx {
 enum TraceSwitch {
-    DEBUG_CLOSE = 0x00,
-    BYTRACE_ON = 0x01,
-    API_PERFORMANCE_TRACE_ON = 0x02,
-    TRACE_CHAIN_ON = 0x04,
+  DEBUG_CLOSE = 0x00,
+  BYTRACE_ON = 0x01,
+  API_PERFORMANCE_TRACE_ON = 0x02,
+  TRACE_CHAIN_ON = 0x04,
 };
 class __attribute__((visibility("hidden"))) DdsTrace {
 public:
-    using Action = std::function<void(const std::string &value, uint64_t delta)>;
-    using System = std::chrono::system_clock;
-    DdsTrace(const std::string &value, unsigned int option = BYTRACE_ON, Action action = nullptr)
-    {
-        traceSwitch_ = option;
-        traceValue_ = value;
-        action_ = action;
-        static std::atomic_bool enable = false;
-        if (!enable.exchange(true)) {
-            UpdateTraceLabel();
-        }
-        Start(value);
+  using Action = std::function<void(const std::string &value, uint64_t delta)>;
+  using System = std::chrono::system_clock;
+  DdsTrace(const std::string &value, unsigned int option = BYTRACE_ON,
+           Action action = nullptr) {
+    traceSwitch_ = option;
+    traceValue_ = value;
+    action_ = action;
+    static std::atomic_bool enable = false;
+    if (!enable.exchange(true)) {
+      UpdateTraceLabel();
     }
+    Start(value);
+  }
 
-    ~DdsTrace()
-    {
-        Finish(traceValue_);
-    }
+  ~DdsTrace() { Finish(traceValue_); }
 
 private:
-    void Start(const std::string &value)
-    {
-        if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
-            StartTrace(HITRACE_TAG_DISTRIBUTEDDATA, value);
-        }
-        if ((traceSwitch_ & TRACE_CHAIN_ON) == TRACE_CHAIN_ON) {
-            traceId_ = OHOS::HiviewDFX::HiTraceChain::Begin(value, HITRACE_FLAG_DEFAULT);
-        }
-        if ((traceSwitch_ & API_PERFORMANCE_TRACE_ON) == API_PERFORMANCE_TRACE_ON) {
-            lastTime_ = System::now();
-        }
+  void Start(const std::string &value) {
+    if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
+      StartTrace(HITRACE_TAG_DISTRIBUTEDDATA, value);
     }
-    void Finish(const std::string &value)
-    {
-        if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
-            FinishTrace(HITRACE_TAG_DISTRIBUTEDDATA);
-        }
-        if ((traceSwitch_ & TRACE_CHAIN_ON) == TRACE_CHAIN_ON) {
-            OHOS::HiviewDFX::HiTraceChain::End(traceId_);
-        }
-        if ((traceSwitch_ & API_PERFORMANCE_TRACE_ON) == API_PERFORMANCE_TRACE_ON && action_) {
-            action_(value, std::chrono::duration_cast<std::chrono::milliseconds>(System::now() - lastTime_).count());
-        }
+    if ((traceSwitch_ & TRACE_CHAIN_ON) == TRACE_CHAIN_ON) {
+      traceId_ =
+          OHOS::HiviewDFX::HiTraceChain::Begin(value, HITRACE_FLAG_DEFAULT);
     }
-    Action action_;
-    std::string traceValue_{ };
-    HiviewDFX::HiTraceId traceId_;
-    uint32_t traceSwitch_{ 0 };
-    System::time_point lastTime_;
+    if ((traceSwitch_ & API_PERFORMANCE_TRACE_ON) == API_PERFORMANCE_TRACE_ON) {
+      lastTime_ = System::now();
+    }
+  }
+  void Finish(const std::string &value) {
+    if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
+      FinishTrace(HITRACE_TAG_DISTRIBUTEDDATA);
+    }
+    if ((traceSwitch_ & TRACE_CHAIN_ON) == TRACE_CHAIN_ON) {
+      OHOS::HiviewDFX::HiTraceChain::End(traceId_);
+    }
+    if ((traceSwitch_ & API_PERFORMANCE_TRACE_ON) == API_PERFORMANCE_TRACE_ON &&
+        action_) {
+      action_(value, std::chrono::duration_cast<std::chrono::milliseconds>(
+                         System::now() - lastTime_)
+                         .count());
+    }
+  }
+  Action action_;
+  std::string traceValue_{};
+  HiviewDFX::HiTraceId traceId_;
+  uint32_t traceSwitch_{0};
+  System::time_point lastTime_;
 };
 } // namespace DistributedDataDfx
 } // namespace OHOS

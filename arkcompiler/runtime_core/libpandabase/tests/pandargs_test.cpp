@@ -307,7 +307,7 @@ HWTEST(libpandargs, TestHex, testing::ext::TestSize.Level0)
     static const uint64_t refUint64 = 274877906959;
     static const uint64_t refInt = 64;
     static const int argcUint64Int = 3;
-    static const char* argvUint64Int[argcUint64Int];
+    static const char *argvUint64Int[argcUint64Int];
     argvUint64Int[0] = "gtest_app";
     std::string s = "--" + PAU64.GetName();
     argvUint64Int[1] = s.c_str();
@@ -429,8 +429,8 @@ HWTEST(libpandargs, TestList, testing::ext::TestSize.Level0)
     std::string s = "--" + PALD.GetName();
     static const char *list_argname = s.c_str();
     static const int argc_list_only = 7;
-    static const char *argv_list_only[argc_list_only] = {"gtest_app", list_argname, "list1",
-        list_argname, "list2", list_argname, "list3"};
+    static const char *argv_list_only[argc_list_only] = {"gtest_app", list_argname, "list1", list_argname,
+                                                         "list2",     list_argname, "list3"};
     EXPECT_TRUE(PA_PARSER.Parse(argc_list_only, argv_list_only));
     ASSERT_EQ(PALD.GetValue().size(), ref_list.size());
     for (std::size_t i = 0; i < ref_list.size(); ++i) {
@@ -446,8 +446,8 @@ HWTEST(libpandargs, TestListDelimiter, testing::ext::TestSize.Level0)
     std::string s = "--" + PAL.GetName();
     static const char *list_argname = s.c_str();
     static const int argc_list_only = 9;
-    static const char *argv_list_only[argc_list_only] = {"gtest_app",
-        list_argname, "list1", list_argname, "list2", list_argname, "list3", list_argname, "list4"};
+    static const char *argv_list_only[argc_list_only] = {
+        "gtest_app", list_argname, "list1", list_argname, "list2", list_argname, "list3", list_argname, "list4"};
     EXPECT_TRUE(PA_PARSER.Parse(argc_list_only, argv_list_only));
     ASSERT_EQ(PAL.GetValue().size(), ref_list.size());
     for (std::size_t i = 0; i < ref_list.size(); ++i) {
@@ -479,8 +479,8 @@ HWTEST(libpandargs, TestDelimiterList, testing::ext::TestSize.Level0)
     std::string s = "--" + PALD.GetName();
     static const char *list_argname = s.c_str();
     static const int argc_list = 9;
-    static const char *argv_list[argc_list] = {"gtest_app",  list_argname, "dlist1:dlist2", list_argname, "list1",
-        list_argname, "list2", list_argname, "dlist3:dlist4"};
+    static const char *argv_list[argc_list] = {"gtest_app",  list_argname, "dlist1:dlist2", list_argname,   "list1",
+                                               list_argname, "list2",      list_argname,    "dlist3:dlist4"};
     EXPECT_TRUE(PA_PARSER.Parse(argc_list, argv_list));
     ASSERT_EQ(PALD.GetValue().size(), ref_list.size());
     for (std::size_t i = 0; i < ref_list.size(); ++i) {
@@ -682,8 +682,8 @@ HWTEST(libpandargs, TestRightTail, testing::ext::TestSize.Level0)
     static const uint32_t ref_t_uint32 = 32;
     static const uint64_t ref_t_uint64 = 64;
     static const int argc_tail_string = 8;
-    static const char *argv_tail_string[] = {"gtest_app",
-        str_argname, "this is a reference string", "string", ".1", "on", "32", "64"};
+    static const char *argv_tail_string[] = {
+        "gtest_app", str_argname, "this is a reference string", "string", ".1", "on", "32", "64"};
     PA_PARSER.PushBackTail(&T_PAS);
     PA_PARSER.PushBackTail(&T_PAD);
     PA_PARSER.PushBackTail(&T_PAB);
@@ -714,7 +714,8 @@ HWTEST(libpandargs, TestTailProceiding, testing::ext::TestSize.Level0)
     static const uint64_t ref_t_uint64 = 64;
     static const int argc_tail_list = 16;
     static const char *argv_tail_list[] = {"gtest_app", list_argname, "list1", list_argname, "list2", list_argname,
-        "list3", list_argname, "list4", list_argname, "list5", "true", "255", "-7", "32", "64"};
+                                           "list3",     list_argname, "list4", list_argname, "list5", "true",
+                                           "255",       "-7",         "32",    "64"};
     PA_PARSER.PushBackTail(&T_PAB);
     PA_PARSER.PushBackTail(&T_PAI);
     PA_PARSER.PushBackTail(&T_PAD);
@@ -809,10 +810,27 @@ HWTEST(libpandargs, TestRegularRemainder, testing::ext::TestSize.Level0)
     PA_PARSER.DisableRemainder();
 }
 
-static const char *ARGV_CONSISTENT[] = {"gtest_app", "--bool", "on", "--int=42", "--string", "this is a string",
-    "--double", ".42", "--uint32=4294967295", "--uint64=18446744073709551615", "--dlist=dlist1:dlist2:dlist3:dlist4",
-    "--rint=42", "--ruint32=990000000", "--ruint64=99000000000", "tail1", "tail2 tail3", "tail4", "--", "rem1",
-    "rem2", "rem3"};
+static const char *ARGV_CONSISTENT[] = {"gtest_app",
+                                        "--bool",
+                                        "on",
+                                        "--int=42",
+                                        "--string",
+                                        "this is a string",
+                                        "--double",
+                                        ".42",
+                                        "--uint32=4294967295",
+                                        "--uint64=18446744073709551615",
+                                        "--dlist=dlist1:dlist2:dlist3:dlist4",
+                                        "--rint=42",
+                                        "--ruint32=990000000",
+                                        "--ruint64=99000000000",
+                                        "tail1",
+                                        "tail2 tail3",
+                                        "tail4",
+                                        "--",
+                                        "rem1",
+                                        "rem2",
+                                        "rem3"};
 
 // expect that all arguments parsed as expected
 HWTEST(libpandargs, TestAll, testing::ext::TestSize.Level0)
@@ -879,8 +897,8 @@ PandArg<std::string> SUB_STRING_ARG("string", "Hello", "Sample string argument")
 // The number 123 is the default parameter for variable INT_ARG
 PandArg<int> INT_ARG("global_int", 123, "Global integer argument");
 
-PandArgCompound PARENT("compound", "Sample boolean argument", {
-    &SUB_BOOL_ARG, &SUB_INT_ARG, &SUB_DOUBLE_ARG, &SUB_STRING_ARG});
+PandArgCompound PARENT("compound", "Sample boolean argument",
+                       {&SUB_BOOL_ARG, &SUB_INT_ARG, &SUB_DOUBLE_ARG, &SUB_STRING_ARG});
 
 PandArgParser C_PARSER;
 
@@ -1013,4 +1031,3 @@ HWTEST(libpandargs, GetHelpString, testing::ext::TestSize.Level0)
 }
 
 }  // namespace panda::test
-

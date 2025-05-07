@@ -22,16 +22,21 @@
 typedef struct HcfPubKey HcfPubKey;
 
 struct HcfPubKey {
-    HcfKey base;
+  HcfKey base;
 
-    HcfResult (*getAsyKeySpecBigInteger)(const HcfPubKey *self, const AsyKeySpecItem item,
-        HcfBigInteger *returnBigInteger);
+  HcfResult (*getAsyKeySpecBigInteger)(const HcfPubKey *self,
+                                       const AsyKeySpecItem item,
+                                       HcfBigInteger *returnBigInteger);
 
-    HcfResult (*getAsyKeySpecString)(const HcfPubKey *self, const AsyKeySpecItem item, char **returnString);
+  HcfResult (*getAsyKeySpecString)(const HcfPubKey *self,
+                                   const AsyKeySpecItem item,
+                                   char **returnString);
 
-    HcfResult (*getAsyKeySpecInt)(const HcfPubKey *self, const AsyKeySpecItem item, int *returnInt);
+  HcfResult (*getAsyKeySpecInt)(const HcfPubKey *self,
+                                const AsyKeySpecItem item, int *returnInt);
 
-    HcfResult (*getEncodedDer)(const HcfPubKey *self, const char *format, HcfBlob *returnBlob);
+  HcfResult (*getEncodedDer)(const HcfPubKey *self, const char *format,
+                             HcfBlob *returnBlob);
 };
 
 #endif

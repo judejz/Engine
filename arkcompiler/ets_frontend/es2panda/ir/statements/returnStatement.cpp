@@ -15,9 +15,9 @@
 
 #include "returnStatement.h"
 
+#include <compiler/core/pandagen.h>
 #include <ir/base/methodDefinition.h>
 #include <ir/base/scriptFunction.h>
-#include <compiler/core/pandagen.h>
 #include <typescript/checker.h>
 
 #include <ir/astDump.h>
@@ -26,79 +26,81 @@
 
 namespace panda::es2panda::ir {
 
-void ReturnStatement::Iterate(const NodeTraverser &cb) const
-{
+void ReturnStatement::Iterate(const NodeTraverser &cb) const {
+  if (argument_) {
+    cb(argument_);
+  }
+}
+
+void ReturnStatement::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "ReturnStatement"},
+               {"argument", AstDumper::Nullable(argument_)}});
+}
+
+void ReturnStatement::Compile(compiler::PandaGen *pg) const {
+  if (argument_) {
+    argument_->Compile(pg);
+  } else {
+    pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
+  }
+
+  if (pg->CheckControlFlowChange()) {
+    compiler::RegScope rs(pg);
+    compiler::VReg res = pg->AllocReg();
+
+    pg->StoreAccumulator(this, res);
+    pg->ControlFlowChangeReturn();
+    pg->LoadAccumulator(this, res);
+  }
+
+  if (argument_) {
+    pg->ValidateClassDirectReturn(this);
+    pg->ExplicitReturn(this);
+  } else {
+    pg->ImplicitReturn(this);
+  }
+}
+
+checker::Type *ReturnStatement::Check(checker::Checker *checker) const {
+  const ir::AstNode *ancestor = checker::Checker::FindAncestorGivenByType(
+      this, ir::AstNodeType::SCRIPT_FUNCTION);
+  CHECK_NOT_NULL(ancestor);
+  ASSERT(ancestor && ancestor->IsScriptFunction());
+  const ir::ScriptFunction *containingFunc = ancestor->AsScriptFunction();
+
+  if (containingFunc->Parent()->Parent()->IsMethodDefinition()) {
+    const ir::MethodDefinition *containingClassMethod =
+        containingFunc->Parent()->Parent()->AsMethodDefinition();
+    if (containingClassMethod->Kind() == ir::MethodDefinitionKind::SET) {
+      checker->ThrowTypeError("Setters cannot return a value", Start());
+    }
+  }
+
+  if (containingFunc->ReturnTypeAnnotation()) {
+    checker::Type *returnType = checker->GlobalUndefinedType();
+    checker::Type *funcReturnType =
+        containingFunc->ReturnTypeAnnotation()->AsTypeNode()->GetType(checker);
+
     if (argument_) {
-        cb(argument_);
+      checker->ElaborateElementwise(funcReturnType, argument_, Start());
+      returnType = checker->CheckTypeCached(argument_);
     }
+
+    checker->IsTypeAssignableTo(returnType, funcReturnType,
+                                {"Type '", returnType,
+                                 "' is not assignable to type '",
+                                 funcReturnType, "'."},
+                                Start());
+  }
+
+  return nullptr;
 }
 
-void ReturnStatement::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "ReturnStatement"}, {"argument", AstDumper::Nullable(argument_)}});
+void ReturnStatement::UpdateSelf(const NodeUpdater &cb,
+                                 [[maybe_unused]] binder::Binder *binder) {
+  if (argument_) {
+    argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
+  }
 }
 
-void ReturnStatement::Compile(compiler::PandaGen *pg) const
-{
-    if (argument_) {
-        argument_->Compile(pg);
-    } else {
-        pg->LoadConst(this, compiler::Constant::JS_UNDEFINED);
-    }
-
-    if (pg->CheckControlFlowChange()) {
-        compiler::RegScope rs(pg);
-        compiler::VReg res = pg->AllocReg();
-
-        pg->StoreAccumulator(this, res);
-        pg->ControlFlowChangeReturn();
-        pg->LoadAccumulator(this, res);
-    }
-
-    if (argument_) {
-        pg->ValidateClassDirectReturn(this);
-        pg->ExplicitReturn(this);
-    } else {
-        pg->ImplicitReturn(this);
-    }
-}
-
-checker::Type *ReturnStatement::Check(checker::Checker *checker) const
-{
-    const ir::AstNode *ancestor = checker::Checker::FindAncestorGivenByType(this, ir::AstNodeType::SCRIPT_FUNCTION);
-    CHECK_NOT_NULL(ancestor);
-    ASSERT(ancestor && ancestor->IsScriptFunction());
-    const ir::ScriptFunction *containingFunc = ancestor->AsScriptFunction();
-
-    if (containingFunc->Parent()->Parent()->IsMethodDefinition()) {
-        const ir::MethodDefinition *containingClassMethod = containingFunc->Parent()->Parent()->AsMethodDefinition();
-        if (containingClassMethod->Kind() == ir::MethodDefinitionKind::SET) {
-            checker->ThrowTypeError("Setters cannot return a value", Start());
-        }
-    }
-
-    if (containingFunc->ReturnTypeAnnotation()) {
-        checker::Type *returnType = checker->GlobalUndefinedType();
-        checker::Type *funcReturnType = containingFunc->ReturnTypeAnnotation()->AsTypeNode()->GetType(checker);
-
-        if (argument_) {
-            checker->ElaborateElementwise(funcReturnType, argument_, Start());
-            returnType = checker->CheckTypeCached(argument_);
-        }
-
-        checker->IsTypeAssignableTo(returnType, funcReturnType,
-                                    {"Type '", returnType, "' is not assignable to type '", funcReturnType, "'."},
-                                    Start());
-    }
-
-    return nullptr;
-}
-
-void ReturnStatement::UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder)
-{
-    if (argument_) {
-        argument_ = std::get<ir::AstNode *>(cb(argument_))->AsExpression();
-    }
-}
-
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

@@ -48,11 +48,11 @@ public:
     }
     void Reset();
 
-    std::vector<RectF> GetRects(int32_t start, int32_t end,
-        RectHeightPolicy rectHeightPolicy = RectHeightPolicy::COVER_LINE) const;
+    std::vector<RectF> GetRects(
+        int32_t start, int32_t end, RectHeightPolicy rectHeightPolicy = RectHeightPolicy::COVER_LINE) const;
     std::vector<RectF> GetPlaceholderRects() const;
-    OffsetF ComputeCursorOffset(int32_t index, float& selectLineHeight, bool downStreamFirst = false,
-            bool needLineHighest = true) const;
+    OffsetF ComputeCursorOffset(
+        int32_t index, float& selectLineHeight, bool downStreamFirst = false, bool needLineHighest = true) const;
     OffsetF ComputeCursorInfoByClick(int32_t index, float& selectLineHeight, const OffsetF& lastTouchOffset) const;
     bool IsSelectLineHeadAndUseLeadingMargin(int32_t start) const;
 

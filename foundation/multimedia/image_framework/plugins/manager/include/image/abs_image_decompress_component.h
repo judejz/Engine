@@ -18,24 +18,25 @@
 
 #include "image_plugin_type.h"
 #include "input_data_stream.h"
-#include "plugin_service.h"
 #include "media_errors.h"
 #include "pixel_map.h"
+#include "plugin_service.h"
 
 namespace OHOS {
 namespace ImagePlugin {
 class AbsImageDecompressComponent {
 public:
-
-    AbsImageDecompressComponent() = default;
-    virtual ~AbsImageDecompressComponent() = default;
-    virtual uint32_t Decompress(void *decompressInfo, InputDataStream *stream, DecodeContext &context) = 0;
-    // define multiple subservices for this interface
-    static constexpr uint16_t SERVICE_DEFAULT = 0;
+  AbsImageDecompressComponent() = default;
+  virtual ~AbsImageDecompressComponent() = default;
+  virtual uint32_t Decompress(void *decompressInfo, InputDataStream *stream,
+                              DecodeContext &context) = 0;
+  // define multiple subservices for this interface
+  static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
 } // namespace OHOS
 
-DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageDecompressComponent, IMAGE_DECOMPRESS_COMP_IID)
+DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageDecompressComponent,
+                  IMAGE_DECOMPRESS_COMP_IID)
 
 #endif // ABS_IMAGE_DECOMPRESS_H

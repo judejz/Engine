@@ -478,18 +478,13 @@ void FrontendDelegateDeclarativeNG::GetState(int32_t& index, std::string& name, 
     pageRouterManager_->GetState(index, name, path);
 }
 
-void FrontendDelegateDeclarativeNG::GetRouterStateByIndex(int32_t& index, std::string& name,
-    std::string& path, std::string& params)
-{
-}
+void FrontendDelegateDeclarativeNG::GetRouterStateByIndex(
+    int32_t& index, std::string& name, std::string& path, std::string& params)
+{}
 
-void FrontendDelegateDeclarativeNG::GetRouterStateByUrl(std::string& url, std::vector<StateInfo>& stateArray)
-{
-}
+void FrontendDelegateDeclarativeNG::GetRouterStateByUrl(std::string& url, std::vector<StateInfo>& stateArray) {}
 
-std::string FrontendDelegateDeclarativeNG::GetParams()
-{
-}
+std::string FrontendDelegateDeclarativeNG::GetParams() {}
 
 void FrontendDelegateDeclarativeNG::NavigatePage(uint8_t type, const PageTarget& target, const std::string& params)
 {
@@ -726,7 +721,7 @@ void FrontendDelegateDeclarativeNG::ShowDialog(const PromptDialogAttr& dialogAtt
     ShowDialogInner(dialogProperties, std::move(callback), callbacks);
 }
 
-DialogProperties FrontendDelegateDeclarativeNG::ParsePropertiesFromAttr(const PromptDialogAttr &dialogAttr)
+DialogProperties FrontendDelegateDeclarativeNG::ParsePropertiesFromAttr(const PromptDialogAttr& dialogAttr)
 {
     DialogProperties dialogProperties = { .autoCancel = dialogAttr.autoCancel,
         .customStyle = dialogAttr.customStyle,
@@ -774,8 +769,8 @@ DialogProperties FrontendDelegateDeclarativeNG::ParsePropertiesFromAttr(const Pr
     return dialogProperties;
 }
 
-void FrontendDelegateDeclarativeNG::OpenCustomDialog(const PromptDialogAttr &dialogAttr,
-    std::function<void(int32_t)> &&callback)
+void FrontendDelegateDeclarativeNG::OpenCustomDialog(
+    const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     DialogProperties dialogProperties = ParsePropertiesFromAttr(dialogAttr);
     if (Container::IsCurrentUseNewPipeline()) {
@@ -810,8 +805,8 @@ void FrontendDelegateDeclarativeNG::CloseCustomDialog(const int32_t dialogId)
     return;
 }
 
-void FrontendDelegateDeclarativeNG::CloseCustomDialog(const WeakPtr<NG::UINode>& node,
-    std::function<void(int32_t)> &&callback)
+void FrontendDelegateDeclarativeNG::CloseCustomDialog(
+    const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
     auto nodePtr = node.Upgrade();
     CHECK_NULL_VOID(nodePtr);
@@ -829,12 +824,10 @@ void FrontendDelegateDeclarativeNG::CloseCustomDialog(const WeakPtr<NG::UINode>&
 }
 
 void FrontendDelegateDeclarativeNG::UpdateCustomDialog(
-    const WeakPtr<NG::UINode>& node, const PromptDialogAttr &dialogAttr, std::function<void(int32_t)> &&callback)
+    const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     DialogProperties dialogProperties = {
-        .autoCancel = dialogAttr.autoCancel,
-        .maskColor = dialogAttr.maskColor,
-        .isSysBlurStyle = false
+        .autoCancel = dialogAttr.autoCancel, .maskColor = dialogAttr.maskColor, .isSysBlurStyle = false
     };
     if (dialogAttr.alignment.has_value()) {
         dialogProperties.alignment = dialogAttr.alignment.value();
@@ -1056,8 +1049,7 @@ void FrontendDelegateDeclarativeNG::ShowDialogInner(DialogProperties& dialogProp
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog inner enter");
     dialogProperties.onSuccess = std::move(callback);
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
+        taskExecutor->PostTask([callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
             TaskExecutor::TaskType::JS, "ArkUIOverlayShowDialogCancel");
     };
     auto task = [dialogProperties](const RefPtr<NG::OverlayManager>& overlayManager) {
@@ -1098,8 +1090,7 @@ void FrontendDelegateDeclarativeNG::ShowActionMenuInner(DialogProperties& dialog
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show action menu inner enter");
     dialogProperties.onSuccess = std::move(callback);
     dialogProperties.onCancel = [callback, taskExecutor = taskExecutor_] {
-        taskExecutor->PostTask(
-            [callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
+        taskExecutor->PostTask([callback]() { callback(CALLBACK_ERRORCODE_CANCEL, CALLBACK_DATACODE_ZERO); },
             TaskExecutor::TaskType::JS, "ArkUIOverlayShowActionMenuCancel");
     };
     auto context = DynamicCast<NG::PipelineContext>(pipelineContextHolder_.Get());
@@ -1172,7 +1163,7 @@ std::pair<int32_t, std::shared_ptr<Media::PixelMap>> FrontendDelegateDeclarative
 #ifdef ENABLE_ROSEN_BACKEND
     return NG::ComponentSnapshot::GetSync(componentId, options);
 #endif
-    return {ERROR_CODE_INTERNAL_ERROR, nullptr};
+    return { ERROR_CODE_INTERNAL_ERROR, nullptr };
 }
 
 std::string FrontendDelegateDeclarativeNG::GetContentInfo()
@@ -1189,9 +1180,8 @@ std::string FrontendDelegateDeclarativeNG::GetContentInfo()
     return jsonContentInfo->ToString();
 }
 
-void FrontendDelegateDeclarativeNG::CreateSnapshot(
-    std::function<void()>&& customBuilder, NG::ComponentSnapshot::JsCallback&& callback, bool enableInspector,
-    const NG::SnapshotParam& param)
+void FrontendDelegateDeclarativeNG::CreateSnapshot(std::function<void()>&& customBuilder,
+    NG::ComponentSnapshot::JsCallback&& callback, bool enableInspector, const NG::SnapshotParam& param)
 {
 #ifdef ENABLE_ROSEN_BACKEND
     ViewStackModel::GetInstance()->NewScope();

@@ -43,8 +43,8 @@ void SetTabBarMode(ArkUINodeHandle node, ArkUI_Int32 tabsBarMode)
     auto barMode = static_cast<TabBarMode>(tabsBarMode);
     TabsModelNG::SetTabBarMode(frameNode, barMode);
 }
-void SetScrollableBarModeOptions(ArkUINodeHandle node, const ArkUI_Float32 value,
-    ArkUI_Int32 unit, ArkUI_Int32 layoutStyle)
+void SetScrollableBarModeOptions(
+    ArkUINodeHandle node, const ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Int32 layoutStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -72,8 +72,8 @@ void SetBarGridAlign(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_In
 
     TabsModelNG::SetBarGridAlign(frameNode, columnOption);
 }
-void SetDivider(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units,
-    ArkUI_Int32 length)
+void SetDivider(
+    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -161,8 +161,8 @@ void SetAnimationDuration(ArkUINodeHandle node, ArkUI_Float32 duration)
         CHECK_NULL_VOID(pipelineContext);
         auto tabTheme = pipelineContext->GetTheme<TabTheme>();
         CHECK_NULL_VOID(tabTheme);
-        TabsModelNG::SetAnimationDuration(frameNode,
-            static_cast<ArkUI_Float32>(tabTheme->GetTabContentAnimationDuration()));
+        TabsModelNG::SetAnimationDuration(
+            frameNode, static_cast<ArkUI_Float32>(tabTheme->GetTabContentAnimationDuration()));
     }
     TabsModelNG::SetAnimationDuration(frameNode, duration);
 }
@@ -440,5 +440,5 @@ const CJUITabsModifier* GetCJUITabsModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

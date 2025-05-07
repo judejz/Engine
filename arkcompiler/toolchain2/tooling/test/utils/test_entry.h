@@ -23,7 +23,7 @@ class EcmaVM;
 namespace tooling::test {
 bool StartDebuggerImpl(const std::string &name, EcmaVM *vm, bool isDebugMode);
 bool StopDebuggerImpl(const std::string &name);
-}  // namespace tooling::test
-}  // namespace panda::ecmascript
+} // namespace tooling::test
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_ENTRY_H
+#endif // ECMASCRIPT_TOOLING_TEST_UTILS_TEST_ENTRY_H

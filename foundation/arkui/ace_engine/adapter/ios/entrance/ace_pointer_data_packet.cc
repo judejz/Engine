@@ -14,15 +14,14 @@
  */
 
 #include "ace_pointer_data_packet.h"
+
 #include <cstring>
 
 namespace OHOS::Ace::Platform {
 
-AcePointerDataPacket::AcePointerDataPacket(size_t count)
-    : data_(count * sizeof(AcePointerData)) {}
+AcePointerDataPacket::AcePointerDataPacket(size_t count) : data_(count * sizeof(AcePointerData)) {}
 
-AcePointerDataPacket::AcePointerDataPacket(uint8_t* data, size_t bytes)
-    : data_(data, data + bytes) {}
+AcePointerDataPacket::AcePointerDataPacket(uint8_t* data, size_t bytes) : data_(data, data + bytes) {}
 
 AcePointerDataPacket::~AcePointerDataPacket() = default;
 
@@ -31,4 +30,4 @@ void AcePointerDataPacket::SetPointerData(size_t i, const AcePointerData& data)
     memcpy(&data_[i * sizeof(AcePointerData)], &data, sizeof(AcePointerData));
 }
 
-}
+} // namespace OHOS::Ace::Platform

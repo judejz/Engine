@@ -18,13 +18,9 @@
 #include "ecmascript/ecma_vm.h"
 
 namespace panda::ecmascript {
-HeapProfilerInterface *HeapProfilerInterface::GetInstance(EcmaVM *vm)
-{
-    return vm->GetOrNewHeapProfile();
+HeapProfilerInterface *HeapProfilerInterface::GetInstance(EcmaVM *vm) {
+  return vm->GetOrNewHeapProfile();
 }
 
-void HeapProfilerInterface::Destroy(EcmaVM *vm)
-{
-    vm->DeleteHeapProfile();
-}
-}  // namespace panda::ecmascript
+void HeapProfilerInterface::Destroy(EcmaVM *vm) { vm->DeleteHeapProfile(); }
+} // namespace panda::ecmascript

@@ -80,7 +80,6 @@ HWTEST_F(ParallelRecognizerTestNg, ParallelRecognizerOnRejectedTest002, TestSize
     RefPtr<ClickRecognizer> clickRecognizerPtr2 = AceType::MakeRefPtr<ClickRecognizer>(FINGER_NUMBER, COUNT);
     clickRecognizerPtr2->refereeState_ = RefereeState::PENDING_BLOCKED;
 
-
     std::vector<RefPtr<NGGestureRecognizer>> recognizers2 = {};
     RefPtr<ExclusiveRecognizer> exclusiveRecognizerPtr = AceType::MakeRefPtr<ExclusiveRecognizer>(recognizers2);
     exclusiveRecognizerPtr->refereeState_ = RefereeState::PENDING_BLOCKED;

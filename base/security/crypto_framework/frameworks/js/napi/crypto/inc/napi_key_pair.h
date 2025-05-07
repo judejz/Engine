@@ -16,29 +16,29 @@
 #ifndef HCF_NAPI_KEY_PAIR_H
 #define HCF_NAPI_KEY_PAIR_H
 
-#include <cstdint>
-#include "log.h"
 #include "key_pair.h"
+#include "log.h"
 #include "napi/native_api.h"
 #include "napi/native_common.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace CryptoFramework {
 class NapiKeyPair {
 public:
-    explicit NapiKeyPair(HcfKeyPair *keyPair);
-    ~NapiKeyPair();
+  explicit NapiKeyPair(HcfKeyPair *keyPair);
+  ~NapiKeyPair();
 
-    napi_value ConvertToJsKeyPair(napi_env env);
+  napi_value ConvertToJsKeyPair(napi_env env);
 
-    static void DefineKeyPairJSClass(napi_env env);
-    static napi_value KeyPairConstructor(napi_env env, napi_callback_info info);
+  static void DefineKeyPairJSClass(napi_env env);
+  static napi_value KeyPairConstructor(napi_env env, napi_callback_info info);
 
-    static thread_local napi_ref classRef_;
+  static thread_local napi_ref classRef_;
 
 private:
-    HcfKeyPair *keyPair_ = nullptr;
+  HcfKeyPair *keyPair_ = nullptr;
 };
-}  // namespace CryptoFramework
-}  // namespace OHOS
+} // namespace CryptoFramework
+} // namespace OHOS
 #endif

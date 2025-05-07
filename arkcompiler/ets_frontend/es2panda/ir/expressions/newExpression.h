@@ -20,12 +20,12 @@
 
 namespace panda::es2panda::compiler {
 class PandaGen;
-}  // namespace panda::es2panda::compiler
+} // namespace panda::es2panda::compiler
 
 namespace panda::es2panda::checker {
 class Checker;
 class Type;
-}  // namespace panda::es2panda::checker
+} // namespace panda::es2panda::checker
 
 namespace panda::es2panda::ir {
 
@@ -33,40 +33,31 @@ class TSTypeParameterInstantiation;
 
 class NewExpression : public Expression {
 public:
-    explicit NewExpression(Expression *callee, TSTypeParameterInstantiation *typeParams,
-                           ArenaVector<Expression *> &&arguments)
-        : Expression(AstNodeType::NEW_EXPRESSION), callee_(callee),
-          typeParams_(typeParams), arguments_(std::move(arguments))
-    {
-    }
+  explicit NewExpression(Expression *callee,
+                         TSTypeParameterInstantiation *typeParams,
+                         ArenaVector<Expression *> &&arguments)
+      : Expression(AstNodeType::NEW_EXPRESSION), callee_(callee),
+        typeParams_(typeParams), arguments_(std::move(arguments)) {}
 
-    const Expression *Callee() const
-    {
-        return callee_;
-    }
+  const Expression *Callee() const { return callee_; }
 
-    const TSTypeParameterInstantiation *TypeParams() const
-    {
-        return typeParams_;
-    }
+  const TSTypeParameterInstantiation *TypeParams() const { return typeParams_; }
 
-    const ArenaVector<Expression *> &Arguments() const
-    {
-        return arguments_;
-    }
+  const ArenaVector<Expression *> &Arguments() const { return arguments_; }
 
-    void Iterate(const NodeTraverser &cb) const override;
-    void Dump(ir::AstDumper *dumper) const override;
-    void Compile(compiler::PandaGen *pg) const override;
-    checker::Type *Check(checker::Checker *checker) const override;
-    void UpdateSelf(const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) override;
+  void Iterate(const NodeTraverser &cb) const override;
+  void Dump(ir::AstDumper *dumper) const override;
+  void Compile(compiler::PandaGen *pg) const override;
+  checker::Type *Check(checker::Checker *checker) const override;
+  void UpdateSelf(const NodeUpdater &cb,
+                  [[maybe_unused]] binder::Binder *binder) override;
 
 private:
-    Expression *callee_;
-    TSTypeParameterInstantiation *typeParams_;
-    ArenaVector<Expression *> arguments_;
+  Expression *callee_;
+  TSTypeParameterInstantiation *typeParams_;
+  ArenaVector<Expression *> arguments_;
 };
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir
 
 #endif

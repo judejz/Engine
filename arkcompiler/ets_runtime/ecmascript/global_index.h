@@ -19,88 +19,67 @@
 namespace panda::ecmascript {
 class GlobalIndex {
 public:
-    static constexpr uint32_t GLOBAL_CONST_BITFILED_NUM = 10;
-    static constexpr uint32_t GLOBAL_ENV_BITFILED_NUM = 10;
-    static constexpr uint32_t BUILTIN_ENTRIES_BITFILED_NUM = 10;
-    using GlobalConstBits = BitField<size_t, 0, GLOBAL_CONST_BITFILED_NUM>;
-    using GlobalEnvBits = GlobalConstBits::NextField<size_t, GLOBAL_ENV_BITFILED_NUM>;
-    using BuiltinEntriesBits = GlobalEnvBits::NextField<size_t, BUILTIN_ENTRIES_BITFILED_NUM>;
+  static constexpr uint32_t GLOBAL_CONST_BITFILED_NUM = 10;
+  static constexpr uint32_t GLOBAL_ENV_BITFILED_NUM = 10;
+  static constexpr uint32_t BUILTIN_ENTRIES_BITFILED_NUM = 10;
+  using GlobalConstBits = BitField<size_t, 0, GLOBAL_CONST_BITFILED_NUM>;
+  using GlobalEnvBits =
+      GlobalConstBits::NextField<size_t, GLOBAL_ENV_BITFILED_NUM>;
+  using BuiltinEntriesBits =
+      GlobalEnvBits::NextField<size_t, BUILTIN_ENTRIES_BITFILED_NUM>;
 
-    GlobalIndex() = default;
-    explicit GlobalIndex(uint32_t index) : index_(index) {}
-    explicit GlobalIndex(int32_t index) : index_(static_cast<uint32_t>(index)) {}
+  GlobalIndex() = default;
+  explicit GlobalIndex(uint32_t index) : index_(index) {}
+  explicit GlobalIndex(int32_t index) : index_(static_cast<uint32_t>(index)) {}
 
-    int GetGlobalConstId() const
-    {
-        int id = static_cast<int>(GlobalConstBits::Decode(index_));
-        return id - 1;
-    }
+  int GetGlobalConstId() const {
+    int id = static_cast<int>(GlobalConstBits::Decode(index_));
+    return id - 1;
+  }
 
-    void UpdateGlobalConstId(size_t id)
-    {
-        index_ = GlobalConstBits::Update(index_, id + 1);
-    }
+  void UpdateGlobalConstId(size_t id) {
+    index_ = GlobalConstBits::Update(index_, id + 1);
+  }
 
-    bool IsGlobalConstId() const
-    {
-        return GlobalConstBits::Decode(index_);
-    }
+  bool IsGlobalConstId() const { return GlobalConstBits::Decode(index_); }
 
-    int GetGlobalEnvId() const
-    {
-        int id = static_cast<int>(GlobalEnvBits::Decode(index_));
-        return id - 1;
-    }
+  int GetGlobalEnvId() const {
+    int id = static_cast<int>(GlobalEnvBits::Decode(index_));
+    return id - 1;
+  }
 
-    void UpdateGlobalEnvId(size_t id)
-    {
-        index_ = GlobalEnvBits::Update(index_, id + 1);
-    }
+  void UpdateGlobalEnvId(size_t id) {
+    index_ = GlobalEnvBits::Update(index_, id + 1);
+  }
 
-    bool IsGlobalEnvId() const
-    {
-        return GlobalEnvBits::Decode(index_);
-    }
+  bool IsGlobalEnvId() const { return GlobalEnvBits::Decode(index_); }
 
-    int GetBuiltinEntriesId() const
-    {
-        int id = static_cast<int>(BuiltinEntriesBits::Decode(index_));
-        return id - 1;
-    }
+  int GetBuiltinEntriesId() const {
+    int id = static_cast<int>(BuiltinEntriesBits::Decode(index_));
+    return id - 1;
+  }
 
-    void UpdateBuiltinEntriesId(size_t id)
-    {
-        index_ = BuiltinEntriesBits::Update(index_, id + 1);
-    }
+  void UpdateBuiltinEntriesId(size_t id) {
+    index_ = BuiltinEntriesBits::Update(index_, id + 1);
+  }
 
-    bool IsBuiltinEntriesId() const
-    {
-        return BuiltinEntriesBits::Decode(index_);
-    }
+  bool IsBuiltinEntriesId() const { return BuiltinEntriesBits::Decode(index_); }
 
-    uint32_t GetGlobalIndex() const
-    {
-        return index_;
-    }
+  uint32_t GetGlobalIndex() const { return index_; }
 
-    void UpdateGlobalIndex(size_t index)
-    {
-        index_ = index;
-    }
+  void UpdateGlobalIndex(size_t index) { index_ = index; }
 
-    bool operator!=(const GlobalIndex &right) const
-    {
-        return index_ != right.index_;
-    }
+  bool operator!=(const GlobalIndex &right) const {
+    return index_ != right.index_;
+  }
 
-    bool operator==(const GlobalIndex &right) const
-    {
-        return index_ == right.index_;
-    }
+  bool operator==(const GlobalIndex &right) const {
+    return index_ == right.index_;
+  }
 
 private:
-    uint32_t index_ {0};
+  uint32_t index_{0};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 
-#endif  // ECMASCRIPT_GLOBAL_INDEX_MAP_H
+#endif // ECMASCRIPT_GLOBAL_INDEX_MAP_H

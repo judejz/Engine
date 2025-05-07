@@ -14,10 +14,10 @@
  */
 #include "net_conn_service_proxy.h"
 
+#include "ipc_skeleton.h"
 #include "net_conn_constants.h"
 #include "net_manager_constants.h"
 #include "net_mgr_log_wrapper.h"
-#include "ipc_skeleton.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -61,8 +61,8 @@ int32_t NetConnServiceProxy::SetInternetPermission(uint32_t uid, uint8_t allow)
     if (!data.WriteUint8(allow)) {
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_INTERNET_PERMISSION),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_INTERNET_PERMISSION), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -93,7 +93,7 @@ int32_t NetConnServiceProxy::EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkI
         return NETMANAGER_ERR_READ_DATA_FAIL;
     }
 
-    for (const auto &uid: uids) {
+    for (const auto &uid : uids) {
         if (!data.WriteInt32(uid)) {
             return NETMANAGER_ERR_READ_DATA_FAIL;
         }
@@ -218,8 +218,8 @@ int32_t NetConnServiceProxy::RegisterNetSupplierCallback(uint32_t supplierId,
     dataParcel.WriteRemoteObject(callback->AsObject());
 
     MessageParcel replyParcel;
-    int32_t retCode = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_SUPPLIER_CALLBACK), dataParcel, replyParcel);
+    int32_t retCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_SUPPLIER_CALLBACK),
+                                        dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -269,9 +269,9 @@ int32_t NetConnServiceProxy::RegisterNetConnCallback(const sptr<NetSpecifier> &n
     dataParcel.WriteRemoteObject(callback->AsObject());
 
     MessageParcel replyParcel;
-    int32_t retCode = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK_BY_SPECIFIER),
-        dataParcel, replyParcel);
+    int32_t retCode =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_CONN_CALLBACK_BY_SPECIFIER),
+                          dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -297,9 +297,8 @@ int32_t NetConnServiceProxy::RequestNetConnection(const sptr<NetSpecifier> netSp
     dataParcel.WriteRemoteObject(callback->AsObject());
 
     MessageParcel replyParcel;
-    int32_t retCode = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REQUEST_NET_CONNECTION),
-        dataParcel, replyParcel);
+    int32_t retCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REQUEST_NET_CONNECTION),
+                                        dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -385,8 +384,8 @@ int32_t NetConnServiceProxy::UpdateNetSupplierInfo(uint32_t supplierId, const sp
     }
     NETMGR_LOG_D("proxy Marshalling success");
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_SUPPLIER_INFO),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_SUPPLIER_INFO), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -417,8 +416,7 @@ int32_t NetConnServiceProxy::UpdateNetLinkInfo(uint32_t supplierId, const sptr<N
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_LINK_INFO),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_NET_LINK_INFO), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -470,9 +468,9 @@ int32_t NetConnServiceProxy::UnRegisterNetDetectionCallback(int32_t netId, const
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
     MessageParcel replyParcel;
-    int32_t error = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_DETECTION_RET_CALLBACK),
-        dataParcel, replyParcel);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UNREGISTER_NET_DETECTION_RET_CALLBACK),
+                          dataParcel, replyParcel);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -491,8 +489,8 @@ int32_t NetConnServiceProxy::NetDetection(int32_t netId)
     }
 
     MessageParcel replyParcel;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_NET_DETECTION),
-                                      dataParcel, replyParcel);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_NET_DETECTION), dataParcel, replyParcel);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -512,8 +510,7 @@ int32_t NetConnServiceProxy::GetIfaceNames(NetBearType bearerType, std::list<std
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACE_NAMES),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACE_NAMES), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -560,8 +557,8 @@ int32_t NetConnServiceProxy::GetIfaceNameByType(NetBearType bearerType, const st
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACENAME_BY_TYPE),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_IFACENAME_BY_TYPE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -594,8 +591,8 @@ int32_t NetConnServiceProxy::GetIfaceNameIdentMaps(NetBearType bearerType,
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
     MessageParcel reply;
-    int32_t ret = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_GET_IFACENAME_IDENT_MAPS),
-                                    data, reply);
+    int32_t ret =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_GET_IFACENAME_IDENT_MAPS), data, reply);
     if (ret != NETMANAGER_SUCCESS) {
         return ret;
     }
@@ -636,8 +633,8 @@ int32_t NetConnServiceProxy::GetDefaultNet(int32_t &netId)
     }
 
     MessageParcel replyParcel;
-    int32_t errCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GETDEFAULTNETWORK),
-                                        dataParcel, replyParcel);
+    int32_t errCode =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GETDEFAULTNETWORK), dataParcel, replyParcel);
     if (errCode != NETMANAGER_SUCCESS) {
         return errCode;
     }
@@ -663,8 +660,8 @@ int32_t NetConnServiceProxy::HasDefaultNet(bool &flag)
     }
 
     MessageParcel replyParcel;
-    int32_t retCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_HASDEFAULTNET),
-                                        dataParcel, replyParcel);
+    int32_t retCode =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_HASDEFAULTNET), dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -696,8 +693,7 @@ int32_t NetConnServiceProxy::GetSpecificNet(NetBearType bearerType, std::list<in
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_NET),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_NET), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -732,8 +728,7 @@ int32_t NetConnServiceProxy::GetAllNets(std::list<int32_t> &netIdList)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ALL_NETS),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ALL_NETS), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -772,8 +767,8 @@ int32_t NetConnServiceProxy::GetSpecificUidNet(int32_t uid, int32_t &netId)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_UID_NET),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SPECIFIC_UID_NET), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -803,8 +798,8 @@ int32_t NetConnServiceProxy::GetConnectionProperties(int32_t netId, NetLinkInfo 
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_CONNECTION_PROPERTIES),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_CONNECTION_PROPERTIES), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -835,8 +830,8 @@ int32_t NetConnServiceProxy::GetNetCapabilities(int32_t netId, NetAllCapabilitie
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_CAPABILITIES),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_CAPABILITIES), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -898,8 +893,8 @@ int32_t NetConnServiceProxy::GetAddressesByName(const std::string &host, int32_t
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESSES_BY_NAME),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESSES_BY_NAME), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -941,8 +936,8 @@ int32_t NetConnServiceProxy::GetAddressByName(const std::string &host, int32_t n
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESS_BY_NAME),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_ADDRESS_BY_NAME), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -975,8 +970,7 @@ int32_t NetConnServiceProxy::BindSocket(int32_t socketFd, int32_t netId)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_BIND_SOCKET),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_BIND_SOCKET), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1001,8 +995,7 @@ int32_t NetConnServiceProxy::SetAirplaneMode(bool state)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_AIRPLANE_MODE),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_AIRPLANE_MODE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1023,8 +1016,8 @@ int32_t NetConnServiceProxy::IsDefaultNetMetered(bool &isMetered)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_DEFAULT_NET_METERED),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_DEFAULT_NET_METERED), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1054,8 +1047,8 @@ int32_t NetConnServiceProxy::SetGlobalHttpProxy(const HttpProxy &httpProxy)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_GLOBAL_HTTP_PROXY),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_GLOBAL_HTTP_PROXY), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1076,8 +1069,8 @@ int32_t NetConnServiceProxy::GetGlobalHttpProxy(HttpProxy &httpProxy)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_GLOBAL_HTTP_PROXY),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_GLOBAL_HTTP_PROXY), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1108,8 +1101,8 @@ int32_t NetConnServiceProxy::GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &h
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_DEFAULT_HTTP_PROXY),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_DEFAULT_HTTP_PROXY), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1141,8 +1134,8 @@ int32_t NetConnServiceProxy::GetNetIdByIdentifier(const std::string &ident, std:
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_ID_BY_IDENTIFIER),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_NET_ID_BY_IDENTIFIER), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1183,8 +1176,7 @@ int32_t NetConnServiceProxy::SetAppNet(int32_t netId)
     }
 
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_APP_NET),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_SET_APP_NET), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1212,8 +1204,7 @@ int32_t NetConnServiceProxy::RegisterNetInterfaceCallback(const sptr<INetInterfa
 
     MessageParcel replyParcel;
     int32_t retCode = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_INTERFACE_CALLBACK),
-        dataParcel, replyParcel);
+        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_NET_INTERFACE_CALLBACK), dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -1230,8 +1221,8 @@ int32_t NetConnServiceProxy::GetNetInterfaceConfiguration(const std::string &ifa
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
     MessageParcel reply;
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_INTERFACE_CONFIGURATION),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_INTERFACE_CONFIGURATION), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1265,8 +1256,8 @@ int32_t NetConnServiceProxy::RemoteSendRequest(uint32_t code, MessageParcel &dat
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnServiceProxy::AddNetworkRoute(int32_t netId, const std::string &ifName,
-                                             const std::string &destination, const std::string &nextHop)
+int32_t NetConnServiceProxy::AddNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                                             const std::string &nextHop)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1291,8 +1282,7 @@ int32_t NetConnServiceProxy::AddNetworkRoute(int32_t netId, const std::string &i
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ROUTE),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ROUTE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1326,8 +1316,7 @@ int32_t NetConnServiceProxy::RemoveNetworkRoute(int32_t netId, const std::string
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ROUTE),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ROUTE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1357,8 +1346,7 @@ int32_t NetConnServiceProxy::AddInterfaceAddress(const std::string &ifName, cons
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ADDRESS),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_NET_ADDRESS), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1388,8 +1376,7 @@ int32_t NetConnServiceProxy::DelInterfaceAddress(const std::string &ifName, cons
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ADDRESS),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REMOVE_NET_ADDRESS), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1419,8 +1406,7 @@ int32_t NetConnServiceProxy::AddStaticArp(const std::string &ipAddr, const std::
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_STATIC_ARP),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_ADD_STATIC_ARP), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1450,8 +1436,7 @@ int32_t NetConnServiceProxy::DelStaticArp(const std::string &ipAddr, const std::
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_DEL_STATIC_ARP),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_DEL_STATIC_ARP), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1476,8 +1461,7 @@ int32_t NetConnServiceProxy::RegisterSlotType(uint32_t supplierId, int32_t type)
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_SLOT_TYPE),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_SLOT_TYPE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1494,8 +1478,7 @@ int32_t NetConnServiceProxy::GetSlotType(std::string &type)
         return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
     }
 
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SLOT_TYPE),
-                                      data, reply);
+    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_GET_SLOT_TYPE), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1553,7 +1536,7 @@ int32_t NetConnServiceProxy::RegisterNetFactoryResetCallback(const sptr<INetFact
     return replyParcel.ReadInt32();
 }
 
-int32_t NetConnServiceProxy::IsPreferCellularUrl(const std::string& url, bool& preferCellular)
+int32_t NetConnServiceProxy::IsPreferCellularUrl(const std::string &url, bool &preferCellular)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1564,8 +1547,8 @@ int32_t NetConnServiceProxy::IsPreferCellularUrl(const std::string& url, bool& p
     if (!data.WriteString(url)) {
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
-    int32_t error = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_PREFER_CELLULAR_URL),
-                                      data, reply);
+    int32_t error =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_IS_PREFER_CELLULAR_URL), data, reply);
     if (error != NETMANAGER_SUCCESS) {
         return error;
     }
@@ -1593,8 +1576,8 @@ int32_t NetConnServiceProxy::RegisterPreAirplaneCallback(const sptr<IPreAirplane
     dataParcel.WriteRemoteObject(callback->AsObject().GetRefPtr());
 
     MessageParcel replyParcel;
-    int32_t retCode = RemoteSendRequest(
-        static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_PREAIRPLANE_CALLBACK), dataParcel, replyParcel);
+    int32_t retCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_REGISTER_PREAIRPLANE_CALLBACK),
+                                        dataParcel, replyParcel);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }
@@ -1624,7 +1607,7 @@ int32_t NetConnServiceProxy::UnregisterPreAirplaneCallback(const sptr<IPreAirpla
     return replyParcel.ReadInt32();
 }
 
-int32_t NetConnServiceProxy::UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId)
+int32_t NetConnServiceProxy::UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -1642,8 +1625,8 @@ int32_t NetConnServiceProxy::UpdateSupplierScore(NetBearType bearerType, bool is
     if (!data.WriteUint32(supplierId)) {
         return NETMANAGER_ERR_WRITE_DATA_FAIL;
     }
-    int32_t retCode = RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UPDATE_SUPPLIER_SCORE),
-        data, reply);
+    int32_t retCode =
+        RemoteSendRequest(static_cast<uint32_t>(ConnInterfaceCode::CMD_NM_UPDATE_SUPPLIER_SCORE), data, reply);
     if (retCode != NETMANAGER_SUCCESS) {
         return retCode;
     }

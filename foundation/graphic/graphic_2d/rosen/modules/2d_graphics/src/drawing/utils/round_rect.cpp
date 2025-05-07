@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
+#include "utils/round_rect.h"
+
 #include <cmath>
 #include <utility>
 
-#include "utils/round_rect.h"
 #include "utils/scalar.h"
 
 namespace OHOS {

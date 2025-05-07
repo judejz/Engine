@@ -21,7 +21,7 @@
 namespace panda::ecmascript {
 class Record : public TaggedObject {
 public:
-    static constexpr size_t SIZE = TaggedObjectSize();
+  static constexpr size_t SIZE = TaggedObjectSize();
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_RECORD_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_RECORD_H

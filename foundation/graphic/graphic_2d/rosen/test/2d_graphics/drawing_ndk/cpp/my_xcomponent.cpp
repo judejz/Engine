@@ -13,44 +13,36 @@
  * limitations under the License.
  */
 
-#include "common/log_common.h"
+#include "my_xcomponent.h"
+
 #include <bits/alltypes.h>
 #include <chrono>
 #include <fcntl.h>
+#include <iostream>
 #include <memory>
+#include <native_buffer/native_buffer.h>
 #include <native_drawing/drawing_font_collection.h>
 #include <native_drawing/drawing_text_typography.h>
-#include <native_buffer/native_buffer.h>
 #include <sstream>
 #include <string>
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
+#include <thread>
 #include <unistd.h>
 #include <unordered_map>
-#include "my_xcomponent.h"
-#include "plugin/plugin_manager.h"
-#include "testcasefactory.h"
-#include "test_common.h"
-#include <iostream>
-#include <thread>
 
-static std::unordered_map<std::string, MyXComponent *> g_instance;
+#include "plugin/plugin_manager.h"
+#include "test_common.h"
+#include "testcasefactory.h"
+
+#include "common/log_common.h"
+
+static std::unordered_map<std::string, MyXComponent*> g_instance;
 
 EGLConfig getConfig(int version, EGLDisplay eglDisplay)
 {
-    int attribList[] = {EGL_SURFACE_TYPE,
-                        EGL_WINDOW_BIT,
-                        EGL_RED_SIZE,
-                        8,
-                        EGL_GREEN_SIZE,
-                        8,
-                        EGL_BLUE_SIZE,
-                        8,
-                        EGL_ALPHA_SIZE,
-                        8,
-                        EGL_RENDERABLE_TYPE,
-                        EGL_OPENGL_ES2_BIT,
-                        EGL_NONE};
+    int attribList[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
+        EGL_ALPHA_SIZE, 8, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT, EGL_NONE };
     EGLConfig configs = NULL;
     int configsNum;
 
@@ -62,14 +54,14 @@ EGLConfig getConfig(int version, EGLDisplay eglDisplay)
     return configs;
 }
 
-static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
+static void OnSurfaceCreatedCB(OH_NativeXComponent* component, void* window)
 {
     DRAWING_LOGI("OnSurfaceCreatedCB");
     if ((component == nullptr) || (window == nullptr)) {
         DRAWING_LOGE("OnSurfaceCreatedCB: component or window is null");
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("OnSurfaceCreatedCB: Unable to get XComponent id");
@@ -81,7 +73,7 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
         DRAWING_LOGE("OnSurfaceCreatedCB: Failed to get instance");
         return;
     }
-    OHNativeWindow *nativeWindow = static_cast<OHNativeWindow *>(window);
+    OHNativeWindow* nativeWindow = static_cast<OHNativeWindow*>(window);
     render->SetNativeWindow(nativeWindow);
 
     uint64_t width;
@@ -93,14 +85,14 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
     }
 }
 
-static void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window)
+static void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window)
 {
     DRAWING_LOGI("OnSurfaceDestroyedCB");
     if ((component == nullptr) || (window == nullptr)) {
         DRAWING_LOGE("OnSurfaceDestroyedCB: component or window is null");
         return;
     }
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("OnSurfaceDestroyedCB: Unable to get XComponent id");
@@ -123,7 +115,7 @@ void MyXComponent::SetSceenHeight(uint64_t height)
 }
 
 // 通过callback获取到window
-void MyXComponent::SetNativeWindow(OHNativeWindow *nativeWindow)
+void MyXComponent::SetNativeWindow(OHNativeWindow* nativeWindow)
 {
     nativeWindow_ = nativeWindow;
 }
@@ -152,7 +144,7 @@ void MyXComponent::InitScreenCanvas()
     // 通过 OH_NativeWindow_GetBufferHandleFromNative 获取 buffer 的 handle
     bufferHandle_ = OH_NativeWindow_GetBufferHandleFromNative(buffer_);
     // 使用系统mmap接口拿到bufferHandle的内存虚拟地址
-    mappedAddr_ = static_cast<uint32_t *>(
+    mappedAddr_ = static_cast<uint32_t*>(
         mmap(bufferHandle_->virAddr, bufferHandle_->size, PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle_->fd, 0));
     if (mappedAddr_ == MAP_FAILED) {
         DRAWING_LOGE("mmap failed");
@@ -167,8 +159,8 @@ void MyXComponent::InitScreenCanvas()
         OH_Drawing_BitmapDestroy(screenBitmap_);
         screenBitmap_ = nullptr;
     }
-    screenImageInfo_ = {static_cast<int32_t>(screenWidth_), static_cast<int32_t>(screenHeight_),
-        COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    screenImageInfo_ = { static_cast<int32_t>(screenWidth_), static_cast<int32_t>(screenHeight_),
+        COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     screenBitmap_ = OH_Drawing_BitmapCreateFromPixels(&screenImageInfo_, mappedAddr_, bufferHandle_->stride);
     screenCanvas_ = OH_Drawing_CanvasCreate();
     OH_Drawing_CanvasBind(screenCanvas_, screenBitmap_);
@@ -194,7 +186,7 @@ void MyXComponent::FlushScreen()
 {
     if (nativeWindow_ != nullptr && buffer_ != nullptr) {
         // 设置刷新区域，如果Region中的Rect为nullptr,或者rectNumber为0，则认为OHNativeWindowBuffer全部有内容更改。
-        Region region {nullptr, 0};
+        Region region { nullptr, 0 };
         // 通过OH_NativeWindow_NativeWindowFlushBuffer 提交给消费者使用，例如：显示在屏幕上。
         OH_NativeWindow_NativeWindowFlushBuffer(nativeWindow_, buffer_, fenceFd_, region);
     }
@@ -224,11 +216,11 @@ int32_t MyXComponent::InitializeEglContext()
     }
 
     /* Create EGLContext from */
-    int attribList[] = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE}; // 2 size
+    int attribList[] = { EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE }; // 2 size
 
     mEGLContext = eglCreateContext(mEGLDisplay, mEGLConfig, EGL_NO_CONTEXT, attribList);
 
-    EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+    EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
     mEGLSurface = eglCreatePbufferSurface(mEGLDisplay, mEGLConfig, attribs);
     if (!eglMakeCurrent(mEGLDisplay, mEGLSurface, mEGLSurface, mEGLContext)) {
         DRAWING_LOGE("eglMakeCurrent error = %{public}d", eglGetError());
@@ -305,7 +297,7 @@ void MyXComponent::TestFunctionCpu(napi_env env, std::string caseName)
 void MyXComponent::TestStabilityCpuInner(std::string caseName)
 {
     if (caseName == "All") {
-        for (auto map: TestCaseFactory::GetStabilityCpuCaseAll()) {
+        for (auto map : TestCaseFactory::GetStabilityCpuCaseAll()) {
             auto testCase = map.second();
             testCase->SetTestCount(testCount_);
             testCase->SetFileName(map.first);
@@ -362,7 +354,7 @@ napi_value MyXComponent::NapiSetTestCount(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_get_cb_info fail");
         return nullptr;
@@ -380,13 +372,13 @@ napi_value MyXComponent::NapiSetTestCount(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
@@ -394,7 +386,7 @@ napi_value MyXComponent::NapiSetTestCount(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->SetTestCount(testCount);
     } else {
@@ -418,7 +410,7 @@ napi_value MyXComponent::NapiGetTime(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_get_cb_info fail");
         return nullptr;
@@ -430,13 +422,13 @@ napi_value MyXComponent::NapiGetTime(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
@@ -444,7 +436,7 @@ napi_value MyXComponent::NapiGetTime(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         DRAWING_LOGE("DrawingTest render->GetTime");
         napi_value value = nullptr;
@@ -459,7 +451,7 @@ napi_value MyXComponent::NapiGetTime(napi_env env, napi_callback_info info)
 std::string MyXComponent::GetTestNames()
 {
     std::string str = "";
-    for (auto map: TestCaseFactory::GetFunctionCpuCaseAll()) {
+    for (auto map : TestCaseFactory::GetFunctionCpuCaseAll()) {
         if (str == "") {
             str += map.first;
         } else {
@@ -479,7 +471,7 @@ napi_value MyXComponent::NapiGetTestNames(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiGetTestNames: napi_get_cb_info fail");
         return nullptr;
@@ -491,13 +483,13 @@ napi_value MyXComponent::NapiGetTestNames(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiGetTestNames: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiGetTestNames: Unable to get XComponent id");
@@ -505,7 +497,7 @@ napi_value MyXComponent::NapiGetTestNames(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         napi_value value = nullptr;
         std::string str = render->GetTestNames();
@@ -527,7 +519,7 @@ napi_value MyXComponent::NapiFunctionCpu(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunctionCpu: napi_get_cb_info fail");
         return nullptr;
@@ -545,13 +537,13 @@ napi_value MyXComponent::NapiFunctionCpu(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiFunctionCpu: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiFunctionCpu: Unable to get XComponent id");
@@ -559,7 +551,7 @@ napi_value MyXComponent::NapiFunctionCpu(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("NapiFunctionCpu ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->InitScreenCanvas();
         render->TestFunctionCpu(env, caseName);
@@ -579,7 +571,7 @@ napi_value MyXComponent::NapiStabilityCpu(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiStabilityCpu: napi_get_cb_info fail");
         return nullptr;
@@ -597,13 +589,13 @@ napi_value MyXComponent::NapiStabilityCpu(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiStabilityCpu: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiStabilityCpu: Unable to get XComponent id");
@@ -611,7 +603,7 @@ napi_value MyXComponent::NapiStabilityCpu(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("NapiStabilityCpu ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->InitScreenCanvas();
         render->TestStabilityCpu(env, caseName);
@@ -631,7 +623,7 @@ napi_value MyXComponent::NapiFunctionGpu(napi_env env, napi_callback_info info)
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiFunctionGpu: napi_get_cb_info fail");
         return nullptr;
@@ -649,13 +641,13 @@ napi_value MyXComponent::NapiFunctionGpu(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiFunctionGpu: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiFunctionGpu: Unable to get XComponent id");
@@ -663,7 +655,7 @@ napi_value MyXComponent::NapiFunctionGpu(napi_env env, napi_callback_info info)
     }
     DRAWING_LOGI("NapiFunctionGpu ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->InitScreenCanvas();
         render->InitializeEglContext();
@@ -685,7 +677,7 @@ napi_value MyXComponent::NapiPerformanceCpu(napi_env env, napi_callback_info inf
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_get_cb_info fail");
         return nullptr;
@@ -703,13 +695,13 @@ napi_value MyXComponent::NapiPerformanceCpu(napi_env env, napi_callback_info inf
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
@@ -717,14 +709,14 @@ napi_value MyXComponent::NapiPerformanceCpu(napi_env env, napi_callback_info inf
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->InitScreenCanvas();
         render->TestPerformanceCpu(env, caseName);
     } else {
         DRAWING_LOGE("render is nullptr");
     }
-    
+
     return nullptr;
 }
 
@@ -738,7 +730,7 @@ napi_value MyXComponent::NapiPerformanceGpu(napi_env env, napi_callback_info inf
 
     napi_value thisArg;
     size_t argc = 1;
-    napi_value argv[1] = {nullptr};
+    napi_value argv[1] = { nullptr };
     if (napi_get_cb_info(env, info, &argc, argv, &thisArg, nullptr) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_get_cb_info fail");
         return nullptr;
@@ -755,20 +747,20 @@ napi_value MyXComponent::NapiPerformanceGpu(napi_env env, napi_callback_info inf
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent)) != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         DRAWING_LOGE("NapiDrawPattern: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         DRAWING_LOGE("NapiDrawPattern: Unable to get XComponent id");
         return nullptr;
     }
     std::string id(idStr);
-    MyXComponent *render = MyXComponent().GetOrCreateInstance(id);
+    MyXComponent* render = MyXComponent().GetOrCreateInstance(id);
     if (render != nullptr) {
         render->InitScreenCanvas();
         render->InitializeEglContext();
@@ -778,7 +770,7 @@ napi_value MyXComponent::NapiPerformanceGpu(napi_env env, napi_callback_info inf
         DRAWING_LOGE("render is nullptr");
     }
     DRAWING_LOGI("DrawingTest NapiPerformanceGpu, ID = %{public}s, caseName = %{public}s", idStr, caseName.c_str());
-    
+
     return nullptr;
 }
 
@@ -805,14 +797,14 @@ MyXComponent::~MyXComponent()
     mappedAddr_ = nullptr;
 }
 
-void MyXComponent::Release(std::string &id)
+void MyXComponent::Release(std::string& id)
 {
     PluginManager::GetInstance()->ReleaseRender(id);
     auto map = g_instance.find(id);
     if (map == g_instance.end()) {
         return;
     }
-    MyXComponent *render = g_instance[id];
+    MyXComponent* render = g_instance[id];
     if (render != nullptr) {
         g_instance.erase(map);
         delete render;
@@ -829,23 +821,24 @@ void MyXComponent::Export(napi_env env, napi_value exports)
     }
 
     napi_property_descriptor desc[] = {
-        {"setTestCount", nullptr, MyXComponent::NapiSetTestCount, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"getTime", nullptr, MyXComponent::NapiGetTime, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"getTestNames", nullptr, MyXComponent::NapiGetTestNames, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"testFunctionCpu", nullptr, MyXComponent::NapiFunctionCpu, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"testFunctionGpu", nullptr, MyXComponent::NapiFunctionGpu, nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"testPerformanceCpu", nullptr, MyXComponent::NapiPerformanceCpu,
-            nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"testPerformanceGpu", nullptr, MyXComponent::NapiPerformanceGpu,
-            nullptr, nullptr, nullptr, napi_default, nullptr},
-        {"testStabilityCpu", nullptr, MyXComponent::NapiStabilityCpu, nullptr, nullptr, nullptr, napi_default, nullptr},
+        { "setTestCount", nullptr, MyXComponent::NapiSetTestCount, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "getTime", nullptr, MyXComponent::NapiGetTime, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "getTestNames", nullptr, MyXComponent::NapiGetTestNames, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "testFunctionCpu", nullptr, MyXComponent::NapiFunctionCpu, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "testFunctionGpu", nullptr, MyXComponent::NapiFunctionGpu, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "testPerformanceCpu", nullptr, MyXComponent::NapiPerformanceCpu, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
+        { "testPerformanceGpu", nullptr, MyXComponent::NapiPerformanceGpu, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
+        { "testStabilityCpu", nullptr, MyXComponent::NapiStabilityCpu, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
     };
     if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
         DRAWING_LOGE("Export: napi_define_properties failed");
     }
 }
 
-void MyXComponent::RegisterCallback(OH_NativeXComponent *nativeXComponent)
+void MyXComponent::RegisterCallback(OH_NativeXComponent* nativeXComponent)
 {
     DRAWING_LOGI("register callback");
     renderCallback_.OnSurfaceCreated = OnSurfaceCreatedCB;
@@ -856,10 +849,10 @@ void MyXComponent::RegisterCallback(OH_NativeXComponent *nativeXComponent)
     OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }
 
-MyXComponent *MyXComponent::GetOrCreateInstance(std::string &id)
+MyXComponent* MyXComponent::GetOrCreateInstance(std::string& id)
 {
     if (g_instance.find(id) == g_instance.end()) {
-        MyXComponent *render = new MyXComponent(id);
+        MyXComponent* render = new MyXComponent(id);
         g_instance[id] = render;
         return render;
     } else {

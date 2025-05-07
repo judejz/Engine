@@ -16,19 +16,20 @@
 #ifndef HCF_ED25519_OPENSSL_H
 #define HCF_ED25519_OPENSSL_H
 
-#include "signature_spi.h"
 #include "params_parser.h"
 #include "result.h"
+#include "signature_spi.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-HcfResult HcfSignSpiEd25519Create(HcfSignatureParams *params, HcfSignSpi **returnObj);
-HcfResult HcfVerifySpiEd25519Create(HcfSignatureParams *params, HcfVerifySpi **returnObj);
+HcfResult HcfSignSpiEd25519Create(HcfSignatureParams *params,
+                                  HcfSignSpi **returnObj);
+HcfResult HcfVerifySpiEd25519Create(HcfSignatureParams *params,
+                                    HcfVerifySpi **returnObj);
 
 #ifdef __cplusplus
 }
 #endif
 #endif
-

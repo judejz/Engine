@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STACK_STACK_PATTERN_H
 
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/pattern/stack/stack_layout_property.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
+#include "core/components_ng/pattern/stack/stack_layout_property.h"
 
 namespace OHOS::Ace::NG {
 
@@ -56,8 +56,7 @@ public:
 
     ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
     {
-        return ScopeFocusAlgorithm(ScopeFocusDirection::UNIVERSAL, false, true,
-            ScopeType::OTHERS);
+        return ScopeFocusAlgorithm(ScopeFocusDirection::UNIVERSAL, false, true, ScopeType::OTHERS);
     }
 };
 } // namespace OHOS::Ace::NG

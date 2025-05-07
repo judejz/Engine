@@ -47,7 +47,7 @@ int RSScreenChangeCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSScreenChangeCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSScreenChangeCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIScreenChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

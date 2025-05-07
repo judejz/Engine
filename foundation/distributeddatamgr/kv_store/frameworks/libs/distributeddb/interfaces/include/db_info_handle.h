@@ -21,17 +21,20 @@
 
 namespace DistributedDB {
 // For all functions with returnType DBStatus:
-// return DBStatus::OK if successful, otherwise DBStatus::DB_ERROR if anything wrong.
+// return DBStatus::OK if successful, otherwise DBStatus::DB_ERROR if anything
+// wrong.
 class DBInfoHandle {
 public:
-    DBInfoHandle() = default;
-    virtual ~DBInfoHandle() = default;
-    // return true if you can notify with RuntimeConfig::NotifyDBInfo
-    virtual bool IsSupport() = 0;
-    // check is need auto sync when remote db is open
-    // return true if data has changed
-    virtual bool IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const DeviceInfos &devInfo) = 0;
+  DBInfoHandle() = default;
+  virtual ~DBInfoHandle() = default;
+  // return true if you can notify with RuntimeConfig::NotifyDBInfo
+  virtual bool IsSupport() = 0;
+  // check is need auto sync when remote db is open
+  // return true if data has changed
+  virtual bool IsNeedAutoSync(const std::string &userId,
+                              const std::string &appId,
+                              const std::string &storeId,
+                              const DeviceInfos &devInfo) = 0;
 };
-}
+} // namespace DistributedDB
 #endif // DB_INFO_HANDLE_H

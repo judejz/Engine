@@ -122,7 +122,7 @@ public:
     virtual void OnDataSourceUpdated(size_t startIndex)
     {
 #if !defined(PREVIEW)
-    LayoutInspector::SupportInspector();
+        LayoutInspector::SupportInspector();
 #endif
     }
     virtual size_t GetReloadedCheckNum();
@@ -139,6 +139,5 @@ public:
 };
 
 } // namespace OHOS::Ace::V2
-
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_COMMON_ELEMENT_PROXY_H

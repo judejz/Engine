@@ -59,9 +59,9 @@ std::optional<SizeF> ProgressLayoutAlgorithm::MeasureContent(
     auto progressLayoutProperty = DynamicCast<ProgressLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(progressLayoutProperty, std::nullopt);
     type_ = progressLayoutProperty->GetType().value_or(ProgressType::LINEAR);
-    strokeWidth_ = progressLayoutProperty->GetStrokeWidth().
-                        value_or(progressTheme ? progressTheme->GetTrackThickness() : Dimension(strokeWidth_)).
-                            ConvertToPx();
+    strokeWidth_ = progressLayoutProperty->GetStrokeWidth()
+                       .value_or(progressTheme ? progressTheme->GetTrackThickness() : Dimension(strokeWidth_))
+                       .ConvertToPx();
     float diameter =
         progressTheme ? progressTheme->GetRingDiameter().ConvertToPx() : DEFALT_RING_DIAMETER.ConvertToPx();
     auto selfIdealWidth = contentConstraint.selfIdealSize.Width();
@@ -106,9 +106,11 @@ std::optional<SizeF> ProgressLayoutAlgorithm::MeasureContentForApiNine(
     auto progressLayoutProperty = DynamicCast<ProgressLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(progressLayoutProperty, std::nullopt);
     type_ = progressLayoutProperty->GetType().value_or(ProgressType::LINEAR);
-    strokeWidth_ = progressLayoutProperty->GetStrokeWidth().
-                        value_or(progressTheme ? (type_ == ProgressType::SCALE ? progressTheme->GetScaleLength() :
-                            progressTheme->GetTrackThickness()): Dimension(strokeWidth_)).ConvertToPx();
+    strokeWidth_ = progressLayoutProperty->GetStrokeWidth()
+                       .value_or(progressTheme ? (type_ == ProgressType::SCALE ? progressTheme->GetScaleLength()
+                                                                               : progressTheme->GetTrackThickness())
+                                               : Dimension(strokeWidth_))
+                       .ConvertToPx();
     float diameter =
         progressTheme ? progressTheme->GetRingDiameter().ConvertToPx() : DEFALT_RING_DIAMETER.ConvertToPx();
     float width_ = progressTheme ? progressTheme->GetTrackWidth().ConvertToPx() : contentConstraint.maxSize.Width();

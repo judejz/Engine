@@ -21,9 +21,9 @@
 #include "draw/brush.h"
 #include "effect/color_space.h"
 #include "image/bitmap.h"
-#include "image/pixmap.h"
-#include "image/picture.h"
 #include "image/image_info.h"
+#include "image/picture.h"
+#include "image/pixmap.h"
 #include "utils/matrix.h"
 #include "utils/size.h"
 
@@ -45,7 +45,7 @@ enum class BitDepth;
 class Surface;
 
 /** Caller data passed to RasterReleaseProc; may be nullptr.
-*/
+ */
 typedef void* ReleaseContext;
 
 /** Function called when SkImage no longer shares pixels. ReleaseContext is
@@ -66,8 +66,8 @@ public:
     virtual bool BuildFromCompressed(GPUContext& gpuContext, const std::shared_ptr<Data>& data, int width, int height,
         CompressedType type, const std::shared_ptr<ColorSpace>& colorSpace = nullptr) = 0;
     virtual bool BuildFromTexture(GPUContext& gpuContext, const TextureInfo& info, TextureOrigin origin,
-        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace,
-        void (*deleteFunc)(void*) = nullptr, void* cleanupHelper = nullptr) = 0;
+        BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace, void (*deleteFunc)(void*) = nullptr,
+        void* cleanupHelper = nullptr) = 0;
     virtual bool BuildFromSurface(GPUContext& gpuContext, Surface& surface, TextureOrigin origin,
         BitmapFormat bitmapFormat, const std::shared_ptr<ColorSpace>& colorSpace) = 0;
     virtual BackendTexture GetBackendTexture(bool flushPendingGrContextIO, TextureOrigin* origin) = 0;
@@ -83,11 +83,11 @@ public:
     virtual ImageInfo GetImageInfo() = 0;
     virtual bool ReadPixels(Bitmap& bitmap, int x, int y) = 0;
     virtual bool ReadPixels(Pixmap& pixmap, int x, int y) = 0;
-    virtual bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                            int32_t srcX, int32_t srcY) const = 0;
+    virtual bool ReadPixels(
+        const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const = 0;
     virtual bool IsTextureBacked() const = 0;
-    virtual bool ScalePixels(const Bitmap& bitmap, const SamplingOptions& sampling,
-        bool allowCachingHint = true) const = 0;
+    virtual bool ScalePixels(
+        const Bitmap& bitmap, const SamplingOptions& sampling, bool allowCachingHint = true) const = 0;
     virtual std::shared_ptr<Data> EncodeToData(EncodedImageFormat encodedImageFormat, int quality) const = 0;
     virtual bool IsLazyGenerated() const = 0;
     virtual bool GetROPixels(Bitmap& bitmap) const = 0;

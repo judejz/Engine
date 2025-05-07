@@ -15,14 +15,16 @@
 
 #ifndef CLIP_CUBIC_H
 #define CLIP_CUBIC_H
-#include "test_base.h"
 #include <bits/alltypes.h>
 #include <native_drawing/drawing_canvas.h>
+
+#include "test_base.h"
 
 class ClipCubic : public TestBase {
 public:
     ClipCubic();
     ~ClipCubic() override {};
+
 protected:
     void OnTestFunction(OH_Drawing_Canvas* canvas) override;
 };

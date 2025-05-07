@@ -21,79 +21,79 @@
 #include <string>
 #include <unordered_map>
 
-#include "filter/filter.h"
 #include "cpp_ext/type_cast_ext.h"
+#include "filter/filter.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-using InstanceGenerator = std::function<std::shared_ptr<Filter>(const std::string&, const FilterType type)>;
+using InstanceGenerator = std::function<std::shared_ptr<Filter>(
+    const std::string &, const FilterType type)>;
 
 class FilterFactory {
 public:
-    ~FilterFactory() = default;
+  ~FilterFactory() = default;
 
-    FilterFactory(const FilterFactory&) = delete;
+  FilterFactory(const FilterFactory &) = delete;
 
-    FilterFactory operator=(const FilterFactory&) = delete;
+  FilterFactory operator=(const FilterFactory &) = delete;
 
-    static FilterFactory& Instance();
+  static FilterFactory &Instance();
 
-    template <typename T>
-    std::shared_ptr<T> CreateFilter(const std::string& filterName, const FilterType type)
-    {
-        auto filter = CreateFilterPriv(filterName, type);
-        auto typedFilter = ReinterpretPointerCast<T>(filter);
-        return typedFilter;
-    }
+  template <typename T>
+  std::shared_ptr<T> CreateFilter(const std::string &filterName,
+                                  const FilterType type) {
+    auto filter = CreateFilterPriv(filterName, type);
+    auto typedFilter = ReinterpretPointerCast<T>(filter);
+    return typedFilter;
+  }
 
-    template <typename T>
-    void RegisterFilter(const std::string& name, const FilterType type, const InstanceGenerator& generator = nullptr)
-    {
-        RegisterFilterPriv<T>(name, type, generator);
-    }
+  template <typename T>
+  void RegisterFilter(const std::string &name, const FilterType type,
+                      const InstanceGenerator &generator = nullptr) {
+    RegisterFilterPriv<T>(name, type, generator);
+  }
 
 private:
-    FilterFactory() = default;
+  FilterFactory() = default;
 
-    std::shared_ptr<Filter> CreateFilterPriv(const std::string& filterName, const FilterType type);
+  std::shared_ptr<Filter> CreateFilterPriv(const std::string &filterName,
+                                           const FilterType type);
 
-    template <typename T>
-    void RegisterFilterPriv(const std::string& name, const FilterType type, const InstanceGenerator& generator)
-    {
-        if (generator == nullptr) {
-            auto result = generators.emplace(
-                type, [](const std::string &aliaName, const FilterType type) {
-                    return std::make_shared<T>(aliaName, type);
-                });
-            if (!result.second) {
-                result.first->second = generator;
-            }
-        } else {
-            auto result = generators.emplace(type, generator);
-            if (!result.second) {
-                result.first->second = generator;
-            }
-        }
+  template <typename T>
+  void RegisterFilterPriv(const std::string &name, const FilterType type,
+                          const InstanceGenerator &generator) {
+    if (generator == nullptr) {
+      auto result = generators.emplace(
+          type, [](const std::string &aliaName, const FilterType type) {
+            return std::make_shared<T>(aliaName, type);
+          });
+      if (!result.second) {
+        result.first->second = generator;
+      }
+    } else {
+      auto result = generators.emplace(type, generator);
+      if (!result.second) {
+        result.first->second = generator;
+      }
     }
+  }
 
-    std::unordered_map<FilterType, InstanceGenerator> generators;
+  std::unordered_map<FilterType, InstanceGenerator> generators;
 };
 
-template <typename T>
-class AutoRegisterFilter {
+template <typename T> class AutoRegisterFilter {
 public:
-    explicit AutoRegisterFilter(const std::string& name, const FilterType type)
-    {
-        FilterFactory::Instance().RegisterFilter<T>(name, type);
-    }
+  explicit AutoRegisterFilter(const std::string &name, const FilterType type) {
+    FilterFactory::Instance().RegisterFilter<T>(name, type);
+  }
 
-    AutoRegisterFilter(const std::string& name, const FilterType type, const InstanceGenerator& generator)
-    {
-        FilterFactory::Instance().RegisterFilter<T>(name, type, generator);
-    }
+  AutoRegisterFilter(const std::string &name, const FilterType type,
+                     const InstanceGenerator &generator) {
+    FilterFactory::Instance().RegisterFilter<T>(name, type, generator);
+  }
 
-    ~AutoRegisterFilter() = default;
+  ~AutoRegisterFilter() = default;
 };
 } // namespace Pipeline
 } // namespace Media

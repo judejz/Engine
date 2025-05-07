@@ -28,7 +28,8 @@ const char *const HttpConstant::HTTP_DEFAULT_USER_AGENT = "libcurl-agent/1.0";
 
 const char *const HttpConstant::HTTP_DEFAULT_CONTENT_TYPE = "text/plain";
 const char *const HttpConstant::HTTP_HEADER_KEY_CONTENT_TYPE = "content-type";
-const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE = "application/x-www-form-urlencoded";
+const char *const HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE =
+    "application/x-www-form-urlencoded";
 const char *const HttpConstant::HTTP_CONTENT_TYPE_JSON = "application/json";
 
 const char *const HttpConstant::HTTP_URL_PARAM_SEPARATOR = "?";

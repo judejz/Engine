@@ -17,10 +17,10 @@
 #define RECORDER_CALLBACK_NAPI_H_
 
 #include "audio_recorder_napi.h"
-#include "recorder.h"
+#include "common_napi.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "common_napi.h"
+#include "recorder.h"
 
 namespace OHOS {
 namespace Media {
@@ -34,32 +34,34 @@ const std::string RESET_CALLBACK_NAME = "reset";
 const std::string RELEASE_CALLBACK_NAME = "release";
 class RecorderCallbackNapi : public RecorderCallback {
 public:
-    explicit RecorderCallbackNapi(napi_env env, bool isVideo);
-    virtual ~RecorderCallbackNapi();
+  explicit RecorderCallbackNapi(napi_env env, bool isVideo);
+  virtual ~RecorderCallbackNapi();
 
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void ClearCallbackReference();
-    void SendErrorCallback(int32_t errCode);
-    void SendStateCallback(const std::string &callbackName);
+  void SaveCallbackReference(const std::string &name,
+                             std::weak_ptr<AutoRef> ref);
+  void ClearCallbackReference();
+  void SendErrorCallback(int32_t errCode);
+  void SendStateCallback(const std::string &callbackName);
 
 protected:
-    void OnError(RecorderErrorType errorType, int32_t errCode) override;
-    void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
+  void OnError(RecorderErrorType errorType, int32_t errCode) override;
+  void OnInfo(int32_t type, int32_t extra) override;
+  void OnAudioCaptureChange(
+      const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
 
 private:
-    struct RecordJsCallback {
-        std::weak_ptr<AutoRef> autoRef;
-        std::string callbackName = "unknown";
-        std::string errorMsg = "unknown";
-        int32_t errorCode = MSERR_EXT_UNKNOWN;
-    };
-    void OnJsErrorCallBack(RecordJsCallback *jsCb) const;
-    void OnJsStateCallBack(RecordJsCallback *jsCb) const;
-    napi_env env_ = nullptr;
-    std::mutex mutex_;
-    std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
-    bool isVideo_ = false;
+  struct RecordJsCallback {
+    std::weak_ptr<AutoRef> autoRef;
+    std::string callbackName = "unknown";
+    std::string errorMsg = "unknown";
+    int32_t errorCode = MSERR_EXT_UNKNOWN;
+  };
+  void OnJsErrorCallBack(RecordJsCallback *jsCb) const;
+  void OnJsStateCallBack(RecordJsCallback *jsCb) const;
+  napi_env env_ = nullptr;
+  std::mutex mutex_;
+  std::map<std::string, std::weak_ptr<AutoRef>> refMap_;
+  bool isVideo_ = false;
 };
 } // namespace Media
 } // namespace OHOS

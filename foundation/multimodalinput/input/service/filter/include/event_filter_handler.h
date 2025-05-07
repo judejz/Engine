@@ -28,38 +28,46 @@
 
 namespace OHOS {
 namespace MMI {
-class EventFilterHandler final : public IInputEventHandler, public std::enable_shared_from_this<EventFilterHandler> {
+class EventFilterHandler final
+    : public IInputEventHandler,
+      public std::enable_shared_from_this<EventFilterHandler> {
 public:
-    EventFilterHandler() = default;
-    DISALLOW_COPY_AND_MOVE(EventFilterHandler);
-    ~EventFilterHandler() override = default;
+  EventFilterHandler() = default;
+  DISALLOW_COPY_AND_MOVE(EventFilterHandler);
+  ~EventFilterHandler() override = default;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
+  void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    void HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-    void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
-    int32_t AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags,
-        int32_t clientPid);
-    int32_t RemoveInputEventFilter(int32_t filterId, int32_t clientPid);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
-    bool HandleKeyEventFilter(std::shared_ptr<KeyEvent> event);
-    bool HandlePointerEventFilter(std::shared_ptr<PointerEvent> event);
+  int32_t AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId,
+                              int32_t priority, uint32_t deviceTags,
+                              int32_t clientPid);
+  int32_t RemoveInputEventFilter(int32_t filterId, int32_t clientPid);
+  void Dump(int32_t fd, const std::vector<std::string> &args);
+  bool HandleKeyEventFilter(std::shared_ptr<KeyEvent> event);
+  bool HandlePointerEventFilter(std::shared_ptr<PointerEvent> event);
+
 private:
-    std::mutex lockFilter_;
-    struct FilterInfo {
-        const sptr<IEventFilter> filter;
-        sptr<IRemoteObject::DeathRecipient> deathRecipient { nullptr };
-        const int32_t filterId;
-        const int32_t priority;
-        const uint32_t deviceTags;
-        const int32_t clientPid;
-        bool IsSameClient(int32_t id, int32_t pid) const { return ((filterId == id) && (clientPid == pid)); }
-    };
-    std::list<FilterInfo> filters_;
+  std::mutex lockFilter_;
+  struct FilterInfo {
+    const sptr<IEventFilter> filter;
+    sptr<IRemoteObject::DeathRecipient> deathRecipient{nullptr};
+    const int32_t filterId;
+    const int32_t priority;
+    const uint32_t deviceTags;
+    const int32_t clientPid;
+    bool IsSameClient(int32_t id, int32_t pid) const {
+      return ((filterId == id) && (clientPid == pid));
+    }
+  };
+  std::list<FilterInfo> filters_;
 };
 } // namespace MMI
 } // namespace OHOS

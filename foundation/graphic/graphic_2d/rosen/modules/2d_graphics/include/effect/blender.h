@@ -16,11 +16,11 @@
 #ifndef BLENDER_H
 #define BLENDER_H
 
+#include "drawing/engine_adapter/impl_interface/blender_impl.h"
 #include "include/core/SkBlender.h"
 
-#include "drawing/engine_adapter/impl_interface/blender_impl.h"
-#include "utils/drawing_macros.h"
 #include "draw/blend_mode.h"
+#include "utils/drawing_macros.h"
 
 namespace OHOS {
 namespace Rosen {

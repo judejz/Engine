@@ -16,9 +16,10 @@
 #ifndef RENDER_SERVICE_BASE_ADAPTER_GENERIC_RS_THREAD_LOOPER_GENERIC_H
 #define RENDER_SERVICE_BASE_ADAPTER_GENERIC_RS_THREAD_LOOPER_GENERIC_H
 
-#include "common/rs_thread_looper.h"
 #include "rs_thread_handler_generic.h"
 #include "rs_thread_looper_impl.h"
+
+#include "common/rs_thread_looper.h"
 
 namespace OHOS {
 namespace Rosen {

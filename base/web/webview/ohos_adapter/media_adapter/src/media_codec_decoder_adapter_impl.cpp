@@ -14,7 +14,7 @@
  */
 
 #include "media_codec_decoder_adapter_impl.h"
-#include "buffer_info_adapter_impl.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -22,6 +22,7 @@
 #include <unordered_map>
 #include <utility>
 
+#include "buffer_info_adapter_impl.h"
 #include "foundation/graphic/graphic_surface/interfaces/inner_api/surface/window.h"
 #include "native_window.h"
 #include "nweb_log.h"

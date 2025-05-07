@@ -172,8 +172,7 @@ private:
     void CreateAndMountDivider(const RefPtr<NG::FrameNode>& parentNode);
     void CreateAndMountControlButton(const RefPtr<NG::FrameNode>& parentNode);
     RefPtr<FrameNode> CreateControlButton(const RefPtr<SideBarTheme>& sideBarTheme);
-    RefPtr<FrameNode> CreateControlImage(const RefPtr<SideBarTheme>& sideBarTheme,
-        const RefPtr<FrameNode>& parentNode);
+    RefPtr<FrameNode> CreateControlImage(const RefPtr<SideBarTheme>& sideBarTheme, const RefPtr<FrameNode>& parentNode);
     void InitPanEvent(const RefPtr<GestureEventHub>& gestureHub);
     void HandleDragStart();
     void HandleDragUpdate(float xOffset);

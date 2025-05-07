@@ -16,13 +16,13 @@
 #ifndef HISTREAMER_FFMPEG_UTILS_H
 #define HISTREAMER_FFMPEG_UTILS_H
 
+#include "plugin/common/plugin_audio_tags.h"
+#include "plugin/common/plugin_meta.h"
+#include "plugin/common/plugin_tags.h"
+#include "plugin/common/plugin_video_tags.h"
 #include <string>
 #include <type_traits>
 #include <vector>
-#include "plugin/common/plugin_tags.h"
-#include "plugin/common/plugin_audio_tags.h"
-#include "plugin/common/plugin_video_tags.h"
-#include "plugin/common/plugin_meta.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -63,38 +63,41 @@ int64_t ConvertTimeToFFmpeg(int64_t timestampUs, AVRational base);
 /*
  * Fill in pointers in an AVFrame, aligned by 4 (required by X).
  */
-int FillAVPicture(AVFrame* picture, uint8_t* ptr, enum AVPixelFormat pixFmt, int width, int height);
+int FillAVPicture(AVFrame *picture, uint8_t *ptr, enum AVPixelFormat pixFmt,
+                  int width, int height);
 
 /*
  * Get the size of an picture
  */
 int GetAVPictureSize(int pixFmt, int width, int height);
 
-void RemoveDelimiter(char delimiter, std::string& str);
+void RemoveDelimiter(char delimiter, std::string &str);
 
-std::string RemoveDelimiter(const char* str, char delimiter);
+std::string RemoveDelimiter(const char *str, char delimiter);
 
-void ReplaceDelimiter(const std::string& delmiters, char newDelimiter, std::string& str);
+void ReplaceDelimiter(const std::string &delmiters, char newDelimiter,
+                      std::string &str);
 
-std::vector<std::string> SplitString(const char* str, char delimiter);
+std::vector<std::string> SplitString(const char *str, char delimiter);
 
-std::vector<std::string> SplitString(const std::string& str, char delimiter);
+std::vector<std::string> SplitString(const std::string &str, char delimiter);
 
 AudioSampleFormat ConvFf2PSampleFmt(AVSampleFormat sampleFormat);
 
 AVSampleFormat ConvP2FfSampleFmt(AudioSampleFormat sampleFormat);
 
-AudioChannelLayout ConvertChannelLayoutFromFFmpeg(int channels, uint64_t ffChannelLayout);
+AudioChannelLayout ConvertChannelLayoutFromFFmpeg(int channels,
+                                                  uint64_t ffChannelLayout);
 
 uint64_t ConvertChannelLayoutToFFmpeg(AudioChannelLayout channelLayout);
 
-bool FindAvMetaNameByTag(Tag tag, std::string& metaName);
+bool FindAvMetaNameByTag(Tag tag, std::string &metaName);
 
-void InsertMediaTag(Meta& meta, AVDictionaryEntry* tag);
+void InsertMediaTag(Meta &meta, AVDictionaryEntry *tag);
 
-AudioAacProfile ConvAacProfileFromFfmpeg (int32_t ffmpegProfile);
+AudioAacProfile ConvAacProfileFromFfmpeg(int32_t ffmpegProfile);
 
-int32_t ConvAacProfileToFfmpeg (AudioAacProfile profile);
+int32_t ConvAacProfileToFfmpeg(AudioAacProfile profile);
 
 VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat);
 
@@ -104,7 +107,7 @@ bool IsYuvFormat(AVPixelFormat format);
 
 bool IsRgbFormat(AVPixelFormat format);
 
-VideoH264Profile ConvH264ProfileFromFfmpeg (int32_t ffmpegProfile);
+VideoH264Profile ConvH264ProfileFromFfmpeg(int32_t ffmpegProfile);
 
 int32_t ConvH264ProfileToFfmpeg(VideoH264Profile profile);
 } // namespace Ffmpeg

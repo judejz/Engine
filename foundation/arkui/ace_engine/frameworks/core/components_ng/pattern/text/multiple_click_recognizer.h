@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H
 
 #include "base/geometry/dimension.h"
-#include "base/thread/cancelable_callback.h"
 #include "base/memory/ace_type.h"
+#include "base/thread/cancelable_callback.h"
 #include "base/utils/type_definition.h"
 #include "core/gestures/gesture_event.h"
 
@@ -82,5 +82,5 @@ private:
     Offset beginLocalLocation_;
     Offset beginGlobalLocation_;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H

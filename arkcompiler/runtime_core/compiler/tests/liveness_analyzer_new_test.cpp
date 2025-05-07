@@ -47,7 +47,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_001, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -56,9 +56,10 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_001, TestSize.Level1)
         LivenessAnalyzer liveness_analyzer(graph);
         std::stringstream out;
         liveness_analyzer.DumpLifeIntervals(out);
-        std::string str = "\nRegisters intervals\n-\n\n"
-                          "Vector registers intervals\n-\n\n"
-                          "Stack slots intervals\n-\n";
+        std::string str =
+            "\nRegisters intervals\n-\n\n"
+            "Vector registers intervals\n-\n\n"
+            "Stack slots intervals\n-\n";
         EXPECT_EQ(out.str(), str);
         EXPECT_EQ(0, liveness_analyzer.GetBlocksCount());
     });
@@ -77,7 +78,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_002, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -97,34 +98,35 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_002, TestSize.Level1)
 
         std::stringstream out;
         liveness_analyzer->DumpLifeIntervals(out);
-        std::string str = "BB 7\t[0:10)\n"
-                          "v5\t[2:4)@ ; \n"
-                          "v6\t[4:6)@ ; \n"
-                          "v7\t[6:8)@ ; \n"
-                          "v8\t[8:20)@ ; \n"
-                          "BB 0\t[10:12)\n"
-                          "BB 2\t[12:16)\n"
-                          "v0\t[14:16)@ ; \n"
-                          "BB 4\t[16:22)\n"
-                          "v10\t[18:20)@ ; \n"
-                          "v9\t[20:22)@ ; \n"
-                          "BB 3\t[22:24)\n"
-                          "BB 9\t[26:28)\n"
-                          "BB 6\t[28:34)\n"
-                          "v12\t[30:32)@ ; \n"
-                          "v11\t[32:34)@ ; \n"
-                          "BB 5\t[24:26)\n"
-                          "BB 1\t[34:44)\n"
-                          "v18\t[36:38)@ ; \n"
-                          "v17\t[38:40)@ ; \n"
-                          "v20\t[40:42)@ ; \n"
-                          "v19\t[42:44)@ ; \n"
-                          "BB 8\t[44:46)\n\n"
-                          "Registers intervals\n-\n\n"
-                          "Vector registers intervals\n"
-                          "vr0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
-                          "[38:40); [40:42); [42:44)\n\n"
-                          "Stack slots intervals\n-\n";
+        std::string str =
+            "BB 7\t[0:10)\n"
+            "v5\t[2:4)@ ; \n"
+            "v6\t[4:6)@ ; \n"
+            "v7\t[6:8)@ ; \n"
+            "v8\t[8:20)@ ; \n"
+            "BB 0\t[10:12)\n"
+            "BB 2\t[12:16)\n"
+            "v0\t[14:16)@ ; \n"
+            "BB 4\t[16:22)\n"
+            "v10\t[18:20)@ ; \n"
+            "v9\t[20:22)@ ; \n"
+            "BB 3\t[22:24)\n"
+            "BB 9\t[26:28)\n"
+            "BB 6\t[28:34)\n"
+            "v12\t[30:32)@ ; \n"
+            "v11\t[32:34)@ ; \n"
+            "BB 5\t[24:26)\n"
+            "BB 1\t[34:44)\n"
+            "v18\t[36:38)@ ; \n"
+            "v17\t[38:40)@ ; \n"
+            "v20\t[40:42)@ ; \n"
+            "v19\t[42:44)@ ; \n"
+            "BB 8\t[44:46)\n\n"
+            "Registers intervals\n-\n\n"
+            "Vector registers intervals\n"
+            "vr0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
+            "[38:40); [40:42); [42:44)\n\n"
+            "Stack slots intervals\n-\n";
         EXPECT_EQ(out.str(), str);
         EXPECT_TRUE(location.IsFpRegister());
 
@@ -135,34 +137,35 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_002, TestSize.Level1)
         out.clear();
         out.str("");
         liveness_analyzer->DumpLifeIntervals(out);
-        str = "BB 7\t[0:10)\n"
-              "v5\t[2:4)@ ; \n"
-              "v6\t[4:6)@ ; \n"
-              "v7\t[6:8)@ ; \n"
-              "v8\t[8:20)@ ; \n"
-              "BB 0\t[10:12)\n"
-              "BB 2\t[12:16)\n"
-              "v0\t[14:16)@ ; \n"
-              "BB 4\t[16:22)\n"
-              "v10\t[18:20)@ ; \n"
-              "v9\t[20:22)@ ; \n"
-              "BB 3\t[22:24)\n"
-              "BB 9\t[26:28)\n"
-              "BB 6\t[28:34)\n"
-              "v12\t[30:32)@ ; \n"
-              "v11\t[32:34)@ ; \n"
-              "BB 5\t[24:26)\n"
-              "BB 1\t[34:44)\n"
-              "v18\t[36:38)@ ; \n"
-              "v17\t[38:40)@ ; \n"
-              "v20\t[40:42)@ ; \n"
-              "v19\t[42:44)@ ; \n"
-              "BB 8\t[44:46)\n\n"
-              "Registers intervals\n"
-              "r0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
-              "[38:40); [40:42); [42:44)\n\n"
-              "Vector registers intervals\n-\n\n"
-              "Stack slots intervals\n-\n";
+        str =
+            "BB 7\t[0:10)\n"
+            "v5\t[2:4)@ ; \n"
+            "v6\t[4:6)@ ; \n"
+            "v7\t[6:8)@ ; \n"
+            "v8\t[8:20)@ ; \n"
+            "BB 0\t[10:12)\n"
+            "BB 2\t[12:16)\n"
+            "v0\t[14:16)@ ; \n"
+            "BB 4\t[16:22)\n"
+            "v10\t[18:20)@ ; \n"
+            "v9\t[20:22)@ ; \n"
+            "BB 3\t[22:24)\n"
+            "BB 9\t[26:28)\n"
+            "BB 6\t[28:34)\n"
+            "v12\t[30:32)@ ; \n"
+            "v11\t[32:34)@ ; \n"
+            "BB 5\t[24:26)\n"
+            "BB 1\t[34:44)\n"
+            "v18\t[36:38)@ ; \n"
+            "v17\t[38:40)@ ; \n"
+            "v20\t[40:42)@ ; \n"
+            "v19\t[42:44)@ ; \n"
+            "BB 8\t[44:46)\n\n"
+            "Registers intervals\n"
+            "r0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
+            "[38:40); [40:42); [42:44)\n\n"
+            "Vector registers intervals\n-\n\n"
+            "Stack slots intervals\n-\n";
         EXPECT_EQ(out.str(), str);
         EXPECT_TRUE(location1.IsRegister());
 
@@ -173,34 +176,35 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_002, TestSize.Level1)
         out.clear();
         out.str("");
         liveness_analyzer->DumpLifeIntervals(out);
-        str = "BB 7\t[0:10)\n"
-              "v5\t[2:4)@ ; \n"
-              "v6\t[4:6)@ ; \n"
-              "v7\t[6:8)@ ; \n"
-              "v8\t[8:20)@ ; \n"
-              "BB 0\t[10:12)\n"
-              "BB 2\t[12:16)\n"
-              "v0\t[14:16)@ ; \n"
-              "BB 4\t[16:22)\n"
-              "v10\t[18:20)@ ; \n"
-              "v9\t[20:22)@ ; \n"
-              "BB 3\t[22:24)\n"
-              "BB 9\t[26:28)\n"
-              "BB 6\t[28:34)\n"
-              "v12\t[30:32)@ ; \n"
-              "v11\t[32:34)@ ; \n"
-              "BB 5\t[24:26)\n"
-              "BB 1\t[34:44)\n"
-              "v18\t[36:38)@ ; \n"
-              "v17\t[38:40)@ ; \n"
-              "v20\t[40:42)@ ; \n"
-              "v19\t[42:44)@ ; \n"
-              "BB 8\t[44:46)\n\n"
-              "Registers intervals\n-\n\n"
-              "Vector registers intervals\n-\n\n"
-              "Stack slots intervals\n"
-              "s0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
-              "[38:40); [40:42); [42:44)\n";
+        str =
+            "BB 7\t[0:10)\n"
+            "v5\t[2:4)@ ; \n"
+            "v6\t[4:6)@ ; \n"
+            "v7\t[6:8)@ ; \n"
+            "v8\t[8:20)@ ; \n"
+            "BB 0\t[10:12)\n"
+            "BB 2\t[12:16)\n"
+            "v0\t[14:16)@ ; \n"
+            "BB 4\t[16:22)\n"
+            "v10\t[18:20)@ ; \n"
+            "v9\t[20:22)@ ; \n"
+            "BB 3\t[22:24)\n"
+            "BB 9\t[26:28)\n"
+            "BB 6\t[28:34)\n"
+            "v12\t[30:32)@ ; \n"
+            "v11\t[32:34)@ ; \n"
+            "BB 5\t[24:26)\n"
+            "BB 1\t[34:44)\n"
+            "v18\t[36:38)@ ; \n"
+            "v17\t[38:40)@ ; \n"
+            "v20\t[40:42)@ ; \n"
+            "v19\t[42:44)@ ; \n"
+            "BB 8\t[44:46)\n\n"
+            "Registers intervals\n-\n\n"
+            "Vector registers intervals\n-\n\n"
+            "Stack slots intervals\n"
+            "s0: [2:4); [4:6); [6:8); [8:20); [14:16); [18:20); [20:22); [30:32); [32:34); [36:38); "
+            "[38:40); [40:42); [42:44)\n";
         EXPECT_EQ(out.str(), str);
         EXPECT_TRUE(location2.IsStack());
     });
@@ -219,7 +223,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_003, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -252,7 +256,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_004, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -289,7 +293,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_005, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -321,7 +325,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_006, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -353,7 +357,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_007, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -381,7 +385,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_008, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -411,7 +415,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_009, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -440,7 +444,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_010, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -448,7 +452,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_010, TestSize.Level1)
         EXPECT_NE(graph, nullptr);
         auto bb = graph->GetStartBlock();
         LifeNumber begin = 7;  // 7: It's a random number
-        LifeNumber end = 5;  // 5: It's a random number
+        LifeNumber end = 5;    // 5: It's a random number
         LiveRange live_range(begin, end + 2);
         LifeIntervals life_intervals(graph->GetAllocator(), bb->GetFirstInst(), live_range);
 
@@ -478,7 +482,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_011, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -513,7 +517,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_012, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -542,7 +546,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_013, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }
@@ -585,7 +589,7 @@ HWTEST_F(LivenessAnalyzerTest, liveness_analyzer_test_015, TestSize.Level1)
     const char *test_method_name = "func_main_0";
     bool status = false;
 
-    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph* graph, std::string &method_name) {
+    graph_test_.TestBuildGraphFromFile(pfile, [test_method_name, &status](Graph *graph, std::string &method_name) {
         if (test_method_name != method_name) {
             return;
         }

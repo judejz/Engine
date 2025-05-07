@@ -17,9 +17,10 @@
  * @addtogroup UDMF
  * @{
  *
- * @brief The Unified Data Management Framework(UDMF) aims to define various standards
- * for data across applications, devices, and platforms, providing a unified OpenHarmony
- * data language and standardized data access and reading paths.
+ * @brief The Unified Data Management Framework(UDMF) aims to define various
+ * standards for data across applications, devices, and platforms, providing a
+ * unified OpenHarmony data language and standardized data access and reading
+ * paths.
  *
  * @syscap SystemCapability.DistributedDataManager.UDMF.Core
  *
@@ -38,7 +39,6 @@
  * @since 12
  */
 
-
 #ifndef UDMF_ERR_CODE_H
 #define UDMF_ERR_CODE_H
 
@@ -52,18 +52,18 @@ extern "C" {
  * @since 12
  */
 typedef enum Udmf_ErrCode {
-    /**
-     * The error code in the correct case.
-     */
-    UDMF_E_OK = 0,
-    /**
-     * @brief The error code for common exceptions.
-     */
-    UDMF_ERR = 20400000,
-    /**
-     * @brief The error code for common invalid args.
-     */
-    UDMF_E_INVALID_PARAM = (UDMF_ERR + 1),
+  /**
+   * The error code in the correct case.
+   */
+  UDMF_E_OK = 0,
+  /**
+   * @brief The error code for common exceptions.
+   */
+  UDMF_ERR = 20400000,
+  /**
+   * @brief The error code for common invalid args.
+   */
+  UDMF_E_INVALID_PARAM = (UDMF_ERR + 1),
 } Udmf_ErrCode;
 
 #ifdef __cplusplus

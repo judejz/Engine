@@ -24,7 +24,7 @@ namespace ModuleFileIO {
 
 class Utimes final {
 public:
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 } // namespace ModuleFileIO

@@ -31,19 +31,19 @@ namespace NetStack {
 namespace TlsSocketServer {
 class TLSServerSendContext final : public BaseContext {
 public:
-    TLSServerSendContext() = delete;
-    explicit TLSServerSendContext(napi_env env, EventManager *manager);
+  TLSServerSendContext() = delete;
+  explicit TLSServerSendContext(napi_env env, EventManager *manager);
 
 public:
-    std::string m_sendData = "";
-    int32_t errorNumber_ = 0;
-    int32_t clientId_ = 0;
+  std::string m_sendData = "";
+  int32_t errorNumber_ = 0;
+  int32_t clientId_ = 0;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 } // namespace TlsSocketServer
 } // namespace NetStack

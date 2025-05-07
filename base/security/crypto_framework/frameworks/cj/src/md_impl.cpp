@@ -17,47 +17,38 @@
 #include "result.h"
 
 namespace OHOS {
-    namespace CryptoFramework {
-        MdImpl::MdImpl(HcfMd *mdObj)
-        {
-            mdObj_ = mdObj;
-        }
+namespace CryptoFramework {
+MdImpl::MdImpl(HcfMd *mdObj) { mdObj_ = mdObj; }
 
-        HcfResult MdImpl::MdUpdate(HcfBlob *input)
-        {
-            if (mdObj_ == nullptr) {
-                LOGE("fail to get md obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = mdObj_->update(mdObj_, input);
-            return res;
-        }
-
-        MdImpl::~MdImpl()
-        {
-            HcfObjDestroy(this->mdObj_);
-        }
-
-        HcfResult MdImpl::MdDoFinal(HcfBlob *output)
-        {
-            if (mdObj_ == nullptr) {
-                LOGE("fail to get md obj!");
-                return HCF_ERR_MALLOC;
-            }
-            HcfResult res = mdObj_->doFinal(mdObj_, output);
-            return res;
-        }
-
-        uint32_t MdImpl::GetMdLength(int32_t* errCode)
-        {
-            if (mdObj_ == nullptr) {
-                LOGE("fail to get md obj!");
-                *errCode = HCF_ERR_MALLOC;
-                return 0;
-            }
-            uint32_t retLen = mdObj_->getMdLength(mdObj_);
-            *errCode = HCF_SUCCESS;
-            return retLen;
-        }
-    }
+HcfResult MdImpl::MdUpdate(HcfBlob *input) {
+  if (mdObj_ == nullptr) {
+    LOGE("fail to get md obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = mdObj_->update(mdObj_, input);
+  return res;
 }
+
+MdImpl::~MdImpl() { HcfObjDestroy(this->mdObj_); }
+
+HcfResult MdImpl::MdDoFinal(HcfBlob *output) {
+  if (mdObj_ == nullptr) {
+    LOGE("fail to get md obj!");
+    return HCF_ERR_MALLOC;
+  }
+  HcfResult res = mdObj_->doFinal(mdObj_, output);
+  return res;
+}
+
+uint32_t MdImpl::GetMdLength(int32_t *errCode) {
+  if (mdObj_ == nullptr) {
+    LOGE("fail to get md obj!");
+    *errCode = HCF_ERR_MALLOC;
+    return 0;
+  }
+  uint32_t retLen = mdObj_->getMdLength(mdObj_);
+  *errCode = HCF_SUCCESS;
+  return retLen;
+}
+} // namespace CryptoFramework
+} // namespace OHOS

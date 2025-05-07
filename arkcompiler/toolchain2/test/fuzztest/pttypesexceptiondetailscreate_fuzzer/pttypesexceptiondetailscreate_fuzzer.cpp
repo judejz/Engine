@@ -22,32 +22,30 @@ using namespace panda::ecmascript;
 using namespace panda::ecmascript::tooling;
 
 namespace OHOS {
-    void PtTypesExceptionDetailsCreateFuzzTest(const uint8_t* data, size_t size)
-    {
-        RuntimeOption option;
-        option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
-        auto vm = JSNApi::CreateJSVM(option);
-        if (size <= 0 || data == NULL) {
-            return;
-        }
-        // if data: "{\"\":1,"
-        // cJSON_ParseWithLength will heap-buffer-overflow
-        // https://github.com/DaveGamble/cJSON/issues/804
-        cJSON* cjson = NULL;
-        if (cjson != NULL) {
-            PtJson pjson(cjson);
-            auto details = ExceptionDetails::Create(pjson);
-            cJSON_Delete(cjson);
-        }
+void PtTypesExceptionDetailsCreateFuzzTest(const uint8_t *data, size_t size) {
+  RuntimeOption option;
+  option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
+  auto vm = JSNApi::CreateJSVM(option);
+  if (size <= 0 || data == NULL) {
+    return;
+  }
+  // if data: "{\"\":1,"
+  // cJSON_ParseWithLength will heap-buffer-overflow
+  // https://github.com/DaveGamble/cJSON/issues/804
+  cJSON *cjson = NULL;
+  if (cjson != NULL) {
+    PtJson pjson(cjson);
+    auto details = ExceptionDetails::Create(pjson);
+    cJSON_Delete(cjson);
+  }
 
-        JSNApi::DestroyJSVM(vm);
-    }
+  JSNApi::DestroyJSVM(vm);
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    // Run your code on data.
-    OHOS::PtTypesExceptionDetailsCreateFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  // Run your code on data.
+  OHOS::PtTypesExceptionDetailsCreateFuzzTest(data, size);
+  return 0;
 }

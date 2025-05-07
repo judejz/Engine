@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef TESTS_FUZZTEST_SPAN_FUZZER_SPAN_FUZZER_H
 #define TESTS_FUZZTEST_SPAN_FUZZER_SPAN_FUZZER_H
 

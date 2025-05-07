@@ -35,7 +35,8 @@ void AbcModuleArrayProcessor::FillProgramData()
     uint32_t indirect_export_num = 0;
     uint32_t star_export_num = 0;
     module_data_accessor_->EnumerateModuleRecord([&](panda_file::ModuleTag tag, uint32_t export_name_offset,
-        uint32_t request_module_idx, uint32_t import_name_offset, uint32_t local_name_offset) {
+                                                     uint32_t request_module_idx, uint32_t import_name_offset,
+                                                     uint32_t local_name_offset) {
         switch (tag) {
             case panda_file::ModuleTag::REGULAR_IMPORT:
                 FillRegularImportEntry(literal_vec, request_module_idx, import_name_offset, local_name_offset);
@@ -62,8 +63,9 @@ void AbcModuleArrayProcessor::FillProgramData()
             }
         }
     });
-    std::vector<uint32_t> num_vec = {request_modules_offset.size(), regular_import_num, namespace_import_num,
-        local_export_num, indirect_export_num, star_export_num};
+    std::vector<uint32_t> num_vec = {request_modules_offset.size(), regular_import_num,
+                                     namespace_import_num,          local_export_num,
+                                     indirect_export_num,           star_export_num};
     FillEntrySize(literal_vec, num_vec);
     auto module_array = panda::pandasm::LiteralArray(std::move(literal_vec));
     program_->literalarray_table.emplace(entity_container_.GetLiteralArrayIdName(entity_id_.GetOffset()),
@@ -71,122 +73,103 @@ void AbcModuleArrayProcessor::FillProgramData()
 }
 
 void AbcModuleArrayProcessor::FillModuleRequests(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    const std::vector<uint32_t> &request_modules_offset)
+                                                 const std::vector<uint32_t> &request_modules_offset)
 {
     panda::pandasm::LiteralArray::Literal module_size = {
-        .tag_ = panda::panda_file::LiteralTag::INTEGER,
-        .value_ = static_cast<uint32_t>(request_modules_offset.size())
-    };
+        .tag_ = panda::panda_file::LiteralTag::INTEGER, .value_ = static_cast<uint32_t>(request_modules_offset.size())};
     literal_vec.emplace_back(module_size);
     for (auto &request : request_modules_offset) {
         panda::pandasm::LiteralArray::Literal module_request = {
             .tag_ = panda::panda_file::LiteralTag::STRING,
-            .value_ = GetStringById(panda_file::File::EntityId{request})
-        };
+            .value_ = GetStringById(panda_file::File::EntityId {request})};
         literal_vec.emplace_back(module_request);
     }
 }
 
 void AbcModuleArrayProcessor::FillRegularImportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    uint32_t &request_module_idx, uint32_t &import_name_offset, uint32_t &local_name_offset)
+                                                     uint32_t &request_module_idx, uint32_t &import_name_offset,
+                                                     uint32_t &local_name_offset)
 {
     panda::pandasm::LiteralArray::Literal local_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{local_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {local_name_offset})};
     literal_vec.emplace_back(local_name);
     panda::pandasm::LiteralArray::Literal import_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{import_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {import_name_offset})};
     literal_vec.emplace_back(import_name);
-    panda::pandasm::LiteralArray::Literal module_request = {
-        .tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
-        .value_ = static_cast<uint16_t>(request_module_idx)
-    };
+    panda::pandasm::LiteralArray::Literal module_request = {.tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
+                                                            .value_ = static_cast<uint16_t>(request_module_idx)};
     literal_vec.emplace_back(module_request);
 }
 
-void AbcModuleArrayProcessor::FillNamespaceImportEntry(
-    std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    uint32_t &request_module_idx, uint32_t &local_name_offset)
+void AbcModuleArrayProcessor::FillNamespaceImportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
+                                                       uint32_t &request_module_idx, uint32_t &local_name_offset)
 {
     panda::pandasm::LiteralArray::Literal local_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{local_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {local_name_offset})};
     literal_vec.emplace_back(local_name);
-    panda::pandasm::LiteralArray::Literal module_request = {
-        .tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
-        .value_ = static_cast<uint16_t>(request_module_idx)
-    };
+    panda::pandasm::LiteralArray::Literal module_request = {.tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
+                                                            .value_ = static_cast<uint16_t>(request_module_idx)};
     literal_vec.emplace_back(module_request);
 }
 
 void AbcModuleArrayProcessor::FillLocalExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    uint32_t export_name_offset, uint32_t &local_name_offset)
+                                                   uint32_t export_name_offset, uint32_t &local_name_offset)
 {
     panda::pandasm::LiteralArray::Literal local_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{local_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {local_name_offset})};
     literal_vec.emplace_back(local_name);
     panda::pandasm::LiteralArray::Literal export_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{export_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {export_name_offset})};
     literal_vec.emplace_back(export_name);
 }
 
 void AbcModuleArrayProcessor::FillIndirectExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    uint32_t export_name_offset, uint32_t request_module_idx, uint32_t import_name_offset)
+                                                      uint32_t export_name_offset, uint32_t request_module_idx,
+                                                      uint32_t import_name_offset)
 {
     panda::pandasm::LiteralArray::Literal export_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{export_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {export_name_offset})};
     literal_vec.emplace_back(export_name);
     panda::pandasm::LiteralArray::Literal import_name = {
         .tag_ = panda::panda_file::LiteralTag::STRING,
-        .value_ = GetStringById(panda_file::File::EntityId{import_name_offset})
-    };
+        .value_ = GetStringById(panda_file::File::EntityId {import_name_offset})};
     literal_vec.emplace_back(import_name);
-    panda::pandasm::LiteralArray::Literal module_request = {
-        .tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
-        .value_ = static_cast<uint16_t>(request_module_idx)
-    };
+    panda::pandasm::LiteralArray::Literal module_request = {.tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
+                                                            .value_ = static_cast<uint16_t>(request_module_idx)};
     literal_vec.emplace_back(module_request);
 }
 
 void AbcModuleArrayProcessor::FillStarExportEntry(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    uint32_t request_module_idx)
+                                                  uint32_t request_module_idx)
 {
-    panda::pandasm::LiteralArray::Literal module_request = {
-        .tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
-        .value_ = static_cast<uint16_t>(request_module_idx)
-    };
+    panda::pandasm::LiteralArray::Literal module_request = {.tag_ = panda::panda_file::LiteralTag::METHODAFFILIATE,
+                                                            .value_ = static_cast<uint16_t>(request_module_idx)};
     literal_vec.emplace_back(module_request);
 }
 
 // Add the literal of the size of various attributes in the module literal array.
 void AbcModuleArrayProcessor::FillEntrySize(std::vector<panda::pandasm::LiteralArray::Literal> &literal_vec,
-    const std::vector<uint32_t> &num_vec)
+                                            const std::vector<uint32_t> &num_vec)
 {
     // Insert literals of regular_import_num, namespace_import_num, local_export_num,
     // indirect_export_num, star_export_num to literal_vec.
     uint32_t idx_num = num_vec[0] + 1;
     for (size_t index = 1; index < num_vec.size(); ++index) {
         auto num = num_vec[index];
-        panda::pandasm::LiteralArray::Literal entry_size = {
-            .tag_ = panda::panda_file::LiteralTag::INTEGER,
-            .value_ = static_cast<uint32_t>(num)
-        };
+        panda::pandasm::LiteralArray::Literal entry_size = {.tag_ = panda::panda_file::LiteralTag::INTEGER,
+                                                            .value_ = static_cast<uint32_t>(num)};
         literal_vec.insert(literal_vec.begin() + idx_num, entry_size);
         // '1' stands for each entry_size, which has been inserted into literal vec
         idx_num += 1;
-        ASSERT(index - 1 < sizeof(LITERAL_NUMS)/sizeof(LITERAL_NUMS[0]));
+        ASSERT(index - 1 < sizeof(LITERAL_NUMS) / sizeof(LITERAL_NUMS[0]));
         // skip total num of module literals for each module kind
-        idx_num += LITERAL_NUMS[index-1] * num;
+        idx_num += LITERAL_NUMS[index - 1] * num;
     }
 }
 }  // namespace panda::abc2program

@@ -15,51 +15,53 @@
 #ifndef ECMASCRIPT_PATCH_QUICK_FIX_MANAGER_H
 #define ECMASCRIPT_PATCH_QUICK_FIX_MANAGER_H
 
+#include "ecmascript/module/js_module_source_text.h"
 #include "ecmascript/napi/include/jsnapi.h"
 #include "ecmascript/patch/patch_loader.h"
-#include "ecmascript/module/js_module_source_text.h"
 
 namespace panda::ecmascript {
 using PatchErrorCode = panda::JSNApi::PatchErrorCode;
 class QuickFixManager {
 public:
-    QuickFixManager() = default;
-    ~QuickFixManager();
+  QuickFixManager() = default;
+  ~QuickFixManager();
 
-    void RegisterQuickFixQueryFunc(const std::function<bool(std::string baseFileName,
-                        std::string &patchFileName,
-                        uint8_t **patchBuffer,
-                        size_t &patchSize)> callBack);
-    void LoadPatchIfNeeded(JSThread *thread, const JSPandaFile *baseFile);
-    PatchErrorCode LoadPatch(JSThread *thread, const std::string &patchFileName, const std::string &baseFileName);
-    PatchErrorCode LoadPatch(JSThread *thread,
-                             const std::string &patchFileName, uint8_t *patchBuffer, size_t patchSize,
-                             const std::string &baseFileName, uint8_t *baseBuffer, size_t baseSize);
-    PatchErrorCode UnloadPatch(JSThread *thread, const std::string &patchFileName);
-    bool IsQuickFixCausedException(JSThread *thread,
-                                   const JSHandle<JSTaggedValue> &exceptionInfo,
-                                   const std::string &patchFileName);
-    JSTaggedValue CheckAndGetPatch(JSThread *thread, const JSPandaFile *baseFile, EntityId baseMethodId);
-    void SetCurrentBaseFileName(CString fileName);
-    CString GetBaseFileName(const JSHandle<SourceTextModule> &module);
+  void RegisterQuickFixQueryFunc(
+      const std::function<bool(std::string baseFileName,
+                               std::string &patchFileName,
+                               uint8_t **patchBuffer, size_t &patchSize)>
+          callBack);
+  void LoadPatchIfNeeded(JSThread *thread, const JSPandaFile *baseFile);
+  PatchErrorCode LoadPatch(JSThread *thread, const std::string &patchFileName,
+                           const std::string &baseFileName);
+  PatchErrorCode LoadPatch(JSThread *thread, const std::string &patchFileName,
+                           uint8_t *patchBuffer, size_t patchSize,
+                           const std::string &baseFileName, uint8_t *baseBuffer,
+                           size_t baseSize);
+  PatchErrorCode UnloadPatch(JSThread *thread,
+                             const std::string &patchFileName);
+  bool IsQuickFixCausedException(JSThread *thread,
+                                 const JSHandle<JSTaggedValue> &exceptionInfo,
+                                 const std::string &patchFileName);
+  JSTaggedValue CheckAndGetPatch(JSThread *thread, const JSPandaFile *baseFile,
+                                 EntityId baseMethodId);
+  void SetCurrentBaseFileName(CString fileName);
+  CString GetBaseFileName(const JSHandle<SourceTextModule> &module);
+
 private:
-    // check whether the callback is registered.
-    bool HasQueryQuickFixInfoFunc() const
-    {
-        return callBack_ != nullptr;
-    }
+  // check whether the callback is registered.
+  bool HasQueryQuickFixInfoFunc() const { return callBack_ != nullptr; }
 
-    CUnorderedSet<CString> ParseStackInfo(const CString &stackInfo);
+  CUnorderedSet<CString> ParseStackInfo(const CString &stackInfo);
 
-    // key: baseFileName
-    CMap<CString, PatchInfo> methodInfos_ {};
-    std::function<bool(std::string baseFileName,
-                        std::string &patchFileName,
-                        uint8_t **patchBuffer,
-                        size_t &patchSize)> callBack_;
-    CMap<uint32_t, CString> baseClassInfo_ {};
-    CString currentBaseFileName_;
-    std::set<CString> checkedFiles_ {};
+  // key: baseFileName
+  CMap<CString, PatchInfo> methodInfos_{};
+  std::function<bool(std::string baseFileName, std::string &patchFileName,
+                     uint8_t **patchBuffer, size_t &patchSize)>
+      callBack_;
+  CMap<uint32_t, CString> baseClassInfo_{};
+  CString currentBaseFileName_;
+  std::set<CString> checkedFiles_{};
 };
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript
 #endif // ECMASCRIPT_PATCH_QUICK_FIX_MANAGER_H

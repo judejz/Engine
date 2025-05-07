@@ -16,16 +16,18 @@
 #ifndef HCF_SYM_KEY_FACTORY_SPI_H
 #define HCF_SYM_KEY_FACTORY_SPI_H
 
-#include <stdint.h>
 #include "result.h"
 #include "sym_key.h"
+#include <stdint.h>
 
 typedef struct HcfSymKeyGeneratorSpi HcfSymKeyGeneratorSpi;
 
 struct HcfSymKeyGeneratorSpi {
-    HcfObjectBase base;
-    HcfResult (*engineGenerateSymmKey)(HcfSymKeyGeneratorSpi *self, HcfSymKey **symmKey);
-    HcfResult (*engineConvertSymmKey)(HcfSymKeyGeneratorSpi *self, const HcfBlob *key, HcfSymKey **symmKey);
+  HcfObjectBase base;
+  HcfResult (*engineGenerateSymmKey)(HcfSymKeyGeneratorSpi *self,
+                                     HcfSymKey **symmKey);
+  HcfResult (*engineConvertSymmKey)(HcfSymKeyGeneratorSpi *self,
+                                    const HcfBlob *key, HcfSymKey **symmKey);
 };
 #define OPENSSL_SYM_GENERATOR_CLASS "OPENSSL.SYM.KEYGENERATOR"
 #define OPENSSL_SYM_KEY_CLASS "OPENSSL.SYM.KEY"

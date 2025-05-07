@@ -17,8 +17,8 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_FONT_ROSEN_FONT_COLLECTION_H
 
 #include <future>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 #ifndef USE_GRAPHIC_TEXT_GINE
 #include "txt/font_collection.h"
@@ -63,7 +63,7 @@ private:
 
     void InitializeFontCollection();
 
-    bool StdFilesystemExists(const std::string &path);
+    bool StdFilesystemExists(const std::string& path);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::shared_ptr<txt::FontCollection> fontCollection_;

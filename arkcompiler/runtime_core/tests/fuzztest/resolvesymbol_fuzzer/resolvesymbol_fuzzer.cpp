@@ -20,31 +20,31 @@
 #include "os/library_loader.h"
 
 namespace OHOS {
-    void ResolveSymbolFuzzTest(const uint8_t* data, size_t size)
-    {
-        /* Create data source */
-        const char *name = "__ResolveSymbolFuzzTest.tmp";
-        FILE *fp = fopen(name, "wb");
-        if (fp == nullptr) {
-            return;
-        }
-        (void)fwrite(data, sizeof(uint8_t), size, fp);
-        (void)fclose(fp);
-
-        {
-            auto res = panda::os::library_loader::Load(name);
-            if (res) {
-                panda::os::library_loader::ResolveSymbol(*res, "StartDebug");
-                panda::os::library_loader::ResolveSymbol(*res, "StopDebug");
-            }
-        }
-
-        (void)remove(name);
+void ResolveSymbolFuzzTest(const uint8_t *data, size_t size)
+{
+    /* Create data source */
+    const char *name = "__ResolveSymbolFuzzTest.tmp";
+    FILE *fp = fopen(name, "wb");
+    if (fp == nullptr) {
+        return;
     }
+    (void)fwrite(data, sizeof(uint8_t), size, fp);
+    (void)fclose(fp);
+
+    {
+        auto res = panda::os::library_loader::Load(name);
+        if (res) {
+            panda::os::library_loader::ResolveSymbol(*res, "StartDebug");
+            panda::os::library_loader::ResolveSymbol(*res, "StopDebug");
+        }
+    }
+
+    (void)remove(name);
 }
+}  // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
     /* Run your code on data */
     OHOS::ResolveSymbolFuzzTest(data, size);

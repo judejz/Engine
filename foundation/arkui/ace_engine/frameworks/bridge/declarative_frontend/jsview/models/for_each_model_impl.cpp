@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <string>
-
 #include "bridge/declarative_frontend/jsview/models/for_each_model_impl.h"
+
+#include <string>
 
 #include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/engine/functions/js_foreach_function.h"
@@ -26,7 +26,6 @@
 #include "core/components_v2/common/element_proxy.h"
 
 namespace OHOS::Ace::Framework {
-
 
 void ForEachModelImpl::Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc)
 {

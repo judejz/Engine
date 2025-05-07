@@ -52,6 +52,7 @@ public:
 
     void Update(const RefPtr<Component>& component) override;
     void PerformLayout() override;
+
 private:
     Dimension y_;
     Alignment align_;

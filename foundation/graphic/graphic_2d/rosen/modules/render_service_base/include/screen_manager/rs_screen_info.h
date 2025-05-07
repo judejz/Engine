@@ -21,6 +21,7 @@
 #include <unordered_set>
 
 #include "screen_types.h"
+
 #include "platform/common/rs_log.h"
 
 namespace OHOS::Rosen {

@@ -23,7 +23,8 @@ namespace Rosen {
 RSUIFirstRenderListener::~RSUIFirstRenderListener() {}
 
 RSUIFirstRenderListener::RSUIFirstRenderListener(std::weak_ptr<RSSurfaceHandler> surfaceHandler)
-    : surfaceHandler_(surfaceHandler) {}
+    : surfaceHandler_(surfaceHandler)
+{}
 
 void RSUIFirstRenderListener::OnBufferAvailable()
 {
@@ -35,5 +36,5 @@ void RSUIFirstRenderListener::OnBufferAvailable()
     RS_LOGD("RSUIFirstRenderListener::OnBufferAvailable node id:%{public}" PRIu64, surfaceHandler->GetNodeId());
     surfaceHandler->IncreaseAvailableBuffer();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

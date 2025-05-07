@@ -26,42 +26,35 @@ using Result = panda::ecmascript::tooling::Result;
 namespace OHOS::ArkCompiler::Toolchain {
 class RuntimeClient final {
 public:
-    RuntimeClient(int32_t sessionId) : sessionId_(sessionId) {}
-    ~RuntimeClient() = default;
+  RuntimeClient(int32_t sessionId) : sessionId_(sessionId) {}
+  ~RuntimeClient() = default;
 
-    bool DispatcherCmd(const std::string &cmd);
-    int HeapusageCommand();
-    int RuntimeEnableCommand();
-    int RuntimeDisableCommand();
-    int RunIfWaitingForDebuggerCommand();
-    int GetPropertiesCommand();
-    int GetPropertiesCommand2();
-    std::string GetMethodById(const int &id);
-    std::string GetRequestObjectIdById(const int &id);
-    void RecvReply(std::unique_ptr<PtJson> json);
-    void HandleHeapUsage(std::unique_ptr<PtJson> json);
-    void HandleGetProperties(std::unique_ptr<PtJson> json, const int &id);
+  bool DispatcherCmd(const std::string &cmd);
+  int HeapusageCommand();
+  int RuntimeEnableCommand();
+  int RuntimeDisableCommand();
+  int RunIfWaitingForDebuggerCommand();
+  int GetPropertiesCommand();
+  int GetPropertiesCommand2();
+  std::string GetMethodById(const int &id);
+  std::string GetRequestObjectIdById(const int &id);
+  void RecvReply(std::unique_ptr<PtJson> json);
+  void HandleHeapUsage(std::unique_ptr<PtJson> json);
+  void HandleGetProperties(std::unique_ptr<PtJson> json, const int &id);
 
-    void SetObjectId(const std::string &objectId)
-    {
-        objectId_ = objectId;
-    }
+  void SetObjectId(const std::string &objectId) { objectId_ = objectId; }
 
-    void SetIsInitializeTree(const bool &isInitializeTree)
-    {
-        isInitializeTree_ = isInitializeTree;
-    }
+  void SetIsInitializeTree(const bool &isInitializeTree) {
+    isInitializeTree_ = isInitializeTree;
+  }
 
-    bool GetIsInitializeTree() const
-    {
-        return isInitializeTree_;
-    }
+  bool GetIsInitializeTree() const { return isInitializeTree_; }
 
 private:
-    std::map<int, std::tuple<std::string, std::string>> idMethodMap_ {};
-    std::string objectId_ {"0"};
-    bool isInitializeTree_ {true};
-    int32_t sessionId_;
+  std::map<int, std::tuple<std::string, std::string>> idMethodMap_{};
+  std::string objectId_{"0"};
+  bool isInitializeTree_{true};
+  int32_t sessionId_;
 };
-} // OHOS::ArkCompiler::Toolchain
+} // namespace OHOS::ArkCompiler::Toolchain
 #endif

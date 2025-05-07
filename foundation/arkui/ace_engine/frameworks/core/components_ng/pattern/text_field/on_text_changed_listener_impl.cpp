@@ -385,11 +385,11 @@ void OnTextChangedListenerImpl::AutoFillReceivePrivateCommand(
     }
 }
 
-int32_t OnTextChangedListenerImpl::SetPreviewText(const std::u16string &text, const MiscServices::Range &range)
+int32_t OnTextChangedListenerImpl::SetPreviewText(const std::u16string& text, const MiscServices::Range& range)
 {
     TAG_LOGI(AceLogTag::ACE_TEXT_FIELD, "SetPreviewText length :%{public}d in range (%{public}d, %{public}d)",
         static_cast<int32_t>(text.length()), range.start, range.end);
-    int32_t ret = CheckPreviewTextParams(text, {range.start, range.end});
+    int32_t ret = CheckPreviewTextParams(text, { range.start, range.end });
     if (ret != MiscServices::ErrorCode::NO_ERROR) {
         TAG_LOGI(AceLogTag::ACE_TEXT_FIELD, "SetPreviewText result is %{public}d}", ret);
         return ret;
@@ -399,7 +399,7 @@ int32_t OnTextChangedListenerImpl::SetPreviewText(const std::u16string &text, co
         auto client = textFieldPattern.Upgrade();
         CHECK_NULL_VOID(client);
         ContainerScope scope(client->GetInstanceId());
-        client->SetPreviewText(StringUtils::Str16ToStr8(text), {range.start, range.end});
+        client->SetPreviewText(StringUtils::Str16ToStr8(text), { range.start, range.end });
     };
     PostTaskToUI(task, "ArkUITextFieldSetPreviewText");
     return ret;
@@ -458,7 +458,7 @@ int32_t OnTextChangedListenerImpl::ReceivePrivateCommand(
     return ret;
 }
 
-int32_t OnTextChangedListenerImpl::CheckPreviewTextParams(const std::u16string &text, const MiscServices::Range &range)
+int32_t OnTextChangedListenerImpl::CheckPreviewTextParams(const std::u16string& text, const MiscServices::Range& range)
 {
     int32_t ret = MiscServices::ErrorCode::NO_ERROR;
     auto task = [textFieldPattern = pattern_, text, range, &ret] {
@@ -466,7 +466,7 @@ int32_t OnTextChangedListenerImpl::CheckPreviewTextParams(const std::u16string &
         auto client = textFieldPattern.Upgrade();
         CHECK_NULL_VOID(client);
         ContainerScope scope(client->GetInstanceId());
-        ret = client->CheckPreviewTextValidate(StringUtils::Str16ToStr8(text), {range.start, range.end});
+        ret = client->CheckPreviewTextValidate(StringUtils::Str16ToStr8(text), { range.start, range.end });
     };
     PostSyncTaskToUI(task, "ArkUICheckPreviewTextParams");
     return ret;

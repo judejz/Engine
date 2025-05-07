@@ -16,8 +16,8 @@
 #ifndef HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_DEFINE_H
 #define HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_DEFINE_H
 
-#include "common/status.h"
 #include "buffer/avbuffer.h"
+#include "common/status.h"
 #include "iremote_broker.h"
 
 namespace OHOS {
@@ -30,27 +30,27 @@ class AVBufferQueueConsumer;
 
 class IBrokerListener : public IRemoteBroker {
 public:
-    IBrokerListener() = default;
-    ~IBrokerListener() noexcept override = default;
-    virtual void OnBufferFilled(std::shared_ptr<AVBuffer>&) = 0;
+  IBrokerListener() = default;
+  ~IBrokerListener() noexcept override = default;
+  virtual void OnBufferFilled(std::shared_ptr<AVBuffer> &) = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"Media.IAVBufferFilledListener")
+  DECLARE_INTERFACE_DESCRIPTOR(u"Media.IAVBufferFilledListener")
 };
 
 class IProducerListener : public IRemoteBroker {
 public:
-    IProducerListener() = default;
-    ~IProducerListener() noexcept override = default;
-    virtual void OnBufferAvailable() = 0;
-    DECLARE_INTERFACE_DESCRIPTOR(u"Media.IProducerListener")
+  IProducerListener() = default;
+  ~IProducerListener() noexcept override = default;
+  virtual void OnBufferAvailable() = 0;
+  DECLARE_INTERFACE_DESCRIPTOR(u"Media.IProducerListener")
 };
 
 // consumer不具备跨进程能力
 class IConsumerListener : public RefBase {
 public:
-    IConsumerListener() = default;
-    ~IConsumerListener() noexcept override = default;
-    virtual void OnBufferAvailable() = 0;
+  IConsumerListener() = default;
+  ~IConsumerListener() noexcept override = default;
+  virtual void OnBufferAvailable() = 0;
 };
 
 } // namespace Media

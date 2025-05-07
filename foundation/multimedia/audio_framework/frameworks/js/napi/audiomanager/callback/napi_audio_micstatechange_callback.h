@@ -15,38 +15,41 @@
 #ifndef NAPI_AUDIO_MICSTATECHANGE_CALLBACK_H
 #define NAPI_AUDIO_MICSTATECHANGE_CALLBACK_H
 
-#include <uv.h>
+#include "audio_system_manager.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 #include "napi_async_work.h"
-#include "audio_system_manager.h"
+#include <uv.h>
 
 namespace OHOS {
 namespace AudioStandard {
 const std::string MIC_STATE_CHANGE_CALLBACK_NAME = "micStateChange";
 
-class NapiAudioManagerMicStateChangeCallback : public AudioManagerMicStateChangeCallback {
+class NapiAudioManagerMicStateChangeCallback
+    : public AudioManagerMicStateChangeCallback {
 public:
-    explicit NapiAudioManagerMicStateChangeCallback(napi_env env);
-    virtual ~NapiAudioManagerMicStateChangeCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    bool IsSameCallback(const napi_value args);
-    void RemoveCallbackReference(const napi_value args);
-    void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) override;
+  explicit NapiAudioManagerMicStateChangeCallback(napi_env env);
+  virtual ~NapiAudioManagerMicStateChangeCallback();
+  void SaveCallbackReference(const std::string &callbackName, napi_value args);
+  bool IsSameCallback(const napi_value args);
+  void RemoveCallbackReference(const napi_value args);
+  void
+  OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) override;
 
 private:
-    struct AudioManagerMicStateChangeJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        MicStateChangeEvent micStateChangeEvent;
-    };
+  struct AudioManagerMicStateChangeJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    MicStateChangeEvent micStateChangeEvent;
+  };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackMicStateChange(std::unique_ptr<AudioManagerMicStateChangeJsCallback> &jsCb);
+  static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+  void OnJsCallbackMicStateChange(
+      std::unique_ptr<AudioManagerMicStateChangeJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> micStateChangeCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> micStateChangeCallback_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

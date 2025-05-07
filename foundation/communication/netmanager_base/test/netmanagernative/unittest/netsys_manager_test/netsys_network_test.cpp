@@ -15,8 +15,8 @@
 
 #include <gtest/gtest.h>
 
-#include "netsys_network.h"
 #include "net_manager_constants.h"
+#include "netsys_network.h"
 #include "network_permission.h"
 #include "physical_network.h"
 

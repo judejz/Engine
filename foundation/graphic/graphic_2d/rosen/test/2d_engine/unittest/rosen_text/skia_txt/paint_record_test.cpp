@@ -36,9 +36,7 @@ void PaintRecordTest::SetUpTestCase()
     }
 }
 
-void PaintRecordTest::TearDownTestCase()
-{
-}
+void PaintRecordTest::TearDownTestCase() {}
 
 /*
  * @tc.name: PaintRecordTest001

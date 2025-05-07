@@ -16,8 +16,10 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_refresh_ffi.h"
 
 #include <cstdint>
-#include "base/log/ace_scoring_log.h"
+
 #include "cj_lambda.h"
+
+#include "base/log/ace_scoring_log.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components/refresh/refresh_theme.h"
@@ -65,8 +67,8 @@ void FfiOHOSAceFrameworkRefreshCreate(bool refreshing, double offsetValue, int32
     }
 }
 
-void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(bool refreshing, double offsetValue,
-    int32_t offsetUnit, int32_t friction, void (*callback)(bool isRefreshing))
+void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(
+    bool refreshing, double offsetValue, int32_t offsetUnit, int32_t friction, void (*callback)(bool isRefreshing))
 {
     RefPtr<RefreshTheme> theme = GetTheme<RefreshTheme>();
     if (!theme) {
@@ -88,8 +90,7 @@ void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(bool refreshing, double off
     RefreshModel::GetInstance()->SetProgressBackgroundColor(theme->GetBackgroundColor());
 
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](
-        const std::string& value) -> void {
+    auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](const std::string& value) -> void {
         LOGI("FfiOHOSAceFrameworkRefreshCreateWithChangeEvent refreshing is %{public}s", value.c_str());
         PipelineContext::SetCallBackNode(node);
         bool newValue = value == "true";

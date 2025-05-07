@@ -17,11 +17,11 @@
 #include "ecmascript/ecma_string.h"
 #include "ecmascript/ecma_vm.h"
 #include "ecmascript/global_env.h"
+#include "ecmascript/js_api/js_api_hashmap.h"
+#include "ecmascript/js_api/js_api_hashmap_iterator.h"
 #include "ecmascript/js_function.h"
 #include "ecmascript/js_handle.h"
 #include "ecmascript/js_iterator.h"
-#include "ecmascript/js_api/js_api_hashmap.h"
-#include "ecmascript/js_api/js_api_hashmap_iterator.h"
 #include "ecmascript/js_object-inl.h"
 #include "ecmascript/js_tagged_value.h"
 #include "ecmascript/object_factory.h"
@@ -33,10 +33,9 @@ using namespace panda::ecmascript;
 namespace panda::test {
 class JSAPIHashMapIteratorTest : public BaseTestWithScope<false> {
 protected:
-    JSAPIHashMap *CreateHashMap()
-    {
-        return EcmaContainerCommon::CreateHashMap(thread);
-    }
+  JSAPIHashMap *CreateHashMap() {
+    return EcmaContainerCommon::CreateHashMap(thread);
+  }
 };
 
 /**
@@ -46,46 +45,51 @@ protected:
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F_L0(JSAPIHashMapIteratorTest, SpecailReturnOfNextCreateHashMapIterator)
-{
-    JSHandle<JSAPIHashMap> jsHashMap(thread, CreateHashMap());
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<JSAPIHashMapIterator> hashMapIterator = factory->NewJSAPIHashMapIterator(
-        jsHashMap, IterationKind::KEY_AND_VALUE);
-    hashMapIterator->SetIteratedHashMap(thread, JSTaggedValue::Undefined());
+HWTEST_F_L0(JSAPIHashMapIteratorTest,
+            SpecailReturnOfNextCreateHashMapIterator) {
+  JSHandle<JSAPIHashMap> jsHashMap(thread, CreateHashMap());
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<JSAPIHashMapIterator> hashMapIterator =
+      factory->NewJSAPIHashMapIterator(jsHashMap, IterationKind::KEY_AND_VALUE);
+  hashMapIterator->SetIteratedHashMap(thread, JSTaggedValue::Undefined());
 
-    // test Next exception
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
+  // test Next exception
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(JSTaggedValue::Undefined());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIHashMapIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIHashMapIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 
-    // test Next return undefined
-    {
-        auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(thread, JSTaggedValue::Undefined(), 4);
-        ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
-        ecmaRuntimeCallInfo->SetThis(hashMapIterator.GetTaggedValue());
+  // test Next return undefined
+  {
+    auto ecmaRuntimeCallInfo = TestHelper::CreateEcmaRuntimeCallInfo(
+        thread, JSTaggedValue::Undefined(), 4);
+    ecmaRuntimeCallInfo->SetFunction(JSTaggedValue::Undefined());
+    ecmaRuntimeCallInfo->SetThis(hashMapIterator.GetTaggedValue());
 
-        [[maybe_unused]] auto prev = TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
-        JSTaggedValue result = JSAPIHashMapIterator::Next(ecmaRuntimeCallInfo);
-        TestHelper::TearDownFrame(thread, prev);
-        EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
-    }
+    [[maybe_unused]] auto prev =
+        TestHelper::SetupFrame(thread, ecmaRuntimeCallInfo);
+    JSTaggedValue result = JSAPIHashMapIterator::Next(ecmaRuntimeCallInfo);
+    TestHelper::TearDownFrame(thread, prev);
+    EXPECT_EQ(result, thread->GlobalConstants()->GetUndefinedIterResult());
+  }
 
-    // test CreateHashMapIterator exception
-    {
-        JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
-        JSHandle<JSTaggedValue> result =
-            JSAPIHashMapIterator::CreateHashMapIterator(thread, undefined, IterationKind::KEY_AND_VALUE);
-        EXPECT_EQ(result.GetTaggedValue(), JSTaggedValue::Exception());
-        EXPECT_EXCEPTION();
-    }
+  // test CreateHashMapIterator exception
+  {
+    JSHandle<JSTaggedValue> undefined(thread, JSTaggedValue::Undefined());
+    JSHandle<JSTaggedValue> result =
+        JSAPIHashMapIterator::CreateHashMapIterator(
+            thread, undefined, IterationKind::KEY_AND_VALUE);
+    EXPECT_EQ(result.GetTaggedValue(), JSTaggedValue::Exception());
+    EXPECT_EXCEPTION();
+  }
 }
-}  // namespace panda::test
+} // namespace panda::test

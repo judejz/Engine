@@ -28,48 +28,55 @@ namespace panda::ecmascript {
 using BuiltinsBase = base::BuiltinsBase;
 using ContainerError = containers::ContainerError;
 using ErrorFlag = containers::ErrorFlag;
-JSTaggedValue JSAPILightWeightSetIterator::Next(EcmaRuntimeCallInfo *argv)
-{
-    ASSERT(argv);
-    JSThread *thread = argv->GetThread();
-    [[maybe_unused]] EcmaHandleScope handleScope(thread);
-    JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
-    if (!input->IsJSAPILightWeightSetIterator()) {
-        JSTaggedValue error = ContainerError::BusinessError(thread, ErrorFlag::BIND_ERROR,
-                                                            "The Symbol.iterator method cannot be bound");
-        THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
-    }
-    JSHandle<JSAPILightWeightSetIterator> iter(input);
-    const GlobalEnvConstants *globalConst = thread->GlobalConstants();
-    JSHandle<JSTaggedValue> lightWeightSet(thread, iter->GetIteratedLightWeightSet());
-    uint32_t index = iter->GetNextIndex();
-    IterationKind itemKind = IterationKind(iter->GetIterationKind());
-    if (lightWeightSet->IsUndefined()) {
-        return globalConst->GetUndefinedIterResult();
-    }
-    uint32_t length = 0;
-    if (lightWeightSet->IsJSAPILightWeightSet()) {
-        length = JSHandle<JSAPILightWeightSet>(lightWeightSet)->GetLength();
-    }
-    if (index >= length) {
-        JSHandle<JSTaggedValue> undefinedHandle = globalConst->GetHandledUndefined();
-        iter->SetIteratedLightWeightSet(thread, undefinedHandle);
-        return globalConst->GetUndefinedIterResult();
-    }
-    iter->SetNextIndex(index + 1);
-    JSHandle<JSAPILightWeightSet> lightWeightSetHandle(lightWeightSet);
-    JSAPILightWeightSet::CheckAndCopyValues(thread, lightWeightSetHandle);
-    JSHandle<TaggedArray> valueArray(
-        thread, TaggedArray::Cast(lightWeightSetHandle->GetValues().GetTaggedObject()));
-    JSHandle<JSTaggedValue> value(thread, valueArray->Get(index));
-    if (itemKind == IterationKind::VALUE) {
-        return JSIterator::CreateIterResultObject(thread, value, false).GetTaggedValue();
-    }
-    ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
-    JSHandle<TaggedArray> array = factory->NewTaggedArray(2); // 2 means the length of array
-    array->Set(thread, 0, value);
-    array->Set(thread, 1, value);
-    JSHandle<JSTaggedValue> keyAndValue(JSArray::CreateArrayFromList(thread, array));
-    return JSIterator::CreateIterResultObject(thread, keyAndValue, false).GetTaggedValue();
+JSTaggedValue JSAPILightWeightSetIterator::Next(EcmaRuntimeCallInfo *argv) {
+  ASSERT(argv);
+  JSThread *thread = argv->GetThread();
+  [[maybe_unused]] EcmaHandleScope handleScope(thread);
+  JSHandle<JSTaggedValue> input(BuiltinsBase::GetThis(argv));
+  if (!input->IsJSAPILightWeightSetIterator()) {
+    JSTaggedValue error = ContainerError::BusinessError(
+        thread, ErrorFlag::BIND_ERROR,
+        "The Symbol.iterator method cannot be bound");
+    THROW_NEW_ERROR_AND_RETURN_VALUE(thread, error, JSTaggedValue::Exception());
+  }
+  JSHandle<JSAPILightWeightSetIterator> iter(input);
+  const GlobalEnvConstants *globalConst = thread->GlobalConstants();
+  JSHandle<JSTaggedValue> lightWeightSet(thread,
+                                         iter->GetIteratedLightWeightSet());
+  uint32_t index = iter->GetNextIndex();
+  IterationKind itemKind = IterationKind(iter->GetIterationKind());
+  if (lightWeightSet->IsUndefined()) {
+    return globalConst->GetUndefinedIterResult();
+  }
+  uint32_t length = 0;
+  if (lightWeightSet->IsJSAPILightWeightSet()) {
+    length = JSHandle<JSAPILightWeightSet>(lightWeightSet)->GetLength();
+  }
+  if (index >= length) {
+    JSHandle<JSTaggedValue> undefinedHandle =
+        globalConst->GetHandledUndefined();
+    iter->SetIteratedLightWeightSet(thread, undefinedHandle);
+    return globalConst->GetUndefinedIterResult();
+  }
+  iter->SetNextIndex(index + 1);
+  JSHandle<JSAPILightWeightSet> lightWeightSetHandle(lightWeightSet);
+  JSAPILightWeightSet::CheckAndCopyValues(thread, lightWeightSetHandle);
+  JSHandle<TaggedArray> valueArray(
+      thread,
+      TaggedArray::Cast(lightWeightSetHandle->GetValues().GetTaggedObject()));
+  JSHandle<JSTaggedValue> value(thread, valueArray->Get(index));
+  if (itemKind == IterationKind::VALUE) {
+    return JSIterator::CreateIterResultObject(thread, value, false)
+        .GetTaggedValue();
+  }
+  ObjectFactory *factory = thread->GetEcmaVM()->GetFactory();
+  JSHandle<TaggedArray> array =
+      factory->NewTaggedArray(2); // 2 means the length of array
+  array->Set(thread, 0, value);
+  array->Set(thread, 1, value);
+  JSHandle<JSTaggedValue> keyAndValue(
+      JSArray::CreateArrayFromList(thread, array));
+  return JSIterator::CreateIterResultObject(thread, keyAndValue, false)
+      .GetTaggedValue();
 }
 } // namespace panda::ecmascript

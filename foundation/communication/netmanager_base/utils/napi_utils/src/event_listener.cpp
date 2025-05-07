@@ -15,8 +15,8 @@
 
 #include "event_listener.h"
 
-#include "netmanager_base_log.h"
 #include "napi_utils.h"
+#include "netmanager_base_log.h"
 #include "securec.h"
 
 namespace OHOS {

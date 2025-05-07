@@ -18,33 +18,32 @@
 #include "libpandabase/macros.h"
 
 namespace panda::ecmascript {
-uint32_t JSDataView::GetElementSize(DataViewType type)
-{
-    uint32_t size;
-    switch (type) {
-        case DataViewType::INT8:
-        case DataViewType::UINT8:
-        case DataViewType::UINT8_CLAMPED:
-            size = 1;
-            break;
-        case DataViewType::INT16:
-        case DataViewType::UINT16:
-            size = 2;  // 2 means the length
-            break;
-        case DataViewType::INT32:
-        case DataViewType::UINT32:
-        case DataViewType::FLOAT32:
-            size = 4;  // 4 means the length
-            break;
-        case DataViewType::FLOAT64:
-        case DataViewType::BIGINT64:
-        case DataViewType::BIGUINT64:
-            size = 8;  // 8 means the length
-            break;
-        default:
-            LOG_ECMA(FATAL) << "this branch is unreachable";
-            UNREACHABLE();
-    }
-    return size;
+uint32_t JSDataView::GetElementSize(DataViewType type) {
+  uint32_t size;
+  switch (type) {
+  case DataViewType::INT8:
+  case DataViewType::UINT8:
+  case DataViewType::UINT8_CLAMPED:
+    size = 1;
+    break;
+  case DataViewType::INT16:
+  case DataViewType::UINT16:
+    size = 2; // 2 means the length
+    break;
+  case DataViewType::INT32:
+  case DataViewType::UINT32:
+  case DataViewType::FLOAT32:
+    size = 4; // 4 means the length
+    break;
+  case DataViewType::FLOAT64:
+  case DataViewType::BIGINT64:
+  case DataViewType::BIGUINT64:
+    size = 8; // 8 means the length
+    break;
+  default:
+    LOG_ECMA(FATAL) << "this branch is unreachable";
+    UNREACHABLE();
+  }
+  return size;
 }
-}  // namespace panda::ecmascript
+} // namespace panda::ecmascript

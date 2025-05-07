@@ -19,35 +19,33 @@
 #include <CoreFoundation/CoreFoundation.h>
 
 namespace OHOS {
-template <class T>
-class CFRef {
+template <class T> class CFRef {
 public:
-    CFRef() : instance_(nullptr) {}
-    CFRef(T instance) : instance_(instance) {}
-    ~CFRef()
-    {
-        if (instance_ != nullptr) {
-            CFRelease(instance_);
-        }
-        instance_ = nullptr;
+  CFRef() : instance_(nullptr) {}
+  CFRef(T instance) : instance_(instance) {}
+  ~CFRef() {
+    if (instance_ != nullptr) {
+      CFRelease(instance_);
     }
+    instance_ = nullptr;
+  }
 
-    void Reset(T instance)
-    {
-        if (instance_ == instance) {
-            return;
-        }
-        if (instance_ != nullptr) {
-            CFRelease(instance_);
-        }
-        instance_ = instance;
+  void Reset(T instance) {
+    if (instance_ == instance) {
+      return;
     }
-    operator T() const { return instance_; }
-    operator bool() const { return instance_ != nullptr; }
+    if (instance_ != nullptr) {
+      CFRelease(instance_);
+    }
+    instance_ = instance;
+  }
+  operator T() const { return instance_; }
+  operator bool() const { return instance_ != nullptr; }
+
 private:
-    T instance_;
-    CFRef(const CFRef&) = delete;
-    CFRef& operator=(const CFRef&) = delete;
+  T instance_;
+  CFRef(const CFRef &) = delete;
+  CFRef &operator=(const CFRef &) = delete;
 };
-} // namespace ohos
+} // namespace OHOS
 #endif // OHOS_PLATFORM_IOS_CF_REF_H_

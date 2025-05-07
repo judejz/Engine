@@ -16,42 +16,39 @@
 #ifndef ECMASCRIPT_JIT_JIT_THREAD_H
 #define ECMASCRIPT_JIT_JIT_THREAD_H
 
-#include "ecmascript/js_thread.h"
 #include "ecmascript/ecma_vm.h"
+#include "ecmascript/js_thread.h"
 #include "ecmascript/mem/heap.h"
 
 namespace panda::ecmascript {
 class JitVM;
 class JitThread final : public JSThread {
 public:
-    JitThread(JitVM *jitVM);
-    EcmaVM *GetEcmaVM() const;
-    JSThread * PUBLIC_API GetHostThread() const;
-    void SetHostThread(JSThread *thread);
-    JitVM *GetJitVM() const;
+  JitThread(JitVM *jitVM);
+  EcmaVM *GetEcmaVM() const;
+  JSThread *PUBLIC_API GetHostThread() const;
+  void SetHostThread(JSThread *thread);
+  JitVM *GetJitVM() const;
 
 private:
-    JSThread *hostThread_ {nullptr};
+  JSThread *hostThread_{nullptr};
 };
 
 class JitVM final : public EcmaVM {
 public:
-    JitVM() : EcmaVM() {}
-    ~JitVM();
-    static JitVM *Create();
-    static void Destroy(EcmaVM *jitvm);
+  JitVM() : EcmaVM() {}
+  ~JitVM();
+  static JitVM *Create();
+  static void Destroy(EcmaVM *jitvm);
 
-    EcmaVM *GetHostVm() const
-    {
-        return hostVm_;
-    }
+  EcmaVM *GetHostVm() const { return hostVm_; }
 
-    void SetHostVM(JSThread *hostThread);
-    void ReSetHostVM();
+  void SetHostVM(JSThread *hostThread);
+  void ReSetHostVM();
 
 private:
-    EcmaVM *hostVm_ {nullptr};
-    JitThread *jitThread_ {nullptr};
+  EcmaVM *hostVm_{nullptr};
+  JitThread *jitThread_{nullptr};
 };
-}  // namespace panda::ecmascript
-#endif  // ECMASCRIPT_JIT_TASK_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_JIT_TASK_H

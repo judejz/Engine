@@ -23,39 +23,44 @@ namespace Media {
 namespace Pipeline {
 class AudioDecoderFilter : public CodecFilterBase {
 public:
-    AudioDecoderFilter(const std::string& name, std::shared_ptr<CodecMode> codecMode);
-    ~AudioDecoderFilter() override;
+  AudioDecoderFilter(const std::string &name,
+                     std::shared_ptr<CodecMode> codecMode);
+  ~AudioDecoderFilter() override;
 
-    ErrorCode Prepare() override;
+  ErrorCode Prepare() override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    void FlushStart() override;
+  void FlushStart() override;
 
-    void FlushEnd() override;
+  void FlushEnd() override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer>& input) override;
+  void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer> &input) override;
 
-    void OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer>& output) override;
+  void
+  OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer> &output) override;
 
 private:
-    uint32_t CalculateBufferSize(const std::shared_ptr<const Plugin::Meta>& meta) override;
+  uint32_t
+  CalculateBufferSize(const std::shared_ptr<const Plugin::Meta> &meta) override;
 
-    std::vector<Capability::Key> GetRequiredOutCapKeys() override;
+  std::vector<Capability::Key> GetRequiredOutCapKeys() override;
 
-    void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                      std::shared_ptr<Plugin::Meta>& meta) override;
+  void UpdateParams(const std::shared_ptr<const Plugin::Meta> &upMeta,
+                    std::shared_ptr<Plugin::Meta> &meta) override;
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_FILTER_AUDIO_DECODER_H

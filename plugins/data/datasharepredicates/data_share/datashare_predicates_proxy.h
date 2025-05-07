@@ -18,7 +18,6 @@
 
 #include "datashare_abs_predicates.h"
 #include "js_proxy.h"
-
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
@@ -27,9 +26,8 @@ namespace DataShare {
 class DataSharePredicatesProxy : public JSProxy::JSProxy<DataShareAbsPredicates> {
 public:
     static void Init(napi_env env, napi_value exports);
-    static std::shared_ptr<DataShareAbsPredicates> GetNativePredicates(
-        const napi_env env, const napi_value arg);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static std::shared_ptr<DataShareAbsPredicates> GetNativePredicates(const napi_env env, const napi_value arg);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
     DataSharePredicatesProxy();
     static napi_value GetConstructor(napi_env env);

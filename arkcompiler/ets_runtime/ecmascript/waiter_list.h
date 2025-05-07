@@ -24,82 +24,76 @@
 namespace panda::ecmascript {
 class WaiterListNode {
 public:
-    WaiterListNode() = default;
-    ~WaiterListNode() = default;
+  WaiterListNode() = default;
+  ~WaiterListNode() = default;
 
-    NO_COPY_SEMANTIC(WaiterListNode);
-    NO_MOVE_SEMANTIC(WaiterListNode);
+  NO_COPY_SEMANTIC(WaiterListNode);
+  NO_MOVE_SEMANTIC(WaiterListNode);
 
-    WaiterListNode *prev_ {nullptr};
-    WaiterListNode *next_ {nullptr};
-    // Used to call wait or Signal() to unlock wait and wake up
-    ConditionVariable cond_;
+  WaiterListNode *prev_{nullptr};
+  WaiterListNode *next_{nullptr};
+  // Used to call wait or Signal() to unlock wait and wake up
+  ConditionVariable cond_;
 
-    // Managed Arraybuffer or SharedArrayBuffer memory data
-    void *date_ {nullptr};
+  // Managed Arraybuffer or SharedArrayBuffer memory data
+  void *date_{nullptr};
 
-    // the offset of the element in the typedArray
-    size_t index_ {0};
+  // the offset of the element in the typedArray
+  size_t index_{0};
 
-    // the memory address data corresponding to the offset
-    int8_t *waitPointer_ {nullptr};
+  // the memory address data corresponding to the offset
+  int8_t *waitPointer_{nullptr};
 
-    // used to determine whether to wait, start wait when waiting_ is true
-    bool waiting_ {false};
+  // used to determine whether to wait, start wait when waiting_ is true
+  bool waiting_{false};
 
 private:
-    friend class WaiterList;
+  friend class WaiterList;
 };
 
 // WaiterList to manage WaiterListNode
 class WaiterList {
 public:
-    WaiterList() = default;
-    ~WaiterList() = default;
-    void AddNode(WaiterListNode *node);
-    void DeleteNode(WaiterListNode *node);
-    struct HeadAndTail {
-        WaiterListNode *pHead {nullptr};
-        WaiterListNode *pTail {nullptr};
-    };
-    
-    // locationListMap_  is used AddNode or DeleteNode
-    // When calling addnode If there is no corresponding memory data, add the node corresponding to the key
-    CMap<int8_t *, HeadAndTail> locationListMap_;
+  WaiterList() = default;
+  ~WaiterList() = default;
+  void AddNode(WaiterListNode *node);
+  void DeleteNode(WaiterListNode *node);
+  struct HeadAndTail {
+    WaiterListNode *pHead{nullptr};
+    WaiterListNode *pTail{nullptr};
+  };
+
+  // locationListMap_  is used AddNode or DeleteNode
+  // When calling addnode If there is no corresponding memory data, add the node
+  // corresponding to the key
+  CMap<int8_t *, HeadAndTail> locationListMap_;
 };
 
 // The Singleton pattern is used to creat a global metux and WaiterList
-template <class T>
-class Singleton {
+template <class T> class Singleton {
 public:
-    ~Singleton() {}
-    NO_COPY_SEMANTIC(Singleton);
-    NO_MOVE_SEMANTIC(Singleton);
-    static T *GetInstance()
-    {
-        static T instance;
-        return &instance;
-    }
+  ~Singleton() {}
+  NO_COPY_SEMANTIC(Singleton);
+  NO_MOVE_SEMANTIC(Singleton);
+  static T *GetInstance() {
+    static T instance;
+    return &instance;
+  }
 
 private:
-    Singleton() = default;
+  Singleton() = default;
 };
 
 class MutexGuard {
 public:
-    explicit MutexGuard(Mutex *mutex) : mutex_(mutex), lockHolder_(*mutex) {}
-    void Unlock()
-    {
-        mutex_->Unlock();
-    }
-    
-    void Lock()
-    {
-        mutex_->Lock();
-    }
+  explicit MutexGuard(Mutex *mutex) : mutex_(mutex), lockHolder_(*mutex) {}
+  void Unlock() { mutex_->Unlock(); }
+
+  void Lock() { mutex_->Lock(); }
+
 private:
-    Mutex *mutex_;
-    LockHolder lockHolder_;
+  Mutex *mutex_;
+  LockHolder lockHolder_;
 };
-}  // namespace
-#endif  // ECMASCRIPT_WAITER_LIST_H
+} // namespace panda::ecmascript
+#endif // ECMASCRIPT_WAITER_LIST_H

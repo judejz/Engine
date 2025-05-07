@@ -39,17 +39,17 @@ using Uuid = struct Uuid {
 using InterfaceID = Uuid;
 using ClassID = Uuid;
 
-inline bool operator==(const InterfaceID &iid1, /* [in] */
-    const InterfaceID &iid2)                    /* [in] */
+inline bool operator==(const InterfaceID& iid1, /* [in] */
+    const InterfaceID& iid2)                    /* [in] */
 {
     return !memcmp(&iid1, &iid2, sizeof(InterfaceID));
 }
 
-inline bool operator!=(const InterfaceID &iid1, /* [in] */
-    const InterfaceID &iid2)                    /* [in] */
+inline bool operator!=(const InterfaceID& iid1, /* [in] */
+    const InterfaceID& iid2)                    /* [in] */
 {
     return memcmp(&iid1, &iid2, sizeof(InterfaceID));
 }
-}  // namespace AAFwk
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_BASE_BASE_TYPES_H
+} // namespace AAFwk
+} // namespace OHOS
+#endif // OHOS_ABILITY_BASE_BASE_TYPES_H

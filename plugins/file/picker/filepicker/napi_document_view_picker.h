@@ -15,9 +15,9 @@
 
 #ifndef NAPI_DOCUMENT_VIEW_PICKER_H
 #define NAPI_DOCUMENT_VIEW_PICKER_H
-#include "native_document_view_picker.h"
 #include "js_native_api_types.h"
 #include "napi_common.h"
+#include "native_document_view_picker.h"
 
 namespace OHOS::Plugin {
 napi_value DocumentViewPickerInit(napi_env env, napi_value exports);

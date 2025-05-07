@@ -13,15 +13,15 @@
  * limitations under the License.
  */
 
+#include "screencapturevideosourcetype_fuzzer.h"
+#include "aw_common.h"
+#include "directory_ex.h"
+#include "media_errors.h"
+#include "screen_capture.h"
+#include "string_ex.h"
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
-#include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
-#include "screen_capture.h"
-#include "screencapturevideosourcetype_fuzzer.h"
 
 using namespace std;
 using namespace OHOS;
@@ -29,97 +29,82 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureVideoSourceTypeFuzzer::ScreenCaptureVideoSourceTypeFuzzer()
-{
+ScreenCaptureVideoSourceTypeFuzzer::ScreenCaptureVideoSourceTypeFuzzer() {}
+
+ScreenCaptureVideoSourceTypeFuzzer::~ScreenCaptureVideoSourceTypeFuzzer() {}
+
+void SetConfig(AVScreenCaptureConfig &config) {
+  AudioCaptureInfo miccapinfo = {.audioSampleRate = 48000,
+                                 .audioChannels = 2,
+                                 .audioSource = SOURCE_DEFAULT};
+
+  VideoCaptureInfo videocapinfo = {.videoFrameWidth = 720,
+                                   .videoFrameHeight = 1280,
+                                   .videoSource = VIDEO_SOURCE_SURFACE_RGBA};
+
+  AudioInfo audioinfo = {
+      .micCapInfo = miccapinfo,
+  };
+
+  VideoInfo videoinfo = {.videoCapInfo = videocapinfo};
+
+  config = {
+      .captureMode = CAPTURE_HOME_SCREEN,
+      .dataType = ORIGINAL_STREAM,
+      .audioInfo = audioinfo,
+      .videoInfo = videoinfo,
+  };
 }
 
-ScreenCaptureVideoSourceTypeFuzzer::~ScreenCaptureVideoSourceTypeFuzzer()
-{
-}
+bool ScreenCaptureVideoSourceTypeFuzzer::FuzzScreenCaptureVideoSourceType(
+    uint8_t *data, size_t size) {
+  if (data == nullptr || size < sizeof(VideoSourceType)) {
+    return false;
+  }
+  bool retFlags = TestScreenCapture::CreateScreenCapture();
+  RETURN_IF(retFlags, false);
 
-void SetConfig(AVScreenCaptureConfig &config)
-{
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+  AVScreenCaptureConfig config;
+  SetConfig(config);
+  constexpr int32_t videoSourceTypeList = 4;
+  constexpr uint32_t recorderTime = 3;
+  const VideoSourceType videoSourceType[videoSourceTypeList]{
+      VIDEO_SOURCE_SURFACE_YUV, VIDEO_SOURCE_SURFACE_ES,
+      VIDEO_SOURCE_SURFACE_RGBA, VIDEO_SOURCE_BUTT};
+  int32_t vsourcesubscript =
+      abs(*reinterpret_cast<int32_t *>(data) % (videoSourceTypeList));
+  config.videoInfo.videoCapInfo.videoSource = videoSourceType[vsourcesubscript];
 
-    VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
-    };
-
-    AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo,
-    };
-
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
-
-    config = {
-        .captureMode = CAPTURE_HOME_SCREEN,
-        .dataType = ORIGINAL_STREAM,
-        .audioInfo = audioinfo,
-        .videoInfo = videoinfo,
-    };
-}
-
-bool ScreenCaptureVideoSourceTypeFuzzer::FuzzScreenCaptureVideoSourceType(uint8_t *data, size_t size)
-{
-    if (data == nullptr || size < sizeof(VideoSourceType)) {
-        return false;
-    }
-    bool retFlags = TestScreenCapture::CreateScreenCapture();
-    RETURN_IF(retFlags, false);
-
-    AVScreenCaptureConfig config;
-    SetConfig(config);
-    constexpr int32_t videoSourceTypeList = 4;
-    constexpr uint32_t recorderTime = 3;
-    const VideoSourceType videoSourceType[videoSourceTypeList] {
-        VIDEO_SOURCE_SURFACE_YUV,
-        VIDEO_SOURCE_SURFACE_ES,
-        VIDEO_SOURCE_SURFACE_RGBA,
-        VIDEO_SOURCE_BUTT
-    };
-    int32_t vsourcesubscript = abs(*reinterpret_cast<int32_t *>(data) % (videoSourceTypeList));
-    config.videoInfo.videoCapInfo.videoSource = videoSourceType[vsourcesubscript];
-
-    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj
-        = std::make_shared<TestScreenCaptureCallbackTest>();
-    TestScreenCapture::SetMicrophoneEnabled(true);
-    TestScreenCapture::SetCanvasRotation(true);
-    TestScreenCapture::SetScreenCaptureCallback(callbackobj);
-    TestScreenCapture::Init(config);
-    TestScreenCapture::StartScreenCapture();
-    sleep(recorderTime);
-    TestScreenCapture::StopScreenCapture();
-    TestScreenCapture::Release();
-    return true;
+  std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj =
+      std::make_shared<TestScreenCaptureCallbackTest>();
+  TestScreenCapture::SetMicrophoneEnabled(true);
+  TestScreenCapture::SetCanvasRotation(true);
+  TestScreenCapture::SetScreenCaptureCallback(callbackobj);
+  TestScreenCapture::Init(config);
+  TestScreenCapture::StartScreenCapture();
+  sleep(recorderTime);
+  TestScreenCapture::StopScreenCapture();
+  TestScreenCapture::Release();
+  return true;
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureVideoSourceType(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return true;
-    }
+bool FuzzTestScreenCaptureVideoSourceType(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return true;
+  }
 
-    if (size < sizeof(VideoSourceType)) {
-        return true;
-    }
-    ScreenCaptureVideoSourceTypeFuzzer testScreenCapture;
-    return testScreenCapture.FuzzScreenCaptureVideoSourceType(data, size);
+  if (size < sizeof(VideoSourceType)) {
+    return true;
+  }
+  ScreenCaptureVideoSourceTypeFuzzer testScreenCapture;
+  return testScreenCapture.FuzzScreenCaptureVideoSourceType(data, size);
 }
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestScreenCaptureVideoSourceType(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestScreenCaptureVideoSourceType(data, size);
+  return 0;
 }

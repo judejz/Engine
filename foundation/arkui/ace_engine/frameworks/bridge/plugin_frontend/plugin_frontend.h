@@ -72,8 +72,7 @@ public:
     void SendCallbackMessage(const std::string& callbackId, const std::string& data) const override;
     // platform channel.
     void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher) const override;
-    void TransferComponentResponseData(int32_t callbackId, int32_t code,
-        std::vector<uint8_t>&& data) const override;
+    void TransferComponentResponseData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override;
     void TransferJsResponseData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override;
 #if defined(PREVIEW)
     void TransferJsResponseDataPreview(int32_t callbackId, int32_t code, ResponseData responseData) const;

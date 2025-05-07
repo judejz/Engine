@@ -16,28 +16,27 @@
 #include "nullLiteral.h"
 
 #include <compiler/core/pandagen.h>
-#include <typescript/checker.h>
 #include <ir/astDump.h>
+#include <typescript/checker.h>
 
 namespace panda::es2panda::ir {
 
 void NullLiteral::Iterate([[maybe_unused]] const NodeTraverser &cb) const {}
 
-void NullLiteral::Dump(ir::AstDumper *dumper) const
-{
-    dumper->Add({{"type", "NullLiteral"}, {"value", AstDumper::Property::Constant::PROP_NULL}});
+void NullLiteral::Dump(ir::AstDumper *dumper) const {
+  dumper->Add({{"type", "NullLiteral"},
+               {"value", AstDumper::Property::Constant::PROP_NULL}});
 }
 
-void NullLiteral::Compile(compiler::PandaGen *pg) const
-{
-    pg->LoadConst(this, compiler::Constant::JS_NULL);
+void NullLiteral::Compile(compiler::PandaGen *pg) const {
+  pg->LoadConst(this, compiler::Constant::JS_NULL);
 }
 
-checker::Type *NullLiteral::Check(checker::Checker *checker) const
-{
-    return checker->GlobalNullType();
+checker::Type *NullLiteral::Check(checker::Checker *checker) const {
+  return checker->GlobalNullType();
 }
 
-void NullLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb, [[maybe_unused]] binder::Binder *binder) {}
+void NullLiteral::UpdateSelf([[maybe_unused]] const NodeUpdater &cb,
+                             [[maybe_unused]] binder::Binder *binder) {}
 
-}  // namespace panda::es2panda::ir
+} // namespace panda::es2panda::ir

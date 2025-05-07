@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_RWLOCK_H
 #define MOCK_NATIVE_INCLUDE_RWLOCK_H
 
@@ -26,73 +25,61 @@ namespace OHOS {
 namespace Utils {
 class RWLock : NoCopyable {
 public:
-    enum LockStatus {
-        LOCK_STATUS_WRITE = -1,
-        LOCK_STATUS_FREE = 0,
-    };
+  enum LockStatus {
+    LOCK_STATUS_WRITE = -1,
+    LOCK_STATUS_FREE = 0,
+  };
 
-    RWLock() : RWLock(true) {}
-    explicit RWLock(bool writeFirst);
-    virtual ~RWLock() {}
+  RWLock() : RWLock(true) {}
+  explicit RWLock(bool writeFirst);
+  virtual ~RWLock() {}
 
-    void LockRead();
-    void UnLockRead();
+  void LockRead();
+  void UnLockRead();
 
-    void LockWrite();
-    void UnLockWrite();
+  void LockWrite();
+  void UnLockWrite();
 
 private:
-    bool writeFirst_;
-    std::thread::id writeThreadID_;
+  bool writeFirst_;
+  std::thread::id writeThreadID_;
 
-    // Resource lock counter, -1 is write state, 0 is free state, and greater than 0 is shared read state
-    std::atomic_int lockCount_;
+  // Resource lock counter, -1 is write state, 0 is free state, and greater than
+  // 0 is shared read state
+  std::atomic_int lockCount_;
 
-    // Thread counter waiting for write lock
-    std::atomic_uint writeWaitCount_;
+  // Thread counter waiting for write lock
+  std::atomic_uint writeWaitCount_;
 };
 
-template<typename RWLockable>
-class UniqueWriteGuard : NoCopyable {
+template <typename RWLockable> class UniqueWriteGuard : NoCopyable {
 public:
-    explicit UniqueWriteGuard(RWLockable &rwLockable)
-        : rwLockable_(rwLockable)
-    {
-        rwLockable_.LockWrite();
-    }
+  explicit UniqueWriteGuard(RWLockable &rwLockable) : rwLockable_(rwLockable) {
+    rwLockable_.LockWrite();
+  }
 
-    ~UniqueWriteGuard() override
-    {
-        rwLockable_.UnLockWrite();
-    }
+  ~UniqueWriteGuard() override { rwLockable_.UnLockWrite(); }
 
 private:
-    UniqueWriteGuard() = delete;
+  UniqueWriteGuard() = delete;
 
 private:
-    RWLockable &rwLockable_;
+  RWLockable &rwLockable_;
 };
 
-
-template<typename RWLockable>
-class UniqueReadGuard : NoCopyable {
+template <typename RWLockable> class UniqueReadGuard : NoCopyable {
 public:
-    explicit UniqueReadGuard(RWLockable &rwLockable)
-        : rwLockable_(rwLockable)
-    {
-        rwLockable_.LockRead();
-    }
+  explicit UniqueReadGuard(RWLockable &rwLockable) : rwLockable_(rwLockable) {
+    rwLockable_.LockRead();
+  }
 
-    ~UniqueReadGuard() override
-    {
-        rwLockable_.UnLockRead();
-    }
+  ~UniqueReadGuard() override { rwLockable_.UnLockRead(); }
 
 private:
-    UniqueReadGuard() = delete;
+  UniqueReadGuard() = delete;
 
 private:
-    RWLockable &rwLockable_;
+  RWLockable &rwLockable_;
 };
 } // namespace Utils
 } // namespace OHOS

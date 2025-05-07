@@ -164,7 +164,7 @@ bool CustomPaintPaintMethod::ParseFilter(std::string& filter, std::vector<Filter
     if (!CheckFilterProperty(filterType, filterParam)) {
         return false;
     }
-    filters.emplace_back(FilterProperty{filterType, filterParam});
+    filters.emplace_back(FilterProperty { filterType, filterParam });
     return true;
 }
 
@@ -244,8 +244,8 @@ void CustomPaintPaintMethod::UpdatePaintShader(RSPen* pen, RSBrush* brush, const
 {
     RSPoint beginPoint = RSPoint(static_cast<RSScalar>(gradient.GetBeginOffset().GetX()),
         static_cast<RSScalar>(gradient.GetBeginOffset().GetY()));
-    RSPoint endPoint = RSPoint(static_cast<RSScalar>(gradient.GetEndOffset().GetX()),
-        static_cast<RSScalar>(gradient.GetEndOffset().GetY()));
+    RSPoint endPoint = RSPoint(
+        static_cast<RSScalar>(gradient.GetEndOffset().GetX()), static_cast<RSScalar>(gradient.GetEndOffset().GetY()));
     std::vector<RSPoint> pts = { beginPoint, endPoint };
     auto gradientColors = gradient.GetColors();
     std::stable_sort(gradientColors.begin(), gradientColors.end(),
@@ -271,8 +271,8 @@ void CustomPaintPaintMethod::UpdatePaintShader(RSPen* pen, RSBrush* brush, const
             shaderEffect = RSShaderEffect::CreateRadialGradient(endPoint, gradient.GetOuterRadius(), colors, pos, mode);
         } else {
             RSMatrix matrix;
-            shaderEffect = RSShaderEffect::CreateTwoPointConical(beginPoint, gradient.GetInnerRadius(), endPoint,
-                gradient.GetOuterRadius(), colors, pos, mode, &matrix);
+            shaderEffect = RSShaderEffect::CreateTwoPointConical(
+                beginPoint, gradient.GetInnerRadius(), endPoint, gradient.GetOuterRadius(), colors, pos, mode, &matrix);
         }
     }
     if (pen != nullptr) {
@@ -528,8 +528,8 @@ void CustomPaintPaintMethod::DrawImageInternal(
                 canvasImage.dHeight + canvasImage.dy);
             RSRect srcRect = RSRect(canvasImage.sx, canvasImage.sy, canvasImage.sWidth + canvasImage.sx,
                 canvasImage.sHeight + canvasImage.sy);
-            rsCanvas_->DrawImageRect(*image, srcRect, dstRect, sampleOptions_,
-                RSSrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+            rsCanvas_->DrawImageRect(
+                *image, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
             break;
         }
         default:
@@ -1018,16 +1018,15 @@ void CustomPaintPaintMethod::Ellipse(const EllipseParam& param)
 
 void CustomPaintPaintMethod::BezierCurveTo(const BezierCurveParam& param)
 {
-    rsPath_.CubicTo(static_cast<RSScalar>(param.cp1x),
-        static_cast<RSScalar>(param.cp1y), static_cast<RSScalar>(param.cp2x),
-        static_cast<RSScalar>(param.cp2y), static_cast<RSScalar>(param.x),
+    rsPath_.CubicTo(static_cast<RSScalar>(param.cp1x), static_cast<RSScalar>(param.cp1y),
+        static_cast<RSScalar>(param.cp2x), static_cast<RSScalar>(param.cp2y), static_cast<RSScalar>(param.x),
         static_cast<RSScalar>(param.y));
 }
 
 void CustomPaintPaintMethod::QuadraticCurveTo(const QuadraticCurveParam& param)
 {
-    rsPath_.QuadTo(static_cast<RSScalar>(param.cpx), static_cast<RSScalar>(param.cpy),
-        static_cast<RSScalar>(param.x), static_cast<RSScalar>(param.y));
+    rsPath_.QuadTo(static_cast<RSScalar>(param.cpx), static_cast<RSScalar>(param.cpy), static_cast<RSScalar>(param.x),
+        static_cast<RSScalar>(param.y));
 }
 
 void CustomPaintPaintMethod::ParsePath2D(const RefPtr<CanvasPath2D>& path)
@@ -1111,7 +1110,7 @@ void CustomPaintPaintMethod::Path2DArc(const PathArgs& args)
     }
     if (!NearEqual(startAngle, endAngle) &&
         (NearEqual(std::abs(std::fmod(sweepAngle, FULL_CIRCLE_ANGLE)), 0.0) ||
-         NearEqual(std::abs(std::fmod(sweepAngle, FULL_CIRCLE_ANGLE)), FULL_CIRCLE_ANGLE))) {
+            NearEqual(std::abs(std::fmod(sweepAngle, FULL_CIRCLE_ANGLE)), FULL_CIRCLE_ANGLE))) {
         double half = GreatNotEqual(sweepAngle, 0.0) ? HALF_CIRCLE_ANGLE : -HALF_CIRCLE_ANGLE;
         rsPath2d_.ArcTo(point1, point2, static_cast<RSScalar>(startAngle), static_cast<RSScalar>(half));
         rsPath2d_.ArcTo(point1, point2, static_cast<RSScalar>(half + startAngle), static_cast<RSScalar>(half));
@@ -1259,8 +1258,8 @@ void CustomPaintPaintMethod::StrokeText(const std::string& text, double x, doubl
     PaintText(lastLayoutSize_.Width(), x, y, maxWidth, true, HasShadow());
 }
 
-void CustomPaintPaintMethod::PaintText(const float width, double x, double y,
-    std::optional<double> maxWidth, bool isStroke, bool hasShadow)
+void CustomPaintPaintMethod::PaintText(
+    const float width, double x, double y, std::optional<double> maxWidth, bool isStroke, bool hasShadow)
 {
     if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TEN)) {
         paragraph_->Layout(FLT_MAX);
@@ -1720,8 +1719,7 @@ void CustomPaintPaintMethod::SetBlurFilter(const std::string& percent)
     if (Negative(blurNum)) {
         return;
     }
-    blurFilter_ =
-        RSImageFilter::CreateBlurImageFilter(blurNum, blurNum, RSTileMode::DECAL, nullptr);
+    blurFilter_ = RSImageFilter::CreateBlurImageFilter(blurNum, blurNum, RSTileMode::DECAL, nullptr);
 }
 
 bool CustomPaintPaintMethod::GetFilterType(const std::string& filterStr, std::vector<FilterProperty>& filters)
@@ -1731,7 +1729,7 @@ bool CustomPaintPaintMethod::GetFilterType(const std::string& filterStr, std::ve
     paramData.erase(paramData.find_last_not_of(' ') + 1);
     paramData.erase(0, paramData.find_first_not_of(' '));
     if (paramData == "none") {
-        filters.emplace_back(FilterProperty{FilterType::NONE, ""});
+        filters.emplace_back(FilterProperty { FilterType::NONE, "" });
         return true;
     }
 
@@ -1778,7 +1776,7 @@ double CustomPaintPaintMethod::PxStrToDouble(const std::string& str)
 double CustomPaintPaintMethod::BlurStrToDouble(const std::string& str)
 {
     double ret = 0;
-    
+
     // check px case
     size_t index = str.find("px");
     if (index != std::string::npos) {
@@ -1795,7 +1793,7 @@ double CustomPaintPaintMethod::BlurStrToDouble(const std::string& str)
         ret = ret * density_;
         return ret;
     }
-    
+
     // check rem case
     index = str.find("rem");
     if (index != std::string::npos) {
@@ -2124,8 +2122,8 @@ void CustomPaintPaintMethod::UpdateStrokeTextStyleForeground(RSTextStyle& txtSty
     if (hasShadow) {
         pen.SetColor(state_.shadow.GetColor().GetValue());
         RSFilter filter;
-        filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(RSBlurType::NORMAL,
-            RosenDecorationPainter::ConvertRadiusToSigma(state_.shadow.GetBlurRadius())));
+        filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
+            RSBlurType::NORMAL, RosenDecorationPainter::ConvertRadiusToSigma(state_.shadow.GetBlurRadius())));
         pen.SetFilter(filter);
     }
     txtStyle.foregroundPen = pen;

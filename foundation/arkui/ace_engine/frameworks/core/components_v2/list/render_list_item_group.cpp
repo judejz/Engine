@@ -87,7 +87,7 @@ void RenderListItemGroup::RecycleListItem(size_t index)
 RefPtr<RenderNode> RenderListItemGroup::RequestListItemHeader()
 {
     auto generator = itemGenerator_.Upgrade();
-    header_ =  generator ? generator->RequestListItemHeader() : RefPtr<RenderNode>();
+    header_ = generator ? generator->RequestListItemHeader() : RefPtr<RenderNode>();
     if (header_) {
         AddChild(header_);
     }
@@ -390,8 +390,8 @@ void RenderListItemGroup::PerformLayout()
         startIndexOffset_ -= curMainPos + footerSize - backwardReferencePos_;
         curMainPos = backwardReferencePos_ - footerSize;
     }
-    double currMainSize = forwardLayout_ ?
-        (curMainPos + footerSize - forwardReferencePos_) : (backwardReferencePos_ - startIndexOffset_ + headerSize);
+    double currMainSize = forwardLayout_ ? (curMainPos + footerSize - forwardReferencePos_)
+                                         : (backwardReferencePos_ - startIndexOffset_ + headerSize);
     const auto& layoutParam = GetLayoutParam();
     auto size = MakeValue<Size>(currMainSize, GetCrossSize(layoutParam.GetMaxSize()));
     auto layoutSize = layoutParam.Constrain(size);
@@ -432,7 +432,7 @@ void RenderListItemGroup::SetNeedLayoutDeep()
     }
 }
 
-void RenderListItemGroup::SetItemGroupLayoutParam(const ListItemLayoutParam &param)
+void RenderListItemGroup::SetItemGroupLayoutParam(const ListItemLayoutParam& param)
 {
     startMainPos_ = param.startMainPos;
     endMainPos_ = param.endMainPos;

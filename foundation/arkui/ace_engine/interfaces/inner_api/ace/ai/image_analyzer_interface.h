@@ -25,10 +25,8 @@ namespace OHOS::Ace {
 class ImageAnalyzerInterface {
 public:
     virtual bool IsImageAnalyzerSupported() = 0;
-    virtual void BuildNodeFunc(
-        void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig, void** overlayData) {};
-    virtual void UpdateImage(
-        void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig) {};
+    virtual void BuildNodeFunc(void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig, void** overlayData) {};
+    virtual void UpdateImage(void** overlayData, void* pixelMap, void* config, ImageAnalyzerInnerConfig* uiConfig) {};
     virtual void UpdateConfig(void** overlayData, void* config) {};
     virtual void UpdateInnerConfig(void** overlayData, ImageAnalyzerInnerConfig* config) = 0;
     virtual void Release(void** overlayData) = 0;
@@ -36,8 +34,9 @@ public:
     virtual void UpdateOverlayStatus(void** overlayData, ImageAnalyzerInnerConfig* config) = 0;
     virtual void UpdateOverlayActiveStatus(void** overlayData, bool status) {};
     virtual void UpdateAIButtonConfig(void** overlayData, AIButtonConfig* config) {};
+
 protected:
     virtual ~ImageAnalyzerInterface() {}
 }; // namespace OHOS::Ace
-}
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_IMAGE_ANALYZER_INTERFACE_H

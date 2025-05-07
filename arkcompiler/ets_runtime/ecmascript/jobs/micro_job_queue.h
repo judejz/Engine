@@ -25,24 +25,26 @@ namespace panda::ecmascript::job {
 
 class MicroJobQueue final : public Record {
 public:
-    static MicroJobQueue *Cast(TaggedObject *object)
-    {
-        ASSERT(JSTaggedValue(object).IsMicroJobQueue());
-        return static_cast<MicroJobQueue *>(object);
-    }
+  static MicroJobQueue *Cast(TaggedObject *object) {
+    ASSERT(JSTaggedValue(object).IsMicroJobQueue());
+    return static_cast<MicroJobQueue *>(object);
+  }
 
-    static uint32_t GetPromiseQueueSize(JSThread *thread, JSHandle<MicroJobQueue> jobQueue);
-    static void EnqueueJob(JSThread *thread, JSHandle<MicroJobQueue> jobQueue, QueueType queueType,
-        const JSHandle<JSFunction> &job, const JSHandle<TaggedArray> &argv);
-    static void ExecutePendingJob(JSThread *thread, JSHandle<MicroJobQueue> jobQueue);
+  static uint32_t GetPromiseQueueSize(JSThread *thread,
+                                      JSHandle<MicroJobQueue> jobQueue);
+  static void EnqueueJob(JSThread *thread, JSHandle<MicroJobQueue> jobQueue,
+                         QueueType queueType, const JSHandle<JSFunction> &job,
+                         const JSHandle<TaggedArray> &argv);
+  static void ExecutePendingJob(JSThread *thread,
+                                JSHandle<MicroJobQueue> jobQueue);
 
-    static constexpr size_t PROMISE_JOB_QUEUE_OFFSET = Record::SIZE;
-    ACCESSORS(PromiseJobQueue, PROMISE_JOB_QUEUE_OFFSET, SCRIPT_JOB_QUEUE_OFFSET);
-    ACCESSORS(ScriptJobQueue, SCRIPT_JOB_QUEUE_OFFSET, SIZE);
+  static constexpr size_t PROMISE_JOB_QUEUE_OFFSET = Record::SIZE;
+  ACCESSORS(PromiseJobQueue, PROMISE_JOB_QUEUE_OFFSET, SCRIPT_JOB_QUEUE_OFFSET);
+  ACCESSORS(ScriptJobQueue, SCRIPT_JOB_QUEUE_OFFSET, SIZE);
 
-    DECL_DUMP()
+  DECL_DUMP()
 
-    DECL_VISIT_OBJECT(PROMISE_JOB_QUEUE_OFFSET, SIZE)
+  DECL_VISIT_OBJECT(PROMISE_JOB_QUEUE_OFFSET, SIZE)
 };
-}  // namespace panda::ecmascript::job
-#endif  // ECMASCRIPT_JOBS_MICRO_JOB_QUEUE_H
+} // namespace panda::ecmascript::job
+#endif // ECMASCRIPT_JOBS_MICRO_JOB_QUEUE_H

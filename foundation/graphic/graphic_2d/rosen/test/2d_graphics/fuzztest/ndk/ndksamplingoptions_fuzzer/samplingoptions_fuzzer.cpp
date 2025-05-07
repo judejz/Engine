@@ -17,10 +17,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "get_object.h"
-
 #include "drawing_sampling_options.h"
 #include "drawing_types.h"
+#include "get_object.h"
 
 namespace OHOS {
 namespace Rosen {

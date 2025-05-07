@@ -25,17 +25,17 @@ namespace OHOS {
 namespace MediaAVCodec {
 class MediaKeySystemCapiMock : public NoCopyable {
 public:
-    MediaKeySystemCapiMock();
-    ~MediaKeySystemCapiMock();
-    int32_t CreateMediaKeySystem();
-    int32_t CreateMediaKeySession();
-    MediaKeySystem *GetMediaKeySystem();
-    MediaKeySession *GetMediaKeySession();
+  MediaKeySystemCapiMock();
+  ~MediaKeySystemCapiMock();
+  int32_t CreateMediaKeySystem();
+  int32_t CreateMediaKeySession();
+  MediaKeySystem *GetMediaKeySystem();
+  MediaKeySession *GetMediaKeySession();
 
 private:
-    MediaKeySystem *mediaKeySystem_ = nullptr;
-    MediaKeySession *mediaKeySession_ = nullptr;
+  MediaKeySystem *mediaKeySystem_ = nullptr;
+  MediaKeySession *mediaKeySession_ = nullptr;
 };
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // MEDIA_KEY_SYSTEM_CAPI_MOCK_H

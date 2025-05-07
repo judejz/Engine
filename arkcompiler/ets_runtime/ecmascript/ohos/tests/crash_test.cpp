@@ -35,100 +35,109 @@ using namespace panda::ecmascript::kungfu;
 namespace panda::test {
 class CrashTest : public testing::Test {
 public:
-    static void SetUpTestCase()
-    {
-        GTEST_LOG_(INFO) << "SetUpTestCase";
-    }
+  static void SetUpTestCase() { GTEST_LOG_(INFO) << "SetUpTestCase"; }
 
-    static void TearDownTestCase()
-    {
-        GTEST_LOG_(INFO) << "TearDownCase";
-    }
+  static void TearDownTestCase() { GTEST_LOG_(INFO) << "TearDownCase"; }
 
-    void SetUp() override {}
-    void TearDown() override {}
+  void SetUp() override {}
+  void TearDown() override {}
 
-    MockAotRuntimeInfo mockAotRuntimeInfo;
+  MockAotRuntimeInfo mockAotRuntimeInfo;
+
 protected:
-    EcmaVM *vm_ {nullptr};
+  EcmaVM *vm_{nullptr};
 };
 
-HWTEST_F_L0(CrashTest, CrashGetBuildId)
-{
-    char soBuildId[NAME_MAX];
-    ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
-    runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
-    ASSERT_TRUE(std::string(soBuildId).size() > 0);
-    ASSERT_EQ(std::string(soBuildId), "abcd1234567890");
+HWTEST_F_L0(CrashTest, CrashGetBuildId) {
+  char soBuildId[NAME_MAX];
+  ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
+  runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
+  ASSERT_TRUE(std::string(soBuildId).size() > 0);
+  ASSERT_EQ(std::string(soBuildId), "abcd1234567890");
 }
 
-HWTEST_F_L0(CrashTest, GetMicrosecondsTimeStamp)
-{
-    char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
-    ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
-    runtimeInfo->GetMicrosecondsTimeStamp(timestamp, ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
-    ASSERT_TRUE(std::string(timestamp).size() > 0);
-    ASSERT_EQ(std::string(timestamp), "1970-01-01 00:00:00");
+HWTEST_F_L0(CrashTest, GetMicrosecondsTimeStamp) {
+  char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
+  ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
+  runtimeInfo->GetMicrosecondsTimeStamp(timestamp,
+                                        ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
+  ASSERT_TRUE(std::string(timestamp).size() > 0);
+  ASSERT_EQ(std::string(timestamp), "1970-01-01 00:00:00");
 }
 
-HWTEST_F_L0(CrashTest, BuildCrashRuntimeInfo)
-{
-    char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
-    char soBuildId[NAME_MAX];
-    ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
-    runtimeInfo->GetMicrosecondsTimeStamp(timestamp, ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
-    runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
-    char sanboxRealPath[PATH_MAX];
-    mkdir(MockAotRuntimeInfo::SANBOX_DIR, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
-    std::ofstream file(sanboxRealPath);
-    file.close();
-    runtimeInfo->GetCrashSandBoxRealPath(sanboxRealPath, NAME_MAX);
+HWTEST_F_L0(CrashTest, BuildCrashRuntimeInfo) {
+  char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
+  char soBuildId[NAME_MAX];
+  ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
+  runtimeInfo->GetMicrosecondsTimeStamp(timestamp,
+                                        ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
+  runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
+  char sanboxRealPath[PATH_MAX];
+  mkdir(MockAotRuntimeInfo::SANBOX_DIR, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
+  std::ofstream file(sanboxRealPath);
+  file.close();
+  runtimeInfo->GetCrashSandBoxRealPath(sanboxRealPath, NAME_MAX);
 
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JS);
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JIT);
-    runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::OTHERS);
+  runtimeInfo->BuildCrashRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
+  runtimeInfo->BuildCrashRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
+  runtimeInfo->BuildCrashRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH);
+  runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JS);
+  runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JIT);
+  runtimeInfo->BuildCrashRuntimeInfo(ecmascript::ohos::RuntimeInfoType::OTHERS);
 
-    std::map<ecmascript::ohos::RuntimeInfoType, int> escapeMap = runtimeInfo->CollectCrashSum();
-    ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::AOT_CRASH], 3);
-    ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::JS], 1);
-    ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::JIT], 1);
-    ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::OTHERS], 1);
-    ASSERT_EQ(runtimeInfo->GetCompileCountByType(ecmascript::ohos::RuntimeInfoType::AOT_CRASH), 3);
+  std::map<ecmascript::ohos::RuntimeInfoType, int> escapeMap =
+      runtimeInfo->CollectCrashSum();
+  ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::AOT_CRASH], 3);
+  ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::JS], 1);
+  ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::JIT], 1);
+  ASSERT_EQ(escapeMap[ecmascript::ohos::RuntimeInfoType::OTHERS], 1);
+  ASSERT_EQ(runtimeInfo->GetCompileCountByType(
+                ecmascript::ohos::RuntimeInfoType::AOT_CRASH),
+            3);
 
-    unlink(sanboxRealPath);
-    rmdir(MockAotRuntimeInfo::SANBOX_DIR);
+  unlink(sanboxRealPath);
+  rmdir(MockAotRuntimeInfo::SANBOX_DIR);
 }
 
-HWTEST_F_L0(CrashTest, BuildCompileRuntimeInfo)
-{
-    char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
-    char soBuildId[NAME_MAX];
-    ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
-    runtimeInfo->GetMicrosecondsTimeStamp(timestamp, ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
-    runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
-    char sanboxRealPath[PATH_MAX];
-    mkdir(MockAotRuntimeInfo::SANBOX_DIR, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
-    std::ofstream file(sanboxRealPath);
-    file.close();
-    runtimeInfo->GetCrashSandBoxRealPath(sanboxRealPath, NAME_MAX);
+HWTEST_F_L0(CrashTest, BuildCompileRuntimeInfo) {
+  char timestamp[ohos::AotRuntimeInfo::TIME_STAMP_SIZE];
+  char soBuildId[NAME_MAX];
+  ohos::AotRuntimeInfo *runtimeInfo = new MockAotRuntimeInfo();
+  runtimeInfo->GetMicrosecondsTimeStamp(timestamp,
+                                        ohos::AotRuntimeInfo::TIME_STAMP_SIZE);
+  runtimeInfo->GetRuntimeBuildId(soBuildId, NAME_MAX);
+  char sanboxRealPath[PATH_MAX];
+  mkdir(MockAotRuntimeInfo::SANBOX_DIR, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
+  std::ofstream file(sanboxRealPath);
+  file.close();
+  runtimeInfo->GetCrashSandBoxRealPath(sanboxRealPath, NAME_MAX);
 
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JS, sanboxRealPath);
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JIT, sanboxRealPath);
-    runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::OTHERS, sanboxRealPath);
-    std::map<ecmascript::ohos::RuntimeInfoType, int> escapeMapRealPath = runtimeInfo->CollectCrashSum(sanboxRealPath);
-    ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::AOT_CRASH], 3);
-    ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::JS], 1);
-    ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::JIT], 1);
-    ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::OTHERS], 1);
-    ASSERT_EQ(runtimeInfo->GetCompileCountByType(ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath), 3);
+  runtimeInfo->BuildCompileRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
+  runtimeInfo->BuildCompileRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
+  runtimeInfo->BuildCompileRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath);
+  runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JS,
+                                       sanboxRealPath);
+  runtimeInfo->BuildCompileRuntimeInfo(ecmascript::ohos::RuntimeInfoType::JIT,
+                                       sanboxRealPath);
+  runtimeInfo->BuildCompileRuntimeInfo(
+      ecmascript::ohos::RuntimeInfoType::OTHERS, sanboxRealPath);
+  std::map<ecmascript::ohos::RuntimeInfoType, int> escapeMapRealPath =
+      runtimeInfo->CollectCrashSum(sanboxRealPath);
+  ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::AOT_CRASH], 3);
+  ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::JS], 1);
+  ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::JIT], 1);
+  ASSERT_EQ(escapeMapRealPath[ecmascript::ohos::RuntimeInfoType::OTHERS], 1);
+  ASSERT_EQ(runtimeInfo->GetCompileCountByType(
+                ecmascript::ohos::RuntimeInfoType::AOT_CRASH, sanboxRealPath),
+            3);
 
-    unlink(sanboxRealPath);
-    rmdir(MockAotRuntimeInfo::SANBOX_DIR);
+  unlink(sanboxRealPath);
+  rmdir(MockAotRuntimeInfo::SANBOX_DIR);
 }
 } // namespace panda::test

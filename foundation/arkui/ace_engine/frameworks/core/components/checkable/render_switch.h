@@ -106,6 +106,7 @@ protected:
     RefPtr<SwitchComponent> component_;
 
     bool isDragging = false;
+
 private:
     void SetAccessibilityClickImpl();
     void ApplyRestoreInfo();

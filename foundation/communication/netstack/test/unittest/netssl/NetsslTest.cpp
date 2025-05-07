@@ -17,35 +17,34 @@
 #include <iostream>
 
 #include "cert_context.h"
-#include "gtest/gtest.h"
 #include "net_ssl.h"
 #include "net_ssl_async_work.h"
 #include "net_ssl_exec.h"
 #include "net_ssl_module.h"
 #include "net_ssl_verify_cert.h"
 #include "netstack_log.h"
+#include "gtest/gtest.h"
 
 class NetsslTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
 namespace {
 using namespace testing::ext;
 using namespace OHOS::NetStack::Ssl;
 
-HWTEST_F(NetsslTest, CertVerifyTest001, TestSize.Level1)
-{
-    napi_env env = nullptr;
-    CertContext context(env, nullptr);
+HWTEST_F(NetsslTest, CertVerifyTest001, TestSize.Level1) {
+  napi_env env = nullptr;
+  CertContext context(env, nullptr);
 
-    bool ret = SslExec::ExecVerify(&context);
-    EXPECT_EQ(ret, false);
+  bool ret = SslExec::ExecVerify(&context);
+  EXPECT_EQ(ret, false);
 }
 } // namespace

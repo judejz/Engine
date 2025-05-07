@@ -14,6 +14,7 @@
  */
 
 #include "ui_effect_napi_utils.h"
+
 #include "ipc_skeleton.h"
 #include "tokenid_kit.h"
 

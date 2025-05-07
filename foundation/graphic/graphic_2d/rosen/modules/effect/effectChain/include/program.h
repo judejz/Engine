@@ -16,8 +16,8 @@
 #ifndef PROGRAM_H
 #define PROGRAM_H
 
-#include <string>
 #include <GLES3/gl32.h>
+#include <string>
 
 namespace OHOS {
 namespace Rosen {
@@ -39,4 +39,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // PROGRAM_H
-

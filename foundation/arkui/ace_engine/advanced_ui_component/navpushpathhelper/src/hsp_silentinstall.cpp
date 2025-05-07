@@ -13,18 +13,19 @@
  * limitations under the License.
  */
 #include "advanced_ui_component/navpushpathhelper/include/hsp_silentinstall.h"
-#include "advanced_ui_component/navpushpathhelper/include/silent_install_callback.h"
 
+#include "ability_runtime/context/context.h"
+#include "advanced_ui_component/navpushpathhelper/include/silent_install_callback.h"
 #include "iservice_registry.h"
 #include "system_ability_definition.h"
-#include "ability_runtime/context/context.h"
 #include "want.h"
+
 #include "adapter/ohos/entrance/ace_container.h"
-#include "core/pipeline_ng/pipeline_context.h"
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 #include "core/components_ng/manager/navigation/navigation_manager.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::NavPushPathHelper {
 
@@ -48,10 +49,10 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
 {
     auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, -1);
-    
+
     auto runtimeContext = OHOS::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
     CHECK_NULL_RETURN(runtimeContext, -1);
-    
+
     auto bundleName = runtimeContext->GetBundleName();
     if (bundleName.empty()) {
         return -1;
@@ -77,7 +78,7 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
     return -1;
 }
 
-bool HspSilentInstall::IsHspExist(const std::string &moduleName, const std::string &pathName)
+bool HspSilentInstall::IsHspExist(const std::string& moduleName, const std::string& pathName)
 {
     auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, false);
@@ -97,9 +98,8 @@ bool HspSilentInstall::IsHspExist(const std::string &moduleName, const std::stri
         return false;
     }
     std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
-    auto res = std::any_of(moduleList.begin(), moduleList.end(), [moduleName](const auto &module) {
-        return module.moduleName == moduleName;
-    });
+    auto res = std::any_of(moduleList.begin(), moduleList.end(),
+        [moduleName](const auto& module) { return module.moduleName == moduleName; });
     if (res) {
         return true;
     }
