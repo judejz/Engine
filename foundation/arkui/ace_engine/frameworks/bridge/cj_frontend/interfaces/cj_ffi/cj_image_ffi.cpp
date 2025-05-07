@@ -14,10 +14,10 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_ffi.h"
-
-#ifndef __NON_OHOS__
-#include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
-#endif
+// [TODO] support pixelMap
+// #ifndef __NON_OHOS__
+// #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
+// #endif
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
@@ -68,24 +68,24 @@ void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url)
 
 void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id)
 {
-#ifndef __NON_OHOS__
-    std::string bundleName;
-    std::string moduleName;
-    auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(id);
-    if (!instance) {
-        LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-        return;
-    }
-    std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-    RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-    ImageInfoConfig imageInfoConfig;
-    imageInfoConfig.src = nullptr;
-    imageInfoConfig.bundleName = "";
-    imageInfoConfig.moduleName = "";
-    imageInfoConfig.isUriPureNumber = false;
-    imageInfoConfig.isImageSpan = false;
-    ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
-#endif
+// #ifndef __NON_OHOS__
+//     std::string bundleName;
+//     std::string moduleName;
+//     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(id);
+//     if (!instance) {
+//         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+//         return;
+//     }
+//     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+//     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+//     ImageInfoConfig imageInfoConfig;
+//     imageInfoConfig.src = nullptr;
+//     imageInfoConfig.bundleName = "";
+//     imageInfoConfig.moduleName = "";
+//     imageInfoConfig.isUriPureNumber = false;
+//     imageInfoConfig.isImageSpan = false;
+//     ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
+// #endif
 }
 
 void FfiOHOSAceFrameworkImageSetAlt(const char* url)
